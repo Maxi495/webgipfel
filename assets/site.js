@@ -85,6 +85,7 @@ if (ask) {
   const form = ask.querySelector('.ask__form'), feld = ask.querySelector('.ask__input'), send = ask.querySelector('.ask__send');
   const out = ask.querySelector('.ask__out'), status = ask.querySelector('.ask__status');
   const antwort = ask.querySelector('.ask__answer'), aktionen = ask.querySelector('.ask__actions');
+  const beispiele = [...ask.querySelectorAll('[data-ask-beispiel]')];
   const TXT = {
     wartet: T('Wir formulieren Ihre Antwort …', 'We are preparing your answer …'),
     fehler: T('Das hat gerade nicht geklappt. Schreiben Sie uns gern direkt.', 'That did not work just now. Feel free to write to us directly.'),
@@ -109,6 +110,10 @@ if (ask) {
     send.disabled = zustand !== 'leer';
     out.hidden = zustand === 'leer';
     aktionen.hidden = beschaeftigt || zustand === 'leer';
+    /* Beispielfragen bleiben anwählbar, lösen aber nichts aus, solange eine Antwort läuft */
+    beispiele.forEach(b => b.setAttribute('aria-disabled', String(beschaeftigt)));
+    /* Fehler werden sofort vorgelesen, alles andere erst in einer Pause */
+    status.setAttribute('role', zustand === 'fehler' ? 'alert' : 'status');
     status.textContent = meldung;
     /* Vorleseprogramme lesen die Antwort erst vor, wenn sie vollständig ist */
     antwort.setAttribute('aria-busy', String(beschaeftigt));
@@ -162,6 +167,15 @@ if (ask) {
     else if (text) zeige('fertig', TXT.unterbrochen);
     else zeige('fehler', TXT.fehler);
   });
+
+  /* Beispielfrage: ein Klick setzt sie ins Feld und stellt sie gleich */
+  beispiele.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    if (ask.dataset.state !== 'leer') { antwort.textContent = ''; zeige('leer'); }
+    feld.value = b.textContent.trim();
+    wachse();
+    form.requestSubmit ? form.requestSubmit() : send.click();
+  }));
 
   ask.querySelector('.ask__again').addEventListener('click', () => {
     antwort.textContent = '';
