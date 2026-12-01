@@ -536,6 +536,42 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .faq__text p + p { margin-top: -1rem; }
 .faq__item.is-open .faq__text { opacity: 1; transition: opacity var(--ds-dur-pop) .15s; }
 
+/* KI-Assistent im FAQ-Bereich: eigene Frage stellen, die Antwort kommt von api/frage.js.
+   Optik wie das Kontaktformular: Nebel-Kachel, Feld nur mit Linie, die sich beim Fokus
+   blau von links nach rechts zieht. Zustand am Block über data-state:
+   leer · wartet · laeuft · fertig · fehler (gesetzt in assets/site.js). */
+.ask { margin-bottom: var(--ds-space-8); padding: var(--ds-space-6); border-radius: var(--ds-radius-md); background: var(--ds-surface-tile); }
+@media (min-width: 768px) { .ask { margin-bottom: var(--ds-space-9); padding: var(--ds-space-8); } }
+/* Klassen mit eigenem display würden das hidden-Attribut sonst überstimmen */
+.ask [hidden] { display: none; }
+.ask__label { display: block; font-size: var(--ds-fs-caption); text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+/* Platzhalter und Feld bleiben auf dem Handy einzeilig: enger Abstand, kurzer Platzhaltertext */
+.ask__row { display: flex; align-items: flex-end; gap: var(--ds-space-3); margin-top: var(--ds-space-2); }
+@media (min-width: 768px) { .ask__row { gap: var(--ds-space-4); } }
+.ask__input { flex: 1; min-width: 0; display: block; font: inherit; font-size: var(--ds-fs-body-lg); line-height: 1.3; padding: var(--ds-space-2) 0 var(--ds-space-3); border: 0; border-bottom: 1px solid var(--ds-grey-200); border-radius: 0; outline: none; resize: none; overflow: hidden; color: inherit; background: linear-gradient(var(--ds-contrast), var(--ds-contrast)) left bottom / 0 2px no-repeat; transition: background-size var(--ds-dur-slow) var(--ds-ease-out-expo); }
+@media (min-width: 768px) { .ask__input { font-size: var(--ds-fs-lead); } }
+.ask__input:focus { background-size: 100% 2px; }
+/* Slate Mist statt eines helleren Graus: der Platzhalter muss lesbar bleiben (4,5:1) */
+.ask__input::placeholder { color: var(--ds-grey-600); opacity: 1; }
+.ask__send { min-width: 44px; min-height: 44px; }
+.ask__send:disabled { opacity: .4; cursor: default; }
+.ask__hint { margin-top: var(--ds-space-3); font-size: var(--ds-fs-small); line-height: 1.45; color: var(--ds-grey-600); }
+.ask__hint strong { font-weight: 600; color: var(--ds-text); }
+.ask__hint a { color: var(--ds-contrast); font-weight: 500; }
+.ask__out { margin-top: var(--ds-space-6); padding-top: var(--ds-space-6); border-top: 1px solid var(--ds-hairline); }
+.ask__status { font-size: var(--ds-fs-body); line-height: 1.45; color: var(--ds-grey-600); }
+.ask__status:empty, .ask__answer:empty { display: none; }
+/* Eine Fehlermeldung ist dann der ganze Inhalt: so groß und so dunkel wie eine Antwort */
+.ask[data-state="fehler"] .ask__status { max-width: 80rem; font-size: var(--ds-fs-body-lg); line-height: 1.5; color: var(--ds-text); }
+.ask[data-state="wartet"] .ask__status { animation: ask-puls 1.6s ease-in-out infinite; }
+@keyframes ask-puls { 50% { opacity: .45; } }
+.ask__answer { max-width: 80rem; font-size: var(--ds-fs-body-lg); line-height: 1.5; white-space: pre-line; }
+.ask__answer + .ask__actions, .ask__status + .ask__answer { margin-top: var(--ds-space-5); }
+.ask__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); margin-top: var(--ds-space-5); }
+/* Tippfläche des Textlinks auf 44 px, ohne dass sich die Linie darunter verschiebt */
+.ask__again::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) { .ask[data-state="wartet"] .ask__status { animation: none; } }
+
 
 
 .field { display: grid; gap: var(--ds-space-2); }

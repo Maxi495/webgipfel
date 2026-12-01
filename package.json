@@ -1,0 +1,8 @@
+{
+  "name": "webgipfel",
+  "private": true,
+  "description": "Abhängigkeit der Serverfunktion api/frage.js. Die Seite selbst braucht keinen Bauschritt.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

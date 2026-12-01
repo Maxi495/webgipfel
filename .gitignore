@@ -2,3 +2,10 @@
 .claude/
 webgipfel/
 .scratch/
+
+# Abhaengigkeiten der Serverfunktionen (Vercel installiert sie selbst)
+node_modules/
+
+# Lokale Schluessel fuer Tests, nie ins Repository
+.env
+.env.*

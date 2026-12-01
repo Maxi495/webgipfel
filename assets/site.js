@@ -75,6 +75,108 @@ if (faqList) {
   fio.observe(faqList);
 }
 
+/* ---- KI-Assistent im FAQ-Bereich ----
+   Schickt die eigene Frage an api/frage.js. Die Antwort kommt als Strom aus
+   JSON-Zeilen ({text}, {ende}, {fehler}) und wird als reiner Text eingesetzt,
+   nie als HTML. Zustand am Block: leer → wartet → laeuft → fertig oder fehler. */
+const ask = document.querySelector('[data-ask]');
+if (ask) {
+  ask.hidden = false;   // im HTML zunächst hidden, damit das Feld ohne JavaScript nicht ins Leere führt
+  const form = ask.querySelector('.ask__form'), feld = ask.querySelector('.ask__input'), send = ask.querySelector('.ask__send');
+  const out = ask.querySelector('.ask__out'), status = ask.querySelector('.ask__status');
+  const antwort = ask.querySelector('.ask__answer'), aktionen = ask.querySelector('.ask__actions');
+  const TXT = {
+    wartet: T('Wir formulieren Ihre Antwort …', 'We are preparing your answer …'),
+    fehler: T('Das hat gerade nicht geklappt. Schreiben Sie uns gern direkt.', 'That did not work just now. Feel free to write to us directly.'),
+    limit: T('Gerade sind zu viele Fragen eingegangen. Bitte versuchen Sie es in ein paar Minuten noch einmal oder schreiben Sie uns direkt.', 'Too many questions have come in right now. Please try again in a few minutes or write to us directly.'),
+    abgelehnt: T('Diese Frage kann der Assistent nicht beantworten. Schreiben Sie uns gern direkt.', 'The assistant cannot answer this question. Feel free to write to us directly.'),
+    unterbrochen: T('Die Verbindung wurde unterbrochen. Die Antwort ist möglicherweise unvollständig.', 'The connection was interrupted. The answer may be incomplete.')
+  };
+
+  /* Das Feld wächst mit dem Text, statt zu scrollen */
+  const wachse = () => { feld.style.height = 'auto'; feld.style.height = feld.scrollHeight + 'px'; };
+  feld.addEventListener('input', wachse);
+  addEventListener('resize', wachse);
+  /* Eingabetaste sendet, Umschalt + Eingabe macht eine neue Zeile */
+  feld.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : send.click(); }
+  });
+
+  const zeige = (zustand, meldung = '') => {
+    const beschaeftigt = zustand === 'wartet' || zustand === 'laeuft';
+    ask.dataset.state = zustand;
+    feld.readOnly = zustand !== 'leer';
+    send.disabled = zustand !== 'leer';
+    out.hidden = zustand === 'leer';
+    aktionen.hidden = beschaeftigt || zustand === 'leer';
+    status.textContent = meldung;
+    /* Vorleseprogramme lesen die Antwort erst vor, wenn sie vollständig ist */
+    antwort.setAttribute('aria-busy', String(beschaeftigt));
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const frage = feld.value.trim();
+    if (!frage) { feld.focus(); return; }
+    if (ask.dataset.state !== 'leer') return;
+    antwort.textContent = '';
+    zeige('wartet', TXT.wartet);
+    /* Auf dem Handy die Tastatur schließen, sonst verdeckt sie die Antwort.
+       Dann den Antwortbereich ins Bild holen, falls er unter dem Rand liegt. */
+    if (matchMedia('(pointer: coarse)').matches) feld.blur();
+    out.scrollIntoView({ block: 'nearest' });
+    const abbruch = new AbortController();
+    const zeit = setTimeout(() => abbruch.abort(), 40000);
+    let text = '', schluss = '';
+    try {
+      const res = await fetch('/api/frage', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abbruch.signal,
+        body: JSON.stringify({ frage, sprache: T('de', 'en'), webseite: form.webseite.value })
+      });
+      if (res.status === 429) { zeige('fehler', TXT.limit); return; }
+      if (!res.ok || !res.body) throw new Error(res.status);
+      const leser = res.body.getReader(), dekoder = new TextDecoder();
+      let rest = '';
+      for (;;) {
+        const { done, value } = await leser.read();
+        if (done) break;
+        rest += dekoder.decode(value, { stream: true });
+        const zeilen = rest.split('\n');
+        rest = zeilen.pop();
+        for (const zeile of zeilen) {
+          if (!zeile.trim()) continue;
+          const m = JSON.parse(zeile);
+          if (typeof m.text === 'string') {
+            text += m.text;
+            antwort.textContent = text;
+            if (ask.dataset.state !== 'laeuft') zeige('laeuft');
+          } else if (m.ende) schluss = 'ende';
+          else if (m.fehler) schluss = m.fehler;
+        }
+      }
+    } catch (err) { schluss = schluss || 'technik'; }
+    finally { clearTimeout(zeit); }
+
+    if (schluss === 'abgelehnt') { antwort.textContent = ''; zeige('fehler', TXT.abgelehnt); }
+    else if (text && schluss === 'ende') zeige('fertig');
+    else if (text) zeige('fertig', TXT.unterbrochen);
+    else zeige('fehler', TXT.fehler);
+  });
+
+  ask.querySelector('.ask__again').addEventListener('click', () => {
+    antwort.textContent = '';
+    feld.value = '';
+    zeige('leer');
+    wachse();
+    feld.focus();
+  });
+
+  /* Die Frage wandert mit ins Kontaktformular: über sessionStorage, nicht über die Adresse */
+  ask.querySelector('[data-ask-kontakt]').addEventListener('click', () => {
+    try { sessionStorage.setItem('wg-frage', feld.value.trim()); } catch (e) { /* Speicher gesperrt: dann ohne Übernahme */ }
+  });
+}
+
 /* Saiten-Linien: biegen sich unter der Maus und federn elastisch zurück */
 document.querySelectorAll('.faq__divider').forEach(div => {
   const svg = div.querySelector('svg'), path = svg.querySelector('path');
@@ -404,6 +506,12 @@ if (stmt) {
 const FORM_ENDPOINT = '/api/kontakt';
 const cf = document.querySelector('[data-contact-form]');
 if (cf) {
+  /* Kommt der Besucher vom KI-Assistenten der Startseite, steht seine Frage schon im Nachrichtenfeld */
+  try {
+    const frage = sessionStorage.getItem('wg-frage'), nachricht = cf.querySelector('[name="nachricht"]');
+    if (frage && nachricht && !nachricht.value) nachricht.value = frage;
+    sessionStorage.removeItem('wg-frage');
+  } catch (e) { /* Speicher gesperrt: Feld bleibt leer */ }
   const msg = cf.querySelector('.cf__msg'), btn = cf.querySelector('.cf__submit');
   const consent = cf.querySelector('[name="datenschutz"]'), consentErr = cf.querySelector('.cf__err--consent');
   const fields = [...cf.querySelectorAll('.cf__field')];
