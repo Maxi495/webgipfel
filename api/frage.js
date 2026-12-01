@@ -18,6 +18,9 @@
  *           Scheitert die Anfrage vor dem ersten Textstück, kommt stattdessen ein
  *           HTTP-Status mit { ok:false, fehler }:
  *             400 eingabe · 403 herkunft · 405 methode · 429 limit · 503 technik
+ *           Bei "technik" und "limit" steht zusätzlich ein grober Grund dabei, etwa
+ *           "schluessel-fehlt", "schluessel-ungueltig" oder "api-400". Er dient der
+ *           Fehlersuche und nennt nie einen Wert.
  *
  * Umgebungsvariable (in Vercel setzen, NIE im Repository):
  *   ANTHROPIC_API_KEY   Schlüssel aus der Claude Console
@@ -63,8 +66,12 @@ function ladeWissen() {
 }
 const WISSEN = ladeWissen();
 
+/* Leerzeichen, Zeilenumbrüche und Anführungszeichen um den Schlüssel herum sind ein
+   häufiger Fehler beim Einfügen in Vercel. Sie werden entfernt, statt daran zu scheitern. */
+const schluessel = () => (process.env.ANTHROPIC_API_KEY || "").trim().replace(/^["']|["']$/g, "").trim();
+
 let claude = null;
-const verbindung = () => claude || (claude = new Anthropic({ maxRetries: 1, timeout: ZEITLIMIT_MS }));
+const verbindung = () => claude || (claude = new Anthropic({ apiKey: schluessel(), maxRetries: 1, timeout: ZEITLIMIT_MS }));
 
 const zugriffe = new Map();  // Besucher -> Zeitpunkte seiner Fragen
 let alleZugriffe = [];       // Zeitpunkte aller Fragen dieser Instanz
@@ -115,11 +122,11 @@ function saeubere(wert) {
   return text.length > MAX_ZEICHEN ? "" : text;
 }
 
-function lehneAb(res, status, fehler) {
+function lehneAb(res, status, fehler, grund) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify({ ok: false, fehler }));
+  res.end(JSON.stringify(grund ? { ok: false, fehler, grund } : { ok: false, fehler }));
 }
 
 /* Eine Zeile je Antwort im Vercel-Log, zum Nachmessen der Kosten. Die Frage
@@ -178,12 +185,11 @@ module.exports = async function handler(req, res) {
 
   if (zuViele(besucherVon(req), Date.now())) return lehneAb(res, 429, "limit");
 
-  if (!process.env.ANTHROPIC_API_KEY || !WISSEN) {
-    // Nie verraten, WAS fehlt. Im Vercel-Log steht es, für den Besucher nicht.
-    console.error("Assistent nicht bereit:", {
-      ANTHROPIC_API_KEY: !!process.env.ANTHROPIC_API_KEY, wissensdatei: !!WISSEN,
-    });
-    return lehneAb(res, 503, "technik");
+  if (!schluessel() || !WISSEN) {
+    // Der Grund sagt nur, WAS fehlt, nie einen Wert. Er steht auch im Vercel-Log.
+    const grund = !schluessel() ? "schluessel-fehlt" : "wissen-fehlt";
+    console.error("Assistent nicht bereit:", grund);
+    return lehneAb(res, 503, "technik", grund);
   }
 
   const anfrage = {
@@ -238,24 +244,32 @@ module.exports = async function handler(req, res) {
 
     let status = 503;
     let fehler = "technik";
+    let grund = "unbekannt";
     if (e instanceof Anthropic.RateLimitError) {
       status = 429;
       fehler = "limit";
+      grund = "anfragegrenze-der-api";
       console.error("Claude API: Anfragegrenze erreicht.");
-    } else if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
-      console.error("Claude API: Schlüssel ungültig oder ohne Berechtigung.");
+    } else if (e instanceof Anthropic.AuthenticationError) {
+      grund = "schluessel-ungueltig";
+      console.error("Claude API: Schlüssel ungültig.");
+    } else if (e instanceof Anthropic.PermissionDeniedError) {
+      grund = "keine-berechtigung";
+      console.error("Claude API: Schlüssel ohne Berechtigung für diese Anfrage.", e.message);
     } else if (e instanceof Anthropic.APIConnectionError) {
+      grund = "verbindung";
       console.error("Claude API nicht erreichbar:", e.message);
     } else if (e instanceof Anthropic.APIError) {
+      grund = "api-" + e.status;
       console.error("Claude API meldet einen Fehler:", e.status, e.message);
     } else {
       console.error("Assistent, unerwarteter Fehler:", e && e.message);
     }
 
     if (begonnen) {
-      schreibe({ fehler });
+      schreibe({ fehler, grund });
       return res.end();
     }
-    return lehneAb(res, status, fehler);
+    return lehneAb(res, status, fehler, grund);
   }
 };

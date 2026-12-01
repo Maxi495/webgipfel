@@ -97,6 +97,10 @@ if (ask) {
   /* Das Feld wächst mit dem Text, statt zu scrollen */
   const wachse = () => { feld.style.height = 'auto'; feld.style.height = feld.scrollHeight + 'px'; };
   feld.addEventListener('input', wachse);
+  /* Wer die Frage ganz löscht, bekommt wieder das leere Feld ohne die alte Antwort */
+  feld.addEventListener('input', () => {
+    if (feld.value === '' && (ask.dataset.state === 'fertig' || ask.dataset.state === 'fehler')) { antwort.textContent = ''; zeige('leer'); }
+  });
   addEventListener('resize', wachse);
   /* Eingabetaste sendet, Umschalt + Eingabe macht eine neue Zeile */
   feld.addEventListener('keydown', e => {
@@ -106,8 +110,10 @@ if (ask) {
   const zeige = (zustand, meldung = '') => {
     const beschaeftigt = zustand === 'wartet' || zustand === 'laeuft';
     ask.dataset.state = zustand;
-    feld.readOnly = zustand !== 'leer';
-    send.disabled = zustand !== 'leer';
+    /* Gesperrt ist das Feld nur, solange eine Antwort läuft. Danach lässt sich die Frage
+       ändern, löschen und erneut senden, auch nach einem Fehler. */
+    feld.readOnly = beschaeftigt;
+    send.disabled = beschaeftigt;
     out.hidden = zustand === 'leer';
     aktionen.hidden = beschaeftigt || zustand === 'leer';
     /* Beispielfragen bleiben anwählbar, lösen aber nichts aus, solange eine Antwort läuft */
@@ -123,7 +129,7 @@ if (ask) {
     e.preventDefault();
     const frage = feld.value.trim();
     if (!frage) { feld.focus(); return; }
-    if (ask.dataset.state !== 'leer') return;
+    if (ask.dataset.state === 'wartet' || ask.dataset.state === 'laeuft') return;
     antwort.textContent = '';
     zeige('wartet', TXT.wartet);
     /* Auf dem Handy die Tastatur schließen, sonst verdeckt sie die Antwort.
@@ -138,8 +144,14 @@ if (ask) {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abbruch.signal,
         body: JSON.stringify({ frage, sprache: T('de', 'en'), webseite: form.webseite.value })
       });
-      if (res.status === 429) { zeige('fehler', TXT.limit); return; }
-      if (!res.ok || !res.body) throw new Error(res.status);
+      if (!res.ok) {
+        /* Der grobe Grund aus der Serverantwort hilft bei der Fehlersuche in der Konsole */
+        const info = await res.json().catch(() => ({}));
+        console.warn('KI-Assistent:', res.status, info.grund || info.fehler || '');
+        if (res.status === 429) { zeige('fehler', TXT.limit); return; }
+        throw new Error(res.status);
+      }
+      if (!res.body) throw new Error('kein Strom');
       const leser = res.body.getReader(), dekoder = new TextDecoder();
       let rest = '';
       for (;;) {
