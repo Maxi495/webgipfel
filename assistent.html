@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de" class="chat-doc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Assistent – webgipfel</title>
+<meta name="description" content="Stellen Sie dem KI-Assistenten von webgipfel Ihre Frage zu Webseiten, Landing Pages, SEO und zur Zusammenarbeit mit uns.">
+<!-- Werkzeugseite ohne eigenen Inhalt: nicht in die Suchergebnisse, Links darauf zählen weiter -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=202612031440">
+<link rel="stylesheet" href="assets/menu.css?v=202612032">
+<link rel="stylesheet" href="assets/chat.css?v=202612032">
+  <link rel="canonical" href="https://www.webgipfel.com/assistent">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://www.webgipfel.com/assistent">
+  <meta property="og:title" content="KI-Assistent – webgipfel">
+  <meta property="og:description" content="Stellen Sie dem KI-Assistenten von webgipfel Ihre Frage zu Webseiten, Landing Pages, SEO und zur Zusammenarbeit mit uns.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="chat-page nav-menu">
+<a class="skip-link" href="#chat-feld">Zum Eingabefeld springen</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Hauptnavigation">
+    <a href="leistungen.html">Leistungen</a>
+    <a href="index.html#projekte">Projekte</a>
+    <a href="about.html">Über uns</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="assistent.html" aria-current="page">KI-Assistent</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a class="mobile-menu__lang" href="en/index.html" hreflang="en" lang="en">English</a>
+  </nav>
+  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
+</div>
+
+<!-- ===================== KI-ASSISTENT ===================== -->
+<!-- Chat-Fenster: in der Mitte der Verlauf, unten fest die Eingabeleiste. Die Fragen beantwortet
+     api/frage.js (Claude), eine nach der anderen und jede für sich; Ablauf in assets/chat.js.
+     Das Formular ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript würde es
+     die Frage sonst in die Adresse schreiben. -->
+<main class="chat" id="top" data-chat data-leer="ja">
+  <h1 class="sr-only">KI-Assistent von webgipfel</h1>
+
+  <div class="chat__scroll" data-chat-scroll>
+    <div class="chat__col">
+      <section class="chat__start" aria-label="Begrüßung">
+        <span class="gipfel gipfel--gross" data-gipfel aria-hidden="true"></span>
+        <h2 class="chat__title"><span>Ihre Frage.</span> <span>Sofort beantwortet.</span></h2>
+        <p class="chat__lead">Der KI-Assistent von webgipfel beantwortet Fragen zu Webseiten, Landing Pages, SEO und zur Zusammenarbeit mit uns. Jede Frage steht für sich.</p>
+        <!-- Beispielfragen: ein Klick stellt die Frage -->
+        <div class="chat__ideas" data-chat-ideas hidden>
+          <button class="chat__idea" type="button">Wie läuft ein Projekt ab?</button>
+          <button class="chat__idea" type="button">Was kostet eine Webseite?</button>
+          <button class="chat__idea" type="button">Lohnt sich SEO für mich?</button>
+          <button class="chat__idea" type="button">Meine Webseite ist alt. Was tun?</button>
+        </div>
+      </section>
+      <ol class="chat__log" data-chat-log aria-label="Verlauf"></ol>
+    </div>
+  </div>
+
+  <div class="chat__dock">
+    <div class="chat__col">
+      <noscript><p class="chat__noscript">Der KI-Assistent braucht JavaScript. Schreiben Sie uns gern über das <a href="kontakt.html">Kontaktformular</a>.</p></noscript>
+      <form class="chat__form" data-chat-form novalidate hidden>
+        <div class="cf__hp" aria-hidden="true">
+          <label for="chat-web">Webseite</label>
+          <input id="chat-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="sr-only" for="chat-feld">Ihre Frage</label>
+        <div class="chat__field">
+          <textarea class="chat__input" id="chat-feld" name="frage" rows="1" maxlength="500" required enterkeyhint="send" autocomplete="off" placeholder="Ihre Frage eintippen …" data-weiter="Weitere Frage eintippen …" aria-describedby="chat-hinweis"></textarea>
+          <button class="round chat__send" type="submit" aria-label="Frage senden" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+          <span class="chat__count" data-chat-count aria-hidden="true" hidden></span>
+        </div>
+      </form>
+      <p class="chat__hint" id="chat-hinweis">Bitte keine persönlichen Daten eingeben. <span class="chat__legal"><a href="datenschutz.html#ki-assistent">Datenschutz</a> · <a href="impressum.html">Impressum</a> · <button type="button" data-cookie-settings>Cookie-Einstellungen</button></span></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/consent.js?v=3"></script>
+<script src="assets/chat.js?v=202612032"></script>
+</body>
+</html>

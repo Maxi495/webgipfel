@@ -76,6 +76,8 @@ if (faqList) {
 }
 
 /* ---- KI-Assistent im FAQ-Bereich ----
+   Auf der deutschen Startseite führt das Feld ins Chat-Fenster (assistent.html, assets/chat.js).
+   Ohne data-ask-chat (englische Fassung) antwortet der Assistent direkt unter dem Feld:
    Schickt die eigene Frage an api/frage.js. Die Antwort kommt als Strom aus
    JSON-Zeilen ({text}, {ende}, {fehler}) und wird als reiner Text eingesetzt,
    nie als HTML. Zustand am Block: leer → wartet → laeuft → fertig oder fehler. */
@@ -186,6 +188,15 @@ if (ask) {
     const frage = feld.value.trim();
     if (!frage) { feld.focus(); return; }
     if (ask.dataset.state === 'wartet' || ask.dataset.state === 'laeuft') return;
+    /* Seiten mit Chat-Fenster (data-ask-chat="assistent.html"): Das Feld ist dort nur der Einstieg.
+       Die Frage wandert über den Sitzungsspeicher, nicht über die Adresse, ins Chat-Fenster und
+       wird dort gestellt (assets/chat.js). Das unsichtbare Feld für Bots bleibt dabei die Sperre. */
+    if (ask.dataset.askChat) {
+      if (form.webseite.value.trim()) return;
+      try { sessionStorage.setItem('wg-chat-frage', frage); } catch (e) { /* Speicher gesperrt: dann ohne Übernahme */ }
+      location.href = ask.dataset.askChat;
+      return;
+    }
     antwort.textContent = '';
     zeige('wartet', TXT.wartet);
     /* Auf dem Handy die Tastatur schließen, sonst verdeckt sie die Antwort.

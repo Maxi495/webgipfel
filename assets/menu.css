@@ -1,0 +1,42 @@
+/* =====================================================================
+   Kopfzeile der neuen Seiten (body.nav-menu): links das Logo, rechts nur
+   der Menü-Knopf. Er öffnet das Menü über die ganze Seite, am Handy wie
+   am Rechner. Genutzt von der Startseite und vom KI-Assistenten.
+   Das Auf- und Zuklappen (Klasse „menu-open" am <body>) steuert auf der
+   Startseite assets/site.js, beim Assistenten assets/chat.js.
+   ===================================================================== */
+
+/* ---- Menü-Knopf: das Wort „Menü" und ein runder Knopf mit drei Strichen ---- */
+.menu-btn { display: inline-flex; align-items: center; gap: 1.4rem; height: 5rem; margin-left: auto; color: var(--ds-ink); -webkit-tap-highlight-color: transparent; }
+
+.menu-btn__label { display: grid; justify-items: end; overflow: hidden; font-size: var(--ds-fs-caption); line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
+.menu-btn__label span { grid-area: 1 / 1; transition: transform var(--ds-dur-slow) var(--ds-ease-out-expo); }
+.menu-btn__label span:last-child { transform: translateY(110%); }
+.menu-open .menu-btn__label span:first-child { transform: translateY(-110%); }
+.menu-open .menu-btn__label span:last-child { transform: none; }
+
+.menu-btn__icon { position: relative; flex: none; width: 5rem; height: 5rem; border-radius: 50%; background: var(--ds-surface); transition: background var(--ds-dur-quick), color var(--ds-dur-quick); }
+.menu-btn__icon i { --y: 0rem; position: absolute; top: 50%; left: 1.6rem; right: 1.6rem; height: 1px; margin-top: -.5px; background: currentColor; transform: translateY(var(--y)); transition: transform var(--ds-dur-base) var(--ds-ease-out-expo); }
+.menu-btn__icon i:nth-child(1) { --y: -.6rem; }
+.menu-btn__icon i:nth-child(3) { --y: .6rem; }
+.menu-open .menu-btn__icon i:nth-child(1) { transform: rotate(45deg); }
+.menu-open .menu-btn__icon i:nth-child(2) { transform: scaleX(0); }
+.menu-open .menu-btn__icon i:nth-child(3) { transform: rotate(-45deg); }
+@media (pointer: fine) {
+  .menu-btn:hover .menu-btn__icon { background: var(--ds-contrast); color: var(--ds-white); }
+  body:not(.menu-open) .menu-btn:hover .menu-btn__icon i:nth-child(1) { --y: -.75rem; }
+  body:not(.menu-open) .menu-btn:hover .menu-btn__icon i:nth-child(3) { --y: .75rem; }
+}
+
+/* ---- Menü über die ganze Seite, auch am Rechner ---- */
+@media (min-width: 768px) {
+  /* linke Kante bündig mit dem Logo der Kopfzeile */
+  .nav-menu .mobile-menu { padding-inline: max(var(--ds-space-7), calc((100vw - var(--ds-container)) / 2 + var(--ds-space-7))); }
+}
+@media (min-width: 1024px) {
+  .nav-menu .mobile-menu { display: flex; padding-top: 16rem; }
+  .nav-menu .mobile-menu nav { gap: var(--ds-space-2); justify-items: start; }
+  .nav-menu .mobile-menu nav a:not(.mobile-menu__lang) { font-size: var(--ds-fs-h2); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+}
+/* Niedrige Fenster: die Liste darf im Menü scrollen, statt unten abgeschnitten zu werden */
+.nav-menu .mobile-menu { overflow-y: auto; overscroll-behavior: contain; }

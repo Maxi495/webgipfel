@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612031440">
-<link rel="stylesheet" href="assets/intro.css?v=202612031">
+<link rel="stylesheet" href="assets/menu.css?v=202612032">
+<link rel="stylesheet" href="assets/intro.css?v=202612032">
 <noscript><style>.stage__flat { display: flex; } .stage__canvas { display: none; } .home .menu-btn { opacity: 1; visibility: visible; animation: none; }</style></noscript>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
@@ -32,7 +33,7 @@
   <!-- /Teilen-Vorschau -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "webgipfel", "url": "https://www.webgipfel.com/", "description": "Webdesign München: webgipfel gestaltet individuelle Webseiten, Landing Pages und SEO für Handwerk, Gastro und Mittelstand – mit eigenem Code.", "email": "webgipfel51@gmail.com", "image": "https://www.webgipfel.com/assets/og-webgipfel.jpg", "areaServed": {"@type": "City", "name": "München"}, "foundingDate": "2024", "founder": [{"@type": "Person", "name": "Maximilian Pfeiffer"}, {"@type": "Person", "name": "Aleksandar Djukic"}], "knowsAbout": ["Webdesign", "Landing Pages", "Suchmaschinenoptimierung"], "address": {"@type": "PostalAddress", "streetAddress": "Seitzstraße 23", "postalCode": "80538", "addressLocality": "München", "addressCountry": "DE"}}</script>
 </head>
-<body class="home">
+<body class="home nav-menu">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
 <div class="cursor -hidden" id="cursor" aria-hidden="true"></div>
 
@@ -53,6 +54,7 @@
     <a href="#projekte">Projekte</a>
     <a href="about.html">Über uns</a>
     <a href="#faq">FAQ</a>
+    <a href="assistent.html">KI-Assistent</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="mobile-menu__lang" href="en/index.html" hreflang="en" lang="en">English</a>
   </nav>
@@ -536,8 +538,11 @@
           <span class="tag">04 — FAQ</span>
           <h2 class="faq__title" data-split>Häufige Fragen</h2>
         </div>
-        <!-- KI-Assistent: Besucher stellen eine eigene Frage. Die Antwort kommt von
-             api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
+        <!-- KI-Assistent: Besucher stellen eine eigene Frage. Auf dieser Seite ist das Feld der
+             Einstieg ins Chat-Fenster (data-ask-chat): Beim Absenden wandert die Frage über den
+             Sitzungsspeicher nach assistent.html und wird dort sofort beantwortet. Fehlt das
+             Attribut (englische Fassung), antwortet der Assistent wie bisher direkt unter dem Feld:
+             Die Antwort kommt von api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
              Die festen Fragen darunter bleiben, an ihnen hängt das FAQPage-Markup.
              Der Block ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript
              würde das Formular die Frage sonst in die Adresse schreiben. Kommt er ins Bild,
@@ -546,7 +551,7 @@
              leer ist, tippen sich darin Beispielfragen von selbst: Sie stehen an .ask__demo,
              mit „|“ getrennt. Kurz halten (höchstens rund 35 Zeichen), sonst werden sie
              auf schmalen Bildschirmen abgeschnitten. -->
-        <div class="ask" data-ask data-state="leer" hidden>
+        <div class="ask" data-ask data-ask-chat="assistent.html" data-state="leer" hidden>
           <div class="ask__intro">
             <span class="tag ask__tag">KI-Assistent</span>
             <h3 class="ask__title"><span class="line"><span>Ihre Frage.</span></span> <span class="line"><span>Sofort beantwortet.</span></span></h3>
@@ -648,6 +653,6 @@
 </main>
 
 <script src="assets/consent.js?v=3"></script>
-<script src="assets/site.js?v=202612031440"></script>
+<script src="assets/site.js?v=202612032"></script>
 </body>
 </html>

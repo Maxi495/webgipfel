@@ -275,6 +275,14 @@ The first screen of the homepage is a pure white stage (`.stage`, 100svh). On ar
 - **After the build:** the scene turns slightly with the pointer (`pointer: fine` only) and is otherwise still.
 - **Fallbacks:** reduced motion, arriving from another page of the site and back/forward navigation show the finished picture at once. Without WebGL2 or JavaScript the flat wordmark stands in. The cookie dialog waits until the build has finished.
 
+### AI Assistant (chat page)
+`assistent.html`, reached via the menu item "KI-Assistent" and via the question field in the FAQ section, which hands the typed question over. Built like the familiar chat apps, identical on phone and desktop: header on top, the conversation in a centred column (max 84rem), the input bar fixed at the bottom.
+- **Empty state:** the small brand mark, the headline "Ihre Frage. Sofort beantwortet." (second half in Alpine Blue), one muted line of explanation and four mist pills with example questions.
+- **Messages:** the visitor's question sits right in a mist bubble (2.4rem radius, one tight corner). The answer sits left without a bubble, next to the brand mark, in body-lg with 1.55 line-height. Under every answer a secondary pill leads to the Erstgespräch.
+- **Input bar:** white field with a 1px mist-200 border and 3.2rem radius, Alpine Blue outline on focus, the round blue send button inside on the right. Below it one small grey line: the privacy hint plus Datenschutz, Impressum and Cookie-Einstellungen.
+- **Loading symbol (`.gipfel`):** the brand mark itself: the double peak from the favicon in Ink and the Alpine Blue full stop of the wordmark. At rest the dot sits at the lower right like the full stop. While an answer is prepared it circles the mountain, larger in front of it and smaller behind it, with a short fading tail; it finishes its lap and comes to rest when the text starts. Under reduced motion only the status text shows the waiting.
+- Each question is answered on its own (the assistant never sees the conversation); the page says so once in the empty state. Answers are inserted as plain text.
+
 ### Project Card (signature)
 The showcase of the site. Each card has:
 - a portrait preview (365/420, `rounded.md`) containing a miniature showreel built in the client's own brand (device mock-ups, video, CSS 3D scenes);
