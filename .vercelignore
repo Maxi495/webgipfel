@@ -14,3 +14,7 @@ PRODUCT.md
 DESIGN.md
 DESIGN.json
 .impeccable/
+
+# Lokale Schluessel und Testwerkzeuge (nicht ausliefern)
+.env*
+.scratch/

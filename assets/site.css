@@ -536,6 +536,119 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .faq__text p + p { margin-top: -1rem; }
 .faq__item.is-open .faq__text { opacity: 1; transition: opacity var(--ds-dur-pop) .15s; }
 
+/* KI-Assistent im FAQ-Bereich: eigene Frage stellen, die Antwort kommt von api/frage.js.
+   Nebel-Kachel wie das Kontaktformular, alles in einer mittigen Spalte: Marke, Titel,
+   das umrandete Feld mit dem Senden-Knopf, darunter der Hinweis zum Datenschutz. Im
+   leeren Feld tippen sich Beispielfragen von selbst. Die Antwort erscheint direkt unter
+   dem Feld.
+   Kommt die Kachel ins Bild (Klasse „in" aus assets/site.js), hebt sie sich an, die
+   Teile folgen gestaffelt, und ein blauer Schein wischt einmal über die Umrandung des
+   Feldes (Klasse „ask--wisch"). Derselbe Schein läuft, solange die Antwort vorbereitet
+   wird. Zustand am Block über data-state: leer · wartet · laeuft · fertig · fehler. */
+.ask { --ask-inset: 2rem; --ask-polster: 1.2rem; --ask-zeilen: 2; display: grid; justify-items: center; margin-bottom: var(--ds-space-8); padding: var(--ds-space-7) var(--ds-space-4) var(--ds-space-6); border-radius: var(--ds-radius-md); background: var(--ds-surface-tile); text-align: center; opacity: 0; transform: translateY(5rem) scale(.97); transition: opacity var(--ds-dur-slow), transform var(--ds-dur-media) var(--ds-ease-out-expo); }
+.ask.in { opacity: 1; transform: none; }
+@media (min-width: 600px) { .ask { --ask-zeilen: 1; } }
+@media (min-width: 768px) { .ask { --ask-inset: 2.8rem; --ask-polster: .9rem; margin-bottom: var(--ds-space-9); padding: var(--ds-space-9) var(--ds-space-8) var(--ds-space-8); } }
+/* Klassen mit eigenem display würden das hidden-Attribut sonst überstimmen */
+.ask[hidden], .ask [hidden] { display: none; }
+
+/* Titel: auf dem Handy zwei Zeilen, ab 768 px eine. Die zweite Hälfte in Alpenblau wie im
+   Hero. Jede Hälfte gleitet aus ihrer eigenen Maske hoch. */
+.ask__title { margin-top: var(--ds-space-5); font-size: var(--ds-fs-h4); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+@media (min-width: 768px) { .ask__title { font-size: var(--ds-fs-h3); } }
+.ask__title .line { display: block; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
+@media (min-width: 768px) { .ask__title .line { display: inline-block; vertical-align: top; } }
+.ask__title .line > span { display: inline-block; transform: translateY(115%); transition: transform var(--ds-dur-media) var(--ds-ease-out-expo) .2s; }
+.ask__title .line:nth-child(2) > span { transition-delay: .28s; }
+.ask__title .line:nth-child(2) { color: var(--ds-contrast); }
+.ask.in .ask__title .line > span { transform: none; }
+
+/* Das Feld: weiße Fläche mit Umrandung, der runde Senden-Knopf sitzt rechts darin.
+   Einzeilig ist es eine Pille; wächst der Text, bleibt der Knopf unten rechts. Unter
+   600 px ist es von Anfang an zwei Zeilen hoch (--ask-zeilen): Auf dem Handy passt eine
+   übliche Frage nicht in eine Zeile. Die Eingabe und die getippte Beispielfrage liegen in
+   derselben Rasterzelle übereinander und teilen sich Schrift, Polster und Höhe. */
+.ask__main { width: 100%; max-width: 92rem; margin-top: var(--ds-space-6); }
+@media (min-width: 768px) { .ask__main { margin-top: var(--ds-space-7); } }
+.ask__field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--ds-space-2); padding: .7rem .7rem .7rem var(--ask-inset); border: 1px solid var(--ds-grey-200); border-radius: 3.2rem; background: var(--ds-white); text-align: left; transition: border-color var(--ds-dur-base), box-shadow var(--ds-dur-base); }
+@media (min-width: 768px) { .ask__field { gap: var(--ds-space-3); } }
+/* Fokus und laufende Antwort: die Umrandung wird Alpenblau und einen Pixel kräftiger */
+.ask__field:focus-within, .ask[data-state="laeuft"] .ask__field { border-color: var(--ds-contrast); box-shadow: 0 0 0 1px var(--ds-contrast); }
+/* Solange die Antwort vorbereitet wird, bleibt die Umrandung grau: sonst sähe man den blauen Schein darauf nicht */
+.ask[data-state="wartet"] .ask__field { border-color: var(--ds-grey-200); box-shadow: none; }
+.ask__input { display: block; width: 100%; font: inherit; border: 0; border-radius: 0; outline: none; resize: none; overflow: hidden; color: inherit; background: none; }
+.ask__input, .ask__demo { grid-area: 1 / 1; align-self: center; min-width: 0; min-height: calc(var(--ask-zeilen) * 1.3em + 2 * var(--ask-polster)); padding: var(--ask-polster) 0; font-size: var(--ds-fs-body-lg); line-height: 1.3; }
+@media (min-width: 768px) { .ask__input, .ask__demo { font-size: var(--ds-fs-lead); } }
+/* Slate Mist statt eines helleren Graus: der Platzhalter muss lesbar bleiben (4,5:1) */
+.ask__input::placeholder { color: var(--ds-grey-600); opacity: 1; }
+.ask__send { grid-area: 1 / 2; min-width: 44px; min-height: 44px; }
+.ask__send:disabled { opacity: .4; cursor: default; }
+@media (pointer: fine) { .ask__send:not(:disabled):hover svg { transform: rotate(-45deg); } }
+
+/* Der blaue Schein: ein Band in Alpenblau, das nur auf der Umrandung sichtbar ist (die
+   Maske lässt die Fläche frei) und von links nach rechts darüberwischt. Einmal beim
+   Erscheinen, in Schleife während des Wartens. */
+.ask__field::after { content: ""; position: absolute; inset: -1px; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent, var(--ds-contrast) 35%, var(--ds-contrast) 65%, transparent) -300% 0 / 75% 100% no-repeat; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.ask--wisch .ask__field::after { animation: ask-wisch 1.6s cubic-bezier(.45,0,.2,1) .7s backwards; }
+.ask[data-state="wartet"] .ask__field::after { animation: ask-warten 1.4s cubic-bezier(.45,0,.2,1) infinite; }
+@keyframes ask-wisch { from { opacity: 1; background-position: -300% 0; } to { opacity: 1; background-position: 400% 0; } }
+@keyframes ask-warten { from { opacity: 1; background-position: -300% 0; } to { opacity: 1; background-position: 400% 0; } }
+
+/* Beispielfragen im leeren Feld: assets/site.js tippt sie Zeichen für Zeichen in .ask__demo
+   (die Fragen stehen im HTML an diesem Element). Zu sehen sind sie nur, solange das Feld
+   leer ist und niemand hineingeklickt hat; so lange bleibt der feste Platzhalter
+   unsichtbar. Mit dem Klick ins Feld verschwindet die Frage, und der Platzhalter steht da.
+   Was nicht in die Höhe des Feldes passt, wird abgeschnitten, damit darunter nichts
+   springt. Wer weniger Bewegung eingestellt hat, sieht nur den Platzhalter. */
+.ask__demo { display: none; max-height: calc(var(--ask-zeilen) * 1.3em + 2 * var(--ask-polster)); overflow: hidden; color: var(--ds-grey-600); white-space: pre-wrap; overflow-wrap: break-word; pointer-events: none; -webkit-user-select: none; user-select: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ask--demo[data-state="leer"] .ask__input:placeholder-shown:not(:focus) ~ .ask__demo { display: block; }
+  .ask--demo .ask__input:not(:focus)::placeholder { color: transparent; }
+}
+/* Die Schreibmarke: ein alpenblauer Strich hinter dem Text. Sie blinkt nur in den Pausen,
+   beim Tippen und Löschen steht sie still wie eine echte. */
+.ask__demo::after { content: ""; margin-left: .06em; border-left: 2px solid var(--ds-contrast); animation: ask-marke 1.1s steps(1) infinite; }
+.ask__demo--tippt::after { animation: none; }
+@keyframes ask-marke { 50% { opacity: 0; } }
+
+/* Hinweis zum Datenschutz unter dem Feld */
+.ask__hint { margin-top: var(--ds-space-5); font-size: var(--ds-fs-small); line-height: 1.45; color: var(--ds-grey-600); }
+@media (min-width: 768px) { .ask__hint { margin-top: var(--ds-space-6); } }
+.ask__hint a { color: var(--ds-contrast); font-weight: 500; white-space: nowrap; }
+
+/* Gestaffelter Aufbau, sobald die Kachel im Bild ist: Marke, Feld, Hinweis. Kommt der
+   blaue Schein rechts an, pulst der Senden-Knopf einmal kurz. */
+.ask.in :is(.ask__tag, .ask__form, .ask__hint) { animation: ask-auf var(--ds-dur-media) var(--ds-ease-out-expo) calc(.1s + var(--ask-i, 0) * 70ms) backwards; }
+.ask__form { --ask-i: 3; }
+.ask__hint { --ask-i: 6; }
+.ask--wisch .ask__send { animation: ask-puls var(--ds-dur-pop) var(--ds-ease-out-expo) 1.5s; }
+@keyframes ask-auf { from { opacity: 0; transform: translateY(2.4rem); } }
+@keyframes ask-puls { 35% { transform: scale(1.14); } }
+
+/* Antwortbereich: direkt unter dem Feld, links auf der Flucht des getippten Textes */
+.ask__out { display: flex; flex-direction: column; margin-top: var(--ds-space-5); padding-inline: .4rem; text-align: left; }
+@media (min-width: 768px) { .ask__out { margin-top: var(--ds-space-6); padding-inline: var(--ask-inset); } }
+.ask__status { font-size: var(--ds-fs-body); line-height: 1.45; color: var(--ds-grey-600); }
+.ask__status:empty, .ask__answer:empty { display: none; }
+.ask__answer { max-width: 80rem; font-size: var(--ds-fs-body-lg); line-height: 1.5; white-space: pre-line; }
+@media (min-width: 768px) { .ask__answer { font-size: var(--ds-fs-lead); line-height: 1.45; } }
+.ask__actions { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); margin-top: var(--ds-space-6); animation: ask-ein var(--ds-dur-slow) var(--ds-ease-out-expo) backwards; }
+@keyframes ask-ein { from { opacity: 0; transform: translateY(1.2rem); } }
+/* Hinweis auf eine abgerissene Verbindung: klein unter der Antwort statt darüber */
+.ask[data-state="fertig"] .ask__status { order: 1; margin-top: var(--ds-space-4); font-size: var(--ds-fs-small); }
+/* Fehler stehen abgesetzt auf einer weißen Fläche mit Zeichen, damit sie nicht wie eine Antwort aussehen */
+.ask[data-state="fehler"] .ask__status { display: flex; align-items: flex-start; gap: var(--ds-space-3); max-width: 80rem; padding: var(--ds-space-4) var(--ds-space-5); border-radius: 1.2rem; background: var(--ds-white); color: var(--ds-text); font-size: var(--ds-fs-body-lg); line-height: 1.45; animation: ask-ein var(--ds-dur-slow) var(--ds-ease-out-expo) backwards; }
+.ask[data-state="fehler"] .ask__status::before { content: "!"; flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-top: .1rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: 1.6rem; font-weight: 600; line-height: 1; }
+/* Tippfläche des Textlinks auf 44 px, ohne dass sich die Linie darunter verschiebt */
+.ask__again::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+/* Ohne Bewegung: alles steht sofort da, statt des Scheins wird die Umrandung beim Warten blau */
+@media (prefers-reduced-motion: reduce) {
+  .ask, .ask__title .line > span { opacity: 1; transform: none; }
+  .ask.in :is(.ask__tag, .ask__form, .ask__hint), .ask--wisch .ask__send, .ask__actions, .ask[data-state="fehler"] .ask__status { animation: none; }
+  .ask__field::after { display: none; }
+  .ask[data-state="wartet"] .ask__field { border-color: var(--ds-contrast); box-shadow: 0 0 0 1px var(--ds-contrast); }
+}
+
 
 
 .field { display: grid; gap: var(--ds-space-2); }

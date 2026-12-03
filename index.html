@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=202610221200">
+<link rel="stylesheet" href="assets/site.css?v=202612031440">
 <link rel="stylesheet" href="assets/intro.css?v=202612031">
 <noscript><style>.stage__flat { display: flex; } .stage__canvas { display: none; } .home .menu-btn { opacity: 1; visibility: visible; animation: none; }</style></noscript>
   <!-- Teilen-Vorschau und Canonical -->
@@ -536,6 +536,45 @@
           <span class="tag">04 — FAQ</span>
           <h2 class="faq__title" data-split>Häufige Fragen</h2>
         </div>
+        <!-- KI-Assistent: Besucher stellen eine eigene Frage. Die Antwort kommt von
+             api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
+             Die festen Fragen darunter bleiben, an ihnen hängt das FAQPage-Markup.
+             Der Block ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript
+             würde das Formular die Frage sonst in die Adresse schreiben. Kommt er ins Bild,
+             setzt das Skript die Klasse „in“: Die Kachel baut sich gestaffelt auf, und ein
+             blauer Schein wischt einmal über die Umrandung des Feldes. Solange das Feld
+             leer ist, tippen sich darin Beispielfragen von selbst: Sie stehen an .ask__demo,
+             mit „|“ getrennt. Kurz halten (höchstens rund 35 Zeichen), sonst werden sie
+             auf schmalen Bildschirmen abgeschnitten. -->
+        <div class="ask" data-ask data-state="leer" hidden>
+          <div class="ask__intro">
+            <span class="tag ask__tag">KI-Assistent</span>
+            <h3 class="ask__title"><span class="line"><span>Ihre Frage.</span></span> <span class="line"><span>Sofort beantwortet.</span></span></h3>
+          </div>
+          <div class="ask__main">
+            <form class="ask__form" novalidate>
+              <div class="cf__hp" aria-hidden="true">
+                <label for="ask-web">Webseite</label>
+                <input id="ask-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="sr-only" for="ask-frage">Ihre Frage</label>
+              <div class="ask__field">
+                <textarea class="ask__input" id="ask-frage" name="frage" rows="1" maxlength="500" required enterkeyhint="send" autocomplete="off" placeholder="Ihre Frage eintippen …" aria-describedby="ask-hinweis"></textarea>
+                <span class="ask__demo" aria-hidden="true" data-ask-beispiele="Wie läuft ein Projekt ab?|Lohnt sich SEO für mich?|Meine Webseite ist alt. Was tun?"></span>
+                <button class="round ask__send" type="submit" aria-label="Frage senden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+              </div>
+            </form>
+            <div class="ask__out" hidden>
+              <p class="ask__status" role="status"></p>
+              <div class="ask__answer" aria-live="polite" aria-atomic="true"></div>
+              <div class="ask__actions" hidden>
+                <a class="btn" href="kontakt.html" data-ask-kontakt><span class="btn__fill"></span><span class="btn__label"><span data-text="Erstgespräch anfragen">Erstgespräch anfragen</span></span></a>
+                <button class="link ask__again" type="button">Weitere Frage stellen</button>
+              </div>
+            </div>
+          </div>
+          <p class="ask__hint" id="ask-hinweis">Bitte keine persönlichen Daten eingeben. <a href="datenschutz.html#ki-assistent">Datenschutz</a></p>
+        </div>
         <div class="faq__items">
         <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
         <details class="faq__item">
@@ -609,6 +648,6 @@
 </main>
 
 <script src="assets/consent.js?v=3"></script>
-<script src="assets/site.js?v=202610221200"></script>
+<script src="assets/site.js?v=202612031440"></script>
 </body>
 </html>
