@@ -8,12 +8,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bilder%20Webgipfel/gipfel-2000.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)">
+<link rel="preload" href="Bilder%20Webgipfel/gipfel-1300.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/site.css?v=202612031440">
 <link rel="stylesheet" href="assets/menu.css?v=202612032">
-<link rel="stylesheet" href="assets/intro.css?v=202612032">
-<noscript><style>.stage__flat { display: flex; } .stage__canvas { display: none; } .home .menu-btn { opacity: 1; visibility: visible; animation: none; }</style></noscript>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -33,9 +33,9 @@
   <!-- /Teilen-Vorschau -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "webgipfel", "url": "https://www.webgipfel.com/", "description": "Webdesign München: webgipfel gestaltet individuelle Webseiten, Landing Pages und SEO für Handwerk, Gastro und Mittelstand – mit eigenem Code.", "email": "webgipfel51@gmail.com", "image": "https://www.webgipfel.com/assets/og-webgipfel.jpg", "areaServed": {"@type": "City", "name": "München"}, "foundingDate": "2024", "founder": [{"@type": "Person", "name": "Maximilian Pfeiffer"}, {"@type": "Person", "name": "Aleksandar Djukic"}], "knowsAbout": ["Webdesign", "Landing Pages", "Suchmaschinenoptimierung"], "address": {"@type": "PostalAddress", "streetAddress": "Seitzstraße 23", "postalCode": "80538", "addressLocality": "München", "addressCountry": "DE"}}</script>
 </head>
-<body class="home nav-menu">
+<body class="nav-menu">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
-<div class="cursor -hidden" id="cursor" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <!-- ===================== HEADER ===================== -->
 <header class="header" id="header">
@@ -81,14 +81,6 @@
 </dialog>
 
 <main id="top" tabindex="-1">
-  <!-- ===================== INTRO ===================== -->
-  <!-- Weiße Bühne: Die Wortmarke baut sich als 3D-Szene auf (assets/intro.js), danach erscheint das Menü. -->
-  <section class="stage" data-intro aria-label="webgipfel">
-    <canvas class="stage__canvas" role="img" aria-label="webgipfel – die Wortmarke vor einem Berg"></canvas>
-    <p class="stage__flat" aria-hidden="true"><span class="logo"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></span></p>
-  </section>
-  <script src="assets/intro.js?v=202612031"></script>
-
   <!-- ===================== HERO ===================== -->
   <section class="hero" aria-label="Einstieg">
     <div class="wrap">
@@ -652,7 +644,7 @@
   </section>
 </main>
 
-<script src="assets/consent.js?v=3"></script>
+<script src="assets/consent.js?v=4"></script>
 <script src="assets/site.js?v=202612032"></script>
 </body>
 </html>

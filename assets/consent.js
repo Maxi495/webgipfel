@@ -153,19 +153,5 @@
 
   const c = read();
   if (c) { if (c.stat) loadGA(); }
-  else {
-    // Auf der Startseite läuft zuerst das Intro (assets/intro.js): Das Fenster kommt, sobald das Logo steht,
-    // spätestens nach 7 Sekunden. Bis dahin wird nichts geladen und nichts gespeichert.
-    let asked = false;
-    const ask = () => { if (!asked) { asked = true; open(); } };
-    const begin = () => {
-      const html = document.documentElement;
-      if (!document.querySelector('[data-intro]') || html.classList.contains('intro-done')) return ask();
-      addEventListener('wg:intro-done', () => setTimeout(ask, 900), { once: true });
-      // Die Frist läuft erst, wenn die Seite sichtbar ist (in einem Hintergrund-Tab wartet auch das Intro)
-      const arm = () => setTimeout(ask, 7000);
-      if (document.hidden) document.addEventListener('visibilitychange', arm, { once: true }); else arm();
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
-  }
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => open()); else open();
 })();

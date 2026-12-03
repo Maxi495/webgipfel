@@ -1,0 +1,30 @@
+<!--
+  ARCHIV: 3D-Intro der Startseite. Beim Aufruf baute sich die Wortmarke „webgipfel." mit Berg als 3D-Szene auf
+  Weiß auf (rund 3 Sekunden), danach erschien der Menü-Knopf. Am 03.12.2026 gebaut und live gestellt, am selben
+  Tag auf Wunsch von Maxi wieder von der Startseite genommen (kein Lade-Bildschirm beim Öffnen der Seite).
+  Die Szene selbst ist fertig und läuft: eigener WebGL2-Code in intro.js, Stile in intro.css (beide in diesem Ordner).
+
+  Zurückholen:
+  1. intro.js und intro.css nach assets/ legen.
+  2. In index.html im <head> NACH assets/menu.css einbinden:
+       <link rel="stylesheet" href="assets/intro.css">
+       <noscript><style>.stage__flat { display: flex; } .stage__canvas { display: none; } .home .menu-btn { opacity: 1; visibility: visible; animation: none; }</style></noscript>
+     Dem <body> die Klasse „home" geben (zusätzlich zu „nav-menu"): Daran hängt, dass Logo und Menü-Knopf der
+     Kopfzeile erst nach dem Aufbau erscheinen.
+  3. Den Block unten als ERSTEN Abschnitt in <main id="top"> einsetzen, vor dem Hero.
+  4. Damit das Cookie-Fenster das Intro nicht verdeckt, in assets/consent.js am Ende wieder warten, bis das Intro
+     fertig ist (Ereignis „wg:intro-done", Klasse „intro-done" am <html>). Die Fassung dazu steht in der
+     Git-Historie: Commit d001c7e, assets/consent.js.
+  5. Optional für den weißen Einstieg: <meta name="theme-color" content="#ffffff"> und die beiden Vorab-Ladezeilen
+     für das Bergfoto (gipfel-2000.webp, gipfel-1300.webp) entfernen.
+  Prüfwerkzeuge (Standbilder, Bildfolgen, Geometrie) liegen lokal in .scratch/ (intro_shots.mjs, intro_geotest.mjs,
+  glyphs.swift). Wird nicht ausgeliefert (.vercelignore).
+-->
+  <!-- ===================== INTRO ===================== -->
+  <!-- Weiße Bühne: Die Wortmarke baut sich als 3D-Szene auf (assets/intro.js), danach erscheint das Menü. -->
+  <section class="stage" data-intro aria-label="webgipfel">
+    <canvas class="stage__canvas" role="img" aria-label="webgipfel – die Wortmarke vor einem Berg"></canvas>
+    <p class="stage__flat" aria-hidden="true"><span class="logo"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></span></p>
+  </section>
+  <script src="assets/intro.js"></script>
+
