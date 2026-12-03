@@ -38,9 +38,10 @@
  * Umgebungsvariablen (in Vercel setzen, NIE im Repository):
  *   ANTHROPIC_API_KEY          Schlüssel aus der Claude Console
  *   SUPABASE_URL               Adresse des Supabase-Projekts, z. B. https://abc.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY  Service-Role-Schlüssel (secret) aus Supabase → Settings → API.
- *                              Er umgeht Row Level Security und gehört deshalb nur auf
- *                              den Server, nie in den Browser.
+ *   SUPABASE_SERVICE_ROLE_KEY  Geheimer Schlüssel aus Supabase → Project Settings → API Keys:
+ *                              der „Secret key" (sb_secret_…) oder in der alten Ansicht der
+ *                              „service_role"-Schlüssel (eyJ…). Beide umgehen Row Level
+ *                              Security und gehören nur auf den Server, nie in den Browser.
  *
  * Die Abhängigkeit @anthropic-ai/sdk steht in package.json. Vercel installiert sie
  * beim Ausliefern selbst. Dass die Wissensdatei mit in die Funktion wandert und wie
@@ -106,11 +107,11 @@ async function supabase(pfad, { methode = "GET", koerper, prefer } = {}) {
   const abbruch = new AbortController();
   const zeit = setTimeout(() => abbruch.abort(), SUPABASE_ZEITLIMIT_MS);
   try {
-    const kopf = {
-      apikey: supabaseSchluessel(),
-      Authorization: "Bearer " + supabaseSchluessel(),
-      "Content-Type": "application/json",
-    };
+    // Der Schlüssel geht im Kopf „apikey" mit. Nur der alte service_role-Schlüssel ist
+    // ein JWT und wird zusätzlich als Bearer gesendet; ein neuer sb_secret-Schlüssel
+    // würde dort als ungültiges JWT abgewiesen.
+    const kopf = { apikey: supabaseSchluessel(), "Content-Type": "application/json" };
+    if (supabaseSchluessel().startsWith("eyJ")) kopf.Authorization = "Bearer " + supabaseSchluessel();
     if (prefer) kopf.Prefer = prefer;
     const res = await fetch(supabaseUrl() + "/rest/v1/" + pfad, {
       method: methode,
