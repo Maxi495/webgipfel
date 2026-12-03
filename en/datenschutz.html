@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=202612031440">
+<link rel="stylesheet" href="../assets/menu.css?v=202612032">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
 <style>
 /* Nur diese Seite braucht einen Lesesatz fuer langen Text. Darum steht das hier
@@ -64,7 +65,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/datenschutz">
   <!-- /Teilen-Vorschau -->
 </head>
-<body>
+<body class="nav-menu">
 <a class="skip-link" href="#top">Skip to content</a>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
@@ -72,19 +73,15 @@
 <header class="header" id="header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="webgipfel – Home"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a class="roll" href="leistungen.html"><span data-text="Services">Services</span></a>
-      <a class="roll" href="index.html#projekte"><span data-text="Projects">Projects</span></a>
-      <a class="roll" href="about.html"><span data-text="About us">About us</span></a>
-      <a class="roll" href="index.html#faq"><span data-text="FAQ">FAQ</span></a>
-    </nav>
-    <div class="header__end"><a class="lang-switch" href="../datenschutz.html" hreflang="de" lang="de" data-lang-switch><span aria-hidden="true">DE</span><span class="sr-only">Deutsche Version</span></a><a class="btn btn--xs header__cta" href="kontakt.html" aria-label="Start a project"><span class="btn__fill"></span><span class="btn__label btn__label--long"><span data-text="Start a project">Start a project</span></span><span class="btn__label btn__label--short"><span data-text="Enquire">Enquire</span></span></a></div>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"></button>
+    <button class="menu-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile navigation">
+  <nav aria-label="Main navigation">
     <a href="leistungen.html">Services</a>
     <a href="index.html#projekte">Projects</a>
     <a href="about.html">About us</a>

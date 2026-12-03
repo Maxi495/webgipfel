@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612031440">
+<link rel="stylesheet" href="assets/menu.css?v=202612032">
 <style>
 /* =====================================================================
    ABOUT – Aufbau nach dem Prinzip von cuberto.com/about
@@ -129,7 +130,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/about">
   <!-- /Teilen-Vorschau -->
 </head>
-<body>
+<body class="nav-menu">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
@@ -137,23 +138,20 @@
 <header class="header" id="header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a class="roll" href="leistungen.html"><span data-text="Leistungen">Leistungen</span></a>
-      <a class="roll" href="index.html#projekte"><span data-text="Projekte">Projekte</span></a>
-      <a class="roll is-active" href="about.html" aria-current="page"><span data-text="Über uns">Über uns</span></a>
-      <a class="roll" href="index.html#faq"><span data-text="FAQ">FAQ</span></a>
-    </nav>
-    <div class="header__end"><a class="lang-switch" href="en/about.html" hreflang="en" lang="en" data-lang-switch><span aria-hidden="true">EN</span><span class="sr-only">English version</span></a><a class="btn btn--xs header__cta" href="kontakt.html" aria-label="Projekt anfragen"><span class="btn__fill"></span><span class="btn__label btn__label--long"><span data-text="Projekt anfragen">Projekt anfragen</span></span><span class="btn__label btn__label--short"><span data-text="Anfragen">Anfragen</span></span></a></div>
-    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"></button>
+    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile Navigation">
+  <nav aria-label="Hauptnavigation">
     <a href="leistungen.html">Leistungen</a>
     <a href="index.html#projekte">Projekte</a>
     <a href="about.html" aria-current="page">Über uns</a>
     <a href="index.html#faq">FAQ</a>
+    <a href="assistent.html">KI-Assistent</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="mobile-menu__lang" href="en/about.html" hreflang="en" lang="en">English</a>
   </nav>

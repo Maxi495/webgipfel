@@ -28,6 +28,27 @@
   body:not(.menu-open) .menu-btn:hover .menu-btn__icon i:nth-child(3) { --y: .75rem; }
 }
 
+/* ---- Gescrollt: zwei Glas-Pillen statt der durchgehenden Leiste ----
+   Ab 40 px Scrollweg setzt assets/site.js die Klasse „is-glass" an die Kopfzeile. Bei der
+   alten Navigation wird daraus eine weiße Glasleiste über die ganze Breite. Im neuen Kopf
+   stehen nur Logo und Menü-Knopf: Dort läge die Leiste als leerer weißer Streifen über dem
+   Bild. Deshalb bekommen hier nur die beiden Teile je eine eigene Glasfläche in Pillenform.
+   Was darunter durchscrollt, bleibt abgedeckt, das Bild dazwischen bleibt frei. Beide
+   Pillen sind so hoch wie der runde Knopf und schließen außen mit der Inhaltsspalte ab;
+   dafür rückt das Logo um seinen Innenabstand nach rechts. Bei offenem Menü sind die
+   Flächen weg, und das Logo steht wieder bündig über der Liste. */
+.nav-menu .header.is-glass { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav-menu .header .logo, .nav-menu .menu-btn { position: relative; }
+.nav-menu .header .logo { transition: transform var(--ds-dur-base) var(--ds-ease-out-expo); }
+.nav-menu .header .logo::before, .nav-menu .menu-btn::before { content: ""; position: absolute; z-index: -1; border: 1px solid var(--ds-grey-200); border-radius: var(--ds-radius-pill); background: var(--ds-header-glass); backdrop-filter: var(--ds-glass-header); -webkit-backdrop-filter: var(--ds-glass-header); opacity: 0; transition: opacity var(--ds-dur-base); }
+.nav-menu .header .logo::before { inset: -1.2rem -1.6rem -1.2rem -1.4rem; }
+/* Die Beschriftung ist so breit wie ihr längeres Wort „Schließen", „Menü" steht darin
+   rechts. Die Pille beginnt deshalb nicht am Knopf-Anfang, sondern kurz vor „Menü":
+   runder Knopf 5rem + Abstand 1.4rem + Wort rund 4.6rem + Innenabstand 1.8rem. */
+.nav-menu .menu-btn::before { inset: 0 0 0 auto; width: 12.8rem; }
+.nav-menu:not(.menu-open) .header.is-glass .logo { transform: translateX(1.4rem); }
+.nav-menu:not(.menu-open) .header.is-glass .logo::before, .nav-menu:not(.menu-open) .header.is-glass .menu-btn::before { opacity: 1; }
+
 /* ---- Menü über die ganze Seite, auch am Rechner ---- */
 @media (min-width: 768px) {
   /* linke Kante bündig mit dem Logo der Kopfzeile */

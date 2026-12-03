@@ -12,13 +12,17 @@ addEventListener('scroll', () => {
 
 /* ---- Mobiles Menü ---- */
 const burger = document.getElementById('burger');
+const inhalt = document.querySelector('main');
 const toggleMenu = open => {
   document.body.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', open);
   burger.setAttribute('aria-label', open ? T('Menü schließen', 'Close menu') : T('Menü öffnen', 'Open menu'));
+  if (inhalt) inhalt.inert = open;   // die Seite hinter dem offenen Menü ist so lange nicht bedienbar
 };
 burger.addEventListener('click', () => toggleMenu(!document.body.classList.contains('menu-open')));
 document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+/* Escape schließt das Menü und gibt den Fokus an den Knopf zurück (wie in assets/chat.js) */
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { toggleMenu(false); burger.focus(); } });
 
 /* ---- Login-Fenster „Dein Projekt" ---- */
 const login = document.getElementById('login');

@@ -135,8 +135,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu-open .burger::after { transform: translateY(-.35rem) rotate(-45deg); }
 @media (min-width: 1024px) { .burger { display: none; } }
 
-.mobile-menu { position: fixed; inset: 0; z-index: var(--ds-z-menu); background: var(--ds-white); padding: 12rem var(--ds-gutter) var(--ds-space-8); display: flex; flex-direction: column; justify-content: space-between; clip-path: inset(0 0 100% 0); transition: clip-path var(--ds-dur-fill) var(--ds-ease-collapse); }
-.menu-open .mobile-menu { clip-path: inset(0 0 0 0); }
+.mobile-menu { position: fixed; inset: 0; z-index: var(--ds-z-menu); background: var(--ds-white); padding: 12rem var(--ds-gutter) var(--ds-space-8); display: flex; flex-direction: column; justify-content: space-between; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path var(--ds-dur-fill) var(--ds-ease-collapse), visibility 0s linear var(--ds-dur-fill); }
+/* Geschlossen ist das Menü nicht nur weggeschnitten, sondern unsichtbar geschaltet: Sonst
+   landet man mit der Tabulatortaste auf seinen Links, ohne sie zu sehen. Beim Schließen
+   wartet die Umschaltung, bis das Zuklappen fertig ist. */
+.menu-open .mobile-menu { clip-path: inset(0 0 0 0); visibility: visible; transition-delay: 0s; }
 .mobile-menu nav { display: grid; gap: var(--ds-space-3); }
 .mobile-menu nav a { font-size: var(--ds-fs-h3); line-height: var(--ds-lh-tight); text-decoration: none; }
 @media (min-width: 1024px) { .mobile-menu { display: none; } }
