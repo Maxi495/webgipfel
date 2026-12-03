@@ -85,7 +85,64 @@ if (ask) {
   const form = ask.querySelector('.ask__form'), feld = ask.querySelector('.ask__input'), send = ask.querySelector('.ask__send');
   const out = ask.querySelector('.ask__out'), status = ask.querySelector('.ask__status');
   const antwort = ask.querySelector('.ask__answer'), aktionen = ask.querySelector('.ask__actions');
-  const beispiele = [...ask.querySelectorAll('[data-ask-beispiel]')];
+
+  /* Beispielfragen: Solange das Feld leer ist und niemand hineingeklickt hat, tippt sich
+     darin eine Frage nach der anderen, bleibt kurz stehen und wird wieder gelöscht. Die
+     Fragen stehen im HTML an .ask__demo; wann sie zu sehen sind, regelt assets/site.css.
+     Reiner Schmuck: Vorleseprogramme überspringen ihn, und wer weniger Bewegung
+     eingestellt hat, sieht stattdessen den festen Platzhalter. Getippt wird nur, solange
+     die Kachel im Bild ist. */
+  const demo = ask.querySelector('.ask__demo');
+  const fragen = demo ? (demo.dataset.askBeispiele || '').split('|').map(f => f.trim()).filter(Boolean) : [];
+  const demoAn = fragen.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let imBild = false, demoLaeuft = false, demoZeit = 0, demoNr = 0, demoStand = 0, demoVor = true;
+  if (demoAn) ask.classList.add('ask--demo');
+  const demoSchritt = () => {
+    const frage = fragen[demoNr];
+    let pause;
+    if (demoVor) {
+      demoStand++;
+      if (demoStand < frage.length) pause = 34 + Math.random() * 56;   // unregelmäßig wie von Hand
+      else { demoVor = false; pause = 2200; }                           // die fertige Frage bleibt kurz stehen
+    } else {
+      demoStand--;
+      if (demoStand > 0) pause = 20;
+      else { demoVor = true; demoNr = (demoNr + 1) % fragen.length; pause = 600; }
+    }
+    demo.textContent = frage.slice(0, demoStand);
+    demo.classList.toggle('ask__demo--tippt', pause < 200);   // die Schreibmarke blinkt nur in den Pausen
+    demoZeit = setTimeout(demoSchritt, pause);
+  };
+  /* Startet oder stoppt das Tippen, je nachdem, ob gerade alle Bedingungen erfüllt sind.
+     Der Fokus wird wie im Stylesheet über :focus geprüft, damit beide dasselbe meinen. */
+  const demoPruefen = (verzug = 700) => {
+    const soll = demoAn && imBild && ask.dataset.state === 'leer' && !feld.value && !feld.matches(':focus');
+    if (soll === demoLaeuft) return;
+    demoLaeuft = soll;
+    clearTimeout(demoZeit);
+    if (soll) { demoZeit = setTimeout(demoSchritt, verzug); return; }
+    /* Unterbrochen: beim nächsten Mal beginnt die nächste Frage von vorn */
+    if (demoStand) demoNr = (demoNr + 1) % fragen.length;
+    demoStand = 0; demoVor = true;
+    demo.textContent = '';
+    demo.classList.remove('ask__demo--tippt');
+  };
+  ['focus', 'blur', 'input'].forEach(ereignis => feld.addEventListener(ereignis, () => demoPruefen()));
+
+  /* Kommt die Kachel ins Bild, baut sie sich gestaffelt auf, und der blaue Schein wischt
+     einmal über die Umrandung des Feldes (beides in assets/site.css). Erst bei rund einem
+     Drittel Sichtbarkeit, damit man den Aufbau auch sieht. Die Klasse für den Schein fällt
+     danach wieder weg, sonst liefe er nach jedem Warten noch einmal. Die erste
+     Beispielfrage beginnt, wenn der Schein durch ist; verlässt die Kachel das Bild, ruht
+     das Tippen. */
+  new IntersectionObserver(es => es.forEach(e => {
+    const neu = e.isIntersecting && !ask.classList.contains('in');
+    if (neu) ask.classList.add('in', 'ask--wisch');
+    imBild = e.isIntersecting;
+    demoPruefen(neu ? 2300 : 700);
+  }), { threshold: .3 }).observe(ask);
+  ask.addEventListener('animationend', e => { if (e.animationName === 'ask-wisch') ask.classList.remove('ask--wisch'); });
+
   const TXT = {
     wartet: T('Wir formulieren Ihre Antwort …', 'We are preparing your answer …'),
     fehler: T('Das hat gerade nicht geklappt. Schreiben Sie uns gern direkt.', 'That did not work just now. Feel free to write to us directly.'),
@@ -116,13 +173,12 @@ if (ask) {
     send.disabled = beschaeftigt;
     out.hidden = zustand === 'leer';
     aktionen.hidden = beschaeftigt || zustand === 'leer';
-    /* Beispielfragen bleiben anwählbar, lösen aber nichts aus, solange eine Antwort läuft */
-    beispiele.forEach(b => b.setAttribute('aria-disabled', String(beschaeftigt)));
     /* Fehler werden sofort vorgelesen, alles andere erst in einer Pause */
     status.setAttribute('role', zustand === 'fehler' ? 'alert' : 'status');
     status.textContent = meldung;
     /* Vorleseprogramme lesen die Antwort erst vor, wenn sie vollständig ist */
     antwort.setAttribute('aria-busy', String(beschaeftigt));
+    demoPruefen();
   };
 
   form.addEventListener('submit', async e => {
@@ -179,15 +235,6 @@ if (ask) {
     else if (text) zeige('fertig', TXT.unterbrochen);
     else zeige('fehler', TXT.fehler);
   });
-
-  /* Beispielfrage: ein Klick setzt sie ins Feld und stellt sie gleich */
-  beispiele.forEach(b => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-disabled') === 'true') return;
-    if (ask.dataset.state !== 'leer') { antwort.textContent = ''; zeige('leer'); }
-    feld.value = b.textContent.trim();
-    wachse();
-    form.requestSubmit ? form.requestSubmit() : send.click();
-  }));
 
   ask.querySelector('.ask__again').addEventListener('click', () => {
     antwort.textContent = '';

@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../Bilder%20Webgipfel/gipfel-2000.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)">
 <link rel="preload" href="../Bilder%20Webgipfel/gipfel-1300.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
-<link rel="stylesheet" href="../assets/site.css?v=202612020115">
+<link rel="stylesheet" href="../assets/site.css?v=202612031440">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/">
   <meta property="og:type" content="website">
@@ -536,12 +536,16 @@
              api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
              Die festen Fragen darunter bleiben, an ihnen hängt das FAQPage-Markup.
              Der Block ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript
-             würde das Formular die Frage sonst in die Adresse schreiben. -->
-        <div class="ask fade-up" data-ask data-state="leer" hidden>
+             würde das Formular die Frage sonst in die Adresse schreiben. Kommt er ins Bild,
+             setzt das Skript die Klasse „in“: Die Kachel baut sich gestaffelt auf, und ein
+             blauer Schein wischt einmal über die Umrandung des Feldes. Solange das Feld
+             leer ist, tippen sich darin Beispielfragen von selbst: Sie stehen an .ask__demo,
+             mit „|“ getrennt. Kurz halten (höchstens rund 35 Zeichen), sonst werden sie
+             auf schmalen Bildschirmen abgeschnitten. -->
+        <div class="ask" data-ask data-state="leer" hidden>
           <div class="ask__intro">
-            <span class="tag">AI assistant</span>
-            <h3 class="ask__title"><span class="line">Your question.</span> <span class="line">Answered instantly.</span></h3>
-            <p class="ask__lead">Our AI assistant knows our services and our process and answers with your project in mind.</p>
+            <span class="tag ask__tag">AI assistant</span>
+            <h3 class="ask__title"><span class="line"><span>Your question.</span></span> <span class="line"><span>Answered instantly.</span></span></h3>
           </div>
           <div class="ask__main">
             <form class="ask__form" novalidate>
@@ -549,12 +553,12 @@
                 <label for="ask-web">Website</label>
                 <input id="ask-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <label class="ask__label" for="ask-frage">Your question</label>
-              <div class="ask__row">
+              <label class="sr-only" for="ask-frage">Your question</label>
+              <div class="ask__field">
                 <textarea class="ask__input" id="ask-frage" name="frage" rows="1" maxlength="500" required enterkeyhint="send" autocomplete="off" placeholder="Type your question …" aria-describedby="ask-hinweis"></textarea>
+                <span class="ask__demo" aria-hidden="true" data-ask-beispiele="How does a project work?|Is SEO worth it for me?|My website is old. What now?"></span>
                 <button class="round ask__send" type="submit" aria-label="Send question"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
               </div>
-              <p class="ask__hint" id="ask-hinweis">Please do not enter any personal data. <a href="datenschutz.html#ki-assistent">Privacy policy</a></p>
             </form>
             <div class="ask__out" hidden>
               <p class="ask__status" role="status"></p>
@@ -565,14 +569,7 @@
               </div>
             </div>
           </div>
-          <div class="ask__beispiele">
-            <p class="ask__label" id="ask-beispiele">For example</p>
-            <div class="ask__chips" role="group" aria-labelledby="ask-beispiele">
-              <button class="ask__chip" type="button" data-ask-beispiel>How does a project work?</button>
-              <button class="ask__chip" type="button" data-ask-beispiel>Is SEO worth it for me?</button>
-              <button class="ask__chip" type="button" data-ask-beispiel>My website is old. What now?</button>
-            </div>
-          </div>
+          <p class="ask__hint" id="ask-hinweis">Please do not enter personal data. <a href="datenschutz.html#ki-assistent">Privacy policy</a></p>
         </div>
         <div class="faq__items">
         <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
@@ -647,6 +644,6 @@
 </main>
 
 <script src="../assets/consent.js?v=2"></script>
-<script src="../assets/site.js?v=202612020115"></script>
+<script src="../assets/site.js?v=202612031440"></script>
 </body>
 </html>
