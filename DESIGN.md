@@ -267,6 +267,13 @@ Soft pills with a liquid fill: precise, never loud.
 - **Header:** transparent at the top. After scrolling it turns into frosted white glass and hides on scroll down.
 - **Mobile and tablet (<1024px):** the XS "Projekt anfragen" pill stays visible next to the burger (shortened to "Anfragen" below 600px), so the next step is always one tap away. A round mist burger opens a full-screen white menu that reveals top-down (clip-path). Its links are 4.2rem tall.
 - **Wordmark:** "web" in 400 weight, "gipfel" in 600, and a full stop in Alpine Blue, all lowercase.
+- **Homepage (since the relaunch began, 3 Dec 2026):** the header carries only the menu button on every screen size: the small uppercase label "Menü" and a round mist button with three hairlines, which turn into a cross when open. It appears after the intro and opens the full-screen white menu. The small wordmark joins once the intro stage has scrolled out of view. Sub-pages keep the navigation described above until they are reworked.
+
+### Intro Stage (signature, homepage)
+The first screen of the homepage is a pure white stage (`.stage`, 100svh). On arrival the wordmark builds itself as a small 3D scene: a low-poly double peak rises out of the white, the letters of "webgipfel" drop in one by one and squash as they land, and the Alpine Blue full stop arrives as a ball that bounces off the "l" into its place. The build takes just under three seconds; then the menu button appears.
+- **Scene:** own WebGL2 code in `assets/intro.js`, no library (about 17 kB gzipped). The letters are the extruded Inter Tight outlines of the wordmark (web 400, gipfel 600) in Ink with a soft round edge; the full stop is an Alpine Blue sphere. The mountain is mist grey with Glacier Ice snow caps and its foot fades into white. Shadows are cool, soft and exist only on the white floor.
+- **After the build:** the scene turns slightly with the pointer (`pointer: fine` only) and is otherwise still.
+- **Fallbacks:** reduced motion, arriving from another page of the site and back/forward navigation show the finished picture at once. Without WebGL2 or JavaScript the flat wordmark stands in. The cookie dialog waits until the build has finished.
 
 ### Project Card (signature)
 The showcase of the site. Each card has:
