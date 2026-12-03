@@ -18,3 +18,6 @@ DESIGN.json
 # Lokale Schluessel und Testwerkzeuge (nicht ausliefern)
 .env*
 .scratch/
+
+# Arbeitsdateien des Launch-Videos (Plan, Entwurf, Einzelteile): nicht ausliefern
+brag-output/

@@ -277,11 +277,11 @@ The first screen of the homepage is a pure white stage (`.stage`, 100svh). On ar
 
 ### AI Assistant (chat page)
 `assistent.html`, reached via the menu item "KI-Assistent" and via the question field in the FAQ section, which hands the typed question over. Built like the familiar chat apps, identical on phone and desktop: header on top, the conversation in a centred column (max 84rem), the input bar fixed at the bottom.
-- **Empty state:** the small brand mark, the headline "Ihre Frage. Sofort beantwortet." (second half in Alpine Blue), one muted line of explanation and four mist pills with example questions.
-- **Messages:** the visitor's question sits right in a mist bubble (2.4rem radius, one tight corner). The answer sits left without a bubble, next to the brand mark, in body-lg with 1.55 line-height. Under every answer a secondary pill leads to the Erstgespräch.
+- **Empty state:** the assistant's symbol, the headline "Ihre Frage. Sofort beantwortet." (second half in Alpine Blue) and four mist pills with example questions. No explanatory copy.
+- **Messages:** the visitor's question sits right in a mist bubble (2.4rem radius, one tight corner). The answer is plain text on the left across the column, without bubble or avatar, in body-lg with 1.55 line-height. Under every answer a secondary pill leads to the Erstgespräch.
 - **Input bar:** white field with a 1px mist-200 border and 3.2rem radius, Alpine Blue outline on focus, the round blue send button inside on the right. Below it one small grey line: the privacy hint plus Datenschutz, Impressum and Cookie-Einstellungen.
-- **Loading symbol (`.gipfel`):** the brand mark itself: the double peak from the favicon in Ink and the Alpine Blue full stop of the wordmark. At rest the dot sits at the lower right like the full stop. While an answer is prepared it circles the mountain, larger in front of it and smaller behind it, with a short fading tail; it finishes its lap and comes to rest when the text starts. Under reduced motion only the status text shows the waiting.
-- Each question is answered on its own (the assistant never sees the conversation); the page says so once in the empty state. Answers are inserted as plain text.
+- **Loading symbol (`.orb`):** two fine arcs of light in Alpine Blue on concentric orbits around a small core. Each arc has a round tip and fades out towards its tail; the outer one turns clockwise with a slight swing, the inner, lighter one turns slowly against it, and the core pulses. It turns below the answer from the moment a question is sent until the answer is complete, then makes room for the Erstgespräch pill. Large and still it stands above the headline of the empty state, where it turns once on arrival. Under reduced motion it stands still and the status text shows the waiting.
+- Each question is answered on its own (the assistant never sees the conversation). Answers are inserted as plain text.
 
 ### Project Card (signature)
 The showcase of the site. Each card has:

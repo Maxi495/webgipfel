@@ -6,9 +6,10 @@
    Rechner. Die Fragen beantwortet weiterhin api/frage.js; Ablauf und Texte
    stehen in assets/chat.js.
 
-   Das Lade-Symbol (.gipfel) ist die kleine Bildmarke: der Berg aus dem
-   Favicon und der blaue Punkt der Wortmarke. Solange die Antwort vorbereitet
-   wird, umkreist der Punkt den Berg, vorn vor ihm und hinten dahinter.
+   Das Lade-Symbol (.orb) besteht aus zwei feinen Lichtbögen in Alpenblau,
+   die gegenläufig um einen pulsierenden Kern kreisen. Es dreht, solange die
+   Antwort vorbereitet wird und einläuft, und steht groß und ruhig über der
+   Begrüßung.
    ===================================================================== */
 
 /* Die Seite selbst scrollt nicht: Es scrollt nur der Verlauf */
@@ -31,40 +32,40 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 /* ---- Begrüßung, solange noch nichts gefragt wurde ---- */
 .chat__start { display: grid; justify-items: center; margin: auto 0; padding-block: var(--ds-space-4); text-align: center; }
 .chat[data-leer="nein"] .chat__start { display: none; }
-.chat__title { margin-top: var(--ds-space-4); font-size: var(--ds-fs-h4); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+.chat__title { margin-top: var(--ds-space-5); font-size: var(--ds-fs-h4); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
 .chat__title span { display: block; }
 .chat__title span:last-child { color: var(--ds-contrast); }
 @media (min-width: 768px) { .chat__title { font-size: var(--ds-fs-h3); } .chat__title span { display: inline; } }
-.chat__lead { max-width: 52rem; margin-top: var(--ds-space-3); font-size: var(--ds-fs-body); line-height: 1.5; color: var(--ds-grey-600); }
 .chat__ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-2); max-width: 64rem; margin-top: var(--ds-space-5); }
-@media (min-width: 768px) { .chat__title { margin-top: var(--ds-space-5); } .chat__ideas { margin-top: var(--ds-space-6); } }
+@media (min-width: 768px) { .chat__title { margin-top: var(--ds-space-6); } .chat__ideas { margin-top: var(--ds-space-6); } }
 .chat__idea { min-height: 4.4rem; padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-pill); background: var(--ds-surface); font-size: var(--ds-fs-small); line-height: 1.2; transition: background var(--ds-dur-quick), color var(--ds-dur-quick); }
 @media (pointer: fine) { .chat__idea:hover { background: var(--ds-contrast); color: var(--ds-white); } }
 .chat__start > * { animation: chat-ein var(--ds-dur-media) var(--ds-ease-out-expo) calc(var(--i, 0) * 70ms) backwards; }
-.chat__title { --i: 1; } .chat__lead { --i: 2; } .chat__ideas { --i: 3; }
+.chat__title { --i: 1; } .chat__ideas { --i: 2; }
 
 /* ---- Nachrichten ---- */
-.msg { display: flex; gap: 1.2rem; animation: chat-ein var(--ds-dur-slow) var(--ds-ease-out-expo) backwards; }
-@media (min-width: 768px) { .msg { gap: var(--ds-space-3); } }
+.msg { animation: chat-ein var(--ds-dur-slow) var(--ds-ease-out-expo) backwards; }
 @keyframes chat-ein { from { opacity: 0; transform: translateY(1.6rem); } }
 
 /* Frage: graue Sprechblase rechts */
-.msg--user { justify-content: flex-end; }
+.msg--user { display: flex; justify-content: flex-end; }
 .msg__bubble { max-width: min(88%, 58rem); padding: 1.3rem 2rem; border-radius: 2.4rem 2.4rem .8rem 2.4rem; background: var(--ds-surface); font-size: var(--ds-fs-body-lg); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Antwort: links die Bildmarke, daneben der Text ohne Blase */
-.msg--bot { align-items: flex-start; }
-.msg__body { flex: 1; min-width: 0; padding-top: .7rem; }
+/* Antwort: reiner Text links, ohne Blase. Darunter dreht das Lade-Symbol, bis sie vollständig ist. */
+.msg--bot { display: grid; justify-items: start; }
 .msg__status { font-size: var(--ds-fs-body-lg); line-height: 1.55; color: var(--ds-grey-600); }
 .msg__status:empty, .msg__text:empty { display: none; }
+/* „Wir formulieren Ihre Antwort …" bleibt für Vorleseprogramme, zu sehen ist beim Warten nur das Symbol */
+.msg:is([data-state="wartet"], [data-state="laeuft"]) .msg__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .msg__text { max-width: 68rem; font-size: var(--ds-fs-body-lg); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.msg__text:not(:empty) + .msg__status + .orb { margin-top: var(--ds-space-3); }
 /* Solange der Text einläuft, steht dahinter eine Schreibmarke in Alpenblau */
 .msg[data-state="laeuft"] .msg__text::after { content: ""; margin-left: .1em; border-left: 2px solid var(--ds-contrast); animation: chat-marke 1s steps(1) infinite; }
 @keyframes chat-marke { 50% { opacity: 0; } }
 /* Hinweis auf eine abgerissene Verbindung: klein unter der Antwort */
 .msg[data-state="fertig"] .msg__status { margin-top: var(--ds-space-3); font-size: var(--ds-fs-small); }
 /* Fehler stehen abgesetzt auf einer Nebel-Fläche mit Zeichen, damit sie nicht wie eine Antwort aussehen */
-.msg[data-state="fehler"] .msg__status { display: flex; align-items: flex-start; gap: var(--ds-space-3); max-width: 68rem; margin-top: -.7rem; padding: var(--ds-space-4) var(--ds-space-5); border-radius: 1.6rem; background: var(--ds-surface-tile); color: var(--ds-text); }
+.msg[data-state="fehler"] .msg__status { display: flex; align-items: flex-start; gap: var(--ds-space-3); max-width: 68rem; padding: var(--ds-space-4) var(--ds-space-5); border-radius: 1.6rem; background: var(--ds-surface-tile); color: var(--ds-text); }
 .msg[data-state="fehler"] .msg__status::before { content: "!"; flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-top: .2rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: 1.6rem; font-weight: 600; line-height: 1; }
 /* Unter jeder Antwort: der Weg zum Erstgespräch (die Antworten verweisen auf diesen Knopf) */
 .msg__actions { margin-top: var(--ds-space-4); animation: chat-ein var(--ds-dur-slow) var(--ds-ease-out-expo) backwards; }
@@ -91,16 +92,32 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 .chat__noscript { padding: var(--ds-space-4) var(--ds-space-5); border-radius: 1.6rem; background: var(--ds-surface-tile); font-size: var(--ds-fs-body); line-height: 1.5; }
 .chat__noscript a { color: var(--ds-contrast); font-weight: 500; }
 
-/* ---- Bildmarke und Lade-Symbol ----
-   48 × 48 Einheiten: der Berg als SVG, davor und dahinter der blaue Punkt. In Ruhe sitzt der
-   Punkt unten rechts wie der Punkt der Wortmarke. Beim Warten setzt assets/chat.js je Bild
-   --x, --y (Ort auf der Bahn) und --s (vorn größer, hinten kleiner) und legt den Punkt vor
-   oder hinter den Berg; drei blassere Punkte ziehen als Schweif nach. */
-.gipfel { --size: 3.6rem; --u: calc(var(--size) / 48); position: relative; flex: none; display: block; width: var(--size); height: var(--size); color: var(--ds-ink); }
-@media (min-width: 768px) { .gipfel { --size: 4.4rem; } }
-.gipfel--gross { --size: 7.6rem; }
-@media (min-width: 768px) { .gipfel--gross { --size: 10.4rem; } }
-.gipfel__berg { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
-.gipfel__dot { position: absolute; left: 50%; top: 62.5%; z-index: 2; width: calc(6.8 * var(--u)); height: calc(6.8 * var(--u)); margin: calc(-3.4 * var(--u)) 0 0 calc(-3.4 * var(--u)); border-radius: 50%; background: var(--ds-contrast); transform: translate(calc(var(--x, 18.92) * var(--u)), calc(var(--y, 1.45) * var(--u))) scale(var(--s, 1)); }
-.gipfel__dot--tail { opacity: 0; transition: opacity .3s; }
-.gipfel.is-busy .gipfel__dot--tail { opacity: var(--o, .3); }
+/* ---- Lade-Symbol ----
+   Zwei Kreisbahnen und ein Kern. Auf jeder Bahn zieht ein Lichtbogen, der nach hinten ausläuft:
+   außen im Uhrzeigersinn mit Schwung, innen langsamer dagegen, der Kern pulsiert dazu.
+   .is-turning dreht ohne Ende (unter einer Antwort), .is-hallo dreht einmal (Begrüßung). */
+.orb { --size: 3.6rem; --w: max(2px, calc(var(--size) * .065)); position: relative; flex: none; display: block; width: var(--size); height: var(--size); }
+.orb--gross { --size: 7.2rem; }
+@media (min-width: 768px) { .orb--gross { --size: 8.4rem; } }
+.orb__ring { --c: var(--ds-contrast); --c0: rgba(31, 90, 166, 0); position: absolute; inset: var(--in, 0); border-radius: 50%; }
+/* der Lichtbogen: Verlauf rund um den Kreis, durch eine Maske auf die Ringbreite beschnitten */
+.orb__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--c0) var(--gap, 130deg), var(--c) 360deg); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--w) - .6px), #000 calc(100% - var(--w))); mask: radial-gradient(closest-side, transparent calc(100% - var(--w) - .6px), #000 calc(100% - var(--w))); }
+/* runde Spitze des Bogens */
+.orb__ring::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--w) / 2); width: var(--w); height: var(--w); border-radius: 50%; background: var(--c); }
+/* innen heller: Alpenblau zur Hälfte mit Weiß gemischt (als feste Farbe, damit Bogen und Spitze sich nicht überlagern) */
+.orb__ring--in { --in: 28%; --gap: 190deg; --c: #8fadd3; --c0: rgba(143, 173, 211, 0); transform: scaleX(-1) rotate(160deg); }
+.orb__core { position: absolute; inset: 43%; border-radius: 50%; background: var(--ds-contrast); }
+
+.orb.is-turning .orb__ring { animation: orb-dreh 1.3s cubic-bezier(.62, .08, .38, .92) infinite; }
+.orb.is-turning .orb__ring--in { animation: orb-gegen 2.3s linear infinite; }
+.orb.is-turning .orb__core { animation: orb-kern .65s ease-in-out infinite alternate; }
+.orb.is-hallo .orb__ring { animation: orb-dreh 1.6s cubic-bezier(.62, .08, .38, .92) .25s 1; }
+.orb.is-hallo .orb__ring--in { animation: orb-gegen 1.9s cubic-bezier(.4, 0, .2, 1) .25s 1; }
+@keyframes orb-dreh { to { transform: rotate(360deg); } }
+@keyframes orb-gegen { to { transform: scaleX(-1) rotate(520deg); } }
+@keyframes orb-kern { from { transform: scale(.7); } to { transform: scale(1.15); } }
+/* Ohne Bewegung steht das Symbol still; dass gewartet wird, sagt dann der Text daneben */
+@media (prefers-reduced-motion: reduce) {
+  .orb__ring, .orb__core { animation: none !important; }
+  .msg[data-state="wartet"] .msg__status { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+}

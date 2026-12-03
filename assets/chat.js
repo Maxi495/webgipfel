@@ -19,7 +19,6 @@
   if (!chat) return;
   const root = document.documentElement;
   const T = (de, en) => root.lang === 'en' ? en : de;
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- Menü (diese Seite lädt assets/site.js nicht) ---- */
   const burger = document.getElementById('burger');
@@ -51,58 +50,16 @@
     passe();
   }
 
-  /* =====================================================================
-     Bildmarke und Lade-Symbol: Der blaue Punkt umkreist den Berg
-     ===================================================================== */
-  const BAHN_X = 19.5, BAHN_Y = 6;                    // Halbachsen der Bahn, in den 48 Einheiten der Marke
-  const RUHE = 14 * Math.PI / 180;                    // Ruheplatz: unten rechts, wie der Punkt der Wortmarke
-  const TEMPO = Math.PI * 2 / 1.25;                   // eine Runde in 1,25 Sekunden
-  const BERG = '<svg class="gipfel__berg" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36 18.1 17 23.4 24.2 29.9 12.3 40 36Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M18.1 17 20.8 21 18.1 19.9 16.2 20.7ZM29.9 12.3 33.1 18.5 30.2 17.4 27.1 18Z" fill="#fff"/></svg>';
-  const unterwegs = new Set();
-  let bild = 0, zuvor = 0;
-
-  const marke = el => {
-    el = el || document.createElement('span');
-    el.classList.add('gipfel');
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = BERG + '<i class="gipfel__dot"></i>' + [.34, .2, .1].map(o => `<i class="gipfel__dot gipfel__dot--tail" style="--o:${o}"></i>`).join('');
-    return { el, punkte: [...el.querySelectorAll('.gipfel__dot')], winkel: RUHE, schwung: 0, ziel: 0 };
+  /* ---- Lade-Symbol: zwei gegenläufige Lichtbögen um einen Kern (Aussehen und Bewegung in assets/chat.css) ---- */
+  const symbol = () => {
+    const o = document.createElement('span');
+    o.className = 'orb is-turning';
+    o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<i class="orb__ring"></i><i class="orb__ring orb__ring--in"></i><i class="orb__core"></i>';
+    return o;
   };
-  // Punkt und Schweif auf die Bahn setzen: vorn (untere Hälfte) größer und vor dem Berg, hinten kleiner und dahinter
-  const setze = m => m.punkte.forEach((p, k) => {
-    const w = m.winkel - k * .36 * m.schwung, s = Math.sin(w);
-    p.style.setProperty('--x', (Math.cos(w) * BAHN_X).toFixed(2));
-    p.style.setProperty('--y', (s * BAHN_Y).toFixed(2));
-    p.style.setProperty('--s', ((1 + .24 * s) * (1 - k * .17)).toFixed(3));
-    p.style.zIndex = s >= 0 ? 2 : 0;
-  });
-  const schritt = jetzt => {
-    const dt = Math.min((jetzt - (zuvor || jetzt)) / 1000, .05);
-    zuvor = jetzt;
-    unterwegs.forEach(m => {
-      m.schwung = Math.min(1, m.schwung + dt / .35);                 // weich anlaufen
-      m.winkel += dt * TEMPO * (.25 + .75 * m.schwung);
-      if (m.ziel && m.winkel >= m.ziel) { m.winkel = RUHE; m.schwung = 0; m.ziel = 0; unterwegs.delete(m); }
-      setze(m);
-    });
-    if (unterwegs.size) bild = requestAnimationFrame(schritt); else { bild = 0; zuvor = 0; }
-  };
-  const kreise = m => {
-    m.ziel = 0;
-    m.el.classList.add('is-busy');
-    if (ruhig) return;                                // ohne Bewegung zeigt allein der Text, dass gewartet wird
-    unterwegs.add(m);
-    if (!bild) bild = requestAnimationFrame(schritt);
-  };
-  // Die laufende Runde noch zu Ende drehen, dann bleibt der Punkt an seinem Platz
-  const ruhe = m => {
-    m.el.classList.remove('is-busy');
-    if (unterwegs.has(m)) m.ziel = RUHE + Math.PI * 2 * Math.max(1, Math.ceil((m.winkel - RUHE) / (Math.PI * 2)));
-  };
-
-  // Begrüßung: Die große Marke dreht beim Öffnen eine Runde
-  const gross = marke(chat.querySelector('[data-gipfel]'));
-  if (!ruhig) setTimeout(() => { kreise(gross); ruhe(gross); }, 500);
+  // Begrüßung: Das große Symbol dreht beim Öffnen einmal und steht dann still
+  chat.querySelector('[data-orb]').classList.add('is-hallo');
 
   /* =====================================================================
      Verlauf und Senden
@@ -154,13 +111,11 @@
 
     const eigene = neu('li', 'msg msg--user');
     eigene.append(neu('p', 'msg__bubble', frage));
-    const a = { zeile: neu('li', 'msg msg--bot'), koerper: neu('div', 'msg__body'), status: neu('p', 'msg__status'), text: neu('div', 'msg__text'), marke: marke() };
+    const a = { zeile: neu('li', 'msg msg--bot'), status: neu('p', 'msg__status'), text: neu('div', 'msg__text'), symbol: symbol() };
     a.text.setAttribute('aria-live', 'polite'); a.text.setAttribute('aria-atomic', 'true');
-    a.koerper.append(a.text, a.status);
-    a.zeile.append(a.marke.el, a.koerper);
+    a.zeile.append(a.text, a.status, a.symbol);          // das Symbol dreht unter dem Text, bis die Antwort vollständig ist
     liste.append(eigene, a.zeile);
     zeige(a, 'wartet', TXT.wartet);
-    kreise(a.marke);
     unten = true; nachUnten();
 
     const abbruch = new AbortController();
@@ -193,7 +148,7 @@
           if (typeof m.text === 'string') {
             text += m.text;
             a.text.textContent = text;
-            if (a.zeile.dataset.state !== 'laeuft') { zeige(a, 'laeuft'); ruhe(a.marke); }
+            if (a.zeile.dataset.state !== 'laeuft') zeige(a, 'laeuft');
             if (unten) nachUnten();
           } else if (m.ende) schluss = 'ende';
           else if (m.fehler) schluss = m.fehler;
@@ -202,7 +157,7 @@
     } catch (err) { schluss = schluss || 'technik'; }
     finally { clearTimeout(zeit); }
 
-    ruhe(a.marke);
+    a.symbol.remove();                                   // an seine Stelle tritt gleich der Knopf zum Erstgespräch
     if (schluss === 'abgelehnt') { a.text.textContent = ''; zeige(a, 'fehler', TXT.abgelehnt); }
     else if (schluss === 'limit') zeige(a, 'fehler', TXT.limit);
     else if (text && schluss === 'ende') zeige(a, 'fertig');
@@ -213,10 +168,10 @@
        Die Frage wandert mit ins Kontaktformular: über sessionStorage, nicht über die Adresse. */
     const wege = neu('div', 'msg__actions');
     wege.innerHTML = '<a class="btn btn--secondary btn--chat" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span></span></span></a>';
-    const marke2 = wege.querySelector('.btn__label span');
-    marke2.textContent = TXT.gespraech; marke2.dataset.text = TXT.gespraech;
+    const beschriftung = wege.querySelector('.btn__label span');
+    beschriftung.textContent = TXT.gespraech; beschriftung.dataset.text = TXT.gespraech;
     wege.firstChild.addEventListener('click', () => { try { sessionStorage.setItem('wg-frage', frage); } catch (e) { /* Speicher gesperrt: dann ohne Übernahme */ } });
-    a.koerper.append(wege);
+    a.zeile.append(wege);
 
     beschaeftigt = false;
     pruefe();
