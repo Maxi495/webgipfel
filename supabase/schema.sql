@@ -97,3 +97,12 @@ revoke all on table public.antworten        from anon, authenticated;
 revoke all on table public.anfragen         from anon, authenticated;
 revoke all on table public.fragen_uebersicht from anon, authenticated;
 revoke all on function public.antwort_gefragt(bigint) from public, anon, authenticated;
+
+-- Die Server-Rolle (Secret key / service_role) bekommt ihre Rechte ausdrücklich.
+-- In neuen Supabase-Projekten reichen die Standardrechte dafür nicht aus.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.antworten to service_role;
+grant select, insert, update, delete on table public.anfragen  to service_role;
+grant select on table public.fragen_uebersicht to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on function public.antwort_gefragt(bigint) to service_role;
