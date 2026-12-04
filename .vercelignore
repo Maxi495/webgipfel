@@ -21,3 +21,6 @@ DESIGN.json
 
 # Arbeitsdateien des Launch-Videos (Plan, Entwurf, Einzelteile): nicht ausliefern
 brag-output/
+
+# Datenbank-Schema (nur zum Einfügen in den Supabase-SQL-Editor, nicht ausliefern)
+supabase/

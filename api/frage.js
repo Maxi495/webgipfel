@@ -8,6 +8,19 @@
  * api/_wissen.md an die Claude API und reicht die Antwort als Strom zurück.
  * Der Browser spricht nie direkt mit Claude, der Schlüssel bleibt auf dem Server.
  *
+ * Zwischenspeicher und Protokoll in Supabase (seit 12/2026):
+ *   Vor der Anfrage an Claude sucht die Funktion in der Tabelle „antworten", ob
+ *   dieselbe Frage (normalisiert: Kleinbuchstaben, Leerzeichen zusammengezogen,
+ *   Satzzeichen am Ende entfernt) in derselben Sprache und zum selben Stand der
+ *   Wissensdatei schon beantwortet wurde. Treffer: Die gespeicherte Antwort geht
+ *   zurück, Claude wird nicht gefragt. Kein Treffer: Claude antwortet wie bisher,
+ *   Frage und Antwort werden gespeichert. Ändert sich die Wissensdatei, ändert sich
+ *   ihr Hash, und alte Antworten werden nicht mehr ausgeliefert.
+ *   Jede Anfrage landet außerdem in der Tabelle „anfragen" (Frage, Antwort, Sprache,
+ *   Datum, aus dem Cache oder nicht, Fehler). Fällt Supabase aus oder fehlen die
+ *   Variablen, antwortet der Bot wie zuvor über Claude; Supabase-Fehler stehen nur
+ *   im Vercel-Log. Das Schema steht in supabase/schema.sql.
+ *
  * Anfrage:  POST { frage: string, sprache: "de" | "en", webseite?: string }
  *           (webseite ist der Honigtopf und muss leer sein)
  *
@@ -22,8 +35,14 @@
  *           "schluessel-fehlt", "schluessel-ungueltig" oder "api-400". Er dient der
  *           Fehlersuche und nennt nie einen Wert.
  *
- * Umgebungsvariable (in Vercel setzen, NIE im Repository):
- *   ANTHROPIC_API_KEY   Schlüssel aus der Claude Console
+ * Umgebungsvariablen (in Vercel setzen, NIE im Repository):
+ *   ANTHROPIC_API_KEY          Schlüssel aus der Claude Console
+ *   SUPABASE_URL               Adresse des Supabase-Projekts, z. B. https://abc.supabase.co
+ *                              (ein Pfad wie /rest/v1 dahinter wird ignoriert)
+ *   SUPABASE_SERVICE_ROLE_KEY  Geheimer Schlüssel aus Supabase → Project Settings → API Keys:
+ *                              der „Secret key" (sb_secret_…) oder in der alten Ansicht der
+ *                              „service_role"-Schlüssel (eyJ…). Beide umgehen Row Level
+ *                              Security und gehören nur auf den Server, nie in den Browser.
  *
  * Die Abhängigkeit @anthropic-ai/sdk steht in package.json. Vercel installiert sie
  * beim Ausliefern selbst. Dass die Wissensdatei mit in die Funktion wandert und wie
@@ -32,6 +51,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const Anthropic = require("@anthropic-ai/sdk");
 
 /* Modell und Aufwand: ein Wechsel ist eine Zeile. */
@@ -65,6 +85,118 @@ function ladeWissen() {
   return "";
 }
 const WISSEN = ladeWissen();
+/* Stand der Wissensdatei. Jede Änderung am Text ergibt einen neuen Hash, und
+   gespeicherte Antworten zum alten Stand werden nicht mehr ausgeliefert. */
+const WISSEN_HASH = crypto.createHash("sha256").update(WISSEN).digest("hex").slice(0, 16);
+
+/* =====================================================================
+   Supabase: Zwischenspeicher und Protokoll
+   Zugriff über die REST-Schnittstelle (PostgREST) mit fetch, ohne weitere
+   Abhängigkeit. Jeder Aufruf hat ein kurzes Zeitlimit und wirft nie: Scheitert
+   er, kommt null zurück, der Fehler steht im Log, und der Bot antwortet über
+   Claude. Die Schlüssel werden wie der Claude-Schlüssel von Einfügefehlern
+   befreit.
+   ===================================================================== */
+const SUPABASE_ZEITLIMIT_MS = 2500;
+const putze = (wert) => (wert || "").trim().replace(/^["']|["']$/g, "").trim();
+/* Nur Protokoll und Host der Adresse zählen. Wer bei Vercel die REST-Adresse mit
+   „/rest/v1" oder einen Schrägstrich am Ende einträgt, bekommt trotzdem die
+   richtigen Pfade. */
+const supabaseUrl = () => {
+  const roh = putze(process.env.SUPABASE_URL);
+  if (!roh) return "";
+  try { return new URL(/^https?:\/\//i.test(roh) ? roh : "https://" + roh).origin; }
+  catch { return ""; }
+};
+const supabaseSchluessel = () => putze(process.env.SUPABASE_SERVICE_ROLE_KEY);
+const supabaseBereit = () => !!(supabaseUrl() && supabaseSchluessel());
+
+async function supabase(pfad, { methode = "GET", koerper, prefer } = {}) {
+  if (!supabaseBereit()) return null;
+  const abbruch = new AbortController();
+  const zeit = setTimeout(() => abbruch.abort(), SUPABASE_ZEITLIMIT_MS);
+  try {
+    // Der Schlüssel geht im Kopf „apikey" mit. Nur der alte service_role-Schlüssel ist
+    // ein JWT und wird zusätzlich als Bearer gesendet; ein neuer sb_secret-Schlüssel
+    // würde dort als ungültiges JWT abgewiesen.
+    const kopf = { apikey: supabaseSchluessel(), "Content-Type": "application/json" };
+    if (supabaseSchluessel().startsWith("eyJ")) kopf.Authorization = "Bearer " + supabaseSchluessel();
+    if (prefer) kopf.Prefer = prefer;
+    const res = await fetch(supabaseUrl() + "/rest/v1/" + pfad, {
+      method: methode,
+      headers: kopf,
+      body: koerper === undefined ? undefined : JSON.stringify(koerper),
+      signal: abbruch.signal,
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      console.error("Supabase meldet einen Fehler:", res.status, pfad.split("?")[0], text.slice(0, 200));
+      return null;
+    }
+    if (res.status === 204) return [];
+    const text = await res.text();
+    return text ? JSON.parse(text) : [];
+  } catch (e) {
+    console.error("Supabase nicht erreichbar:", e && (e.name === "AbortError" ? "zeitlimit" : e.message));
+    return null;
+  } finally {
+    clearTimeout(zeit);
+  }
+}
+
+/* Vergleichsform der Frage: Kleinbuchstaben, Leerzeichen zusammengezogen,
+   Leerzeichen und Satzzeichen am Ende entfernt. Keine Ähnlichkeitssuche. */
+function normalisiere(frage) {
+  return frage
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[\s.,;:!?…]+$/u, "")
+    .trim();
+}
+
+/* Gespeicherte Antwort zu dieser Frage, Sprache und diesem Stand der Wissensdatei. */
+async function sucheAntwort(sprache, normalisiert) {
+  const q = new URLSearchParams({
+    select: "id,antwort,gefragt",
+    sprache: "eq." + sprache,
+    frage_normalisiert: "eq." + normalisiert,
+    wissen_hash: "eq." + WISSEN_HASH,
+    limit: "1",
+  });
+  const zeilen = await supabase("antworten?" + q);
+  return Array.isArray(zeilen) && zeilen[0] && typeof zeilen[0].antwort === "string" ? zeilen[0] : null;
+}
+
+/* Neue Antwort ablegen. Kommt dieselbe Frage gleichzeitig zweimal an, gewinnt die
+   erste Zeile, die zweite wird zusammengeführt (merge-duplicates), es gibt also nie
+   einen Fehler wegen doppelter Schlüssel. Gibt die Zeile mit id zurück. */
+async function speichereAntwort(eintrag) {
+  const zeilen = await supabase("antworten?on_conflict=sprache,frage_normalisiert,wissen_hash", {
+    methode: "POST",
+    koerper: { ...eintrag, wissen_hash: WISSEN_HASH },
+    prefer: "resolution=merge-duplicates,return=representation",
+  });
+  return Array.isArray(zeilen) && zeilen[0] ? zeilen[0] : null;
+}
+
+const zaehleTreffer = (antwortId) =>
+  supabase("rpc/antwort_gefragt", { methode: "POST", koerper: { antwort_id: antwortId } });
+
+/* Eine Zeile je Anfrage im Protokoll: auch Treffer aus dem Cache und Fehler. */
+const protokolliereAnfrage = (eintrag) =>
+  supabase("anfragen", { methode: "POST", koerper: { ...eintrag, wissen_hash: WISSEN_HASH }, prefer: "return=minimal" });
+
+/* Eine gespeicherte Antwort geht in kleinen Stücken hinaus, damit sie im Chat-Fenster
+   genauso erscheint wie eine frische Antwort von Claude, nur schneller. */
+async function liefereStueckweise(text, schreibe) {
+  const SCHRITT = 24;
+  for (let i = 0; i < text.length; i += SCHRITT) {
+    schreibe({ text: text.slice(i, i + SCHRITT) });
+    if (i + SCHRITT < text.length) await new Promise((r) => setTimeout(r, 12));
+  }
+}
 
 /* Leerzeichen, Zeilenumbrüche und Anführungszeichen um den Schlüssel herum sind ein
    häufiger Fehler beim Einfügen in Vercel. Sie werden entfernt, statt daran zu scheitern. */
@@ -181,9 +313,28 @@ module.exports = async function handler(req, res) {
 
   const frage = saeubere(daten.frage);
   if (!frage) return lehneAb(res, 400, "eingabe");
-  const sprache = daten.sprache === "en" ? "Englisch" : "Deutsch";
+  const sprachCode = daten.sprache === "en" ? "en" : "de";
+  const sprache = sprachCode === "en" ? "Englisch" : "Deutsch";
 
-  if (zuViele(besucherVon(req), Date.now())) return lehneAb(res, 429, "limit");
+  const start = Date.now();
+  if (zuViele(besucherVon(req), start)) return lehneAb(res, 429, "limit");
+
+  /* Zwischenspeicher: Dieselbe Frage in derselben Sprache zum selben Stand der
+     Wissensdatei wird aus Supabase beantwortet, ohne Anfrage an Claude. Die
+     Protokollzeile wird vor dem Ende abgewartet, weil die Funktion nach dem
+     Abschluss der Antwort eingefroren werden kann. */
+  const normalisiert = normalisiere(frage);
+  const gespeichert = await sucheAntwort(sprachCode, normalisiert);
+  if (gespeichert) {
+    await liefereStueckweise(gespeichert.antwort, schreibe);
+    await Promise.all([
+      zaehleTreffer(gespeichert.id),
+      protokolliereAnfrage({ sprache: sprachCode, frage, antwort: gespeichert.antwort, aus_cache: true, antwort_id: gespeichert.id, dauer_ms: Date.now() - start }),
+    ]);
+    console.log("Assistent:", JSON.stringify({ cache: "treffer", gefragt: (gespeichert.gefragt || 0) + 1 }));
+    schreibe({ ende: true });
+    return res.end();
+  }
 
   if (!schluessel() || !WISSEN) {
     // Der Grund sagt nur, WAS fehlt, nie einen Wert. Er steht auch im Vercel-Log.
@@ -205,6 +356,7 @@ module.exports = async function handler(req, res) {
   };
 
   let zeichen = 0;
+  let text = "";
   let lauf = null;
   // Schließt der Besucher die Seite, endet auch die Anfrage an Claude.
   res.on("close", () => { if (!res.writableEnded && lauf) lauf.abort(); });
@@ -217,6 +369,7 @@ module.exports = async function handler(req, res) {
       : verbindung().messages.stream(anfrage);
     lauf.on("text", (stueck) => {
       zeichen += stueck.length;
+      text += stueck;
       schreibe({ text: stueck });
     });
     return lauf.finalMessage();
@@ -235,9 +388,24 @@ module.exports = async function handler(req, res) {
     }
     protokolliere(nachricht);
 
-    if (nachricht.stop_reason === "refusal") schreibe({ fehler: "abgelehnt" });
-    else if (!zeichen) schreibe({ fehler: "technik" });
-    else schreibe({ ende: true });
+    const eintrag = { sprache: sprachCode, frage, antwort: zeichen ? text : null, aus_cache: false, modell: nachricht.model, dauer_ms: Date.now() - start };
+    if (nachricht.stop_reason === "refusal") {
+      schreibe({ fehler: "abgelehnt" });
+      await protokolliereAnfrage({ ...eintrag, antwort: null, fehler: "abgelehnt" });
+    } else if (!zeichen) {
+      schreibe({ fehler: "technik" });
+      await protokolliereAnfrage({ ...eintrag, fehler: "technik" });
+    } else {
+      // Nur vollständige Antworten werden zum Zwischenspeicher. Eine am Deckel
+      // (max_tokens) abgeschnittene Antwort soll kein zweites Mal ausgeliefert werden.
+      let antwortId = null;
+      if (nachricht.stop_reason === "end_turn") {
+        const zeile = await speichereAntwort({ sprache: sprachCode, frage_normalisiert: normalisiert, frage, antwort: text, modell: nachricht.model });
+        antwortId = zeile ? zeile.id : null;
+      }
+      await protokolliereAnfrage({ ...eintrag, antwort_id: antwortId });
+      schreibe({ ende: true });
+    }
     return res.end();
   } catch (e) {
     if (e instanceof Anthropic.APIUserAbortError) return res.end();
@@ -266,6 +434,7 @@ module.exports = async function handler(req, res) {
       console.error("Assistent, unerwarteter Fehler:", e && e.message);
     }
 
+    await protokolliereAnfrage({ sprache: sprachCode, frage, antwort: zeichen ? text : null, aus_cache: false, fehler: fehler + ":" + grund, dauer_ms: Date.now() - start });
     if (begonnen) {
       schreibe({ fehler, grund });
       return res.end();
