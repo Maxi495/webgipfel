@@ -38,6 +38,7 @@
  * Umgebungsvariablen (in Vercel setzen, NIE im Repository):
  *   ANTHROPIC_API_KEY          Schlüssel aus der Claude Console
  *   SUPABASE_URL               Adresse des Supabase-Projekts, z. B. https://abc.supabase.co
+ *                              (ein Pfad wie /rest/v1 dahinter wird ignoriert)
  *   SUPABASE_SERVICE_ROLE_KEY  Geheimer Schlüssel aus Supabase → Project Settings → API Keys:
  *                              der „Secret key" (sb_secret_…) oder in der alten Ansicht der
  *                              „service_role"-Schlüssel (eyJ…). Beide umgehen Row Level
@@ -98,7 +99,15 @@ const WISSEN_HASH = crypto.createHash("sha256").update(WISSEN).digest("hex").sli
    ===================================================================== */
 const SUPABASE_ZEITLIMIT_MS = 2500;
 const putze = (wert) => (wert || "").trim().replace(/^["']|["']$/g, "").trim();
-const supabaseUrl = () => putze(process.env.SUPABASE_URL).replace(/\/+$/, "");
+/* Nur Protokoll und Host der Adresse zählen. Wer bei Vercel die REST-Adresse mit
+   „/rest/v1" oder einen Schrägstrich am Ende einträgt, bekommt trotzdem die
+   richtigen Pfade. */
+const supabaseUrl = () => {
+  const roh = putze(process.env.SUPABASE_URL);
+  if (!roh) return "";
+  try { return new URL(/^https?:\/\//i.test(roh) ? roh : "https://" + roh).origin; }
+  catch { return ""; }
+};
 const supabaseSchluessel = () => putze(process.env.SUPABASE_SERVICE_ROLE_KEY);
 const supabaseBereit = () => !!(supabaseUrl() && supabaseSchluessel());
 
