@@ -59,5 +59,11 @@
   .nav-menu .mobile-menu nav { gap: var(--ds-space-2); justify-items: start; }
   .nav-menu .mobile-menu nav a:not(.mobile-menu__lang) { font-size: var(--ds-fs-h2); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
 }
+/* Kundenbereich „Ihr Projekt": letzter Punkt der Liste, in Alpenblau mit Schloss davor,
+   so groß wie die übrigen Punkte. Führt zur Anmeldung auf ihr-projekt.html. */
+.mobile-menu nav .mobile-menu__projekt { display: inline-flex; align-items: center; gap: .26em; color: var(--ds-contrast); }
+.mobile-menu__projekt .lock-icon { width: .66em; height: .66em; margin-top: -.06em; stroke-width: 1.5; }
+@media (pointer: fine) { .mobile-menu__projekt:hover .lock-icon { transform: scale(.9); } }
+
 /* Niedrige Fenster: die Liste darf im Menü scrollen, statt unten abgeschnitten zu werden */
 .nav-menu .mobile-menu { overflow-y: auto; overscroll-behavior: contain; }

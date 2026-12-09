@@ -1,0 +1,32 @@
+/* =====================================================================
+   Kundenbereich „Ihr Projekt" (ihr-projekt.html, en/ihr-projekt.html)
+
+   Eine ruhige Seite ohne Footer: Nebel-Fläche, darauf mittig die weiße
+   Anmeldekarte. Die Karte ist dasselbe Bauteil wie das Kunden-Login-Fenster
+   im Footer (.login in assets/site.css), hier nur fest auf der Seite statt
+   als Fenster. Unten eine kleine Zeile mit Impressum und Datenschutz wie
+   beim KI-Assistenten. Die Anmeldung selbst steht in assets/site.js.
+   ===================================================================== */
+
+.kb-page { background: var(--ds-surface-tile); }
+.kb { display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100svh; padding: 10rem var(--ds-gutter) var(--ds-space-4); }
+@media (min-width: 768px) { .kb { padding-top: 12rem; } }
+
+/* Die Karte steht in der Mitte des freien Raums */
+.kb__card { margin-block: auto; animation: kb-ein var(--ds-dur-media) var(--ds-ease-out-expo) backwards; }
+.kb__card.login { width: min(52rem, 100%); max-height: none; overflow: visible; }
+@keyframes kb-ein { from { opacity: 0; transform: translateY(3rem); } }
+
+/* Titel in zwei Hälften wie beim KI-Assistenten: die zweite in Alpenblau */
+.kb__title { margin-top: var(--ds-space-4); font-size: var(--ds-fs-h4); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+@media (min-width: 768px) { .kb__title { font-size: var(--ds-fs-h3); } }
+.kb__title span { display: block; }
+.kb__title span:last-child { color: var(--ds-contrast); }
+
+/* Kleine Zeile ganz unten */
+.kb__legal { margin-top: var(--ds-space-6); font-size: 1.3rem; line-height: 1.5; text-align: center; color: var(--ds-grey-600); }
+.kb__legal a, .kb__legal button { color: inherit; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+@media (pointer: fine) { .kb__legal a:hover, .kb__legal button:hover { color: var(--ds-contrast); } }
+.kb__noscript { margin-top: var(--ds-space-3); font-size: var(--ds-fs-small); line-height: 1.45; color: var(--ds-grey-600); }
+
+@media (prefers-reduced-motion: reduce) { .kb__card { animation: none; } }

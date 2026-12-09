@@ -263,12 +263,20 @@ Soft pills with a liquid fill: precise, never loud.
 - **Error:** a short German message in "Sie" form directly below the field.
 
 ### Navigation
-- **Desktop (≥1024px):** wordmark left, roll links, a client login with a lock icon in Alpine Blue, and a primary "Projekt anfragen" pill.
+- **Desktop (≥1024px), old header:** wordmark left, roll links, a client login with a lock icon in Alpine Blue, and a primary "Projekt anfragen" pill. (Replaced by the relaunch header below; the client login is now the menu item „Ihr Projekt".)
 - **Header:** transparent at the top. After scrolling it turns into frosted white glass and hides on scroll down.
 - **Mobile and tablet (<1024px):** the XS "Projekt anfragen" pill stays visible next to the burger (shortened to "Anfragen" below 600px), so the next step is always one tap away. A round mist burger opens a full-screen white menu that reveals top-down (clip-path). Its links are 4.2rem tall.
 - **Wordmark:** "web" in 400 weight, "gipfel" in 600, and a full stop in Alpine Blue, all lowercase.
 - **Relaunch header (since 3 Dec 2026, on every page since that evening):** wordmark on the left, on the right only the menu button on every screen size: the small uppercase label "Menü" and a round mist button with three hairlines, which turn into a cross when open. It opens the full-screen white menu (Leistungen, Projekte, Über uns, FAQ, KI-Assistent, Kontakt, English). Styles in `assets/menu.css`, page class `nav-menu`. After scrolling, these pages show no full-width glass bar (with only two items in the header it lay across the hero photo as an empty white stripe): the wordmark and the menu button each sit on their own frosted glass pill instead, flush with the content column. The closed menu is switched to `visibility: hidden` so its links cannot be reached by keyboard, and Escape closes it. Since the evening of 3 Dec 2026 every page uses this header, German and English (English labels "Menu" and "Close"); the English menu has no assistant item because there is no English chat page. The older navigation in the Desktop and Mobile bullets above is no longer in any page's markup; its styles (`.nav`, `.burger`, `.lang-switch`, `.header__cta`) are still in `assets/site.css`.
 - A 3D intro of the wordmark was built and live for a few hours on 3 Dec 2026, then taken off the homepage again at the owner's request (no loading screen when the site opens). It is kept in `archiv/intro-3d/` with instructions for bringing it back.
+
+### Client Area „Ihr Projekt" (since 9 Dec 2026)
+`ihr-projekt.html` (English: `en/ihr-projekt.html`). Clients sign in with the username and password we set for them and are forwarded to the preview of their project, so they can follow the progress without a meeting.
+- **Menu item:** the last entry of the menu list on every page, „Ihr Projekt" („Your project") in Alpine Blue with the lock icon in front, as large as the other entries. It is the only blue entry in the list (the One Blue Rule: blue marks the client's own way in).
+- **Page:** no footer. Mist background, in the middle the white sign-in card, which is the same component as the „Kunden-Login" dialog in the footer (`.login`): Glacier Ice badge with the lock, the headline „Ihr Projekt. Jederzeit im Blick." (second half in Alpine Blue), one line of explanation, username and password as bottom-line fields, a full-width primary pill „Anmelden", the help line „Noch keine Zugangsdaten? Schreiben Sie uns". Below the card one small grey line: Impressum · Datenschutz · Cookie-Einstellungen.
+- **Messages** under the fields: grey while checking and forwarding, red (#c0392b, as in the contact form) for errors, Ink for notices that are not errors (access is set up but the preview is not unlocked yet, or the access was switched off).
+- **The footer dialog** „Kunden-Login" on every page signs in the same way.
+- Accounts live in the Supabase table `kunden` (`supabase/kundenbereich.sql`), checked by `api/anmelden.js`; no cookie is set.
 
 ### AI Assistant (chat page)
 `assistent.html`, reached via the menu item "KI-Assistent" and via the question field in the FAQ section, which hands the typed question over. Built like the familiar chat apps, identical on phone and desktop: header on top, the conversation in a centred column (max 84rem), the input bar fixed at the bottom.

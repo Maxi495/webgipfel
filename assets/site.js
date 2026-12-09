@@ -24,27 +24,68 @@ document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('cli
 /* Escape schließt das Menü und gibt den Fokus an den Knopf zurück (wie in assets/chat.js) */
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { toggleMenu(false); burger.focus(); } });
 
-/* ---- Login-Fenster „Dein Projekt" ---- */
+/* ---- Kundenbereich „Ihr Projekt": Anmeldung ----
+   Gilt für das Formular auf ihr-projekt.html (en/ihr-projekt.html) und für das
+   Kunden-Login-Fenster, das der Footer jeder Seite öffnet. Geprüft wird auf dem Server
+   (api/anmelden.js, Zugänge in Supabase); stimmt die Anmeldung, leitet der Browser zur
+   Vorschau des Projekts weiter. Es wird kein Cookie gesetzt. Ohne JavaScript schickt das
+   Formular auf ihr-projekt.html die Daten direkt an api/anmelden.js. */
 const login = document.getElementById('login');
-const loginForm = document.getElementById('login-form');
-const loginMsg = document.getElementById('login-msg');
-document.querySelectorAll('[data-open-login]').forEach(b => b.addEventListener('click', () => {
-  toggleMenu(false);
-  loginMsg.textContent = '';
-  login.showModal();
-  document.getElementById('login-user').focus();
-}));
-document.querySelectorAll('[data-close-login]').forEach(b => b.addEventListener('click', () => login.close()));
-login.addEventListener('click', e => { if (e.target === login) login.close(); });
-loginForm.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!loginForm.username.value.trim() || !loginForm.password.value) {
-    loginMsg.textContent = T('Bitte Benutzername und Passwort eingeben.', 'Please enter your username and password.');
-    return;
-  }
-  // Platzhalter: Die echte Anmeldung wird im nächsten Schritt angebunden.
-  loginMsg.textContent = T('Der Kundenbereich wird gerade eingerichtet.', 'The client area is currently being set up.');
-  loginForm.password.value = '';
+if (login) {
+  document.querySelectorAll('[data-open-login]').forEach(b => b.addEventListener('click', () => {
+    toggleMenu(false);
+    login.querySelector('.login__msg').textContent = '';
+    login.showModal();
+    document.getElementById('login-user').focus();
+  }));
+  document.querySelectorAll('[data-close-login]').forEach(b => b.addEventListener('click', () => login.close()));
+  login.addEventListener('click', e => { if (e.target === login) login.close(); });
+}
+const ANMELDUNG = {
+  eingabe: T('Bitte Benutzername und Passwort eingeben.', 'Please enter your username and password.'),
+  prueft: T('Einen Moment, wir prüfen Ihre Zugangsdaten …', 'One moment, we are checking your details …'),
+  weiter: T('Angemeldet. Sie werden zu Ihrem Projekt weitergeleitet …', 'Signed in. Taking you to your project …'),
+  zugang: T('Benutzername oder Passwort stimmen nicht.', 'The username or password is incorrect.'),
+  gesperrt: T('Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten noch einmal.', 'Too many failed attempts. Please try again in 15 minutes.'),
+  inaktiv: T('Ihr Zugang ist nicht mehr aktiv. Schreiben Sie uns gern, wenn Sie ihn wieder brauchen.', 'Your access is no longer active. Feel free to write to us if you need it again.'),
+  'kein-ziel': T('Ihr Zugang ist eingerichtet, die Vorschau Ihres Projekts ist aber noch nicht freigeschaltet. Wir melden uns, sobald es etwas zu sehen gibt.', 'Your access is set up, but the preview of your project is not available yet. We will let you know as soon as there is something to see.'),
+  limit: T('Zu viele Anmeldeversuche. Bitte warten Sie ein paar Minuten.', 'Too many sign-in attempts. Please wait a few minutes.'),
+  technik: T('Die Anmeldung ist gerade nicht möglich. Bitte versuchen Sie es später noch einmal oder schreiben Sie uns.', 'Signing in is not possible right now. Please try again later or write to us.')
+};
+document.querySelectorAll('#login-form, form[data-login]').forEach(form => {
+  const msg = form.querySelector('.login__msg'), knopf = form.querySelector('[type="submit"]');
+  const zeige = (text, art = 'fehler') => { msg.textContent = text; msg.dataset.art = art; };
+  const frei = () => { delete form.dataset.busy; knopf.disabled = false; };
+  /* Zurück aus der Vorschau (Seite aus dem Zwischenspeicher des Browsers): wieder bereit */
+  addEventListener('pageshow', e => { if (e.persisted) { frei(); zeige('', 'info'); } });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.dataset.busy) return;
+    const benutzer = form.username.value.trim(), passwort = form.password.value;
+    if (!benutzer || !passwort) { zeige(ANMELDUNG.eingabe); (benutzer ? form.password : form.username).focus(); return; }
+    form.dataset.busy = '1';
+    knopf.disabled = true;
+    zeige(ANMELDUNG.prueft, 'info');
+    let antwort;
+    try {
+      const res = await fetch('/api/anmelden', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ username: benutzer, password: passwort, webseite: form.webseite ? form.webseite.value : '' })
+      });
+      antwort = await res.json().catch(() => ({ fehler: 'technik' }));
+      /* Der grobe Grund hilft bei der Fehlersuche in der Konsole, er nennt nie einen Wert */
+      if (antwort.grund) console.warn('Kundenbereich:', res.status, antwort.grund);
+    } catch (err) { antwort = { fehler: 'technik' }; }
+    if (antwort.ok && /^https:\/\//i.test(antwort.ziel || '')) {
+      zeige(ANMELDUNG.weiter, 'info');
+      location.assign(antwort.ziel);
+      return;   // bleibt gesperrt, bis die Vorschau lädt
+    }
+    frei();
+    /* Kein Fehler im eigentlichen Sinn: Zugang stimmt, ist aber (noch) nicht freigeschaltet */
+    zeige(ANMELDUNG[antwort.fehler] || ANMELDUNG.technik, antwort.fehler === 'kein-ziel' || antwort.fehler === 'inaktiv' ? 'hinweis' : 'fehler');
+    if (antwort.fehler === 'zugang') { form.password.value = ''; form.password.focus(); }
+  });
 });
 
 /* ---- FAQ (nach cuberto) ----

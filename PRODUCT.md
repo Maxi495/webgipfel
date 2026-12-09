@@ -20,7 +20,7 @@ webgipfel is a two-person web agency from Munich (founded 2024). It designs and 
 
 ## Operating Context
 - Process communicated on the site in four steps: Erstgespräch & Analyse → Konzept & Design → Entwicklung → Launch (SEO variant ends with Überprüfung). Support continues after launch.
-- Enquiry via contact form (kontakt.html) or email; no phone number on the site (owner decision). Promised reply time: within 24 hours. A client login exists for checking project status.
+- Enquiry via contact form (kontakt.html) or email; no phone number on the site (owner decision). Promised reply time: within 24 hours. Client area „Ihr Projekt" (since 9 Dec 2026, menu item on every page and „Kunden-Login" in the footer): clients sign in with a username and password the owners set per client in Supabase (table `kunden`) and are forwarded to the preview of their project, so they can follow the progress without a meeting.
 - Reference projects are full, separately built websites under /referenzen/ that visitors open and explore.
 
 ## Capabilities and Constraints

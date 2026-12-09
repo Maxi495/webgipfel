@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your project – webgipfel</title>
+<meta name="description" content="webgipfel client area: sign in and see the current state of your website.">
+<!-- Sign-in page for clients: not in search results, links to it still count -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=202612091">
+<link rel="stylesheet" href="../assets/menu.css?v=202612091">
+<link rel="stylesheet" href="../assets/kundenbereich.css?v=202612091">
+  <link rel="canonical" href="https://www.webgipfel.com/en/ihr-projekt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.webgipfel.com/en/ihr-projekt">
+  <meta property="og:title" content="Your project – webgipfel">
+  <meta property="og:description" content="Sign in and see the current state of your website.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – web design, landing pages and SEO from Munich">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ihr-projekt">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ihr-projekt">
+</head>
+<body class="nav-menu kb-page">
+<a class="skip-link" href="#kb-benutzer">Skip to sign-in</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Home"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main navigation">
+    <a href="leistungen.html">Services</a>
+    <a href="index.html#projekte">Projects</a>
+    <a href="about.html">About us</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="kontakt.html">Contact</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html" aria-current="page"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Your project</a>
+    <a class="mobile-menu__lang" href="../ihr-projekt.html" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
+</div>
+
+<!-- ===================== CLIENT AREA ===================== -->
+<!-- Same page as ihr-projekt.html in English. Sign-in is checked by api/anmelden.js
+     (accounts in Supabase, see supabase/kundenbereich.sql); assets/site.js sends the form
+     and shows messages, without JavaScript the form goes straight to api/anmelden.js. -->
+<main class="kb" id="top" tabindex="-1">
+  <section class="login kb__card" aria-labelledby="kb-titel">
+    <div class="login__inner">
+      <div>
+        <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+        <h1 class="kb__title" id="kb-titel"><span>Your project.</span> <span>Always in view.</span></h1>
+        <p class="login__text">Sign in with your details and see the current state of your website.</p>
+      </div>
+      <form action="/api/anmelden" method="post" data-login novalidate>
+        <input type="hidden" name="sprache" value="en">
+        <div class="cf__hp" aria-hidden="true">
+          <label for="kb-web">Website</label>
+          <input id="kb-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field"><label for="kb-benutzer">Username</label><input id="kb-benutzer" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        <div class="field"><label for="kb-passwort">Password</label><input id="kb-passwort" name="password" type="password" autocomplete="current-password" required></div>
+        <p class="login__msg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Sign in">Sign in</span></span></button>
+      </form>
+      <p class="login__help">No login details yet? <a class="link" href="kontakt.html">Write to us</a></p>
+    </div>
+  </section>
+  <p class="kb__legal"><a href="impressum.html">Legal notice</a> · <a href="datenschutz.html#kundenbereich">Privacy policy</a> · <button type="button" data-cookie-settings>Cookie settings</button></p>
+</main>
+
+<script src="../assets/consent.js?v=4"></script>
+<script src="../assets/site.js?v=202612091"></script>
+</body>
+</html>

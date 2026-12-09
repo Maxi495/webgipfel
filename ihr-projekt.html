@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ihr Projekt – webgipfel</title>
+<meta name="description" content="Kundenbereich von webgipfel: Melden Sie sich an und sehen Sie den aktuellen Stand Ihrer Website.">
+<!-- Anmeldeseite für Kunden: nicht in die Suchergebnisse, Links darauf zählen weiter -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=202612091">
+<link rel="stylesheet" href="assets/menu.css?v=202612091">
+<link rel="stylesheet" href="assets/kundenbereich.css?v=202612091">
+  <link rel="canonical" href="https://www.webgipfel.com/ihr-projekt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://www.webgipfel.com/ihr-projekt">
+  <meta property="og:title" content="Ihr Projekt – webgipfel">
+  <meta property="og:description" content="Melden Sie sich an und sehen Sie den aktuellen Stand Ihrer Website.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ihr-projekt">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ihr-projekt">
+</head>
+<body class="nav-menu kb-page">
+<a class="skip-link" href="#kb-benutzer">Zur Anmeldung springen</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Hauptnavigation">
+    <a href="leistungen.html">Leistungen</a>
+    <a href="index.html#projekte">Projekte</a>
+    <a href="about.html">Über uns</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="assistent.html">KI-Assistent</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html" aria-current="page"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
+    <a class="mobile-menu__lang" href="en/ihr-projekt.html" hreflang="en" lang="en">English</a>
+  </nav>
+  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
+</div>
+
+<!-- ===================== KUNDENBEREICH ===================== -->
+<!-- Kunden melden sich mit den Zugangsdaten an, die wir ihnen geben, und werden zur
+     Vorschau ihres Projekts weitergeleitet. Die Zugänge liegen in Supabase (Tabelle
+     „kunden", Anleitung in supabase/kundenbereich.sql), geprüft wird in api/anmelden.js.
+     Mit JavaScript übernimmt assets/site.js das Absenden und zeigt Meldungen unter den
+     Feldern; ohne JavaScript geht das Formular direkt an api/anmelden.js. -->
+<main class="kb" id="top" tabindex="-1">
+  <section class="login kb__card" aria-labelledby="kb-titel">
+    <div class="login__inner">
+      <div>
+        <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+        <h1 class="kb__title" id="kb-titel"><span>Ihr Projekt.</span> <span>Jederzeit im Blick.</span></h1>
+        <p class="login__text">Melden Sie sich mit Ihren Zugangsdaten an und sehen Sie den aktuellen Stand Ihrer Website.</p>
+      </div>
+      <form action="/api/anmelden" method="post" data-login novalidate>
+        <input type="hidden" name="sprache" value="de">
+        <div class="cf__hp" aria-hidden="true">
+          <label for="kb-web">Webseite</label>
+          <input id="kb-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field"><label for="kb-benutzer">Benutzername</label><input id="kb-benutzer" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        <div class="field"><label for="kb-passwort">Passwort</label><input id="kb-passwort" name="password" type="password" autocomplete="current-password" required></div>
+        <p class="login__msg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Anmelden">Anmelden</span></span></button>
+      </form>
+      <p class="login__help">Noch keine Zugangsdaten? <a class="link" href="kontakt.html">Schreiben Sie uns</a></p>
+    </div>
+  </section>
+  <p class="kb__legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html#kundenbereich">Datenschutz</a> · <button type="button" data-cookie-settings>Cookie-Einstellungen</button></p>
+</main>
+
+<script src="assets/consent.js?v=4"></script>
+<script src="assets/site.js?v=202612091"></script>
+</body>
+</html>

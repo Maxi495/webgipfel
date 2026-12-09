@@ -174,6 +174,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .login .field input::placeholder { color: rgba(14,26,43,.35); }
 .login .btn { width: 100%; margin-top: var(--ds-space-2); }
 .login__msg { font-size: var(--ds-fs-small); line-height: var(--ds-lh-normal); color: var(--ds-contrast); min-height: 1.3em; }
+/* Meldungen der Anmeldung (assets/site.js): Zwischenstand grau, Fehler rot wie im Kontaktformular,
+   Hinweise (Zugang stimmt, ist aber noch nicht freigeschaltet) in Textfarbe */
+.login__msg[data-art="info"] { color: var(--ds-grey-600); }
+.login__msg[data-art="fehler"] { color: #c0392b; }
+.login__msg[data-art="hinweis"] { color: var(--ds-text); }
+.login .btn:disabled { opacity: .55; cursor: default; }
 .login__help { font-size: var(--ds-fs-small); line-height: var(--ds-lh-normal); opacity: .6; }
 .login__help a { color: var(--ds-contrast); opacity: 1; }
 

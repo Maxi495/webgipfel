@@ -4,6 +4,9 @@
     "api/frage.js": {
       "maxDuration": 30,
       "includeFiles": "api/_wissen.md"
+    },
+    "api/anmelden.js": {
+      "maxDuration": 10
     }
   }
 }

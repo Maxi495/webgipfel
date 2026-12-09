@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=202612031440">
-<link rel="stylesheet" href="../assets/menu.css?v=202612032">
+<link rel="stylesheet" href="../assets/site.css?v=202612091">
+<link rel="stylesheet" href="../assets/menu.css?v=202612091">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
 <style>
 /* Nur diese Seite braucht einen Lesesatz fuer langen Text. Darum steht das hier
@@ -28,7 +28,7 @@
   letter-spacing: var(--ds-ls-tight); margin-bottom: var(--ds-space-4); }
 .rt-stand { font-size: var(--ds-fs-small); opacity: .6; margin-top: var(--ds-space-4); }
 /* Sprungziel vom KI-Assistenten der Startseite: etwas Luft, damit die Ueberschrift nicht am Rand klebt */
-#ki-assistent { scroll-margin-top: var(--ds-space-9); }
+#ki-assistent, #kundenbereich { scroll-margin-top: var(--ds-space-9); }
 
 .rt { max-width: 75rem; }
 .rt section { margin-top: var(--ds-space-7); }
@@ -87,6 +87,7 @@
     <a href="about.html">About us</a>
     <a href="index.html#faq">FAQ</a>
     <a href="kontakt.html">Contact</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Your project</a>
     <a class="mobile-menu__lang" href="../datenschutz.html" hreflang="de" lang="de">Deutsch</a>
   </nav>
   <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
@@ -130,7 +131,7 @@
       <h1>Privacy policy</h1>
       <p class="rt-stand">This is a courtesy translation. Only the German version of this privacy policy is legally binding.</p>
       <p class="lead">What data is collected when you visit our website, what we use it for, and what rights you have.</p>
-      <p class="rt-stand">As of: December 1, 2026</p>
+      <p class="rt-stand">As of: December 9, 2026</p>
     </div>
 
     <div class="rt">
@@ -190,7 +191,7 @@
         <h2>§ 4 Recipients and transfers to third countries</h2>
         <p>(1) We use external service providers for some of the processing of your data. They have been carefully selected, are bound by our instructions and are regularly monitored. The following categories of recipients may have access to your personal data:</p>
         <ul>
-          <li>Service providers for operating our website and processing the data generated in the process (hosting, email delivery, email mailbox, web analytics, AI assistant – see § 1, § 3, § 7 and § 8). The legal basis is Art. 28 GDPR in conjunction with the legal basis for the respective processing stated there.</li>
+          <li>Service providers for operating our website and processing the data generated in the process (hosting, email delivery, email mailbox, web analytics, AI assistant, client area – see § 1, § 3, § 7, § 8 and § 9). The legal basis is Art. 28 GDPR in conjunction with the legal basis for the respective processing stated there.</li>
           <li>Public bodies and authorities, insofar as this is necessary to fulfill a legal obligation (Art. 6(1)(c) GDPR).</li>
           <li>Persons we engage for our business operations, for example tax advisors, banks or legal advisors (Art. 6(1)(b) or (f) GDPR).</li>
         </ul>
@@ -231,14 +232,22 @@
         <p>(6) If you click “Request a consultation” after an answer, your browser stores your question in session storage (entry “wg-frage”) so that it already appears in the message field on the contact page. The entry does not leave your device and is deleted when the contact page opens. This storage is strictly necessary to provide the function you requested (Section 25(2) no. 2 TDDDG).</p>
       </section>
 
+      <section id="kundenbereich">
+        <h2>§ 9 Client area “Your project”</h2>
+        <p>(1) Our clients have access to the “Your project” area, which you can reach via the menu and via “Client login” at the bottom of every page. With the login details we give you for your project, you can see the current state of your website there before it is published. After you sign in, your browser takes you to the preview of your project that we provide for you.</p>
+        <p>(2) When you sign in, we process your username, your password and the connection data under § 3. For your access we store the username, the name of your project, the address of your project preview, the time of your last successful sign-in and the number of failed sign-in attempts. We do not store your password in plain text, only as an irreversible hash value. After eight failed attempts in a row we block the access for 15 minutes to protect it against password guessing. We use your IP address only briefly in our server's memory to limit the number of sign-in attempts per visitor; it is not stored. We do not set any cookies for signing in.</p>
+        <p>(3) The legal basis is Art. 6(1)(b) GDPR, as the client area shows you the progress of your order, and our legitimate interest in secure access (Art. 6(1)(f) GDPR).</p>
+        <p>(4) The login details are stored in our database at Supabase, Inc., which operates it on our behalf as a processor (see § 8(4)); the data is stored on servers in Frankfurt am Main, Germany. We delete your access as soon as your project is completed and you no longer need it.</p>
+      </section>
+
       <section>
-        <h2>§ 9 Reference projects and external links</h2>
+        <h2>§ 10 Reference projects and external links</h2>
         <p>(1) The reference projects shown under “Projects” are hosted on our own server (www.webgipfel.com/referenzen/). This privacy policy applies to them; they do not embed any content from third-party providers.</p>
         <p>(2) Our website contains links to websites of other providers. Data is only transferred to them when you click a link. The respective provider is responsible for the processing on those websites.</p>
       </section>
 
       <section>
-        <h2>§ 10 Changes to this privacy policy</h2>
+        <h2>§ 11 Changes to this privacy policy</h2>
         <p>If the technology of our website or the legal situation changes, we will update this privacy policy. The version applicable is always the one bearing the date stated above.</p>
       </section>
 
@@ -268,6 +277,6 @@
 </main>
 
 <script src="../assets/consent.js?v=2"></script>
-<script src="../assets/site.js?v=202612031440"></script>
+<script src="../assets/site.js?v=202612091"></script>
 </body>
 </html>
