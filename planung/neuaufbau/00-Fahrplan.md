@@ -1,0 +1,59 @@
+# Neuaufbau webgipfel.com: Fahrplan
+
+Begonnen am 13.12.2026.
+
+Die Website wird komplett neu aufgesetzt. Vorher klären wir jeden Punkt einzeln und halten ihn in einer eigenen MD-Datei in diesem Ordner fest. Erst wenn alle Punkte stehen, bauen wir die neue Seite. Die alte Seite bleibt bis dahin unverändert online.
+
+## Ablauf
+
+1. Punkt für Punkt durchgehen, Reihenfolge wie unten.
+2. Zu jedem Punkt: Was wir heute haben, **mindestens 10 Fragen** klären (Vorgabe Maxi, 13.12.2026), Entscheidungen festhalten.
+3. Wenn alle Punkte entschieden sind: neue Seite parallel bauen, in einer geschützten Vorschau prüfen, am Ende auf einmal umschalten.
+
+## Punkte
+
+| Nr. | Punkt | Datei | Stand |
+|---|---|---|---|
+| 01 | Zielgruppe: Wer soll bei uns anfragen? | `01-Zielgruppe.md` | geklärt 13.12.2026 (16 Fragen) |
+| 02 | Wofür webgipfel steht: Haltung, Werte, Versprechen, was uns unterscheidet | `02-Wofuer-webgipfel-steht.md` | geklärt 13.12.2026 (19 Fragen) |
+| 03 | Designsystem: Farben, Schrift, Bewegung, Hover, Formen, Bilder | `03-Designsystem.md` | geklärt 13.12.2026 (22 Fragen) |
+| 04 | Angebot: Leistungen, Pakete, Preise, Ablauf | `04-Angebot.md` | geklärt 13.12.2026 (22 Fragen) |
+| 05 | Ziele der Website: Was soll sie erreichen, woran messen wir das? | `05-Ziele.md` | geklärt 13.12.2026 (16 Fragen) |
+| 06 | Wettbewerb und Vorbilder: andere Agenturen, Seiten, die uns gefallen | `06-Wettbewerb-Vorbilder.md` | geklärt 13.12.2026 (16 Fragen) |
+| 07 | Marke: Name, Logo, Claim, Bergmotiv | `07-Marke.md` | geklärt 13.12.2026 (16 Fragen) |
+| 08 | Tonalität und Sprache: Sie oder du, Ton, Deutsch und Englisch | `08-Tonalitaet.md` | geklärt 13.12.2026 (16 Fragen) |
+| 09 | Seitenstruktur: welche Seiten, was auf die Startseite, Menü | `09-Seitenstruktur.md` | geklärt 13.12.2026 (16 Fragen), Informationsarchitektur ergänzt (20 Fragen) |
+| 10 | Referenzen und Belege: Projekte, Fallbeispiele, Kundenstimmen | `10-Referenzen.md` | geklärt 13.12.2026 (16 Fragen) |
+| 11 | Funktionen: Kontakt, KI-Assistent, Kundenbereich, Terminbuchung | `11-Funktionen.md` | geklärt 13.12.2026 (18 Fragen) |
+| 12 | SEO und Auffindbarkeit: Suchbegriffe, lokale Suche, Google-Profil | `12-SEO.md` | geklärt 13.12.2026 (16 Fragen) |
+| 13 | Technik und Hosting: Aufbau, Vercel, Supabase, wer pflegt was | `13-Technik.md` | geklärt 13.12.2026 (16 Fragen) |
+| 14 | Recht und Datenschutz: Impressum, Datenschutz, Cookies | `14-Recht.md` | geklärt 13.12.2026 (16 Fragen) |
+| 15 | Was bleibt, was geht: Übernahme von der alten Seite | `15-Uebernahme.md` | geklärt 13.12.2026 (17 Fragen) |
+| 16 | Umsetzung und Umstellung: Reihenfolge, Vorschau, Live-Gang, alte Adressen | `16-Umsetzung.md` | geklärt 13.12.2026 (16 Fragen) |
+| 17 | Conversion: Knöpfe, Sicherheiten, Vertrauen, Danke-Seite, Messung, Ziel-Quote | `17-Conversion.md` | geklärt 14.12.2026 (20 Fragen) |
+| 18 | Inhalte und Botschaften: Kernbotschaften je Seite, Materialliste, wer liefert was | `18-Inhalte-Botschaften.md` | geklärt 14.12.2026 (16 Fragen) |
+
+Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
+
+- 13.12.2026: Punkt 02 „Wofür webgipfel steht“ auf Maxis Wunsch neu eingefügt. Die Positionierung („was uns unterscheidet“) ist dafür aus dem Angebot in diesen Punkt gewandert; alle folgenden Punkte rücken eine Nummer weiter.
+- 13.12.2026: Auf Maxis Wunsch ist Punkt 03 jetzt das Designsystem (der frühere Punkt „Design“ geht darin auf). Ziele rücken auf 05, Wettbewerb 06, Marke 07, Tonalität 08, Seitenstruktur 09, Referenzen 10.
+
+## Stand
+
+- 13.12.2026: **Planung abgeschlossen.** Alle 16 Punkte sind geklärt (zusammen 294 Fragen, inklusive der Ergänzung zur Informationsarchitektur)
+- 14.12.2026: Punkt 17 Conversion nachträglich ergänzt (20 Fragen), Folgen in 04, 05, 08, 09, 11 und 13 nachgetragen. Planung damit insgesamt 314 Fragen.
+- 14.12.2026: Punkt 18 Inhalte und Botschaften ergänzt (16 Fragen): Kernbotschaften je Seite, Materialliste, Lieferung des Materials heute. Planung insgesamt 330 Fragen.
+- 14.12.2026: Auftrag für den Bau geschrieben: `PROMPT-Neubau.md`. Gebaut wird in einem externen Chat im Ordner Webgipfel, mit den Skills Impeccable und Taste. Neue Vorgaben: Bilder und Videos sind das Wichtigste (Unsplash, Pexels u. a. mit geklärter Lizenz, sonst KI über Higgsfield), 3D baut Claude selbst, bei Widersprüchen zählt das Gesamtbild (siehe Ergänzung in `18-Inhalte-Botschaften.md`). Noch offen außerhalb der Website: interner Ablauf nach einer Anfrage und interne Preisgrundlage (parallel zum Bau, spätestens Mitte Januar).. Nächster Schritt ist der Bau nach dem Zeitplan in `16-Umsetzung.md`, beginnend mit Woche 1 (14.–20.12.2026): Branch `neuaufbau`, Aufräumen, Stilprobe, 3D-Test, Grundgerüst, parallel Logo-Entwürfe. Ziel: live Ende Januar 2027.
+
+- 14.12.2026: **`Gesamtplan.md`** angelegt: alle 18 Punkte zu einem verbindlichen Stand zusammengeführt, Widersprüche aufgelöst (Liste am Ende des Gesamtplans). Die Einzeldateien bleiben als Begründung. Der Bauauftrag `PROMPT-Neubau.md` ist auf Ultra Code umgestellt: sechs Phasen mit Haltepunkt und Freigabe nach jeder Phase.
+
+- 14.12.2026: **Bau begonnen** (Auftrag von Maxi im Chat: Phase 1 beginnen und danach bis zum Ende weitermachen, ohne auf die Haltepunkte zu warten; Push, Merge, Live-Gang, Kostenpflichtiges und fremde Konten weiter nur auf Maxis Ja). Branch `neuaufbau` angelegt (ab `origin/main`), aufgeräumt (Prompts, „social media“, KI-PNG nach `Material/`; archivierte Kundenstimmen nach `~/Archiv`), Planung als Kopie in `website/planung/neuaufbau/`. Neue Begleitdateien: `Entscheidungen-Bau.md` (jede Bau-Entscheidung mit Grund) und `Platzhalter.md`. Phase 1 (Fundament, Stilprobe, 3D-Test, Logo-Entwürfe) läuft.
+
+## Grundlagen, die es schon gibt
+
+- `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).
+- `../website/PRODUCT.md`: Beschreibung der heutigen Seite (Zielgruppe dort: kleine Betriebe in und um München).
+- `../website/DESIGN.md`: Designregeln der heutigen Seite.
+- linksderisar.com (Orientierung für Designsystem, Bewegung, Schrift, Hover; nicht kopieren) und dept.global/de-dach (vier Farben, Schrift Inter), angesehen am 13.12.2026, siehe `03-Designsystem.md`; dazu airlst.com (Gesamteindruck), siehe `06-Wettbewerb-Vorbilder.md`.
+- `../website/about.html`: heutige Über-uns-Seite mit Selbstbeschreibung („Webseiten mit Weitblick“, „Weniger anbieten. Besser liefern.“).
+- Vault: `Arbeit/Projekte/Webgipfel.md` mit dem bisherigen Verlauf.

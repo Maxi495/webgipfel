@@ -1,0 +1,145 @@
+/* 3D-Test: vorläufiger Einstieg der Startseite mit Szene. Nur Werte aus werte.css.
+   Die Lage der Geräte steht hier als CSS-Variablen. Sie ergibt das Standbild (ohne JavaScript)
+   und ist zugleich die Vorlage, aus der die Fassungen Three.js und WebGL2 ihre Szene bauen. */
+
+/* ---- Kopfzeile (Platzhalter, das echte Gerüst baut F2) ---- */
+.kopf {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-kopf);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-5);
+  height: var(--kopf-hoehe);
+}
+.marke { font-size: 1.375rem; font-weight: var(--gewicht-titel); letter-spacing: var(--lw-h3); text-decoration: none; }
+.fassungen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--abstand-1) var(--abstand-4); font-family: var(--schrift-mono); font-size: var(--gr-mono); }
+.fassungen a { color: var(--nebentext); text-decoration: none; }
+.fassungen a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 599px) { .fassungen .lang { display: none; } }
+
+/* ---- Einstieg ---- */
+.einstieg {
+  position: relative;
+  overflow-x: clip;
+  padding-top: calc(var(--kopf-hoehe) + var(--abstand-5));
+}
+.einstieg__text { position: relative; z-index: 1; }
+.einstieg__text > * + * { margin-top: var(--abstand-5); }
+.einstieg h1 { max-width: 11ch; }
+.einstieg .vorspann { max-width: 26em; color: var(--nebentext); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: var(--abstand-3); padding-top: var(--abstand-3); }
+.sicherheiten { color: var(--nebentext); }
+
+/* Knöpfe: schlichte Probe, den Baustein mit Hover baut F3 */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ziel);
+  padding: var(--abstand-3) var(--abstand-5);
+  border: var(--strich) solid var(--knopf-grund);
+  border-radius: var(--ecke);
+  background: var(--knopf-grund);
+  color: var(--knopf-text);
+  font-weight: var(--gewicht-stark);
+  text-decoration: none;
+  transition: background-color var(--dauer-kurz), border-color var(--dauer-kurz);
+}
+.knopf--ruhig { border-color: var(--linie-stark); background: none; color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .knopf:hover { background: var(--knopf-fuellung); border-color: var(--knopf-fuellung); color: var(--knopf-fuellung-text); }
+}
+
+/* ---- Szene ---- */
+.szene {
+  /* Blickwinkel der ganzen Gruppe (Grad) und Abstand des Betrachters (Anteil der Bühnenbreite) */
+  --gx0: 7;
+  --gy0: -17;
+  --p: 150;
+  position: relative;
+  container-type: size;
+  pointer-events: none;
+  user-select: none;
+}
+.szene__raum { position: absolute; inset: 0; perspective: calc(var(--p) * 1cqw); }
+.szene__gruppe {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc((var(--gx0) + var(--dgx, 0)) * 1deg)) rotateY(calc((var(--gy0) + var(--dgy, 0)) * 1deg));
+}
+/* Ein Gerät: dunkelblauer Rahmen, darin die Projektansicht. Keine Schatten, keine Spiegelung. */
+.geraet {
+  position: absolute;
+  left: calc(50% - var(--b) * .5cqw);
+  top: calc(50% - var(--b) * .5cqw / var(--seite));
+  width: calc(var(--b) * 1cqw);
+  padding: calc(var(--b) * var(--rahmen) * 1cqw);
+  border-radius: var(--ecke);
+  background: var(--dunkelblau);
+  backface-visibility: hidden;
+  transform:
+    translate3d(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw), calc(var(--z) * (1 + var(--spreizung, 0)) * 1cqw))
+    rotateY(calc(var(--ry) * 1deg)) rotateX(calc(var(--rx) * 1deg));
+}
+.geraet picture, .geraet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--bild);
+  border-radius: var(--ecke-klein);
+  background: var(--hellweiss);
+}
+/* Rechner: Bild 16:10. Handy: Bild 390:844. --seite ist das Seitenverhältnis des ganzen Geräts. */
+.geraet--rechner { --rahmen: .018; --bild: 16 / 10; --seite: 1.5662; }
+.geraet--handy { --rahmen: .045; --bild: 390 / 844; --seite: .4856; }
+
+/* Lage der fünf Geräte (Einheit: Prozent der Bühnenbreite, Winkel in Grad) */
+.geraet--mat        { --x: -3;  --y: 2;   --z: 6;   --b: 50; --ry: 0;  --rx: 0; }
+.geraet--kontorhaus { --x: 21;  --y: -31; --z: -34; --b: 44; --ry: 4;  --rx: -2; }
+.geraet--isarwave   { --x: 25;  --y: 33;  --z: -24; --b: 40; --ry: 3;  --rx: 2; }
+.geraet--schlotz    { --x: -21; --y: 29;  --z: 32;  --b: 15; --ry: -4; --rx: 1; }
+.geraet--ladehof    { --x: -22; --y: -30; --z: -8;  --b: 14; --ry: -2; --rx: -2; }
+
+/* Handy: Text oben, Szene darunter, am rechten Rand angeschnitten.
+   Regel: Kein Gerätebild darf größer wirken als die Hauptüberschrift, sonst wird es zum größten Element
+   (Ladezeit-Messung). Deshalb hier kleinere Geräte und Bilder höchstens 640 bzw. 240 px breit (picture/source). */
+@media (max-width: 599px) {
+  .einstieg { padding-bottom: var(--abstand-5); }
+  .szene {
+    --gx0: 6;
+    --gy0: -14;
+    width: 100vw;
+    height: 80vw;
+    margin-top: var(--abstand-6);
+  }
+  .geraet--mat        { --x: -8;  --y: 6;   --z: 6;   --b: 50; }
+  .geraet--kontorhaus { --x: 30;  --y: -22; --z: -34; --b: 42; }
+  .geraet--isarwave   { --x: 32;  --y: 27;  --z: -22; --b: 40; }
+  .geraet--schlotz    { --x: -31; --y: 22;  --z: 26;  --b: 15; }
+  .geraet--ladehof    { --x: -30; --y: -24; --z: -10; --b: 13; }
+}
+/* Ab 900 px: Text links, Szene rechts über die volle Höhe */
+@media (min-width: 900px) {
+  .einstieg {
+    display: grid;
+    align-content: center;
+    min-height: max(40rem, min(100svh, 62rem));
+    padding-bottom: var(--abstand-8);
+  }
+  .einstieg h1 { max-width: 7.6em; }
+  .szene { position: absolute; inset: var(--kopf-hoehe) 0 0 46%; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .szene { height: 70vw; margin-top: var(--abstand-6); }
+}
+
+/* Live-Szene: Canvas über der Bühne; das Standbild tritt erst zurück, wenn das erste Bild gezeichnet ist */
+.szene canvas { position: absolute; }
+.szene.ist-live .szene__raum { visibility: hidden; }
+
+/* Nach dem Einstieg: nur Platz zum Scrollen */
+.danach { min-height: 120svh; }
+.danach p { color: var(--nebentext); }

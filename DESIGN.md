@@ -1,331 +1,429 @@
 ---
 name: webgipfel
-description: Webdesign, Landing Pages und SEO aus München – klare Sicht vom Gipfel.
+description: Webagentur aus München. Websites, die Anfragen bringen, mit SEO, KI und 3D.
 colors:
-  summit-white: "#ffffff"
-  mist-50: "#f5f6f8"
-  mist-100: "#eceef1"
-  mist-200: "#dde1e6"
-  slate-mist: "#5b6472"
-  glacier-ice: "#e9f0f9"
-  alpine-blue: "#1f5aa6"
-  alpine-blue-deep: "#194c8f"
-  night-ridge: "#0f3466"
-  ink: "#0e1a2b"
-  slate: "#3d4b5e"
-  sandstone: "#f3ede3"
-  sandstone-ochre: "#b0742c"
+  grau: "#F0EFEC"
+  hellweiss: "#FAFAF8"
+  alpenblau: "#2F5B95"
+  dunkelblau: "#1A2333"
+  schwarz: "#111318"
+  signalrot: "#A8281C"
 typography:
-  display:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "min(16rem, 10vw)"
-    fontWeight: 500
-    lineHeight: 0.95
+  titel:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 1.5429rem + 4.9524vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 1.04
     letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "min(8rem, 5vw)"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "-0.02em"
-  title:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "3.2rem"
-    fontWeight: 400
+  h1:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(2.375rem, 1.5857rem + 3.2381vw, 4.5rem)"
+    fontWeight: 800
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  h2:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 1.3179rem + 2.2857vw, 3.375rem)"
+    fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: "-0.01em"
-  lead:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "2.4rem"
+    letterSpacing: "-0.024em"
+  h3:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(1.4375rem, 1.2286rem + .8571vw, 2rem)"
+    fontWeight: 700
+    lineHeight: 1.18
+    letterSpacing: "-0.016em"
+  h4:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(1.1875rem, 1.1179rem + .2857vw, 1.375rem)"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.008em"
+  vorspann:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(1.1875rem, 1.0714rem + .4762vw, 1.5rem)"
     fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "-0.03em"
-  body:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.8rem"
+    lineHeight: 1.45
+    letterSpacing: "-0.008em"
+  text:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1.1018rem + .0952vw, 1.1875rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "normal"
+  klein:
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: "clamp(.9375rem, .9143rem + .0952vw, 1rem)"
     fontWeight: 400
     lineHeight: 1.5
+    letterSpacing: "normal"
   label:
-    fontFamily: "Inter Tight, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Host Grotesk, Host Grotesk Ersatz, system-ui, sans-serif"
+    fontSize: ".8125rem"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "0.12em"
+  mono:
+    fontFamily: "Geist Mono, ui-monospace, Menlo, Consolas, monospace"
+    fontSize: ".875rem"
     fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "0.02em"
+    lineHeight: 1.45
+    letterSpacing: "normal"
 rounded:
-  sm: "1.6rem"
-  md: "2rem"
-  panel: "8rem"
-  pill: "99999px"
+  klein: "4px"
+  ecke: "8px"
 spacing:
-  "1": "0.6rem"
-  "2": "0.8rem"
-  "3": "1.6rem"
-  "4": "2rem"
-  "5": "2.4rem"
-  "6": "3rem"
-  "7": "4rem"
-  "8": "6rem"
-  "9": "8rem"
-  "10": "10rem"
-  "11": "12rem"
-  "12": "15rem"
-  "13": "20rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.alpine-blue}"
-    textColor: "{colors.summit-white}"
-    rounded: "{rounded.pill}"
-    padding: "0 3rem"
-    height: "5.8rem"
-  button-primary-hover:
-    backgroundColor: "{colors.mist-100}"
-    textColor: "{colors.alpine-blue}"
-  button-secondary:
-    backgroundColor: "{colors.mist-100}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 3rem"
-    height: "5.8rem"
-  button-inverse:
-    backgroundColor: "{colors.summit-white}"
-    textColor: "{colors.alpine-blue}"
-    rounded: "{rounded.pill}"
-    padding: "0 3rem"
-    height: "5.8rem"
-  tag:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 1.6rem"
-    height: "3.6rem"
-    typography: "{typography.label}"
-  tile:
-    backgroundColor: "{colors.mist-50}"
-    rounded: "{rounded.md}"
-    padding: "4rem"
-  tile-accent:
-    backgroundColor: "{colors.glacier-ice}"
-    rounded: "{rounded.md}"
-    padding: "4rem"
-  project-card-preview:
-    backgroundColor: "{colors.mist-100}"
-    rounded: "{rounded.md}"
-  panel-dark:
-    backgroundColor: "{colors.night-ridge}"
-    textColor: "{colors.summit-white}"
-    rounded: "{rounded.panel}"
+  abstand-1: "4px"
+  abstand-2: "8px"
+  abstand-3: "12px"
+  abstand-4: "16px"
+  abstand-5: "24px"
+  abstand-6: "32px"
+  abstand-7: "48px"
+  abstand-8: "64px"
+  abstand-9: "96px"
+  abstand-10: "128px"
 ---
 
 # Design System: webgipfel
 
+Stand 15.12.2026, Phase 1 des Neubaus. Quelle: `Neuaufbau/Gesamtplan.md` Abschnitt 6 und `Neuaufbau/03-Designsystem.md`. Alle Werte stehen als CSS-Variablen in `assets/css/werte.css`, die Grundregeln in `assets/css/grund.css`. Die Stilprobe `stilprobe/grundlagen.html` zeigt alles am Bildschirm. Was hier mit „Entscheidung“ markiert ist, steht nicht wörtlich im Gesamtplan und wird Maxi und Aleks vorgelegt.
+
+**Regel für alle, die ab Phase 2 bauen:** nur Werte aus `werte.css`, nur Bausteine aus `quelle/BAUSTEINE.md`, nur die Bewegungsmuster aus dem Abschnitt „Motion“ unten. Fehlt etwas, nicht selbst erfinden, sondern im Bericht melden.
+
 ## Overview
 
-**Creative North Star: "Klare Sicht vom Gipfel"**
+**Leitbild: „Der Punkt am Ende des Satzes“**
 
-webgipfel looks the way a clear day in the Alps feels from Munich: a lot of air, one cool blue, and a sharp outline on the horizon. The canvas is white and pale mist-grey. A single Alpine Blue carries every action and every emphasis. Large, tightly set Inter Tight headlines provide the structure. Nothing shouts. Confidence comes from scale, space and precise detail, not from colour or decoration.
+webgipfel ist eine junge Webagentur aus München. Die Seite muss in Sekunden zeigen, dass hier präzise gearbeitet wird: klare Aussagen, sauberer Satz, schnelle Seite. Das Leitbild ist der Punkt hinter „webgipfel.“ und hinter „Vom ersten Schritt zum Gipfel.“: Er steht für einen Satz, der fertig ist. Daraus folgt die Haltung der Gestaltung. Wenig Farbe, große, kräftige Überschriften, viel freier Raum, kleine technische Details in Monospace, und an wenigen wichtigen Stellen eine Bewegung, die man bemerkt.
 
-The mood is calm, clear and high-quality. Motion is a reward, not a decoration:
-- Buttons fill softly from below.
-- Labels roll upwards.
-- Reference cards play their showreel only when they are hovered (desktop) or in view (touch).
-- Long scroll sequences (quote pin, "Wie wir arbeiten" panels) give the page a slow, deliberate climb.
+Die Seite ist flach. Ebenen entstehen nur über die vier Farben: Grau als Grund, Hellweiß für Karten und helle Abschnitte, Dunkelblau für Hauptknöpfe und dunkle Abschnitte im Wechsel, Alpenblau für das betonte Wort, den Link, den Fokus und den Punkt. Schwarz ist nur Schriftfarbe. Die Dichte ist niedrig: ein Gedanke je Bildschirm, lange Zeilen vermeiden, großzügige Abstände zwischen Abschnitten.
 
-The reference projects are the visual climax. Each card is its own small world in the client's brand, set inside webgipfel's neutral frame. The mountain imagery bookends the site: a photo of the summit in the hero, and an illustrated Alpine panorama with the Frauenkirche in the footer.
+Vorbilder zum Orientieren (nie kopieren): linksderisar.com für das System (Nummern-Leiste am Rand, gesperrte Labels, helle und dunkle Karten nebeneinander, ruhiges Hereingleiten), dept.global/de-dach für die kleine Palette und einzelne auffällige Momente (Bild öffnet sich, große Schrift bewegt sich), airlst.com für den Gesamteindruck (sehr fette Zeile neben ruhiger Zeile, viel Weißraum). Nicht übernommen: das Grün, Helvetica Now, die Karte als Einstieg, Aufbau und Reihenfolge der Abschnitte, Texte, Grafiken, Hell-/Dunkel-Schalter, Koordinaten und Ortsbeschriftungen (Links der Isar); Überschriften in Großbuchstaben und Orange (DEPT); zentrierte Einstiege mit Symbolreihe und lila Tönen (AirLST).
 
-The type scale is fluid. `rem` is tied to the viewport (`html` font-size is `min(2.667vw, 12px)` on phones, `max(.625vw, 8px)` from 768px and fixed at 10px from 1600px). So 1rem ≈ 10px on a large desktop, and every size in this file scales with the window.
+Richtung nach dem Skill `design-taste-frontend`: „Agenturseite für Inhaber kleiner Betriebe, präzise und technisch, flach, Grotesk mit Monospace-Details, gezielte Bewegung.“ Regler: Abwechslung im Aufbau 7 von 10, Bewegung 6 von 10, Dichte 3 von 10.
 
-**Key Characteristics:**
-- White and mist-grey canvas; Alpine Blue is the only accent.
-- Inter Tight only, weights 400/500/600, negative tracking on large sizes.
-- Soft, precise shapes: pill buttons, 20px tiles, an 80px radius on large dark panels.
-- Flat surfaces; depth comes from tonal steps and motion, not shadows.
-- Expressive easing (expo out, elastic) with short durations; every effect has a reduced-motion fallback.
-- Hover-only effects on desktop (`pointer: fine`); in-view triggers on touch.
+**Kennzeichen:**
+- Der Punkt kehrt wieder: im Logo, als Mauszeiger, im Ladesymbol, als Aufzählungszeichen, am Ende der Hauptüberschrift.
+- Nummern: Labels „01 — LEISTUNGEN“, die Nummern-Leiste am Rand, Schritte im Ablauf.
+- Monospace (Geist Mono) für Zahlen, Ladezeiten, Adressen, Dateinamen, Datum.
+- Kräftige, eng gesetzte Überschriften (700 bis 800), normal geschrieben.
+- Flache Flächen im Wechsel Grau, Hellweiß, Dunkelblau; Ecken 8 px; keine Schatten, keine Verläufe.
+- Bergmotiv nur angedeutet (Zeichen im Logo, Panorama im Fuß). München nur im Text.
 
 ## Colors
 
-A cool, nearly monochrome Alpine palette: white air, mist greys, one decisive blue and a deep night-blue for inverted panels.
+Vier Farben, dazu Schwarz nur für Text. Mehr gibt es auf webgipfels eigenen Flächen nicht. Die Werte aus dem Plan wurden am Bildschirm geprüft (Stilprobe und Schriftvergleich, 14.12.2026) und unverändert bestätigt: Das Grau wirkt neutral mit einem Hauch Wärme, das Alpenblau ruhig genug für Fließtext-Links, das Dunkelblau trägt große Flächen, ohne schwarz zu wirken.
 
 ### Primary
-- **Alpine Blue** (`alpine-blue`): the single accent. Used for primary buttons, links in body text, the dot in the wordmark, the second line of the hero headline, highlighted words in the intro quote, text selection and focus rings on light surfaces.
-- **Alpine Blue Deep** (`alpine-blue-deep`): the pressed/darker step of Alpine Blue where a darker tone of the same hue is needed.
+- **Dunkelblau** (#1A2333): Akzent. Hauptknopf, dunkle Abschnitte und dunkle Karten im Wechsel, Fuß. Variable `--dunkelblau`.
 
 ### Secondary
-- **Night Ridge** (`night-ridge`): the inverted world. Used for the large dark panels (contact/FAQ panel, dark landing sections) and the login backdrop tint. On it, text is Summit White, and focus rings switch to white.
-- **Glacier Ice** (`glacier-ice`): the light tint of Alpine Blue. Used for accent tiles, the login badge and the fill of inverse buttons.
-
-### Tertiary
-- **Sandstone** and **Sandstone Ochre** (`sandstone`, `sandstone-ochre`): a warm counterweight that appears only in the key-figure tiles ("stat--sand"), next to ice and grey tiles. Never used for actions.
+- **Alpenblau, gedämpft** (#2F5B95): das betonte Wort in Überschriften, Links im Text, Fokusrahmen auf hellem Grund, der Punkt im Logo, Aufzählungspunkte, die Füllung beim Knopf-Hover. Nie auf Dunkelblau. Variable `--alpenblau`.
 
 ### Neutral
-- **Ink** (`ink`): all text on light surfaces. Hairlines are Ink at 10% (`rgba(14,26,43,.1)`); muted text is Ink at 60–70% opacity.
-- **Slate** (`slate`): the accent of the grey key-figure tile.
-- **Summit White** (`summit-white`): page background, text on dark panels and on Alpine Blue.
-- **Mist 50 / 100 / 200** (`mist-50`, `mist-100`, `mist-200`): tile surfaces, secondary buttons, card placeholders and button fill layers, from lightest to darkest.
-- **Slate Mist** (`slate-mist`, `--ds-grey-600`): the darkest grey for small secondary text, e.g. labels inside the process mock-ups and the process lead. Lighter greys are never used for readable text (they fail 4.5:1).
+- **Grau** (#F0EFEC): Grund der Seite, der Normalfall. Variable `--grau`.
+- **Hellweiß** (#FAFAF8): Karten und Flächen auf Grau, helle Abschnitte, Text und Betonung auf Dunkelblau. Variable `--hellweiss`.
+- **Schwarz** (#111318): nur Schrift. Variable `--schwarz`.
+
+### Abgeleitete Töne (nur Deckkraft-Stufen, fest)
+Es gibt keine weiteren Farbtöne, nur diese Deckkraft-Stufen. Der Mischwert in Klammern gilt auf dem genannten Grund.
+
+| Variable | Wert | Wofür | Ergebnis |
+|---|---|---|---|
+| `--schwarz-66` | Schwarz 66 % | Nebentext auf hellem Grund | auf Grau #5D5E60, auf Hellweiß #606264 |
+| `--schwarz-50` | Schwarz 50 % | Rahmen von Eingabefeldern, starke Linien. Nie Text | auf Grau #818182 |
+| `--schwarz-14` | Schwarz 14 % | Trennlinien | auf Grau #D1D0CE |
+| `--hellweiss-66` | Hellweiß 66 % | Nebentext auf Dunkelblau, ruhiger Teil einer Überschrift | auf Dunkelblau #AEB1B5 |
+| `--hellweiss-50` | Hellweiß 50 % | starke Linien und Rahmen auf Dunkelblau. Nie Text | auf Dunkelblau #8A8F96 |
+| `--hellweiss-18` | Hellweiß 18 % | Trennlinien auf Dunkelblau | auf Dunkelblau #424A56 |
+| `--hellweiss-7` | Hellweiß 7 % | Karte oder Fläche innerhalb eines dunklen Abschnitts | auf Dunkelblau #2A3241 |
+
+### Signalfarbe (einzige Ausnahme)
+- **Signalrot** (#A8281C): nur für Fehlermeldungen und Fehlerrahmen in Formularen. **Entscheidung:** ein gedämpftes Ziegelrot statt des alten `#c0392b`, weil es auf Grau und Hellweiß AA erreicht (6,1 und 6,7 : 1) und neben dem gedämpften Alpenblau nicht schreit. Eine Erfolgsfarbe gibt es nicht: Erfolg wird in Dunkelblau bzw. Schwarz mit Text und Häkchen-Symbol gemeldet. Fehler stehen immer als Text da, nie nur als Farbe. Auf dunklem Grund (Rolle `--fehler` in `.dunkel`) wird der Fehler in Hellweiß mit Symbol gezeigt, weil Rot auf Dunkelblau zu schwach ist.
+
+### Kontraste (WCAG 2.1, gerechnet am 15.12.2026)
+AA verlangt 4,5 : 1 für Text, 3 : 1 für große Schrift (ab 24 px oder 18,7 px fett) und für Bedienelemente und Fokus.
+
+| Vordergrund | Grund | Kontrast | Erlaubt für |
+|---|---|---|---|
+| Schwarz | Grau | 16,2 : 1 | jeder Text |
+| Schwarz | Hellweiß | 17,8 : 1 | jeder Text |
+| Schwarz 66 % | Grau | 5,7 : 1 | Nebentext |
+| Schwarz 66 % | Hellweiß | 5,9 : 1 | Nebentext |
+| Schwarz 50 % | Grau | 3,4 : 1 | nur Rahmen, Symbole, keine Schrift |
+| Schwarz 14 % | Grau | 1,3 : 1 | nur Trennlinien (Schmuck) |
+| Alpenblau | Grau | 6,0 : 1 | Links, betonte Wörter, Fokus |
+| Alpenblau | Hellweiß | 6,6 : 1 | Links, betonte Wörter, Fokus |
+| Dunkelblau | Grau | 13,7 : 1 | Text, Knopf-Grund |
+| Dunkelblau | Hellweiß | 15,1 : 1 | Text, Knopf auf dunklem Abschnitt |
+| Hellweiß | Dunkelblau | 15,1 : 1 | jeder Text, Fokus |
+| Hellweiß 66 % | Dunkelblau | 7,3 : 1 | Nebentext |
+| Hellweiß 50 % | Dunkelblau | 4,8 : 1 | nur Rahmen (bewusst nicht als Text, siehe nächste Zeile) |
+| Hellweiß 18 % | Dunkelblau | 1,8 : 1 | nur Trennlinien |
+| Hellweiß | dunkle Fläche (#2A3241) | 12,3 : 1 | jeder Text |
+| Hellweiß 66 % | dunkle Fläche | 6,3 : 1 | Nebentext |
+| Hellweiß 50 % | dunkle Fläche | 4,3 : 1 | nur Rahmen |
+| Hellweiß | Alpenblau | 6,6 : 1 | Text auf der Hover-Füllung |
+| Signalrot | Grau | 6,1 : 1 | Fehlermeldung |
+| Signalrot | Hellweiß | 6,7 : 1 | Fehlermeldung |
+| Hellweiß | Grau | 1,1 : 1 | Karte auf Grund: Fläche, kein Text, Karte braucht keinen Rahmen |
+| **Alpenblau** | **Dunkelblau** | **2,3 : 1** | **verboten** |
 
 ### Named Rules
-**The One Blue Rule.** Alpine Blue is the only interactive colour on webgipfel's own surfaces. If something is blue, it can be clicked or it is the one emphasised word, never decoration.
+**Die Vier-Farben-Regel.** Grau, Hellweiß, Alpenblau, Dunkelblau, Schwarz nur als Schrift. Keine Verläufe, keine weiteren Töne, keine Transparenz außer den festen Stufen oben. Ausnahmen: Signalrot in Formularen; Projektansichten und Referenzkarten zeigen die Farben des jeweiligen Projekts innerhalb ihres Rahmens.
 
-**The Client World Rule.** Colours inside a reference card or reference project belong to that client (Ladehof green, Isarwave, Kontorhaus …). They stay inside the card's frame and never leak into webgipfel's own UI.
+**Die Nachtregel.** Auf Dunkelblau gibt es kein Alpenblau. Betont wird dort mit Hellweiß gegen abgeschwächtes Hellweiß.
+
+**Die Rollenregel.** Bausteine benutzen nur Rollen (`--grund`, `--text`, `--akzent` …), nie die Farbnamen. So funktioniert jeder Baustein in hellen, hellweißen und dunklen Abschnitten ohne eigene Farbangabe.
+
+### Rollen und Geltungsbereiche
+Rollen sind in `werte.css` festgelegt. Grau ist der Normalfall (`:root` und Klasse `hell`). Die Klasse `weiss` tauscht Grund und Fläche. Die Klasse `dunkel` stellt nur die Rollen um; jeder Baustein darin wird automatisch hell auf dunkel.
+
+| Rolle | hell (Grau) | `weiss` | `dunkel` |
+|---|---|---|---|
+| `--grund` | Grau | Hellweiß | Dunkelblau |
+| `--flaeche` | Hellweiß | Grau | Hellweiß 7 % |
+| `--text` | Schwarz | Schwarz | Hellweiß |
+| `--nebentext` | Schwarz 66 % | Schwarz 66 % | Hellweiß 66 % |
+| `--akzent` | Alpenblau | Alpenblau | Hellweiß |
+| `--kopf-ruhig` | Schwarz | Schwarz | Hellweiß 66 % |
+| `--linie` | Schwarz 14 % | Schwarz 14 % | Hellweiß 18 % |
+| `--linie-stark` | Schwarz 50 % | Schwarz 50 % | Hellweiß 50 % |
+| `--knopf-grund` | Dunkelblau | Dunkelblau | Hellweiß |
+| `--knopf-text` | Hellweiß | Hellweiß | Dunkelblau |
+| `--knopf-fuellung` | Alpenblau | Alpenblau | Dunkelblau |
+| `--knopf-fuellung-text` | Hellweiß | Hellweiß | Hellweiß |
+| `--knopf-kante` | Alpenblau | Alpenblau | Hellweiß |
+| `--fokus` | Alpenblau | Alpenblau | Hellweiß |
+| `--fehler` | Signalrot | Signalrot | Hellweiß |
+| `--zeiger` | Dunkelblau | Dunkelblau | Hellweiß |
+
+Eine dunkle Karte auf hellem Grund bekommt einfach die Klasse `dunkel`. Ein heller Baustein in einem dunklen Abschnitt bekommt `hell` oder `weiss`. Mehr braucht es nicht.
+
+**Hintergrund-Regel:** Die Bereichsklassen `hell`, `weiss` und `dunkel` malen ihren Grund selbst (`grund.css`). Bausteine setzen deshalb keine eigene Hintergrundfarbe. Eine normale Karte bekommt die Klasse `flaeche` (Hellweiß auf Grau, Grau auf Hellweiß, Hellweiß 7 % auf Dunkelblau), eine dunkle Karte die Klasse `dunkel`. Setzt ein Baustein trotzdem `background: var(--flaeche)`, wird eine dunkle Karte fast unsichtbar; das ist in der Stilprobe aufgefallen und so geregelt.
 
 ## Typography
 
-**Display Font:** Inter Tight (with Helvetica Neue, Arial, sans-serif)
-**Body Font:** Inter Tight (same family)
+**Textschrift:** Host Grotesk, variabel 300 bis 800 (Ersatz bis zum Laden: „Host Grotesk Ersatz“ aus Arial mit angepassten Maßen, danach system-ui)
+**Monospace:** Geist Mono, variabel 100 bis 900 (Ersatz: ui-monospace, Menlo, Consolas)
 
-**Character:** one tight grotesk carries everything. Hierarchy comes from size and tracking, not from changing font or adding many weights. The font is self-hosted (`assets/fonts/inter-tight-latin.woff2`, variable 100–900, `font-display: swap`) and preloaded.
+**Charakter:** Eine sachliche Grotesk mit eigenen Formen bei „a“, „g“ und „t“, kompakt in den fetten Stufen. Dazu eine ruhige Monospace, die nach Werkzeug aussieht, ohne verspielt zu sein.
+
+**Entscheidung Schrift (14.12.2026, vorläufig bis zur Freigabe):** Der Plan nennt Inter testweise. Im Vergleich (`stilprobe/schriftvergleich.html`: Hauptüberschrift, nummeriertes Label, Fließtext, Knöpfe, dunkle Karte, je in Inter, Host Grotesk und Geist) wirkte Inter am austauschbarsten, weil sie auf sehr vielen Websites und in fast jeder generierten Seite steckt. Host Grotesk hat mehr eigene Züge, bleibt in den fetten Überschriften kompakt und ist mit 20 KB die kleinste Datei. Geist liegt nah dran, ist aber als Vercel-Schrift auf vielen Technikseiten verbreitet. Helvetica Now scheidet ohne gekaufte Lizenz aus.
+
+**Entscheidung Monospace:** Geist Mono statt JetBrains Mono, Spline Sans Mono oder Martian Mono. Sie ist ruhig, in 13 bis 14 px gut lesbar, passt in der Breite zu Host Grotesk und ist mit 23 KB klein. Martian Mono wirkte zu breit, JetBrains Mono zu sehr nach Code-Editor.
+
+Beide Schriften liegen in `assets/schrift/` (Lizenz und Quelle: `assets/schrift/LIZENZ.md`), werden mit `font-display: swap` geladen und blockieren das Rendern nicht. Die Seiten laden die Textschrift vor: `<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>`. Geist Mono wird nicht vorgeladen.
 
 ### Hierarchy
-- **Display** (500, 6rem mobile → min(16rem, 10vw), line-height 0.95, -0.03em): the hero headline only. The second line is set in Alpine Blue.
-- **Headline** (500, 4.5rem mobile → min(8rem, 5vw), line-height 1, -0.02em): section titles such as "Projekte", centred and large on the homepage.
-- **Intro quote** (400, 3.2rem → 5.6rem, line-height 1.05, -0.02em): the large "Über uns" statement; emphasised words in Alpine Blue.
-- **Title** (400–500, 3.2–4.2rem, line-height 1.1): service titles, card titles, login title.
-- **Lead** (400–500, 2.4rem, line-height 1.2–1.35): hero intro and lead paragraphs.
-- **Body** (400, 1.8–2rem, line-height 1.4–1.5): running text, maximum about 56–80rem wide.
-- **Label** (400–600, 1.5rem, uppercase): eyebrows, tags, form labels, tile captions, numbered section markers ("01 — Über uns").
+Alle Größen sind flüssig zwischen 390 und 1440 px Fensterbreite (Variable in Klammern).
+
+| Stufe | Stärke | Größe | Zeilenhöhe | Laufweite | Wofür |
+|---|---|---|---|---|---|
+| Titel (`--gr-titel`, Klasse `titel`) | 800 | 44 bis 96 px | 1,04 | −0,03 em | Hauptüberschrift der Startseite, sehr große Zeile im Einstieg einer Leistungsseite |
+| H1 (`--gr-h1`) | 800 | 38 bis 72 px | 1,04 | −0,03 em | Hauptüberschrift jeder Unterseite (genau eine je Seite) |
+| H2 (`--gr-h2`) | 700 | 30 bis 54 px | 1,1 | −0,024 em | Abschnitts-Überschrift |
+| H3 (`--gr-h3`) | 700 | 23 bis 32 px | 1,18 | −0,016 em | Karten, Unterpunkte |
+| H4 (`--gr-h4`) | 700 | 19 bis 22 px | 1,3 | −0,008 em | kleine Zwischentitel |
+| Vorspann (`--gr-vorspann`, Klasse `vorspann`) | 400 | 19 bis 24 px | 1,45 | −0,008 em | Satz unter der Hauptüberschrift |
+| Text (`--gr-text`) | 400 | 18 bis 19 px | 1,6 | normal | Fließtext, höchstens 34 em breit (etwa 70 Zeichen) |
+| Klein (`--gr-klein`, Klasse `klein`) | 400 | 15 bis 16 px | 1,5 | normal | Sicherheiten-Zeile, Bildunterschriften, Fuß |
+| Label (`--gr-label`, Klasse `label`) | 600 | 13 px | 1,3 | 0,12 em, Großbuchstaben | Abschnitts-Labels, Etiketten |
+| Mono (`--gr-mono`, Klasse `mono`) | 400 | 14 px | 1,45 | normal | Zahlen, Ladezeit, Datum, Adresse, Dateiname |
+
+Stärken: `--gewicht-text` 400, `--gewicht-stark` 600, `--gewicht-kopf` 700, `--gewicht-titel` 800. Kursiv gibt es nicht.
 
 ### Named Rules
-**The Tight Top Rule.** The bigger the type, the tighter the tracking (-0.01em at title size up to -0.03em/-0.05em at display and key-figure size). Body text keeps neutral or slightly wide tracking.
+**Die Betonungsregel.** `<em>` ist nie kursiv. Im Fließtext wird es halbfett (600). In Überschriften trägt es die Akzentfarbe: auf hellem Grund Alpenblau, auf Dunkelblau Hellweiß, während der Rest der Überschrift auf Hellweiß 66 % zurücktritt (Rolle `--kopf-ruhig`). Höchstens ein betontes Wort oder eine Wortgruppe je Überschrift.
 
-**The Label Whisper Rule.** Uppercase is reserved for small labels (1.5rem). Headlines are never set in uppercase.
+**Die Punktregel.** Die Hauptüberschrift endet mit dem Punkt aus dem Logo: `<span class="punkt">.</span>` in der Akzentfarbe. Nur bei der einen Hauptüberschrift je Seite, nicht bei jeder Überschrift.
+
+**Die Nummernregel.** Jeder Abschnitt hat ein Label nach dem Muster „01 — LEISTUNGEN“: Nummer zweistellig in Geist Mono, dann eine kurze gezeichnete Linie (24 px, 1 px, aktuelle Schriftfarbe), dann das Wort als Label. **Entscheidung:** Der Gedankenstrich wird als Linie gezeichnet, nicht als Zeichen gesetzt, damit er überall gleich lang ist und Bildschirmleser „01 Leistungen“ vorlesen. Die Nummern stimmen mit der Nummern-Leiste am Rand überein. Im Fließtext gibt es keine Gedankenstrich-Häufung.
+
+**Die Monospace-Regel.** Geist Mono nur für echte Zahlen und technische Angaben (Ladezeit, Uhrzeit, Datum, Adresse, Pfad, Schritt-Nummer), nie für ganze Sätze oder Überschriften. Ziffern immer gleich breit (`font-variant-numeric: tabular-nums`, Klasse `ziffern`).
+
+**Die Zeichenregel.** Pfeile (→ ← ↗), Häkchen (✓), № und ‰ fehlen in beiden Schriftdateien. Pfeile und Häkchen kommen immer als Linien-Symbol aus `assets/symbol/`. Deutsche Anführungszeichen „ “, ß, Umlaute und € sind enthalten.
+
+Listen ohne Klasse bekommen den Punkt als Aufzählungszeichen (Alpenblau bzw. Hellweiß auf Dunkelblau) und nummerierte Listen „01“, „02“ in Geist Mono (`grund.css`).
 
 ## Layout
 
-- **Container:** max 160rem, centred. Side gutters are 2rem on mobile and 4rem from 768px.
-- **Grid:** 12 columns from 768px with a 1.6rem gap. Below 768px everything stacks into a single column.
-- **Section rhythm:** 8rem vertical padding on mobile and 10rem from 768px. Section heads sit 6–8rem above their content.
-- **Breakpoints:** 768px (tablet/desktop switch, the main breakpoint) and 1024px (full navigation replaces the burger). 1600px fixes the root size.
-- **Composition:** generous white space and large type. Long sticky scroll sequences (`.pin`, 220–280vh) pace key moments. "Wie wir arbeiten" scrolls horizontally on desktop and on mobile.
-- The header is fixed. It turns to frosted white glass after scrolling and hides on scroll down.
+**Mobil zuerst.** Umbruchpunkte (in CSS als feste Werte, weil Variablen in `@media` nicht gehen):
+
+| Breite | Spalten (`--spalten`) | Was sich ändert |
+|---|---|---|
+| unter 600 px | 4 | Handy: eine Spalte Inhalt, fester Knopf „Projekt anfragen“ unten, keine Nummern-Leiste |
+| ab 600 px | 8 | Tablet hochkant: zweispaltige Karten möglich |
+| ab 900 px | 12 | Rechner: Nummern-Leiste am Rand, asymmetrische Aufteilungen (z. B. 5 + 7 Spalten) |
+| ab 1440 px | 12 | Inhalt erreicht die größte Breite (`--breite` 82 rem = 1312 px) und wächst nicht weiter |
+
+**Seite:** Klasse `breite` = Inhalt mit Seitenrand `--rand` (20 bis 64 px), höchstens `--breite`. Klasse `raster` = Raster mit `--spalten` Spalten und Lücke `--luecke` (16 bis 24 px); Kinder liegen ohne Angabe über die volle Breite.
+
+**Abstände:** Stufen in 4-px-Schritten, `--abstand-1` bis `--abstand-10` (4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px). Abschnitte haben oben und unten `--abschnitt` (72 bis 144 px), kleine Abschnitte `--abschnitt-klein` (48 bis 96 px). Zwei gleichfarbige Abschnitte hintereinander teilen sich einen Abstand. Kopfzeile `--kopf-hoehe` (64 bis 80 px); Sprungziele halten diesen Abstand ein (`scroll-padding-top`). Kleinste Tippfläche `--ziel` (44 px).
+
+**Rhythmus:** Abschnitte wechseln die Farbe Grau, Hellweiß, Dunkelblau, aber nicht starr abwechselnd: Dunkelblau setzt Akzente (Einstieg einer Fallstudie, Belege, Abschluss, Fuß), nicht jeder zweite Abschnitt. Höchstens zwei dunkle Abschnitte direkt hintereinander, der Fuß zählt mit. Einstiege sind linksbündig, keine zentrierten Heldenbereiche.
+
+**Zeilenlänge:** Absätze und Listen höchstens `--zeilenbreite` (34 em).
+
+**Reihenfolge übereinander:** `--z-leiste` 50, `--z-handyknopf` 90, `--z-kopf` 100, `--z-menue` 200, `--z-fenster` 300, `--z-zeiger` 900. Keine anderen z-Werte.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tonal layering:
-- white page
-- mist tile
-- Glacier Ice accent tile
-- Night Ridge panel
-
-Motion (rising tiles, perspective tilt, clip-path reveals) adds a sense of depth during scroll. Shadows are almost absent from webgipfel's own UI.
-
-### Shadow Vocabulary
-- **Stack lift** (`box-shadow: 0 -1.2rem 3rem -1.6rem rgba(14,26,43,.25)`): only on mobile, where key-figure tiles stack on top of each other.
-- **Hero text halo** (`text-shadow: 0 0 1.2rem rgba(255,255,255,.95), 0 0 3rem rgba(255,255,255,.8), 0 0 6rem rgba(255,255,255,.6)`): keeps the hero intro readable on the mountain photo.
-- **Frosted glass** (`backdrop-filter: blur(12px) saturate(300%)` over white at 95%): the scrolled header. Softer blur (8px) is used for glass buttons and the login backdrop.
+Keine Schatten, nirgends. Tiefe entsteht nur über Farbe: Grau ist die unterste Ebene, Hellweiß liegt darauf (Karten, Felder, Kästen), Dunkelblau setzt sich als eigene Ebene ab. In dunklen Abschnitten heben sich Karten mit `--flaeche` (Hellweiß 7 %) ab. Linien (`--linie`, 1 px) trennen innerhalb einer Ebene, sie ersetzen keine Fläche.
 
 ### Named Rules
-**The Flat Summit Rule.** Surfaces are flat at rest. Separate layers by tone, not by shadow; a shadow is only allowed where elements physically overlap.
+**Die Flach-Regel.** Kein `box-shadow`, kein `filter: drop-shadow`, kein `backdrop-filter`, keine Unschärfe, kein Glas. Auch nicht beim Hover: Hover zeigt sich über Füllung, Farbe oder Bewegung, nie über Anheben mit Schatten.
 
 ## Shapes
 
-Soft and precise:
-- **Pills** (`rounded.pill`): all buttons, tags and chips.
-- **Circles** (50%): round icon buttons, the burger, the close buttons and the login badge.
-- **Gently rounded rectangles** (`rounded.md`, 2rem): tiles, service rows, project-card previews and the login dialog. Key-figure tiles use a slightly tighter 1.2rem.
-- **Large radii** (`rounded.panel`, 8rem): the dark panels and the bottom of the hero (3rem on mobile). They make the page feel like stacked sheets.
-- **Lines:** 1px, in currentColor or Ink at 10–18%. Used for the FAQ dividers, link underlines and form-field underlines.
+- **Ecken:** `--ecke` 8 px für Knöpfe, Karten, Bilder, Felder, Flächen. `--ecke-klein` 4 px nur für Teile unter 32 px Höhe (Etiketten, Häkchen-Kästchen). Abschnitte über die volle Breite haben keine Ecken. Keine Pillen, keine 20- oder 80-px-Rundungen.
+- **Linien:** `--strich` 1 px für Trennlinien und Rahmen, `--strich-fokus` 2 px für den Fokus.
+- **Fokus:** 2 px Rahmen in `--fokus` mit 3 px Abstand, auf jedem bedienbaren Element sichtbar, auf Dunkelblau in Hellweiß. Der eigene Mauszeiger verdeckt den Fokus nie.
+- **Der Punkt:** ein voller Kreis, die einzige runde Form im System (Logo, Mauszeiger, Ladesymbol, Aufzählung).
 
 ## Components
 
-### Buttons
-Soft pills with a liquid fill: precise, never loud.
-- **Shape:** pill (`rounded.pill`), height 5.8rem, horizontal padding 3rem, 2rem/500 text.
-- **Primary:** Alpine Blue with white text.
-- **Hover (pointer: fine only):**
-  - A mist layer rises from the bottom with a curved top edge that flattens (0.5s, `cubic-bezier(.4,0,0,1)`).
-  - The text turns Alpine Blue and the label rolls up to a duplicate of itself (0.8s expo out).
-  - The button stretches very slightly (`scaleX(1.02)`) with an elastic ease.
-- **Variants:**
-  - Inverse: white with blue text, used on blue or dark surfaces.
-  - Secondary: mist with Ink text.
-  - Glass: 70% white with an 8px blur, used on the hero photo.
-  - Outline: 1px blue inset ring that fills blue on hover.
-  - XS: 3.8rem, uppercase label.
-- **Focus:** a 2px outline in Alpine Blue, 4px offset (white on dark panels).
+Allgemein: Jeder Baustein nimmt Farben nur aus Rollen, Größen nur aus `werte.css`, und funktioniert in `hell`, `weiss` und `dunkel`. Die Bausteine selbst stehen in `quelle/BAUSTEINE.md`.
 
-### Text Links
-- **Underline link:** a 1px line that retracts to the right on hover (1s, `cubic-bezier(.19,1,.22,1)`).
-- **Roll link:** the label rolls up to a copy of itself on hover. Used in the navigation.
+### Gerüst
+Gebaut von Agent F2. Teile in `quelle/teile/`, Aussehen in `assets/css/geruest.css`, Verhalten in `assets/js/site.js`, zusammengesetzt von `werkzeug/bauen.mjs` (Anleitung `werkzeug/LIESMICH.md`). Probe: `stilprobe/geruest.html`. Die Nummern-Leiste gehört zu den Bausteinen (F3) und hängt sich in `site.js` an.
 
-### Chips / Tags
-- **Style:** pill, 3.6rem high, 1px currentColor border, uppercase 1.5rem label.
-- **Secondary:** a mist fill with no border.
+- **Kopfzeile.** Links die Wortmarke „webgipfel.“ als Text in Host Grotesk 800, Größe `--gr-h4`, Punkt in `--akzent` (Alpenblau, auf Dunkelblau Hellweiß, Nachtregel). Keine Leiste, kein Hintergrund, kein Anfrage-Knopf; die Kopfzeile scrollt mit der Seite weg. Höhe `--kopf-hoehe`. Beginnt eine Seite dunkel, steht im Kopfblock `kopf: dunkel`.
+- **Menü-Knopf.** Rechts, bündig mit der Inhaltsbreite, liegt fest oben (`--z-kopf`): das Wort „Menü“ als Label und ein Quadrat 44 × 44 px mit 8 px Ecken in `--knopf-grund` mit drei 1,5-px-Strichen. Nach 8 px Scrollweg blendet das Wort aus, das Quadrat bleibt. Über dunklen Abschnitten bekommt der Knopf per Skript die Klasse `dunkel` und wird hellweiß (Entscheidung, damit er auf jedem Grund sichtbar bleibt). Hover: äußere Striche rücken auseinander, der mittlere wird kürzer.
+- **Vollbild-Menü.** Hellweiße Fläche (Klasse `weiss`), weil „Ihr Projekt“ in Alpenblau steht und Alpenblau nicht auf Dunkelblau darf. Oben dieselbe Zeile wie die Kopfzeile mit „Schließen“ (Striche werden zum Kreuz). Einträge in `--gr-h2`, fett, davor die Nummer `01` bis `07` in Geist Mono (Entscheidung: Nummern sind ein Kennzeichen der Marke). „Ihr Projekt“ in `--akzent` mit Schloss-Symbol. Die aktuelle Seite und ihr Bereich tragen den Punkt aus der Wortmarke hinter dem Wort. Unten der Knopf „Projekt anfragen“ und der Sprachwechsel als Label. Öffnet als Ausschnitt von oben (`clip-path`, `--dauer-mittel`, `--verlauf-beide`), Einträge gleiten gestaffelt herein; ruhige Fassung: sofort da. Bedienung: `role="dialog"`, `aria-modal`, `aria-expanded` am Menü-Knopf, der Rest der Seite ist `inert`, Tab bleibt im Menü, Escape schließt, der Fokus kehrt zum Menü-Knopf zurück, die Seite scrollt dahinter nicht. Ohne JavaScript bleibt das Menü zu; alle Ziele stehen auch im Fuß.
+- **Pfad-Anzeige.** Auf jeder Unterseite oben in `<main>`: `--gr-klein`, `--nebentext`, Trenner „›“, die aktuelle Seite in `--text`. Zusätzlich als `BreadcrumbList` mit der Startseite vorne.
+- **Knöpfe.** HTML und Adressen setzt `bauen.mjs` (Marker `<!-- teil:knoepfe -->`), das Aussehen baut F3. Klassen: `knopfgruppe` > `knopfgruppe-knoepfe` > `a.knopf.knopf-haupt` und `a.knopf.knopf-ruhig` (darin `knopf-fuellung` und `knopf-beschriftung` > `span[data-text]` für den Hover), darunter `p.sicherheiten`. `geruest.css` enthält bis dahin eine schlichte Grundform mit `a:where(…)`, die jede Klassen-Regel überschreibt.
+- **Adress-Regel der Knöpfe.** „Projekt anfragen“ → `/kontakt?weg=anfrage`, auf Leistungsseiten mit `&leistung=<kennung>` (gilt für alle Anfrage-Links der Seite: Einstieg, Ende, Menü, Handy-Knopf, Fuß). „Kostenloses Erstgespräch“ → `/kontakt?weg=termin`, Rückruf → `/kontakt?weg=rueckruf`. Englisch gleich auf `/en/contact`. Kennungen: `webdesign`, `landing-pages`, `onlineshops`, `seo`, `werbeanzeigen`, `ki-loesungen`, `3d`, `logo`, `inhalte`, `betreuung`.
+- **Handy-Knopf.** Nur unter 600 px: „Projekt anfragen“ als Hauptknopf über die ganze Breite (Seitenrand frei), 48 px hoch, 12 px über dem unteren Rand, `--z-handyknopf`. Erscheint erst, wenn die Knöpfe des Einstiegs nach oben aus dem Bild sind, und gleitet von unten herein (`--dauer-mittel`). Versteckt sich, solange andere Knöpfe der Seite oder der Fuß zu sehen sind, ein Eingabefeld aktiv ist, das Menü offen ist oder an `<html>` die Klasse `fenster-offen` steht (für das Cookie-Fenster, Phase 4). Über dunklen Abschnitten hellweiß. Der Fuß hält unten zusätzlich Platz frei. Auf der Kontaktseite aus (`art: kontakt`).
+- **Fuß.** Dunkelblau (Klasse `dunkel`). Oben der Satz „Webagentur aus München: Websites, die Anfragen bringen, mit SEO, KI und 3D.“ in `--gr-h2`, darunter das Panorama über die volle Breite, dann die Spalten Wortmarke · Leistungen (alle zehn, ab 600 px zweispaltig) · webgipfel (Projekte, Über uns, Ablauf, FAQ) · Kontakt (Projekt anfragen, Kostenloses Erstgespräch, E-Mail, Adresse), ganz unten nach einer Linie Impressum, Datenschutz, Cookie-Einstellungen (Knopf mit `data-cookie-einstellungen`), Ihr Projekt und „© webgipfel, München“ ohne Jahr. Spaltentitel als Label in `--nebentext`, Links in `--text`.
+- **Panorama.** `assets/bild/panorama-muenchen.svg` (22 kB), gezeichnet von `werkzeug/panorama.mjs`. Eigenständige Linienzeichnung: Alpen als Flächen in Hellweiß 7 % mit Schnee in Hellweiß 18 %, davor Vorberge und Häuser in Dunkelblau mit 1-px-Kanten in Hellweiß 18 %, Wahrzeichen (Olympiaturm und Zeltdach, Theatinerkirche, Frauenkirche, Neues Rathaus, Alter Peter, Friedensengel, zwei Hochhäuser) mit Kanten in Hellweiß 50 %, Fenster als kleine Punkte. Himmel durchsichtig, keine Beschriftungen, keine Koordinaten, keine Bewegung. Lädt erst, wenn es gebraucht wird (`loading="lazy"`), Alternativtext leer, weil es Schmuck ist. Am Handy zeigt es die Mitte (Frauenkirche), mindestens 160 px hoch.
+- **Mauszeiger.** Nur bei `hover: hover` und `pointer: fine`; das Element legt `site.js` an, der echte Zeiger bleibt sichtbar. Normal ein Punkt von 10 px in `--zeiger` der Stelle darunter (Dunkelblau auf hell, Hellweiß auf Dunkelblau). Über Links wird er zu einem Ring von 24 px mit 1,5-px-Rand (Entscheidung: ein voller Punkt dieser Größe würde den Linktext verdecken), über Projekt-Karten (`data-zeiger="karte"`) ein voller Kreis von 64 px, über Knöpfen und Eingabefeldern verschwindet er, beim Klicken schrumpft er. Nachlauf 20 % je Bild. Jede Taste blendet ihn aus, bis die Maus sich wieder bewegt, damit er den Fokus nie verdeckt. Ruhige Fassung: kein Nachlauf, keine Übergänge, Bedienung gleich.
+- **Seitenübergänge.** Nur CSS: `@view-transition { navigation: auto; }` innerhalb von `prefers-reduced-motion: no-preference`. Alte Seite blendet in `--dauer-kurz` aus, neue blendet in `--dauer-mittel` mit 16 px Weg nach oben ein. Der Menü-Knopf hat einen eigenen Namen und bleibt stehen. Browser ohne die Funktion wechseln normal; Zurück-Knopf und Tastatur bleiben unberührt.
+- **Weiches Scrollen.** Nur bei Maus und nur beim Rad mit Rasten (Zeilen-Schritte oder ganzzahlige Schritte ab 50 px): die Seite gleitet nach (etwa 1 s). Touchpad, Tastatur, Sprungmarken, Suche im Browser, Zurück-Knopf, Bildschirmleser und Touch laufen über den Browser; jede Taste, jeder Klick und fremdes Scrollen hält den Nachlauf sofort an. Eigene Scrollbereiche (z. B. das Menü) scrollen selbst. Ruhige Fassung: aus.
+- **Hereingleiten.** `data-herein` oder `data-herein="gruppe"`, siehe `werkzeug/LIESMICH.md`. Nur Blöcke unterhalb des ersten Bildschirms warten; ohne JavaScript, beim Drucken und bei „Bewegung reduzieren“ ist alles sichtbar.
+- **Platzhalter.** Elemente mit `data-platzhalter` bekommen nur in der lokalen Vorschau (localhost) einen gestrichelten Rahmen in Signalrot.
+- **Tempo.** `werte.css`, `grund.css` und der kritische Teil von `geruest.css` stehen verkleinert in jeder Seite (etwa 14 kB, gepackt 4 kB). Der Rest lädt als `assets/css/seite.css` ohne das erste Bild aufzuhalten, die Textschrift wird vorgeladen, `site.js` lädt mit `defer`. Nichts von fremden Servern.
 
-### Cards / Containers
-- **Tiles:** `rounded.md`, mist-50 (or Glacier Ice, mist-100, or Alpine Blue for an emphasised tile), padding 3rem → 4rem, flat.
-- **Key-figure tiles:** come in ice, grey and sand variants. Each has its own soft accent, animated bars and a 50-cell grid, and rises into place during the scroll pin.
-- **Service rows:** mist rows that expand like an accordion on hover. A coloured glow and illustration fade in from the right.
-- **Dark panel:** Night Ridge with an 8rem top radius and white text. Holds the FAQ, contact and closing sections.
+### Bausteine
+Gebaut von Agent F3. HTML zum Kopieren, Varianten und Regeln je Baustein: `quelle/BAUSTEINE.md`. Aussehen: `assets/css/bausteine.css` (Knöpfe, Einstieg und die Bewegung der Hauptüberschrift stehen vor `@kritisch-ende` und werden eingebettet), Verhalten: `assets/js/site.js` (Teile `nummernleiste`, `aufklapper`, `showreel`, `videos`, `momente`, `wege`, `zweiklick`). Probe: `stilprobe/index.html`. Leere Seite zum Kopieren: `quelle/vorlagen/seite.html`.
 
-### Inputs / Fields
-- **Style:** no box, only a 1px bottom line. The label is small and uppercase above the field; the input text is lead size (2.4rem).
-- **Focus:** the bottom line switches to full white on dark panels and to Alpine Blue on light dialogs.
-- **Error:** a short German message in "Sie" form directly below the field.
+- **Knöpfe.** Höhe 48 px (am Seitenende 56 px und Schrift `--gr-text`), Ecken 8 px, Schrift `--gr-klein` 600, eine Zeile. Hauptknopf `--knopf-grund` mit `--knopf-text`; zweiter Knopf durchsichtig mit Rahmen `--linie-stark`. Hover (nur Maus): Füllung steigt von unten (oben gerundet, am Ende gerade), Text rollt nach oben und kommt von unten nach. Hauptknopf füllt sich mit `--knopf-fuellung`, der zweite mit `--knopf-grund`. **Entscheidung:** Auf Dunkelblau ist die Füllung des Hauptknopfs Dunkelblau; damit der Knopf nicht im Grund verschwindet, zeigt er dabei einen 1-px-Rand in der neuen Rolle `--knopf-kante` (hell: Alpenblau, also unsichtbar; dunkel: Hellweiß). Am Handy stehen die zwei Knöpfe untereinander über die volle Breite. Text-Link mit Pfeil (`pfeillink`): halbfett, 1-px-Linie darunter, Pfeil in `--akzent`, Text rollt beim Überfahren.
+- **Einstieg.** Die `h1` hat zwei Teile: große Zeile in `--gr-titel` und Leistungszeile in `--gr-vorspann` 400 (Plan: beides zusammen ist die Hauptüberschrift). Darunter die Knöpfe. Ab 900 px: Überschrift über 11 Spalten, Knöpfe links (5 Spalten), Bühne rechts (7 Spalten, 16 : 9); am Handy alles untereinander, Bühne 4 : 3 unter den Knöpfen.
+- **Nummer-Label und Abschnittskopf.** Nummer in Geist Mono und `--akzent`, 24-px-Linie und Wort in `--text`. Kopf: Label, `h2` (höchstens 18 em breit), Einleitung (34 em), Abstand nach unten 64 bis 96 px.
+- **Nummern-Leiste.** Ab 900 px fest am rechten Rand, mittig im Seitenrand, senkrecht mittig. Nummern 13 px Geist Mono in Feldern von 24 px, aktuelle in `--text` und halbfett, andere `--nebentext`; daneben eine 1-px-Spur in `--linie`, die sich in `--text` füllt. Name des Abschnitts beim Überfahren als kleines Etikett in Knopf-Farben. Passt die Farbe dem Grund darunter an (wie der Menü-Knopf), blendet über dem Fuß und bei offenem Menü aus. **Entscheidung:** für Bildschirmleser und Tastatur unsichtbar (`aria-hidden`, nicht fokussierbar), weil sie nur die Reihenfolge der Seite wiederholt und sonst jeden Tab-Durchgang verlängert.
+- **Karten.** Innenabstand 32 px, Ecken 8 px, flach; hell über `flaeche`, dunkel über `dunkel`. Als Link färbt sich die Überschrift beim Überfahren in `--akzent`.
+- **Leistungs-Zeile.** Zeile mit 1-px-Linie oben: Name (`--gr-h4`), ein Satz (`--gr-klein`, `--nebentext`), Pfeil; ab 600 px in drei Spalten (2 : 3 : Pfeil).
+- **Etikett.** Label-Schrift in einem Rahmen `--linie-stark`, Ecken 4 px. Nur die Leistung.
+- **Projekt-Karte.** Bild 3 : 2 mit 8 px Ecken, darunter Name (`h3`) und Etikett. Showreel: Video legt sich über das Standbild und blendet in `--dauer-mittel` ein. **Entscheidung:** Die Showreels sind kurze Videos (7 s, 960 × 640, stumm, 0,2 bis 0,7 MB), in denen die jeweilige Projektseite langsam nach unten scrollt; aufgenommen aus den Seiten unter `referenzen/`, damit alle fünf Projekte gleich aussehen und nichts Fremdes darin steckt. Im Raster zwei Karten je Reihe, die zweite tiefer gesetzt.
+- **Fallstudie.** Große Karte (meist `dunkel`), Innenabstand 16 bis 24 px, ab 900 px Bild 7 : Text 5.
+- **Aufklapper.** `details` und `summary`, Linien oben und unten, Nummer in Geist Mono, Titel `--gr-h3`, Vorschau der Leistungen in `--nebentext`, rechts ein 44-px-Quadrat mit Plus (offen: gefüllt in Knopf-Farben, Plus wird Minus). Inhalt ab 900 px bündig mit dem Titel. Kleine Fassung für Fragen mit Titel in `--gr-h4`.
+- **Schritte.** Vier Schritte mit 1-px-Linie oben, Nummer in Geist Mono `--gr-h3` und `--akzent`. **Entscheidung:** Ab 900 px steigen die vier Schritte wie eine Treppe an (je 64 px höher), als stilles Bild für „Vom ersten Schritt zum Gipfel“.
+- **Beleg-Zeilen.** Aussage (`--gr-h3`) links über 6 Spalten, Beleg rechts, Zahlen in Geist Mono; Linien zwischen den Zeilen. Keine Kacheln.
+- **Zitat.** `--gr-h3` halbfett, Anführungszeichen hängen leicht heraus, darunter Name und Rolle.
+- **Verweis- und Hinweis-Zeile.** Verweise als Text-Links mit Label „Passt dazu“; Hinweis-Zeile als `flaeche` mit Satz und Text-Link.
+- **Medium und Rahmen.** Seitenverhältnisse 3 : 2 (Standard), 4 : 5, 16 : 9, 1 : 1; Grund `--flaeche` beim Laden. Browser-Rahmen: 1-px-Rahmen `--linie-stark`, schmale Leiste mit Adresse in Geist Mono, keine Ampel-Punkte. Handy-Rahmen: 8 px Rand in `--knopf-grund`, Bildschirm 390 : 844 mit 4 px Ecken.
+- **Formular.** Bezeichnung über dem Feld (`--gr-klein` 600), Feld 48 px hoch, Grund `--flaeche`, Rahmen `--linie-stark`, Fokus: Rahmen und 2-px-Fokusring in `--fokus`; Fehler: Rahmen `--fehler`, Meldung darunter mit Symbol „hinweis“ und Text. Auswahl-Kacheln: Kästchen 20 px mit 4 px Ecken; gewählt füllt sich die Kachel in Knopf-Farben mit Häkchen. Meldungen: Fehler mit Rahmen und Titel in `--fehler`, Erfolg als `flaeche` mit Häkchen in `--akzent`. Fortschritt: Linien von 2 px je Schritt, erledigt `--text`, aktuell `--akzent`, am Handy nur Linien und die Zeile „Schritt 2 von 4 · Name“.
+- **Wahl zwischen drei Wegen.** Ein gerahmtes Feld mit drei Teilen (ab 900 px nebeneinander), gewählter Teil in Knopf-Farben; **Entscheidung:** Ein Kreis mit dem Punkt darin zeigt die Wahl, weil der Punkt das Kennzeichen der Marke ist.
+- **Zwei-Klick.** `flaeche` oder `dunkel`, mindestens 384 px hoch, Kalender-Symbol, Titel, Hinweis auf Calendly mit Datenschutz-Link, Knopf „Kalender laden“.
+- **Ladesymbol.** Drei Punkte von 8 px in `--akzent`, wachsen nacheinander (`--dauer-moment`, Versatz zwei Staffeln), immer mit Text.
+- **Abschluss.** Frage in `--gr-h1` (höchstens 14 em breit), Knöpfe groß, Sicherheiten-Zeile.
+- **Kreative Momente.** Umsetzung der Liste unter Motion über `data-moment` (siehe `quelle/BAUSTEINE.md`, Abschnitt 25). Kleine Abweichung: Die Zeilen starten bei 110 % statt 105 % unter der Kante, weil jede Zeile unten 0,1 em Platz für Unterlängen („p“, „g“) braucht.
 
-### Navigation
-- **Desktop (≥1024px), old header:** wordmark left, roll links, a client login with a lock icon in Alpine Blue, and a primary "Projekt anfragen" pill. (Replaced by the relaunch header below; the client login is now the menu item „Ihr Projekt".)
-- **Header:** transparent at the top. After scrolling it turns into frosted white glass and hides on scroll down.
-- **Mobile and tablet (<1024px):** the XS "Projekt anfragen" pill stays visible next to the burger (shortened to "Anfragen" below 600px), so the next step is always one tap away. A round mist burger opens a full-screen white menu that reveals top-down (clip-path). Its links are 4.2rem tall.
-- **Wordmark:** "web" in 400 weight, "gipfel" in 600, and a full stop in Alpine Blue, all lowercase.
-- **Relaunch header (since 3 Dec 2026, on every page since that evening):** wordmark on the left, on the right only the menu button on every screen size: the small uppercase label "Menü" and a round mist button with three hairlines, which turn into a cross when open. It opens the full-screen white menu (Leistungen, Projekte, Über uns, FAQ, KI-Assistent, Kontakt, English). Styles in `assets/menu.css`, page class `nav-menu`. After scrolling, these pages show no full-width glass bar (with only two items in the header it lay across the hero photo as an empty white stripe): the wordmark and the menu button each sit on their own frosted glass pill instead, flush with the content column. The closed menu is switched to `visibility: hidden` so its links cannot be reached by keyboard, and Escape closes it. Since the evening of 3 Dec 2026 every page uses this header, German and English (English labels "Menu" and "Close"); the English menu has no assistant item because there is no English chat page. The older navigation in the Desktop and Mobile bullets above is no longer in any page's markup; its styles (`.nav`, `.burger`, `.lang-switch`, `.header__cta`) are still in `assets/site.css`.
-- A 3D intro of the wordmark was built and live for a few hours on 3 Dec 2026, then taken off the homepage again at the owner's request (no loading screen when the site opens). It is kept in `archiv/intro-3d/` with instructions for bringing it back.
+## Motion
 
-### Client Area „Ihr Projekt" (since 9 Dec 2026)
-`ihr-projekt.html` (English: `en/ihr-projekt.html`). Clients sign in with the username and password we set for them and are forwarded to the preview of their project, so they can follow the progress without a meeting.
-- **Menu item:** the last entry of the menu list on every page, „Ihr Projekt" („Your project") in Alpine Blue with the lock icon in front, as large as the other entries. It is the only blue entry in the list (the One Blue Rule: blue marks the client's own way in).
-- **Page:** no footer. Mist background, in the middle the white sign-in card, which is the same component as the „Kunden-Login" dialog in the footer (`.login`): Glacier Ice badge with the lock, the headline „Ihr Projekt. Jederzeit im Blick." (second half in Alpine Blue), one line of explanation, username and password as bottom-line fields, a full-width primary pill „Anmelden", the help line „Noch keine Zugangsdaten? Schreiben Sie uns". Below the card one small grey line: Impressum · Datenschutz · Cookie-Einstellungen.
-- **Messages** under the fields: grey while checking and forwarding, red (#c0392b, as in the contact form) for errors, Ink for notices that are not errors (access is set up but the preview is not unlocked yet, or the access was switched off).
-- **The footer dialog** „Kunden-Login" on every page signs in the same way.
-- Accounts live in the Supabase table `kunden` (`supabase/kundenbereich.sql`), checked by `api/anmelden.js`; no cookie is set.
+Mittel viel Bewegung, dazu wenige kreative Momente an wichtigen Stellen. **Abschließende Liste:** Nur die Muster unten sind erlaubt. Alles andere braucht eine neue Entscheidung.
 
-### AI Assistant (chat page)
-`assistent.html`, reached via the menu item "KI-Assistent" and via the question field in the FAQ section, which hands the typed question over. Built like the familiar chat apps, identical on phone and desktop: header on top, the conversation in a centred column (max 84rem), the input bar fixed at the bottom.
-- **Empty state:** the assistant's symbol, the headline "Ihre Frage. Sofort beantwortet." (second half in Alpine Blue) and four mist pills with example questions. No explanatory copy.
-- **Messages:** the visitor's question sits right in a mist bubble (2.4rem radius, one tight corner). The answer is plain text on the left across the column, without bubble or avatar, in body-lg with 1.55 line-height. Under every answer a secondary pill leads to the Erstgespräch.
-- **Input bar:** white field with a 1px mist-200 border and 3.2rem radius, Alpine Blue outline on focus, the round blue send button inside on the right. Below it one small grey line: the privacy hint plus Datenschutz, Impressum and Cookie-Einstellungen.
-- **Loading symbol (`.orb`):** two fine arcs of light in Alpine Blue on concentric orbits around a small core. Each arc has a round tip and fades out towards its tail; the outer one turns clockwise with a slight swing, the inner, lighter one turns slowly against it, and the core pulses. It turns below the answer from the moment a question is sent until the answer is complete, then makes room for the Erstgespräch pill. Large and still it stands above the headline of the empty state, where it turns once on arrival. Under reduced motion it stands still and the status text shows the waiting.
-- Each question is answered on its own (the assistant never sees the conversation). Answers are inserted as plain text.
+### Werte
+| Variable | Wert | Wofür |
+|---|---|---|
+| `--dauer-kurz` | 160 ms | Farbwechsel, kleine Zustände |
+| `--dauer-mittel` | 320 ms | Aufklappen, Menü, kleine Teile |
+| `--dauer-fuellung` | 500 ms | Füllung im Knopf |
+| `--dauer-lang` | 800 ms | Hereingleiten, rollender Text |
+| `--dauer-moment` | 1100 ms | kreative Momente |
+| `--verlauf-aus` | cubic-bezier(.16, 1, .3, 1) | Standard: schnell los, weich an |
+| `--verlauf-beide` | cubic-bezier(.65, 0, .35, 1) | Wege, die im Bild beginnen und enden |
+| `--verlauf-fuellung` | cubic-bezier(.4, 0, 0, 1) | Knopf-Füllung (wie die alte Seite) |
+| `--weg` | 1,5 rem (24 px) | Strecke beim Hereingleiten |
+| `--staffel` | 70 ms | Versatz von Teil zu Teil, höchstens 6 Teile gestaffelt |
 
-### Project Card (signature)
-The showcase of the site. Each card has:
-- a portrait preview (365/420, `rounded.md`) containing a miniature showreel built in the client's own brand (device mock-ups, video, CSS 3D scenes);
-- title and subtitle below.
-Order on the homepage: Kontorhaus, SCHLOTZ, Isarwave, Ladehof (MAT Elektrotechnik archived in `archiv/referenz-mat.html`). Tags name the client's industry and the deliverable, never "Konzeptprojekt"; the subtitle reads "Sector · what the site does" in plain owner language. The reel plays on hover on desktop. On touch it plays while at least 60% of the card is visible and stops the moment it leaves. Media is lazy-loaded, and posters are WebP.
+Bewegt werden nur `transform`, `opacity` und `clip-path`. Kein Federn, kein Überschwingen. Jede Bewegung läuft einmal, wenn ein Teil ins Bild kommt (ab etwa 15 % sichtbar), und nicht noch einmal beim Zurückscrollen. Endlos laufen dürfen nur das Showreel und das Ladesymbol.
 
-### Enquiry Tile
-The cell after the last project in the grid: an Alpine Blue tile (`rounded.md`, same 365/420 ratio as a card preview on desktop) with the two founders' round avatars at the top, a large question headline, one line on what happens next ("innerhalb von 24 Stunden") and an inverse pill button. On mobile it follows the last project as a mid-page call to action.
+### Grundmuster
+1. **Hereingleiten.** Blöcke erscheinen von unten: Deckkraft 0 auf 1, Weg `--weg`, `--dauer-lang`, `--verlauf-aus`, Geschwister gestaffelt mit `--staffel`. Ruhige Fassung: sofort sichtbar, keine Bewegung.
+2. **Nummern-Leiste mit Fortschritt.** Ab 900 px am rechten Rand: die Abschnittsnummern in Geist Mono, die aktuelle in `--text`, die anderen in `--nebentext`, dazu eine senkrechte 1-px-Linie, die sich mit dem Scrollen füllt. Klick springt zum Abschnitt. Ruhige Fassung: Füllung springt ohne Nachlauf.
+3. **Weiches Scrollen.** Die Seite gleitet beim Mausrad leicht nach (Nachlauf etwa 1 s). Nur bei Maus; Tastatur, Sprungmarken, Suche im Browser und Zurück-Knopf funktionieren unverändert. Ruhige Fassung: aus, normales Scrollen.
+4. **Seitenübergänge.** Eingebaute Browser-Funktion (View Transitions zwischen Dokumenten): alte Seite blendet aus, neue blendet mit kurzem Weg nach oben ein, etwa 300 ms. Browser ohne die Funktion wechseln normal. Ruhige Fassung: aus.
+5. **Eigener Mauszeiger.** Ein Punkt von etwa 10 px, folgt der Maus mit leichtem Nachlauf, wächst über Links (etwa 24 px) und Projekt-Karten (etwa 64 px), schrumpft beim Klicken. Nur bei feinem Zeiger (`pointer: fine`), der echte Zeiger bleibt für Text-Eingaben. **Entscheidung:** Die Farbumkehr läuft über die Rolle `--zeiger` (Dunkelblau auf hellem Grund, Hellweiß auf Dunkelblau) statt über einen Misch-Modus, weil der alte Misch-Modus über Alpenblau einen orangen Ton erzeugt und damit die Vier-Farben-Regel bricht. Über Knöpfen tritt der Punkt zurück, der Knopf zeigt seinen eigenen Hover. Ruhige Fassung: Punkt ohne Nachlauf und ohne Größenwechsel; der Mauszeiger verdeckt nie den Fokus.
+6. **Knopf-Hover.** Füllung steigt von unten (oben anfangs gerundet, am Ende gerade), `--dauer-fuellung`, `--verlauf-fuellung`. Gleichzeitig rollt der Text nach oben aus dem Bild und dieselbe Beschriftung kommt von unten nach, `--dauer-lang`, `--verlauf-aus`. Nur bei Maus (`hover: hover` und `pointer: fine`). Ruhige Fassung: nur Farbwechsel in `--dauer-kurz`.
+7. **Showreel der Projekt-Karten.** Rechner: beim Überfahren spielt ein kurzes, stummes Video der Projektseite. Handy: spielt, solange die Karte im Bild ist. Standbild immer zuerst, Video lädt erst bei Bedarf, stoppt außerhalb des Bildes. Ruhige Fassung: nur Standbild.
+8. **Kleine Zustände.** Aufklappen (Leistungsbereiche, Fragen): Höhe und Deckkraft in `--dauer-mittel`, `--verlauf-aus`. Vollbild-Menü: öffnet sich als Fläche von oben (Ausschnitt), Einträge gleiten gestaffelt herein, `--dauer-mittel` bis `--dauer-lang`. Farbwechsel bei Links und Feldern: `--dauer-kurz`. Ruhige Fassung: sofort, ohne Weg.
 
-### Closing Panel
-Centred on Night Ridge: headline (second line in muted white), the two founders' avatars overlapping with their names and the 24-hour reply promise, then the inverse "Projekt anfragen" pill next to the plain email link. No phone number.
+### Kreative Momente
+Nach Art von DEPT, eigene Umsetzung. Höchstens zwei verschiedene Momente je Bildschirm und höchstens einer je Abschnitt.
 
-### Alpine Panorama Footer (signature)
-Built after the footer of airlst.com, with our own scene. A full-bleed panorama of Munich on a winter night (Siegestor, Friedensengel, Neues Rathaus, Alter Peter, Frauenkirche, Olympiastadion roof, Olympiaturm, Isar bridges, Alps, moon). It was painted with Higgsfield / Nano Banana 2.1 and is served as WebP in 1200/2400/3600 widths. The top fades into the Night Ridge closing panel, and the bottom fades into the footer's deeper night navy (#0a0e2c).
+1. **„Zeilen aus der Maske“.** Eine große Überschrift fährt Zeile für Zeile aus einer unsichtbaren Kante nach oben (jede Zeile in einem eigenen Ausschnitt, von 105 % auf 0), `--dauer-moment`, `--verlauf-aus`, Zeilen 90 ms versetzt. Wo: Hauptüberschrift jeder Seite, große Abschnitts-Überschriften auf der Startseite. Bei der Hauptüberschrift läuft es nur über CSS, sofort beim Laden und ohne Warten auf JavaScript, damit die Ladezeit des größten Elements nicht leidet. Ruhige Fassung: Text steht sofort.
+2. **„Ausschnitt öffnet sich“.** Ein Bild oder Video öffnet sich aus einem schmalen Ausschnitt zur vollen Fläche (`clip-path`), das Bild darin zieht dabei leicht von 108 % auf 100 % zurück, `--dauer-moment`, `--verlauf-beide`. Wo: Fallstudie MAT, Projektbilder, Bergfoto auf „Über uns“. Ruhige Fassung: Bild steht sofort voll da.
+3. **„Der Punkt setzt“.** Der Punkt am Ende der Hauptüberschrift erscheint als Letztes: wächst aus der Mitte von 0 auf volle Größe, kurz nachdem die letzte Zeile steht (`--dauer-mittel`, `--verlauf-aus`). Wo: Hauptüberschrift, Logo beim ersten Laden, Ladesymbol. Ruhige Fassung: Punkt steht sofort.
+4. **„Linie zieht“.** Eine 1-px-Linie zieht von links nach rechts über die Breite (`scaleX` 0 auf 1, `--dauer-lang`, `--verlauf-beide`), danach gleiten Nummer und Label des Abschnitts herein. Wo: Beginn wichtiger Abschnitte, Schritte im Ablauf, Trennlinien in Listen. Ruhige Fassung: Linie steht sofort.
+5. **„Ziffern-Walze“.** Zweistellige Nummern in Geist Mono rollen wie ein Zählwerk von unten in ihre Position (jede Ziffer in einem Ausschnitt, `--dauer-lang`, zweite Ziffer 70 ms später). Wo: Ablauf-Schritte 01 bis 04, Nummern in der Leiste beim Abschnittswechsel, echte gemessene Werte (z. B. Ladezeit). Nie für erfundene Zahlen und nie als Kennzahlen-Kachel. Ruhige Fassung: Ziffer steht sofort.
 
-A canvas overlay animates three things:
-- falling snow;
-- a third of the detected window lights (`assets/footer-lichter.json`), which switch off and on, while some others softly glow;
-- the Isar, which flows through gently wobbling image rows and drifting glints.
+Der 3D-Einstieg der Startseite (Geräte mit den fünf Projektseiten, reagiert auf Maus und Scrollen, Standbild zuerst, lädt nach der Überschrift, ruhigere Fassung am Handy und bei „Bewegung reduzieren“) ist ein eigener Baustein aus dem 3D-Test und zählt nicht zu den Momenten oben.
 
-It runs only while the panorama is in view and stays still under reduced motion.
+### Verboten
+Stehende Scroll-Strecken (Abschnitt bleibt stehen, Inhalt wechselt), Text, der sich Wort für Wort einfärbt, Lade-Intro, Parallaxe-Ebenen, federnde oder überschwingende Bewegung, Wackeln, endlose Schleifen außer Showreel und Ladesymbol, Bewegung, die Lesen verhindert, automatisch laufende Karussells.
 
-Below the panorama sit:
-- a brand column (logo, short text, address) with a hairline divider;
-- three columns (Leistungen, Agentur, Kontakt), each headed by a small spaced uppercase label;
-- a legal row: Impressum, Datenschutz and Kunden-Login on the left, "© 2026 webgipfel, München" on the right.
+### Bewegung reduzieren
+`grund.css` setzt bei `prefers-reduced-motion: reduce` alle Animationen und Übergänge auf nahezu null. Jedes Muster hat zusätzlich die oben genannte ruhige Fassung, die Inhalte immer sichtbar lässt (nie bei Deckkraft 0 hängen bleiben). Skripte prüfen die Einstellung selbst und starten weiches Scrollen, Seitenübergänge, Nachlauf des Zeigers und Showreel-Videos gar nicht erst.
+
+## Bilder, Videos, Symbole
+
+### Fotos
+- Echte, hochwertige Motive: Alpen, München, Details, Arbeit am Rechner, Material aus echten Projekten. Keine gestellten Business-Stockfotos, keine fremden Menschen, die wie Team oder Kundschaft wirken, keine erkennbaren KI-Bilder. Gründer nur mit den freigegebenen Porträts.
+- Quelle, Urheber, Lizenz und Link jeder Datei in `Bildquellen.md`.
+- Format AVIF mit WebP als Ersatz, in passenden Größen (`srcset`), Breite und Höhe immer angegeben. Seitenverhältnisse: 3 : 2, 4 : 5, 16 : 9, 1 : 1.
+- Ecken 8 px. Keine Farbfilter, keine Verläufe oder Schleier über Fotos, kein Duoton. Text steht nie auf einem unruhigen Foto, sondern daneben oder auf einer Fläche.
+- Bilder unterhalb des ersten Bildschirms laden verzögert (`loading="lazy"`).
+
+### Videos
+Kurz, stumm, mit Standbild (`poster`), Laden erst bei Bedarf (`preload="none"`), Start erst im Bild, Stopp außerhalb. Videos mit Ton bekommen Untertitel und starten nie von selbst.
+
+### Linien-Symbole
+Eigenes Set (etwa 20 Symbole) in `assets/symbol/` als SVG. **Entscheidung (F3):** alle Symbole stehen in einer Sammeldatei `assets/symbol/symbole.svg` und werden mit `<svg class="symbol"><use href="/assets/symbol/symbole.svg#name"/></svg>` eingebunden, damit sie die Schriftfarbe übernehmen (`currentColor`) und nur eine Datei laden. Heute vorhanden: `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`.
+- Raster 24 × 24 px, 2 px Innenabstand (Zeichenfläche 20 × 20).
+- Strich 1,5 px bei 24 px Größe, skaliert mit; keine Füllung außer dem Punkt.
+- Enden und Ecken rund (`stroke-linecap: round`, `stroke-linejoin: round`).
+- Farbe nur `currentColor`, also aus der Rolle. Eine Farbe je Symbol.
+- Geometrisch und knapp, Winkel in 45-Grad-Schritten, wo es geht. Keine Symbole in Kacheln mit Überschrift und Dreizeiler.
+- Pfeile und Häkchen gehören zum Set (die Schriften haben sie nicht).
+
+### Nachgebaute Oberflächen
+Für Leistungsseiten werden Oberflächen in HTML und CSS nachgebaut (z. B. Suchergebnis, Anfrage-Formular, Assistent im Gespräch):
+- Nur in webgipfels Farben, Schriften, Ecken und Linien; keine Schatten, kein Glas, keine Fensterrahmen mit Ampel-Punkten.
+- Inhalte sind erkennbar Beispiele („Ihr Betrieb“, „Beispiel-Anfrage“), keine erfundenen Kundennamen, Bewertungen oder Zahlen, die echt wirken.
+- Leicht reduziert: graue Platzhalter-Balken statt Fließtext, wo der Inhalt nichts beiträgt.
+- Für Bildschirmleser als ein Bild mit Beschreibung ausgezeichnet (`role="img"` und `aria-label`), nicht als echte Bedienelemente.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Alpine Blue (#1f5aa6) as the only accent on webgipfel's own UI, and use it for actions and single emphasised words.
-- **Do** set every text in Inter Tight, with negative tracking on headlines (-0.02em to -0.03em).
-- **Do** use pill buttons (5.8rem high) with the rising-fill and rolling-label hover, and only under `pointer: fine`.
-- **Do** separate layers with tone (white → mist → Glacier Ice → Night Ridge) instead of shadows.
-- **Do** give every scroll or hover animation a `prefers-reduced-motion` fallback and keep touch targets at least 44px.
-- **Do** let reference cards speak in the client's own brand inside their rounded 2rem frame.
+- **Do** nur Variablen aus `werte.css` benutzen und in Bausteinen nur Rollen (`--grund`, `--text`, `--akzent` …).
+- **Do** dunkle Abschnitte und Karten über die Klasse `dunkel` bauen, helle Inseln darin über `hell` oder `weiss`.
+- **Do** jede Hauptüberschrift mit dem Punkt in `--akzent` enden lassen und jeden Abschnitt mit „01 —“-Label nummerieren.
+- **Do** Zahlen und technische Angaben in Geist Mono mit gleich breiten Ziffern setzen.
+- **Do** Kontraste aus der Tabelle oben einhalten; neue Paare vorher rechnen.
+- **Do** jede Bewegung mit ruhiger Fassung bauen und Hover nur bei Maus zeigen.
+- **Do** Ecken 8 px (4 px bei sehr kleinen Teilen) überall gleich halten.
 
 ### Don't:
-- **Don't** add new accent colours, gradients or decorative colour to webgipfel's own surfaces.
-- **Don't** add drop shadows to cards, tiles or buttons at rest.
-- **Don't** set headlines in uppercase or add a second typeface.
-- **Don't** play card animations or videos automatically on desktop; they start on hover only.
-- **Don't** use hard edges where the system uses soft ones: no square buttons, no sharp-cornered tiles.
+- **Don't** Verläufe, Schatten, Glas, Unschärfe oder Leuchten benutzen.
+- **Don't** Alpenblau auf Dunkelblau setzen, weder als Text noch als Punkt oder Linie.
+- **Don't** weitere Farben einführen; Signalrot nur in Formularen.
+- **Don't** Pillen-Knöpfe, Kennzahlen-Kacheln, 80-px-Rundungen, Inter Tight, die alten Farben (Night Ridge `#0f3466`, altes Alpenblau `#1f5aa6`, Sandstein, Ocker, Eisblau) oder das Bergfoto als Einstieg wieder aufnehmen.
+- **Don't** Kachel-Raster aus Symbol, Überschrift und Dreizeiler bauen, keine drei gleichen Karten nebeneinander als Standard-Abschnitt.
+- **Don't** Überschriften in Großbuchstaben setzen (nur Labels) und nichts kursiv setzen.
+- **Don't** zentrierte Heldenbereiche, Symbolreihen über der Überschrift, Hell-/Dunkel-Schalter, Koordinaten oder Ortsbeschriftungen als Schmuck.
+- **Don't** Schriften, Bilder oder Bibliotheken von fremden Servern laden.
+- **Don't** Pfeile oder Häkchen als Schriftzeichen setzen.
+- **Don't** Bewegungsmuster außerhalb der Liste im Abschnitt Motion erfinden.

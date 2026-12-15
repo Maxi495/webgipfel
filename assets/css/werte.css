@@ -1,0 +1,151 @@
+/* webgipfel: Design-Werte. Einzige Quelle für Farben, Schrift, Abstände, Formen und Bewegung.
+   Bausteine benutzen nur die Rollen (Block 2), nie die Farben aus Block 1. Regeln: DESIGN.md */
+
+/* 1. Grundwerte */
+:root {
+  /* Vier Farben, dazu Schwarz nur für Text */
+  --grau: #F0EFEC;
+  --hellweiss: #FAFAF8;
+  --alpenblau: #2F5B95;
+  --dunkelblau: #1A2333;
+  --schwarz: #111318;
+  /* Abgeleitete Töne: nur Deckkraft-Stufen der Farben oben */
+  --schwarz-66: rgb(17 19 24 / .66);
+  --schwarz-50: rgb(17 19 24 / .5);
+  --schwarz-14: rgb(17 19 24 / .14);
+  --hellweiss-66: rgb(250 250 248 / .66);
+  --hellweiss-50: rgb(250 250 248 / .5);
+  --hellweiss-18: rgb(250 250 248 / .18);
+  --hellweiss-7: rgb(250 250 248 / .07);
+  /* Einzige Ausnahme von den vier Farben: Fehlermeldungen in Formularen */
+  --signalrot: #A8281C;
+
+  /* Schrift */
+  --schrift: "Host Grotesk", "Host Grotesk Ersatz", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --schrift-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Größen, flüssig von 390 bis 1440 px Fensterbreite */
+  --gr-titel: clamp(2.75rem, 1.5429rem + 4.9524vw, 6rem);       /* 44 bis 96 px */
+  --gr-h1: clamp(2.375rem, 1.5857rem + 3.2381vw, 4.5rem);       /* 38 bis 72 px */
+  --gr-h2: clamp(1.875rem, 1.3179rem + 2.2857vw, 3.375rem);     /* 30 bis 54 px */
+  --gr-h3: clamp(1.4375rem, 1.2286rem + .8571vw, 2rem);         /* 23 bis 32 px */
+  --gr-h4: clamp(1.1875rem, 1.1179rem + .2857vw, 1.375rem);     /* 19 bis 22 px */
+  --gr-vorspann: clamp(1.1875rem, 1.0714rem + .4762vw, 1.5rem); /* 19 bis 24 px */
+  --gr-text: clamp(1.125rem, 1.1018rem + .0952vw, 1.1875rem);   /* 18 bis 19 px */
+  --gr-klein: clamp(.9375rem, .9143rem + .0952vw, 1rem);        /* 15 bis 16 px */
+  --gr-label: .8125rem;                                         /* 13 px */
+  --gr-mono: .875rem;                                           /* 14 px */
+  --gewicht-text: 400;
+  --gewicht-stark: 600;
+  --gewicht-kopf: 700;
+  --gewicht-titel: 800;
+  /* Zeilenhöhe */
+  --zh-titel: 1.04;
+  --zh-h2: 1.1;
+  --zh-h3: 1.18;
+  --zh-h4: 1.3;
+  --zh-vorspann: 1.45;
+  --zh-text: 1.6;
+  --zh-klein: 1.5;
+  /* Laufweite: je größer die Schrift, desto enger */
+  --lw-titel: -.03em;
+  --lw-h2: -.024em;
+  --lw-h3: -.016em;
+  --lw-h4: -.008em;
+  --lw-label: .12em;
+  --zeilenbreite: 34em;   /* etwa 70 Zeichen je Zeile */
+
+  /* Abstände (4er-Schritte): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px */
+  --abstand-1: .25rem;
+  --abstand-2: .5rem;
+  --abstand-3: .75rem;
+  --abstand-4: 1rem;
+  --abstand-5: 1.5rem;
+  --abstand-6: 2rem;
+  --abstand-7: 3rem;
+  --abstand-8: 4rem;
+  --abstand-9: 6rem;
+  --abstand-10: 8rem;
+  /* Seite und Raster */
+  --breite: 82rem;                                               /* größte Inhaltsbreite, 1312 px */
+  --rand: clamp(1.25rem, .2286rem + 4.1905vw, 4rem);             /* Seitenrand, 20 bis 64 px */
+  --luecke: clamp(1rem, .8143rem + .7619vw, 1.5rem);             /* Rasterlücke, 16 bis 24 px */
+  --spalten: 4;                                                  /* ab 600 px: 8, ab 900 px: 12 */
+  --abschnitt: clamp(4.5rem, 2.8286rem + 6.8571vw, 9rem);        /* über und unter Abschnitten, 72 bis 144 px */
+  --abschnitt-klein: clamp(3rem, 1.8857rem + 4.5714vw, 6rem);    /* 48 bis 96 px */
+  --kopf-hoehe: clamp(4rem, 3.6286rem + 1.5238vw, 5rem);         /* Höhe der Kopfzeile, 64 bis 80 px */
+  --ziel: 2.75rem;                                               /* kleinste Tippfläche, 44 px */
+
+  /* Formen: flach, keine Schatten, keine Verläufe */
+  --ecke: 8px;
+  --ecke-klein: 4px;      /* Teile unter 32 px Höhe */
+  --strich: 1px;
+  --strich-fokus: 2px;
+
+  /* Bewegung */
+  --dauer-kurz: 160ms;      /* Farbe, kleine Zustände */
+  --dauer-mittel: 320ms;    /* Auf- und Zuklappen, kleine Teile */
+  --dauer-fuellung: 500ms;  /* Füllung im Knopf */
+  --dauer-lang: 800ms;      /* Hereingleiten, rollender Text */
+  --dauer-moment: 1100ms;   /* kreative Momente */
+  --verlauf-aus: cubic-bezier(.16, 1, .3, 1);      /* Standard: schnell los, weich an */
+  --verlauf-beide: cubic-bezier(.65, 0, .35, 1);   /* für Wege, die im Bild beginnen und enden */
+  --verlauf-fuellung: cubic-bezier(.4, 0, 0, 1);   /* Füllung im Knopf */
+  --weg: 1.5rem;            /* Strecke beim Hereingleiten */
+  --staffel: 70ms;          /* Versatz von Teil zu Teil */
+
+  /* Reihenfolge übereinander */
+  --z-leiste: 50;
+  --z-handyknopf: 90;
+  --z-kopf: 100;
+  --z-menue: 200;
+  --z-fenster: 300;
+  --z-zeiger: 900;
+}
+@media (min-width: 600px) { :root { --spalten: 8; } }
+@media (min-width: 900px) { :root { --spalten: 12; } }
+
+/* 2. Rollen. Grau ist der Normalfall. */
+:root, .hell, .weiss {
+  --grund: var(--grau);
+  --flaeche: var(--hellweiss);
+  --text: var(--schwarz);
+  --nebentext: var(--schwarz-66);       /* Text, 5,7 : 1 auf Grau */
+  --akzent: var(--alpenblau);
+  --kopf-ruhig: var(--schwarz);          /* Rest einer Überschrift mit betontem Wort */
+  --linie: var(--schwarz-14);            /* nur Trennlinien, nie Text */
+  --linie-stark: var(--schwarz-50);      /* Rahmen von Eingabefeldern (3,4 : 1), nie Text */
+  --knopf-grund: var(--dunkelblau);
+  --knopf-text: var(--hellweiss);
+  --knopf-fuellung: var(--alpenblau);
+  --knopf-fuellung-text: var(--hellweiss);
+  --knopf-kante: var(--alpenblau);       /* Rand des Hauptknopfs während der Hover-Füllung */
+  --fokus: var(--alpenblau);
+  --zeiger: var(--dunkelblau);           /* eigener Mauszeiger (Punkt) */
+  --fehler: var(--signalrot);
+  color-scheme: light;
+}
+/* Hellweißer Abschnitt: Grund und Fläche tauschen */
+.weiss {
+  --grund: var(--hellweiss);
+  --flaeche: var(--grau);
+}
+/* Dunkelblauer Abschnitt oder dunkle Karte: nur die Rollen wechseln */
+.dunkel {
+  --grund: var(--dunkelblau);
+  --flaeche: var(--hellweiss-7);
+  --text: var(--hellweiss);
+  --nebentext: var(--hellweiss-66);
+  --akzent: var(--hellweiss);
+  --kopf-ruhig: var(--hellweiss-66);
+  --linie: var(--hellweiss-18);
+  --linie-stark: var(--hellweiss-50);    /* 4,3 : 1 auf dunkler Fläche: nie Text */
+  --knopf-grund: var(--hellweiss);
+  --knopf-text: var(--dunkelblau);
+  --knopf-fuellung: var(--dunkelblau);
+  --knopf-fuellung-text: var(--hellweiss);
+  --knopf-kante: var(--hellweiss);       /* Füllung ist hier Dunkelblau: der Rand hält den Knopf sichtbar */
+  --fokus: var(--hellweiss);
+  --zeiger: var(--hellweiss);
+  --fehler: var(--hellweiss);
+  color-scheme: dark;
+}

@@ -1,0 +1,181 @@
+# Werkzeug: Seiten bauen, prüfen, aufnehmen
+
+Die neue Website besteht aus fertigem HTML. Damit Kopf, Menü, Knöpfe und Fuß auf allen Seiten gleich bleiben, schreibt niemand diese Teile von Hand. Jede Seite hat eine **Quelle** in `quelle/seiten/`, das Skript `werkzeug/bauen.mjs` setzt daraus die fertige Seite zusammen. Ins Repository kommt beides, ausgeliefert wird nur das fertige HTML (`quelle/` und `werkzeug/` stehen in `.vercelignore`).
+
+Alle Befehle laufen im Ordner `website`. Nötig ist nur Node 22, keine weiteren Pakete.
+
+## Die wichtigsten Befehle
+
+| Befehl | Was er tut |
+|---|---|
+| `node werkzeug/bauen.mjs` | baut alle Seiten aus `quelle/seiten/` und schreibt `assets/css/seite.css` |
+| `node werkzeug/bauen.mjs --pruefen` | schreibt nichts, meldet nur, ob das fertige HTML zu den Quellen passt (Ende mit Fehlercode 1, wenn nicht) |
+| `node werkzeug/bauen.mjs --platzhalter` | listet alle Stellen mit `data-platzhalter` (Datei, Zeile, Auszug) |
+| `node werkzeug/bauen.mjs --ersetzen seo.html` | erlaubt, eine Seite der alten Website zu überschreiben (nur wenn sie bewusst ersetzt wird) |
+| `node werkzeug/bauen.mjs --hilfe` | kurze Hilfe |
+| `node werkzeug/panorama.mjs` | zeichnet das München-Panorama im Fuß neu (`assets/bild/panorama-muenchen.svg`) |
+| `node werkzeug/aufnahme.mjs <adresse>` | Bildschirmfotos einer Seite, siehe unten |
+
+**Nach jeder Änderung** an einer Quelle, an `quelle/teile/`, an `assets/css/werte.css`, `grund.css`, `geruest.css`, `bausteine.css` oder an `assets/js/site.js` neu bauen. Das CSS für den ersten Bildschirm steht in jeder Seite, und die Adressen von CSS und Skript tragen eine Prüfsumme (`?v=…`). Ohne neuen Bau zeigen die Seiten den alten Stand. Vor dem Abgeben immer `--pruefen` laufen lassen.
+
+Zweimal bauen ergibt dasselbe (keine Zeitstempel). Das Skript löscht nie etwas und schreibt nur Dateien, für die es eine Quelle gibt.
+
+## Wohin was kommt
+
+| Quelle | fertige Seite | Adresse |
+|---|---|---|
+| `quelle/seiten/index.html` | `index.html` | `/` |
+| `quelle/seiten/seo.html` | `seo.html` | `/seo` |
+| `quelle/seiten/projekte/mat-elektrotechnik.html` | `projekte/mat-elektrotechnik.html` | `/projekte/mat-elektrotechnik` |
+| `quelle/seiten/en/seo.html` | `en/seo.html` | `/en/seo` |
+| `quelle/seiten/stilprobe/geruest.html` | `stilprobe/geruest.html` | `/stilprobe/geruest` |
+
+Seiten der alten Website (ohne die Kennzeile „Gebaut mit werkzeug/bauen.mjs“) überschreibt das Skript nur mit `--ersetzen <datei>`. In Phase 1 gibt es nur Quellen unter `quelle/seiten/stilprobe/`.
+
+## So sieht eine Seitenquelle aus
+
+Oben ein **Kopfblock** zwischen zwei Zeilen `---`, darunter nur der Inhalt der Seite. `<html>`, `<head>`, Kopfzeile, Menü, `<main>`, Handy-Knopf und Fuß setzt das Skript selbst.
+
+```html
+---
+titel: SEO in München | webgipfel
+beschreibung: SEO für kleine Betriebe in München: … (bis etwa 155 Zeichen)
+art: leistung
+pfad: Leistungen=leistungen > SEO
+leistung: seo
+---
+<section class="abschnitt-klein breite">
+  <h1 class="titel">Gefunden werden<span class="punkt">.</span></h1>
+  <p class="vorspann">…</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<section class="abschnitt weiss">
+  <div class="breite" data-herein="gruppe">
+    <h2>…</h2>
+    <p>Mehr dazu auf der Seite <a href="{{seite:ablauf}}">Ablauf</a>.</p>
+  </div>
+</section>
+
+<section class="abschnitt dunkel">
+  <div class="breite">
+    <h2>…</h2>
+    <!-- teil:knoepfe -->
+  </div>
+</section>
+```
+
+### Schlüssel im Kopfblock
+
+| Schlüssel | Pflicht | Werte | Wirkung |
+|---|---|---|---|
+| `titel` | ja | Text | `<title>` und Vorschau in sozialen Netzen |
+| `beschreibung` | ja | Text | Beschreibung für Google und soziale Netze |
+| `art` | nein | `start`, `leistung`, `uebersicht`, `projekt`, `seite` (Standard), `kontakt`, `recht`, `fehler`, `stilprobe` | steht als `data-art` an `<html>`; `kontakt` schaltet den Handy-Knopf ab, `stilprobe` setzt `noindex` |
+| `pfad` | auf Unterseiten | `Name=ziel > Name=ziel > Name` | Pfad-Anzeige und strukturierte Daten. `ziel` ist ein Schlüssel aus der Seiten-Tabelle (`leistungen`, `projekte` …) oder eine Adresse mit `/`. Der letzte Eintrag ist die Seite selbst und braucht kein Ziel. Trenner `>` oder `›` |
+| `leistung` | nein | Kennung: `webdesign`, `landing-pages`, `onlineshops`, `seo`, `werbeanzeigen`, `ki-loesungen`, `3d`, `logo`, `inhalte`, `betreuung` | alle „Projekt anfragen“-Links der Seite bekommen `&leistung=<kennung>` |
+| `sprache` | nein | `de`, `en` | Standard: `en` für Quellen in `quelle/seiten/en/`, sonst `de` |
+| `andere-sprache` | nein | Seiten-Schlüssel, Adresse oder `keine` | Adresse der anderen Sprachfassung. Ohne Angabe sucht das Skript sie in der Seiten-Tabelle. `hreflang`-Verweise entstehen nur, wenn es für die andere Fassung eine Quelle gibt; sonst führt „English“/„Deutsch“ im Menü zur Startseite der anderen Sprache |
+| `handyknopf` | nein | `ja`, `nein` | fester Knopf unten am Handy (Standard `ja`, bei `art: kontakt` `nein`) |
+| `index` | nein | `ja`, `nein` | `nein` setzt `<meta name="robots" content="noindex">` (Standard `nein` für Stilproben) |
+| `kopf` | nein | `hell`, `dunkel` | `dunkel`, wenn der erste Abschnitt der Seite dunkelblau ist |
+| `bild` | nein | Adresse ab `/` | Vorschaubild für soziale Netze |
+| `css` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei nur für diese Seite (z. B. 3D-Einstieg) |
+
+Unbekannte Schlüssel, falsche Werte und unbekannte Marker brechen den Bau mit einer deutschen Fehlermeldung samt Zeilennummer ab.
+
+### Marker im Inhalt
+
+| Marker | wird zu |
+|---|---|
+| `<!-- teil:knoepfe -->` | „Projekt anfragen“ und „Kostenloses Erstgespräch“, darunter die Sicherheiten-Zeile. Am Anfang (Einstieg) und am Ende jeder Seite |
+| `<!-- teil:knoepfe leistung=seo -->` | wie oben, mit einer anderen Leistung als im Kopfblock |
+| `<!-- teil:knoepfe ohne-leistung -->` | wie oben, ohne Leistung |
+| `<!-- teil:knopf-anfrage -->` | nur der Hauptknopf (z. B. für eine Danke-Seite) |
+| `<!-- teil:knopf-termin -->` | nur „Kostenloses Erstgespräch“ |
+| `<!-- teil:sicherheiten -->` | nur die Sicherheiten-Zeile |
+| `<!-- teil:pfad -->` | Pfad-Anzeige an genau dieser Stelle. Ohne Marker steht sie automatisch ganz oben in `<main>` |
+| `{{seite:faq}}` | Adresse einer Seite in der Sprache der Seite (`/faq` bzw. `/en/faq`). Schlüssel stehen in `quelle/teile/texte.json` unter `seiten` |
+| `{{link:anfrage}}`, `{{link:termin}}`, `{{link:rueckruf}}` | Adresse der Kontaktseite mit dem richtigen Weg (siehe Adress-Regel) |
+
+Interne Links immer über `{{seite:…}}` schreiben, nie von Hand. Dann stimmen sie auch in der englischen Fassung.
+
+### Adress-Regel der Knöpfe (verbindlich)
+
+- „Projekt anfragen“ → `/kontakt?weg=anfrage`, auf Leistungsseiten `/kontakt?weg=anfrage&leistung=<kennung>`
+- „Kostenloses Erstgespräch“ → `/kontakt?weg=termin`
+- Rückruf → `/kontakt?weg=rueckruf`
+- Englisch dasselbe auf `/en/contact`.
+
+### HTML der Knöpfe (Aussehen: Baustein „knopf“)
+
+```html
+<div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage&amp;leistung=seo" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin">…</a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+```
+
+### Platzhalter
+
+Alles Ausgedachte (z. B. Kundenzitat in der Fallstudie) bekommt `data-platzhalter="kurzer Grund"`. In der lokalen Vorschau hat es einen gestrichelten roten Rahmen, live nicht. `--platzhalter` listet alle Stellen; jede steht auch in `Neuaufbau/Platzhalter.md`. Live geht die Seite erst, wenn die Liste leer ist.
+
+### Hereingleiten
+
+`data-herein` an einem Block lässt ihn beim Scrollen hereingleiten, `data-herein="gruppe"` macht das gestaffelt mit seinen Kindern (höchstens sechs Stufen). Was beim Laden schon zu sehen ist, bleibt stehen. Ohne JavaScript und bei „Bewegung reduzieren“ ist alles sofort sichtbar. Nicht an die Hauptüberschrift setzen (die hat ihre eigene CSS-Bewegung).
+
+## Gemeinsame Teile
+
+| Datei | Inhalt |
+|---|---|
+| `quelle/teile/texte.json` | Adressen aller Seiten (Deutsch und Englisch), Leistungen mit Kennung, alle Texte von Menü, Knöpfen, Pfad und Fuß in beiden Sprachen |
+| `quelle/teile/seite.html` | Rahmen jeder Seite |
+| `quelle/teile/kopf.html` | `<head>`: Meta-Angaben, Symbole, Schrift vorladen, eingebettetes CSS, `seite.css`, `site.js`, strukturierte Daten |
+| `quelle/teile/kopfzeile.html` | Sprunglink, Kopfzeile, Menü-Knopf, Vollbild-Menü |
+| `quelle/teile/pfad.html` | Pfad-Anzeige |
+| `quelle/teile/knoepfe.html`, `knopf.html` | die zwei Knöpfe mit Sicherheiten-Zeile, ein einzelner Knopf |
+| `quelle/teile/handyknopf.html` | fester Knopf unten am Handy |
+| `quelle/teile/fuss.html` | Fuß mit Panorama |
+
+In den Vorlagen steht `{{name}}` für Text und `{{{name}}}` für fertiges HTML. Neue Menüpunkte, Fuß-Links oder Seiten trägt man in `texte.json` ein, nicht in die Vorlagen. Seiten, die es noch nicht gibt (Wissen, Branchen, Karriere), nicht eintragen.
+
+## CSS und Skript
+
+- `assets/css/werte.css` und `grund.css` (F1) sowie der Teil von `geruest.css` vor der Zeile `/* @kritisch-ende */` werden verkleinert in jede Seite eingebettet. Das ist alles, was der erste Bildschirm braucht.
+- Der Rest von `geruest.css` und `assets/css/bausteine.css` (F3, falls vorhanden) landet in `assets/css/seite.css`. Diese Datei erzeugt das Skript; nie von Hand ändern. Sie lädt, ohne das erste Bild aufzuhalten.
+- Braucht ein Baustein im ersten Bildschirm CSS (z. B. Knöpfe, Einstieg), gehört es in `bausteine.css` **vor** eine eigene Zeile `/* @kritisch-ende */`. Eingebettetes CSS so klein wie möglich halten: heute etwa 14 kB, gepackt 4 kB; gepackt soll es deutlich unter 14 kB bleiben.
+- `assets/js/site.js` lädt mit `defer`. Neue Teile dort mit `teil('name', () => { … })` anhängen (Stelle ist markiert).
+
+## Vorschau und Aufnahmen
+
+Vorschau starten (jeder Agent nimmt seinen eigenen Port):
+
+```sh
+node .scratch/dev.mjs 8772
+```
+
+Dann zum Beispiel `http://localhost:8772/stilprobe/geruest` öffnen.
+
+Aufnahmen ohne sichtbaren Browser:
+
+```sh
+node werkzeug/aufnahme.mjs http://localhost:8772/stilprobe/geruest
+node werkzeug/aufnahme.mjs http://localhost:8772/stilprobe/geruest --breiten 390 --ruhig --ziel /pfad/zum/ordner
+node werkzeug/aufnahme.mjs http://localhost:8772/stilprobe/geruest --breiten 1440 \
+  --schritte '[{"taste":"Tab"},{"taste":"Tab"},{"taste":"Tab"},{"taste":"Enter","warte":800,"bild":"menue"},{"taste":"Escape","js":"document.activeElement.className"}]'
+```
+
+- Ohne `--schritte`: wartet auf die Schriften, scrollt einmal durch (löst das Hereingleiten aus) und nimmt dann die ganze Seite in Bildern von Fensterhöhe auf (`390-01.png`, `390-02.png` …).
+- Breiten unter 600 gelten als Handy (Touch, kein Mauszeiger). `--ruhig` schaltet „Bewegung reduzieren“ ein. `--dichte 1` ist Standard und hält die Bilder klein.
+- Schritte: `taste` (`Tab`, `Shift+Tab`, `Enter`, `Escape`, `" "`, `ArrowDown`, `ArrowUp`), `maus` (`[x, y]`), `js` (Ergebnis steht in der Ausgabe), `warte` (ms), `bild` (Name), `voll: true` (ganze Seite in einem Bild).
+- Am Ende stehen Konsolenfehler, fehlgeschlagene Abrufe und Abrufe von fremden Servern. Die Symbole unter `assets/marke/` fehlen bis zur Marken-Arbeit; diese 404-Meldungen sind bis dahin erwartet.
+
+## Nicht anfassen
+
+- Die alte Seite (HTML im Wurzelordner, `en/`, `assets/site.css`, `assets/site.js`, `assets/menu.css`, `Bilder Webgipfel/`, `referenzen/`, `api/`) bleibt, bis ihre Seiten bewusst ersetzt werden.
+- Fertiges HTML nie von Hand ändern, immer die Quelle. `assets/css/seite.css` nie von Hand ändern.
+- `.scratch/dev.mjs` und `.scratch/intro_shots.mjs` nicht ändern.
+- Keine Schriften, Bilder oder Skripte von fremden Servern einbinden.

@@ -1,0 +1,31 @@
+<!-- Teil: Sprunglink, Kopfzeile (Wortmarke links, Menü-Knopf rechts) und Vollbild-Menü. -->
+<a class="sprunglink" href="#inhalt">{{sprunglink}}</a>
+<header class="kopf{{kopf-klasse}}">
+  <div class="kopf-zeile breite">
+    <a class="wortmarke" href="{{start}}" aria-label="{{logo-name}}">webgipfel<span class="wortmarke-punkt">.</span></a>
+  </div>
+</header>
+<button class="menueknopf{{kopf-klasse}}" type="button" aria-expanded="false" aria-controls="menue" data-menue-auf>
+  <span class="menueknopf-wort">{{menue-wort}}</span>
+  <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<div class="menue weiss" id="menue" role="dialog" aria-modal="true" aria-label="{{menue-name}}" hidden>
+  <div class="menue-kopf breite">
+    <a class="wortmarke" href="{{start}}" aria-label="{{logo-name}}">webgipfel<span class="wortmarke-punkt">.</span></a>
+    <button class="menueknopf menueknopf-zu" type="button" data-menue-zu>
+      <span class="menueknopf-wort">{{menue-schliessen}}</span>
+      <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="menue-inhalt breite">
+    <nav class="menue-nav" aria-label="{{menue-nav}}">
+      <ol class="menue-liste">
+{{{menue-liste}}}
+      </ol>
+    </nav>
+    <div class="menue-fuss">
+      {{{menue-knopf}}}
+      <a class="menue-sprache" href="{{andere-adresse}}" hreflang="{{andere}}" lang="{{andere}}">{{andere-name}}</a>
+    </div>
+  </div>
+</div>

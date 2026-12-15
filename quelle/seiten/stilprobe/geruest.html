@@ -1,0 +1,73 @@
+---
+titel: Gerüst | Stilprobe webgipfel
+beschreibung: Testseite für Kopfzeile, Menü, Pfad-Anzeige, Handy-Knopf und Fuß der neuen Website.
+art: stilprobe
+pfad: Stilprobe=/stilprobe/grundlagen > Gerüst
+leistung: webdesign
+---
+<style>
+  /* Nur für diese Testseite */
+  .einstieg-probe { display: grid; gap: var(--abstand-5); padding-top: var(--abstand-7); }
+  .einstieg-probe .knopfgruppe { margin-top: var(--abstand-3); }
+  .probe-spalte { display: grid; gap: var(--abstand-5); }
+  @media (min-width: 900px) { .probe-spalte { grid-column: 2 / 9; } }
+  .probe-karten { row-gap: var(--luecke); }
+  .probe-karte { display: grid; align-content: space-between; gap: var(--abstand-8); min-height: 16rem; padding: var(--abstand-6); border-radius: var(--ecke); color: var(--text); text-decoration: none; }
+  @media (min-width: 600px) { .probe-karte { grid-column: span 4; } }
+  @media (min-width: 900px) { .probe-karte { grid-column: span 6; } }
+  .probe-platzhalter { margin-top: var(--abstand-7); }
+  .probe-ende { display: grid; gap: var(--abstand-6); }
+</style>
+<section class="abschnitt-klein breite einstieg-probe">
+  <p class="label nebentext">Stilprobe · nur lokal</p>
+  <h1 class="titel">Das Gerüst<span class="punkt">.</span></h1>
+  <p class="vorspann">Kopfzeile, Menü, Pfad-Anzeige, Knöpfe und Fuß, so wie sie auf jeder Seite stehen. Diese Seite tut so, als wäre sie die Leistungsseite für Websites.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<section class="abschnitt weiss">
+  <div class="breite raster">
+    <div class="probe-spalte" data-herein="gruppe">
+      <h2>Das Erstgespräch ist <em>kostenlos</em> und dauert 30 Minuten</h2>
+      <p>Per Video, Telefon oder persönlich in München. Danach bekommen Sie innerhalb einer Woche ein Angebot.</p>
+      <p>Links im Text sehen so aus: <a href="{{seite:ablauf}}">So läuft ein Projekt ab</a>. Mit der Maus wird der Punkt über Links zum Ring.</p>
+      <ul>
+        <li>Antwort auf Anfragen innerhalb von 24 Stunden</li>
+        <li>Texte bei Webprojekten im Preis</li>
+        <li>Zwischenstand jederzeit über „Ihr Projekt“</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="breite raster probe-karten" data-herein="gruppe">
+    <a class="probe-karte flaeche" href="{{seite:projekte}}" data-zeiger="karte">
+      <span class="label nebentext">Karte auf Hellweiß</span>
+      <span class="h3">Mit der Maus wird der Punkt hier groß.</span>
+    </a>
+    <a class="probe-karte dunkel" href="{{seite:projekte}}" data-zeiger="karte">
+      <span class="label nebentext">Dunkle Karte</span>
+      <span class="h3">Über Dunkelblau wird der Punkt hellweiß.</span>
+    </a>
+  </div>
+  <div class="breite">
+    <p class="probe-platzhalter" data-platzhalter="Beispiel">Dieser Satz ist ein Platzhalter. In der lokalen Vorschau hat er einen gestrichelten Rahmen, live gibt es ihn nicht.</p>
+  </div>
+</section>
+
+<section class="abschnitt dunkel">
+  <div class="breite raster">
+    <div class="probe-spalte" data-herein="gruppe">
+      <p class="label nebentext">Dunkler Abschnitt</p>
+      <h2>Ihnen gehören <em>Code, Zugänge und Domain</em></h2>
+      <p>Auf Dunkelblau gibt es kein Alpenblau. Betont wird mit Hellweiß, der Rest tritt zurück. Der Menü-Knopf oben rechts kippt hier in Hellweiß, sobald er über diesem Abschnitt steht.</p>
+      <p><a href="{{seite:faq}}">Häufige Fragen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt breite probe-ende">
+  <h2 data-herein>Am Ende jeder Seite stehen beide Knöpfe</h2>
+  <!-- teil:knoepfe -->
+</section>

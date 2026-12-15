@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- webgipfel: Linien-Symbole als Sammeldatei. Einbinden:
+       <svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg>
+       Raster 24 × 24, Strich 1,5, runde Enden, nur currentColor. Regeln: DESIGN.md, „Linien-Symbole“.
+       Neue Symbole als weiteres <symbol> mit derselben viewBox und denselben Strich-Angaben anhängen. -->
+  <!-- Pfeil nach rechts: Text-Links, Verweise -->
+  <symbol id="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.5M13.5 6l6 6-6 6"/></symbol>
+  <!-- Pfeil schräg nach oben: Link führt auf eine eigene Projektseite (Referenz) -->
+  <symbol id="pfeil-schraeg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5l11-11M8.5 6.5h9v9"/></symbol>
+  <!-- Häkchen: Auswahl, Erfolg, erledigter Schritt -->
+  <symbol id="haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <!-- Hinweis: Fehlermeldung (immer mit Text) -->
+  <symbol id="hinweis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.25" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <!-- Kalender: Erstgespräch, Zwei-Klick-Platzhalter -->
+  <symbol id="kalender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <!-- Schloss: Kundenbereich „Ihr Projekt“ -->
+  <symbol id="schloss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>

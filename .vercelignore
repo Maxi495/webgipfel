@@ -24,3 +24,16 @@ brag-output/
 
 # Datenbank-Schema (nur zum Einfügen in den Supabase-SQL-Editor, nicht ausliefern)
 supabase/
+
+# Planung des Neuaufbaus (nur zum Nachlesen im Repository, nicht ausliefern)
+planung/
+
+# Bildquellen und Lizenzen (nicht ausliefern)
+Bildquellen.md
+
+# Stilprobe, 3D-Test, Logo-Entwuerfe (nur lokale Vorschau, nicht ausliefern)
+stilprobe/
+
+# Quellen und Hilfsskript der Seiten (ausgeliefert wird das fertige HTML)
+quelle/
+werkzeug/

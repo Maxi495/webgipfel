@@ -1,0 +1,85 @@
+# Kurzfassung für Bau-Agenten
+
+Verbindliche Kurzfassung von `Gesamtplan.md` (Stand 14.12.2026) für Agenten, damit nicht jeder alle Planungsdateien lesen muss. Bei Zweifeln und für Details gilt der Gesamtplan (Abschnitt in Klammern), danach die Einzeldateien `01` bis `18`.
+
+## Worum es geht
+- Neubau von **webgipfel.com**, Webagentur aus München (Gründer Maximilian Pfeiffer und Aleksandar Djukic). Die alte Seite bleibt bis zum Umschalten online. Live Ende Januar 2027, nur auf Maxis Ja.
+- Ziele: Anfragen gewinnen und zeigen, was webgipfel kann; die Seite ist das beste eigene Referenzprojekt (1).
+- Zielgruppe: kleine Betriebe und Startups, alle Branchen, München und Umland, auch bundesweit; Inhaber und Gründer; Budget 1.500 bis 10.000 €, wird nicht gefiltert und nicht genannt. Sie wollen mehr Anfragen, professionell wirken, gefunden werden, keine Arbeit damit. Bedenken: Kosten unklar, eigene Zeit, Abhängigkeit, junges Team (2).
+- Marke: Name immer klein (**webgipfel**), Bezeichnung Webagentur. Kern: Websites, die Anfragen bringen, mit direktem Draht zu den Gründern. Unterschied: Professionalität (Ergebnis wie eine große Agentur, verlässliche Abläufe, klare Kommunikation, technisch sauber). Charakter: jung und voller Energie, präzise und technisch; selbstbewusst, nicht übertrieben. Claim: „Vom ersten Schritt zum Gipfel.“ Bergmotiv subtil, München nur im Text. Wiedererkennung: der Punkt (Logo, Mauszeiger, Ladesymbol, Aufzählungen), Nummern („01 —“), Monospace-Details (3).
+
+## Unverhandelbar
+- **Designreferenzen** Kontorhaus, SCHLOTZ, Isarwave, Ladehof haben keinen Auftraggeber: nie als Kundenarbeit beschreiben, keine Auftraggeber, Ergebnisse, Zitate, Logos; nur beschreiben, was gebaut wurde. **Nur MAT Elektrotechnik ist ein echtes Kundenprojekt.** Tonwert kommt nie auf die Seite (10).
+- **Nichts erfinden**, was live geht: keine Zahlen, Stimmen, Bewertungen, Logos, Garantien, Preise, Preisspannen, Paketnamen, Projektdauern. Ausgedachtes nur als Platzhalter mit `data-platzhalter`, gelistet in `Platzhalter.md` (14).
+- **Kein KI-Slop:** kein typisches KI-Website-Design (lila Verläufe, Glas, Standard-Abschnitte, Kachel-Raster aus Symbol, Überschrift, Dreizeiler), keine Floskeltexte, keine erkennbaren KI-Bilder. Auch ausgeschlossen: überladene Agenturseite, Baukasten-Look.
+- **Bilder, Videos, Schriften, Bibliotheken** nur mit geklärter Lizenz, selbst gehostet, nichts von fremden Servern nachladen. Jede Bilddatei mit Quelle, Urheber, Lizenz, Link in `website/Bildquellen.md`. Keine gestellten Business-Stockfotos, keine fremden Menschen, die wie Team oder Kunden wirken. Gründer-Porträts: nur `Bilder Webgipfel/maximilian-portrait-900.webp` und `alexander-portrait-900.webp` (KI-erzeugt, übergangsweise erlaubt).
+- **Sicherheit:** keine Schlüssel oder Passwörter in Dateien. Keine Änderung an fremden Konten (Vercel, Supabase, DNS, Resend, Calendly, Google), nichts Kostenpflichtiges.
+- **Git:** Agenten machen kein commit, push, checkout, stash, reset. **Nichts löschen.**
+- **Recht:** Impressum und Datenschutz sind Entwürfe; ein Anwalt prüft vor dem Live-Gang (16).
+
+## Ton aller Texte (5, Checkliste in `08-Tonalitaet.md`)
+- **Sie.** Absender **„webgipfel“** statt „wir“, „uns“, „unser“, ohne steif zu werden (Leser ansprechen, Sätze ohne Subjekt, ab und zu „das Team“; auf „Über uns“ dürfen Maximilian und Aleksandar namentlich auftreten).
+- Kurz und knackig, seriös, möglichst Deutsch. Fachbegriffe nur SEO, Landing Page und Leistungsnamen. Selbstbewusst, darf zugespitzt sein.
+- **Nie:** Superlative, Garantien, Billig-Wörter (günstig, billig), Ausrufezeichen, Emojis, Gendersternchen (neutral formulieren), Vergleiche mit Freelancern, Agenturen oder Baukästen, Humor und Wortspiele.
+- **Gegen KI-Slop:** keine „nicht X, sondern Y“-Gegensätze, keine erzwungenen Dreierlisten, keine Gedankenstrich-Häufung, keine Doppelpunkt-Dramatik, keine Floskeln (innovativ, ganzheitlich, maßgeschneidert, Mehrwert, nahtlos, auf Augenhöhe, digitale Präsenz), keine Sätze, die auf jeder Agenturseite stehen könnten. Jeden Text mit dem Skill `humanizer` prüfen.
+- Überschriften: klare Aussagen, echte Fragen oder ganz kurz.
+- Knöpfe heißen immer **„Projekt anfragen“** (Hauptknopf) und **„Kostenloses Erstgespräch“** (zweiter, ruhiger). Sicherheiten-Zeile wörtlich: **„Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen“**.
+- Ein Satz für überall: „Webagentur aus München: Websites, die Anfragen bringen, mit SEO, KI und 3D.“
+- E-Mail: webgipfel51@gmail.com. Adresse: Seitzstraße 23, 80538 München. Kein Telefon.
+
+## Angebot (4)
+Zehn Leistungen in fünf Bereichen, alle gleichberechtigt:
+
+| Bereich | Leistung | Adresse | Kennung |
+|---|---|---|---|
+| Web | Websites | `/webdesign` | `webdesign` |
+| Web | Landing Pages | `/landing-pages` | `landing-pages` |
+| Web | Onlineshops | `/onlineshops` | `onlineshops` |
+| Sichtbarkeit | SEO | `/seo` | `seo` |
+| Sichtbarkeit | Werbeanzeigen (Google, Facebook, Instagram, TikTok: Einrichtung und laufende Betreuung; Anzeigen-Inhalte nicht automatisch dabei) | `/werbeanzeigen` | `werbeanzeigen` |
+| KI und 3D | KI-Lösungen (Assistent auf der Website, Automatisierungen, KI-Beratung) | `/ki-loesungen` | `ki-loesungen` |
+| KI und 3D | 3D (auf Websites, Produktmodelle, für Werbung, Logos und Marke) | `/3d` | `3d` |
+| Marke und Inhalte | Logo und Erscheinungsbild | `/logo` | `logo` |
+| Marke und Inhalte | Texte, Fotos, Videos | `/inhalte` | `inhalte` |
+| Betreuung | Betreuung und Hosting (monatlich, ohne Mindestlaufzeit; keine Paketnamen, -anzahl, Preise) | `/betreuung` | `betreuung` |
+
+Nicht im Angebot: Social-Media-Betreuung. Bedingungen, die genannt werden dürfen: Erstgespräch kostenlos, 30 Minuten, per Video, Telefon oder persönlich in München · Angebot innerhalb einer Woche nach dem Erstgespräch · Antwort auf Anfragen innerhalb von 24 Stunden · Texte bei Webprojekten im Preis · Korrekturen bis zufrieden im vereinbarten Umfang · Zwischenstand über „Ihr Projekt“ · dem Kunden gehören Code, Zugänge und Domain · Inhalte selbst ändern auf Wunsch. **Keine Preise, keine Projektdauer.**
+
+## Design (6; ausführlich in `website/DESIGN.md`, Werte in `website/assets/css/werte.css`)
+- Vorbilder zum Orientieren, nie kopieren: linksderisar.com (System, Bewegung, Schrift, Hover), dept.global/de-dach (vier Farben, kreative Animationen), airlst.com (Gesamteindruck).
+- **Vier Farben plus Schwarz nur für Text:** Grau `#F0EFEC` (Grund), Hellweiß `#FAFAF8` (Karten, helle Flächen, Text auf Dunkelblau), Alpenblau `#2F5B95` (betonte Wörter, Links, Fokus, Punkt im Logo), Dunkelblau `#1A2333` (Hauptknöpfe, dunkle Abschnitte und Karten im Wechsel, Fuß), Schwarz `#111318`. **Kein Alpenblau auf Dunkelblau.** Keine Verläufe, keine Schatten, keine weiteren Farben (einzige Ausnahme: Signalrot für Fehlermeldungen in Formularen). Projektansichten behalten ihre eigenen Farben.
+- **Schrift:** Host Grotesk (Entscheidung im Entwurf statt Inter, weil eigenständiger; selbst gehostet), Monospace Geist Mono für Zahlen und technische Details. Überschriften 700 bis 800, eng, normal geschrieben. Labels klein, Großbuchstaben, gesperrt, nummeriert („01 — LEISTUNGEN“). Fließtext etwa 18 px, Zeilenabstand 1,6.
+- **Formen:** Ecken etwa 8 px, flach. Knöpfe: abgerundete Rechtecke, Hauptknopf Dunkelblau mit Hellweiß; Hover nur bei Maus: Füllung steigt von unten, Text rollt nach oben. Ebenen nur über Farbe.
+- **Bewegung mittel:** Inhalte gleiten herein, Nummern-Leiste am Rand mit Fortschritt, weiches Scrollen, Seitenübergänge (Browser-Funktion), eigener Mauszeiger (Punkt, nur Maus), einzelne kreative Momente. Verboten: stehende Scroll-Strecken, Text, der sich Wort für Wort einfärbt, Lade-Intro. Jede Animation hat eine ruhige Fassung bei „Bewegung reduzieren“.
+- **Verboten aus der alten Seite:** Pillen-Knöpfe, Kennzahlen-Kacheln, 80-px-Flächen, Inter Tight, alte Farben, Glas, Bergfoto als Einstieg.
+- **Ab Phase 2 nur das Fundament benutzen:** nur Werte aus `werte.css`, nur Bausteine aus `quelle/BAUSTEINE.md`, nur die benannten Bewegungsmuster. Neuer Baustein nötig: nicht selbst bauen, sondern im Bericht melden.
+
+## Seiten und Adressen (7)
+Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesign` · `/en/web-design` | `/landing-pages` · `/en/landing-pages` | `/seo` · `/en/seo` | `/ki-loesungen` · `/en/ai-solutions` | `/3d` · `/en/3d` | `/werbeanzeigen` · `/en/advertising` | `/onlineshops` · `/en/online-shops` | `/logo` · `/en/logo` | `/betreuung` · `/en/care` | `/inhalte` · `/en/content` | `/projekte` · `/en/projects` | `/projekte/mat-elektrotechnik` · `/en/projects/mat-elektrotechnik` | `/about` · `/en/about` | `/ablauf` · `/en/process` | `/faq` · `/en/faq` | `/kontakt` · `/en/contact` | `/assistent` · `/en/assistant` | `/ihr-projekt` · `/en/your-project` | `/impressum` · `/en/legal-notice` | `/datenschutz` · `/en/privacy` | `/404`. Referenzseiten: `/referenzen/<name>/` (nur Deutsch, `noindex`). Erst ab Februar (nicht verlinken): Wissen, Branchen, Karriere.
+
+## Navigation (8)
+- Kopfzeile: Wortmarke links, rechts nur der Menü-Knopf. Am Handy fester Knopf „Projekt anfragen“ unten (erscheint beim Scrollen, nicht auf der Kontaktseite).
+- Vollbild-Menü: Leistungen · Projekte · Über uns · Ablauf · KI-Assistent · Ihr Projekt (blau, mit Schloss) · FAQ · English, dazu Knopf „Projekt anfragen“. Englisch: Services · Projects · About · Process · AI assistant · Your project · FAQ · Deutsch.
+- Pfad-Anzeige auf allen Unterseiten („Leistungen › SEO“).
+- Fuß: Panorama; Spalten Leistungen (zehn), webgipfel (Projekte, Über uns, Ablauf, FAQ), Kontakt; unterste Zeile Impressum, Datenschutz, Cookie-Einstellungen, Ihr Projekt, © webgipfel, München.
+
+## Jede Seite (9)
+- Zwei Knöpfe im Einstieg (sofort sichtbar, auch am Handy) und am Ende, darunter die Sicherheiten-Zeile.
+- **Adress-Regel der Knöpfe:** „Projekt anfragen“ → `/kontakt?weg=anfrage` (von einer Leistungsseite mit `&leistung=<kennung>`), „Kostenloses Erstgespräch“ → `/kontakt?weg=termin`, Rückruf → `/kontakt?weg=rueckruf`. Englisch gleich auf `/en/contact`.
+- Eine Hauptüberschrift je Seite. Keine Pop-ups, keine Chat-Blasen.
+- **Startseite:** 01 Einstieg („Vom ersten Schritt zum Gipfel.“ + „Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.“, 3D-Szene mit den fünf Projekten) · 02 Leistungen (fünf Bereiche klappen auf) · 03 Ablauf (vier Schritte) · 04 Projekte (Fallstudie MAT hervorgehoben, vier Karten) · 05 Belege (Ladezeit gemessen, Antwort in 24 Stunden, seit 2024; vier Stützen) · 06 Kundenstimmen entfällt, bis es echte gibt · 07 Anfrage. Nicht auf der Startseite: FAQ, Über uns, Fragefeld des Assistenten.
+- **Leistungsseite:** Einstieg (große Zeile nach Muster + Leistungszeile mit Suchbegriff, Nutzen in einem Satz, beide Knöpfe) · drei bis vier Bausteine · ein bis zwei passende Projekte oder „Alle Projekte ansehen“ · Verweise (verwandte Leistungen, Assistent) · Abschluss mit angekreuzter Leistung. Kein eigener Ablauf, keine FAQ.
+- **Ablauf:** 1 Erstgespräch und Analyse · 2 Konzept und Design · 3 Entwicklung · 4 Launch; keine Dauer.
+
+## Technik (13)
+- Reines HTML/CSS/JS, kein Bauschritt auf dem Server. Seitenquellen in `website/quelle/`, das lokale Hilfsskript `website/werkzeug/bauen.mjs` setzt fertiges HTML zusammen (Anleitung `website/werkzeug/LIESMICH.md`). `quelle/`, `werkzeug/`, `stilprobe/`, `planung/` werden nicht ausgeliefert.
+- Neue Dateien in `assets/css/`, `assets/js/`, `assets/schrift/`, `assets/bild/`, `assets/symbol/`, `assets/marke/`. Die alte Seite (HTML im Wurzelordner, `en/`, `assets/site.css`, `assets/site.js`, `Bilder Webgipfel/`) bleibt liegen, bis ihre Seiten ersetzt werden.
+- **Tempo:** Handy unter 1 Sekunde bis zum größten Element (die Überschrift ist das größte Element, nötiges CSS in der Seite, Schrift blockiert nicht, 3D und Videos danach), Rechner unter 2 Sekunden. Bilder AVIF/WebP in passenden Größen, Videos kurz, stumm, mit Standbild, erst bei Bedarf.
+- **Barrierefreiheit WCAG AA:** Kontraste, Tastatur, Bildschirmleser, Alternativtexte, sichtbarer Fokus, ruhige Fassungen.
+- Bleibt technisch: KI-Assistent (`api/frage.js`), Mails über Resend (`api/kontakt.js`), Kundenbereich (`api/anmelden.js`, Supabase).
+
+## Werkzeuge für Agenten
+- Lokale Vorschau: im Ordner `website` „node .scratch/dev.mjs PORT“ (liefert wie Vercel aus). Jeder Agent hat einen eigenen Port.
+- Bilder ohne sichtbaren Browser: `.scratch/intro_shots.mjs` im Modus „steps“ (Kopf der Datei lesen), später `werkzeug/aufnahme.mjs`. Den eingebauten Browser der App und Claude in Chrome nicht benutzen.
+- Bilder umwandeln: `~/.local/bin/ffmpeg` (WebP, AVIF) und `sips`.
+- Skills: `impeccable` (Gestaltung, Kritik, Feinschliff), `design-taste-frontend` (Richtung, gegen austauschbares Design), `humanizer` (jeder Text). Anleitungen notfalls unter `~/Claude/Skills/<name>/SKILL.md`.

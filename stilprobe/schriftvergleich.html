@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Schriftvergleich · Stilprobe webgipfel</title>
+<link rel="stylesheet" href="/assets/css/werte.css">
+<link rel="stylesheet" href="/assets/css/grund.css">
+<style>
+/* Nur für diese Vergleichsseite. Die Kandidaten liegen in stilprobe/schrift-kandidaten/ und gehen nicht live. */
+@font-face { font-family: "Probe Inter"; src: url("schrift-kandidaten/inter-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Probe Host Grotesk"; src: url("schrift-kandidaten/host-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Probe Geist"; src: url("schrift-kandidaten/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Probe JetBrains Mono"; src: url("schrift-kandidaten/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Probe Geist Mono"; src: url("schrift-kandidaten/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Probe Spline Sans Mono"; src: url("schrift-kandidaten/spline-sans-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Probe Martian Mono"; src: url("schrift-kandidaten/martian-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+.inter { --schrift: "Probe Inter", Arial, sans-serif; }
+.host { --schrift: "Probe Host Grotesk", Arial, sans-serif; }
+.geist { --schrift: "Probe Geist", Arial, sans-serif; }
+.m-jetbrains { --schrift-mono: "Probe JetBrains Mono", monospace; }
+.m-geist { --schrift-mono: "Probe Geist Mono", monospace; }
+.m-spline { --schrift-mono: "Probe Spline Sans Mono", monospace; }
+.m-martian { --schrift-mono: "Probe Martian Mono", monospace; }
+.inter, .host, .geist { font-family: var(--schrift); }
+
+.seitenkopf { padding-block: var(--abstand-8) var(--abstand-7); }
+.seitenkopf h1 { font-size: var(--gr-h2); }
+.seitenkopf p { margin-top: var(--abstand-4); color: var(--nebentext); }
+.entscheidung { margin-top: var(--abstand-6); padding: var(--abstand-5) var(--abstand-6); border-radius: var(--ecke); }
+.entscheidung p { color: var(--text); margin-top: var(--abstand-2); }
+
+.probe { padding-block: var(--abstand-8); border-top: var(--strich) solid var(--linie); }
+.probe-name { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-5); align-items: baseline; margin-bottom: var(--abstand-7); }
+.probe-name strong { font-family: var(--schrift); font-size: var(--gr-h4); font-weight: 700; letter-spacing: -.012em; }
+.probe-name span { color: var(--nebentext); }
+.probe-links > * + * { margin-top: var(--abstand-5); }
+.probe-rechts { margin-top: var(--abstand-7); }
+.probe-rechts > * + * { margin-top: var(--abstand-5); }
+@media (min-width: 900px) {
+  .probe-links { grid-column: 1 / span 7; }
+  .probe-rechts { grid-column: 9 / span 4; margin-top: 0; }
+}
+
+/* Nummeriertes Label: Ziffer in Monospace, gezeichneter Strich, Wort gesperrt. Der Baustein dazu kommt von F3. */
+.nummer-label { display: flex; align-items: center; gap: var(--abstand-3); max-width: none; color: var(--nebentext); }
+.nummer-label .ziffern { font-size: var(--gr-label); font-weight: 500; color: var(--text); }
+.nummer-label i { width: var(--abstand-6); height: var(--strich); background: currentColor; }
+
+/* Knöpfe nur als Schriftprobe. Die echten Knöpfe mit Hover baut F3. */
+.knoepfe { display: flex; flex-wrap: wrap; gap: var(--abstand-3); padding-top: var(--abstand-3); }
+.knopf-probe { display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0 var(--abstand-6); border: var(--strich) solid var(--knopf-grund); border-radius: var(--ecke); background: var(--knopf-grund); color: var(--knopf-text); font-weight: var(--gewicht-stark); text-decoration: none; }
+.knopf-probe.ruhig { border-color: var(--linie-stark); background: none; color: var(--text); }
+
+.zeichen { font-size: var(--gr-h4); letter-spacing: 0; max-width: none; }
+.dunkle-karte { padding: var(--abstand-6); border-radius: var(--ecke); }
+.dunkle-karte > * + * { margin-top: var(--abstand-3); }
+.dunkle-karte p { color: var(--nebentext); }
+
+.mono-reihe { display: grid; gap: var(--abstand-5) var(--luecke); padding-block: var(--abstand-6); border-top: var(--strich) solid var(--linie); }
+.mono-reihe > div > * + * { margin-top: var(--abstand-2); }
+.mono-reihe .gross { font-family: var(--schrift-mono); font-size: var(--gr-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .mono-reihe { grid-template-columns: 2fr 3fr 3fr 4fr; align-items: start; } }
+</style>
+</head>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<main id="inhalt">
+
+<header class="breite seitenkopf">
+  <p class="mono nebentext">Stilprobe · Stand 14.12.2026</p>
+  <h1>Schriftvergleich</h1>
+  <p>Dreimal derselbe Aufbau mit denselben Werten, nur die Schrift wechselt. Darunter die Kandidaten für die Zahlen-Schrift.</p>
+  <div class="entscheidung flaeche">
+    <p class="label">Entscheidung vom 14.12.2026, vorläufig bis zur Freigabe</p>
+    <p><strong>Textschrift: Host Grotesk.</strong> Inter wirkt neben den anderen beiden am austauschbarsten, weil sehr viele Websites sie benutzen. Host Grotesk hat ein eigenes „g“ und „a“, bleibt in den fetten Überschriften kompakt und ist mit 20 KB die kleinste Datei. Geist liegt nah daran, ist aber als Vercel-Schrift auf vielen Technikseiten zu sehen.</p>
+    <p><strong>Zahlen und technische Details: Geist Mono.</strong> Ruhig, gut lesbar in kleinen Größen, passt in der Breite zu Host Grotesk, 23 KB.</p>
+  </div>
+</header>
+
+<!--PROBEN-->
+<section class="probe inter m-jetbrains" aria-label="Probe Inter">
+  <div class="breite">
+    <p class="probe-name"><strong>Inter</strong><span class="mono">variable Schrift mit optischer Größe · 73 KB · SIL Open Font License 1.1</span></p>
+    <div class="raster">
+      <div class="probe-links">
+        <p class="nummer-label"><span class="ziffern">01</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
+        <p class="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></p>
+        <p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p>
+        <p class="knoepfe"><a class="knopf-probe" href="#inhalt">Projekt anfragen</a><a class="knopf-probe ruhig" href="#inhalt">Kostenloses Erstgespräch</a></p>
+        <p class="klein nebentext">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+      </div>
+      <div class="probe-rechts">
+        <h3>Websites, die <em>Anfragen</em> bringen.</h3>
+        <p>webgipfel plant, gestaltet und programmiert Ihre Website selbst. Texte gehören bei Webprojekten dazu, Fotos und Videos kommen auf Wunsch hinzu. Den Stand sehen Sie jederzeit unter „Ihr Projekt“.</p>
+        <p class="zeichen">ÄÖÜ äöü ß „Größe“ € &amp; § @ 0123456789</p>
+        <div class="dunkel dunkle-karte">
+          <p class="nummer-label"><span class="ziffern">07</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
+          <h3>Antwort innerhalb von <em>24 Stunden</em>.</h3>
+          <p>Sie schreiben direkt an Maximilian und Aleksandar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="probe host m-jetbrains" aria-label="Probe Host Grotesk">
+  <div class="breite">
+    <p class="probe-name"><strong>Host Grotesk</strong><span class="mono">variable Schrift · 20 KB · SIL Open Font License 1.1</span></p>
+    <div class="raster">
+      <div class="probe-links">
+        <p class="nummer-label"><span class="ziffern">01</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
+        <p class="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></p>
+        <p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p>
+        <p class="knoepfe"><a class="knopf-probe" href="#inhalt">Projekt anfragen</a><a class="knopf-probe ruhig" href="#inhalt">Kostenloses Erstgespräch</a></p>
+        <p class="klein nebentext">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+      </div>
+      <div class="probe-rechts">
+        <h3>Websites, die <em>Anfragen</em> bringen.</h3>
+        <p>webgipfel plant, gestaltet und programmiert Ihre Website selbst. Texte gehören bei Webprojekten dazu, Fotos und Videos kommen auf Wunsch hinzu. Den Stand sehen Sie jederzeit unter „Ihr Projekt“.</p>
+        <p class="zeichen">ÄÖÜ äöü ß „Größe“ € &amp; § @ 0123456789</p>
+        <div class="dunkel dunkle-karte">
+          <p class="nummer-label"><span class="ziffern">07</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
+          <h3>Antwort innerhalb von <em>24 Stunden</em>.</h3>
+          <p>Sie schreiben direkt an Maximilian und Aleksandar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="probe geist m-jetbrains" aria-label="Probe Geist">
+  <div class="breite">
+    <p class="probe-name"><strong>Geist</strong><span class="mono">variable Schrift · 29 KB · SIL Open Font License 1.1</span></p>
+    <div class="raster">
+      <div class="probe-links">
+        <p class="nummer-label"><span class="ziffern">01</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
+        <p class="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></p>
+        <p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p>
+        <p class="knoepfe"><a class="knopf-probe" href="#inhalt">Projekt anfragen</a><a class="knopf-probe ruhig" href="#inhalt">Kostenloses Erstgespräch</a></p>
+        <p class="klein nebentext">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+      </div>
+      <div class="probe-rechts">
+        <h3>Websites, die <em>Anfragen</em> bringen.</h3>
+        <p>webgipfel plant, gestaltet und programmiert Ihre Website selbst. Texte gehören bei Webprojekten dazu, Fotos und Videos kommen auf Wunsch hinzu. Den Stand sehen Sie jederzeit unter „Ihr Projekt“.</p>
+        <p class="zeichen">ÄÖÜ äöü ß „Größe“ € &amp; § @ 0123456789</p>
+        <div class="dunkel dunkle-karte">
+          <p class="nummer-label"><span class="ziffern">07</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
+          <h3>Antwort innerhalb von <em>24 Stunden</em>.</h3>
+          <p>Sie schreiben direkt an Maximilian und Aleksandar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="probe host" aria-label="Monospace-Kandidaten">
+  <div class="breite">
+    <p class="probe-name"><strong>Monospace für Zahlen und technische Details</strong><span class="mono">vier Kandidaten, alle SIL Open Font License 1.1</span></p>
+    <div class="mono-reihe m-jetbrains">
+      <div><p class="h4">JetBrains Mono</p><p class="mono nebentext">40 KB · SIL OFL 1.1</p></div>
+      <div><p class="gross">24 h</p><p class="klein nebentext">Antwort auf jede Anfrage</p></div>
+      <div><p class="nummer-label"><span class="ziffern">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p><p class="mono">01 02 03 04 05 06 07</p><p class="mono nebentext">Erstgespräch · 30 min · kostenlos</p></div>
+      <div><p class="mono">Seitzstraße 23, 80538 München</p><p class="mono">webgipfel.com/leistungen · seit 2024</p><p class="mono nebentext">ÄÖÜ äöü ß „ “ € 0123456789 O0 l1I</p></div>
+    </div>
+    <div class="mono-reihe m-geist">
+      <div><p class="h4">Geist Mono</p><p class="mono nebentext">23 KB · SIL OFL 1.1</p></div>
+      <div><p class="gross">24 h</p><p class="klein nebentext">Antwort auf jede Anfrage</p></div>
+      <div><p class="nummer-label"><span class="ziffern">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p><p class="mono">01 02 03 04 05 06 07</p><p class="mono nebentext">Erstgespräch · 30 min · kostenlos</p></div>
+      <div><p class="mono">Seitzstraße 23, 80538 München</p><p class="mono">webgipfel.com/leistungen · seit 2024</p><p class="mono nebentext">ÄÖÜ äöü ß „ “ € 0123456789 O0 l1I</p></div>
+    </div>
+    <div class="mono-reihe m-spline">
+      <div><p class="h4">Spline Sans Mono</p><p class="mono nebentext">36 KB · SIL OFL 1.1</p></div>
+      <div><p class="gross">24 h</p><p class="klein nebentext">Antwort auf jede Anfrage</p></div>
+      <div><p class="nummer-label"><span class="ziffern">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p><p class="mono">01 02 03 04 05 06 07</p><p class="mono nebentext">Erstgespräch · 30 min · kostenlos</p></div>
+      <div><p class="mono">Seitzstraße 23, 80538 München</p><p class="mono">webgipfel.com/leistungen · seit 2024</p><p class="mono nebentext">ÄÖÜ äöü ß „ “ € 0123456789 O0 l1I</p></div>
+    </div>
+    <div class="mono-reihe m-martian">
+      <div><p class="h4">Martian Mono</p><p class="mono nebentext">24 KB · SIL OFL 1.1</p></div>
+      <div><p class="gross">24 h</p><p class="klein nebentext">Antwort auf jede Anfrage</p></div>
+      <div><p class="nummer-label"><span class="ziffern">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p><p class="mono">01 02 03 04 05 06 07</p><p class="mono nebentext">Erstgespräch · 30 min · kostenlos</p></div>
+      <div><p class="mono">Seitzstraße 23, 80538 München</p><p class="mono">webgipfel.com/leistungen · seit 2024</p><p class="mono nebentext">ÄÖÜ äöü ß „ “ € 0123456789 O0 l1I</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3D-Test · Stilprobe webgipfel</title>
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/werte.css">
+<link rel="stylesheet" href="/assets/css/grund.css">
+<style>
+/* Nur für diese Übersicht */
+.kopf-probe { padding-block: var(--abstand-8) var(--abstand-7); }
+.kopf-probe > * + * { margin-top: var(--abstand-4); }
+.fassungen { display: grid; gap: var(--luecke); padding: 0; list-style: none; }
+.fassungen li { max-width: none; padding: var(--abstand-5); border-radius: var(--ecke); background: var(--flaeche); }
+.fassungen li > * + * { margin-top: var(--abstand-2); }
+.fassungen a { font-weight: var(--gewicht-stark); }
+@media (min-width: 900px) { .fassungen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="breite abschnitt-klein">
+  <div class="kopf-probe">
+    <h1 class="h2">3D-Test für den Einstieg der Startseite<span class="punkt">.</span></h1>
+    <p class="vorspann nebentext">Dieselbe Szene mit den fünf Projektseiten in drei Techniken. Aussehen und Bewegung sind gleich, Ladegröße und Aufwand unterscheiden sich.</p>
+  </div>
+  <ul class="fassungen">
+    <li>
+      <h2 class="h4"><a href="css3d.html">CSS-3D</a></h2>
+      <p class="nebentext">Empfehlung. Die Geräte sind Bilder mit 3D-Transformationen, dazu 2,9 KB Skript.</p>
+    </li>
+    <li>
+      <h2 class="h4"><a href="webgl.html">WebGL2</a></h2>
+      <p class="nebentext">Eigener Code ohne Bibliothek, 5,2 KB Skript. Kleine Schrift in den Ansichten wirkt etwas schärfer.</p>
+    </li>
+    <li>
+      <h2 class="h4"><a href="three.html">Three.js</a></h2>
+      <p class="nebentext">Mit einem Teilpaket der Bibliothek, zusammen 111 KB Skript.</p>
+    </li>
+    <li>
+      <h2 class="h4"><a href="bericht.md">Bericht</a></h2>
+      <p class="nebentext">Messwerte für Rechner und Handy, Vergleich und Hinweise für den Einbau.</p>
+    </li>
+  </ul>
+  <p class="klein nebentext" style="margin-top: var(--abstand-6)">Die ruhige Fassung zeigt sich mit eingeschaltetem „Bewegung reduzieren“ im System. Ohne JavaScript bleibt das Standbild stehen.</p>
+</main>
+</body>
+</html>

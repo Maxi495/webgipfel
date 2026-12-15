@@ -1,0 +1,759 @@
+<!doctype html>
+<!-- Gebaut mit werkzeug/bauen.mjs aus quelle/seiten/stilprobe/index.html. Nicht hier ändern, sondern in der Quelle. -->
+<html data-mit-handyknopf lang="de" data-art="stilprobe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bausteine | Stilprobe webgipfel</title>
+<meta name="description" content="Stilprobe der neuen Website: ein Einstieg, drei Beispiel-Abschnitte und alle Bausteine auf hellem und dunklem Grund.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.webgipfel.com/stilprobe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webgipfel">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Bausteine | Stilprobe webgipfel">
+<meta property="og:description" content="Stilprobe der neuen Website: ein Einstieg, drei Beispiel-Abschnitte und alle Bausteine auf hellem und dunklem Grund.">
+<meta property="og:url" content="https://www.webgipfel.com/stilprobe/">
+<meta name="theme-color" content="#F0EFEC">
+<link rel="icon" href="/assets/marke/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/marke/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/marke/apple-touch-icon.png">
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--grau:#F0EFEC;--hellweiss:#FAFAF8;--alpenblau:#2F5B95;--dunkelblau:#1A2333;--schwarz:#111318;--schwarz-66:rgb(17 19 24 / .66);--schwarz-50:rgb(17 19 24 / .5);--schwarz-14:rgb(17 19 24 / .14);--hellweiss-66:rgb(250 250 248 / .66);--hellweiss-50:rgb(250 250 248 / .5);--hellweiss-18:rgb(250 250 248 / .18);--hellweiss-7:rgb(250 250 248 / .07);--signalrot:#A8281C;--schrift:"Host Grotesk","Host Grotesk Ersatz",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;--schrift-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--gr-titel:clamp(2.75rem,1.5429rem + 4.9524vw,6rem);--gr-h1:clamp(2.375rem,1.5857rem + 3.2381vw,4.5rem);--gr-h2:clamp(1.875rem,1.3179rem + 2.2857vw,3.375rem);--gr-h3:clamp(1.4375rem,1.2286rem + .8571vw,2rem);--gr-h4:clamp(1.1875rem,1.1179rem + .2857vw,1.375rem);--gr-vorspann:clamp(1.1875rem,1.0714rem + .4762vw,1.5rem);--gr-text:clamp(1.125rem,1.1018rem + .0952vw,1.1875rem);--gr-klein:clamp(.9375rem,.9143rem + .0952vw,1rem);--gr-label:.8125rem;--gr-mono:.875rem;--gewicht-text:400;--gewicht-stark:600;--gewicht-kopf:700;--gewicht-titel:800;--zh-titel:1.04;--zh-h2:1.1;--zh-h3:1.18;--zh-h4:1.3;--zh-vorspann:1.45;--zh-text:1.6;--zh-klein:1.5;--lw-titel:-.03em;--lw-h2:-.024em;--lw-h3:-.016em;--lw-h4:-.008em;--lw-label:.12em;--zeilenbreite:34em;--abstand-1:.25rem;--abstand-2:.5rem;--abstand-3:.75rem;--abstand-4:1rem;--abstand-5:1.5rem;--abstand-6:2rem;--abstand-7:3rem;--abstand-8:4rem;--abstand-9:6rem;--abstand-10:8rem;--breite:82rem;--rand:clamp(1.25rem,.2286rem + 4.1905vw,4rem);--luecke:clamp(1rem,.8143rem + .7619vw,1.5rem);--spalten:4;--abschnitt:clamp(4.5rem,2.8286rem + 6.8571vw,9rem);--abschnitt-klein:clamp(3rem,1.8857rem + 4.5714vw,6rem);--kopf-hoehe:clamp(4rem,3.6286rem + 1.5238vw,5rem);--ziel:2.75rem;--ecke:8px;--ecke-klein:4px;--strich:1px;--strich-fokus:2px;--dauer-kurz:160ms;--dauer-mittel:320ms;--dauer-fuellung:500ms;--dauer-lang:800ms;--dauer-moment:1100ms;--verlauf-aus:cubic-bezier(.16,1,.3,1);--verlauf-beide:cubic-bezier(.65,0,.35,1);--verlauf-fuellung:cubic-bezier(.4,0,0,1);--weg:1.5rem;--staffel:70ms;--z-leiste:50;--z-handyknopf:90;--z-kopf:100;--z-menue:200;--z-fenster:300;--z-zeiger:900}@media (min-width:600px){:root{--spalten:8}}@media (min-width:900px){:root{--spalten:12}}:root,.hell,.weiss{--grund:var(--grau);--flaeche:var(--hellweiss);--text:var(--schwarz);--nebentext:var(--schwarz-66);--akzent:var(--alpenblau);--kopf-ruhig:var(--schwarz);--linie:var(--schwarz-14);--linie-stark:var(--schwarz-50);--knopf-grund:var(--dunkelblau);--knopf-text:var(--hellweiss);--knopf-fuellung:var(--alpenblau);--knopf-fuellung-text:var(--hellweiss);--knopf-kante:var(--alpenblau);--fokus:var(--alpenblau);--zeiger:var(--dunkelblau);--fehler:var(--signalrot);color-scheme:light}.weiss{--grund:var(--hellweiss);--flaeche:var(--grau)}.dunkel{--grund:var(--dunkelblau);--flaeche:var(--hellweiss-7);--text:var(--hellweiss);--nebentext:var(--hellweiss-66);--akzent:var(--hellweiss);--kopf-ruhig:var(--hellweiss-66);--linie:var(--hellweiss-18);--linie-stark:var(--hellweiss-50);--knopf-grund:var(--hellweiss);--knopf-text:var(--dunkelblau);--knopf-fuellung:var(--dunkelblau);--knopf-fuellung-text:var(--hellweiss);--knopf-kante:var(--hellweiss);--fokus:var(--hellweiss);--zeiger:var(--hellweiss);--fehler:var(--hellweiss);color-scheme:dark}@font-face{font-family:"Host Grotesk";src:url("/assets/schrift/host-grotesk-variabel.woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap}@font-face{font-family:"Geist Mono";src:url("/assets/schrift/geist-mono-variabel.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Host Grotesk Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo");font-weight:300 500;size-adjust:103.4%;ascent-override:98.2%;descent-override:30.5%;line-gap-override:0%}@font-face{font-family:"Host Grotesk Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:96.25%;ascent-override:105.5%;descent-override:32.7%;line-gap-override:0%}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--schwarz-50) var(--grau);accent-color:var(--alpenblau);scroll-padding-top:calc(var(--kopf-hoehe) + var(--abstand-5))}body{margin:0;min-height:100svh;background:var(--grund);color:var(--text);font-family:var(--schrift);font-size:var(--gr-text);font-weight:var(--gewicht-text);line-height:var(--zh-text);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd,ul,ol{margin:0}img,picture,video,canvas,svg{display:block;max-width:100%}img,video{height:auto}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{padding:0;border:0;background:none;cursor:pointer}a{color:inherit}hr{margin:0;border:0;border-top:var(--strich) solid var(--linie)}[hidden]{display:none !important}h1,h2,h3,h4,.titel,.h1,.h2,.h3,.h4{font-weight:var(--gewicht-kopf);text-wrap:balance;hyphens:auto;hyphenate-limit-chars:12 5 5}.titel{font-size:var(--gr-titel);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel)}h1,.h1{font-size:var(--gr-h1);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel)}h2,.h2{font-size:var(--gr-h2);line-height:var(--zh-h2);letter-spacing:var(--lw-h2)}h3,.h3{font-size:var(--gr-h3);line-height:var(--zh-h3);letter-spacing:var(--lw-h3)}h4,.h4{font-size:var(--gr-h4);line-height:var(--zh-h4);letter-spacing:var(--lw-h4)}p,li,dd{max-width:var(--zeilenbreite);text-wrap:pretty;hyphens:auto;hyphenate-limit-chars:8 4 4}.vorspann{font-size:var(--gr-vorspann);line-height:var(--zh-vorspann);letter-spacing:var(--lw-h4)}.klein{font-size:var(--gr-klein);line-height:var(--zh-klein)}.label{font-size:var(--gr-label);font-weight:var(--gewicht-stark);line-height:1.3;letter-spacing:var(--lw-label);text-transform:uppercase}.mono,code,kbd,samp{font-family:var(--schrift-mono);font-size:var(--gr-mono);line-height:1.45;letter-spacing:0;font-variant-numeric:tabular-nums}.ziffern{font-family:var(--schrift-mono);font-variant-numeric:tabular-nums}.nebentext{color:var(--nebentext)}strong,b{font-weight:var(--gewicht-stark)}em,i{font-style:normal;font-weight:var(--gewicht-stark)}:is(h1,h2,h3,.titel,.h1,.h2,.h3) em{font-weight:inherit;color:var(--akzent)}:is(h1,h2,h3,.titel,.h1,.h2,.h3):has(em){color:var(--kopf-ruhig)}.punkt{color:var(--akzent)}ul:not([class]),ol:not([class]){padding:0;list-style:none}:is(ul,ol):not([class]) > li{position:relative;padding-left:1.5em}:is(ul,ol):not([class]) > li + li{margin-top:.5em}ul:not([class]) > li::before{content:"";position:absolute;left:.15em;top:calc(.5lh - .19em);width:.38em;height:.38em;border-radius:50%;background:var(--akzent)}ol:not([class]){counter-reset:nummer}ol:not([class]) > li{counter-increment:nummer;padding-left:2.5em}ol:not([class]) > li::before{content:counter(nummer,decimal-leading-zero);position:absolute;left:0;top:.22em;font-family:var(--schrift-mono);font-size:.78em;font-variant-numeric:tabular-nums;color:var(--nebentext)}.fliesstext > * + *{margin-top:1em}.fliesstext > :is(h2,h3,h4){margin-top:2em}.fliesstext > :is(h2,h3,h4) + *{margin-top:.6em}a:not([class]){color:var(--akzent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}a:not([class]):hover{text-decoration-thickness:2px}:focus-visible{outline:var(--strich-fokus) solid var(--fokus);outline-offset:3px}:focus:not(:focus-visible){outline:none}::selection{background:var(--alpenblau);color:var(--hellweiss)}.dunkel ::selection{background:var(--hellweiss);color:var(--dunkelblau)}.dunkel :is(.hell,.weiss) ::selection{background:var(--alpenblau);color:var(--hellweiss)}input,textarea{caret-color:var(--akzent)}.breite{width:min(100% - 2 * var(--rand),var(--breite));margin-inline:auto}.raster{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));column-gap:var(--luecke)}:where(.raster > *){grid-column:1 / -1}.hell,.weiss,.dunkel{background-color:var(--grund);color:var(--text)}.flaeche{background-color:var(--flaeche)}.abschnitt{padding-block:var(--abschnitt)}.abschnitt-klein{padding-block:var(--abschnitt-klein)}:is(.abschnitt,.abschnitt-klein):not(.weiss,.dunkel) + :is(.abschnitt,.abschnitt-klein):not(.weiss,.dunkel),.weiss:is(.abschnitt,.abschnitt-klein) + .weiss:is(.abschnitt,.abschnitt-klein),.dunkel:is(.abschnitt,.abschnitt-klein) + .dunkel:is(.abschnitt,.abschnitt-klein){padding-top:0}.sprunglink{position:absolute;top:var(--abstand-3);left:var(--rand);z-index:var(--z-zeiger);padding:var(--abstand-3) var(--abstand-5);border-radius:var(--ecke);background:var(--knopf-grund);color:var(--knopf-text);font-weight:var(--gewicht-stark);text-decoration:none;transform:translateY(-300%)}.sprunglink:focus{transform:none}.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-old(root){animation:var(--dauer-kurz) var(--verlauf-beide) both seite-aus}::view-transition-new(root){animation:var(--dauer-mittel) var(--verlauf-aus) both seite-ein}@keyframes seite-aus{to{opacity:0}}@keyframes seite-ein{from{opacity:0;transform:translateY(var(--abstand-4))}}html{scrollbar-gutter:stable}html.menue-offen{overflow:hidden}main:focus{outline:none}.kopf{position:relative}.kopf-zeile{display:flex;align-items:center;min-height:var(--kopf-hoehe)}.wortmarke{display:inline-flex;align-items:center;min-height:var(--ziel);color:var(--text);font-size:var(--gr-h4);font-weight:var(--gewicht-titel);line-height:1;letter-spacing:var(--lw-h3);text-decoration:none}.wortmarke-punkt{color:var(--akzent)}.menueknopf{position:fixed;top:calc((var(--kopf-hoehe) - var(--ziel)) / 2);right:calc((100% - min(100% - 2 * var(--rand),var(--breite))) / 2);z-index:var(--z-kopf);display:inline-flex;align-items:center;gap:var(--abstand-3);height:var(--ziel);color:var(--text);-webkit-tap-highlight-color:transparent;view-transition-name:menueknopf}.menueknopf,.menueknopf.dunkel{background:none}.menueknopf-wort{font-size:var(--gr-label);font-weight:var(--gewicht-stark);line-height:1;letter-spacing:var(--lw-label);text-transform:uppercase;transition:opacity var(--dauer-kurz),transform var(--dauer-mittel) var(--verlauf-aus)}.ist-gescrollt .menueknopf:not(.menueknopf-zu) .menueknopf-wort{opacity:0;transform:translateX(var(--abstand-2))}.menueknopf-symbol{position:relative;flex:none;width:var(--ziel);height:var(--ziel);border-radius:var(--ecke);background:var(--knopf-grund);color:var(--knopf-text);transition:background-color var(--dauer-kurz),color var(--dauer-kurz)}.menueknopf-symbol i{position:absolute;top:50%;left:13px;right:13px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform var(--dauer-mittel) var(--verlauf-aus)}.menueknopf-symbol i:nth-child(1){transform:translateY(-6px)}.menueknopf-symbol i:nth-child(3){transform:translateY(6px)}.menueknopf-zu .menueknopf-symbol i:nth-child(1){transform:rotate(45deg)}.menueknopf-zu .menueknopf-symbol i:nth-child(2){transform:scaleX(0)}.menueknopf-zu .menueknopf-symbol i:nth-child(3){transform:rotate(-45deg)}@media (hover:hover) and (pointer:fine){.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(1){transform:translateY(-7px)}.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(2){transform:scaleX(.6);transform-origin:right}.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(3){transform:translateY(7px)}.menueknopf-zu:hover .menueknopf-symbol{background:var(--knopf-fuellung);color:var(--knopf-fuellung-text)}}.pfad{padding-top:var(--abstand-2)}.pfad-liste{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;list-style:none;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.pfad-eintrag{max-width:none}.pfad-eintrag + .pfad-eintrag::before{content:"›";content:"›" / "";margin-inline:var(--abstand-2)}.pfad-link{color:inherit;text-decoration:none;transition:color var(--dauer-kurz)}.pfad-link:hover{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.pfad-eintrag[aria-current]{color:var(--text)}:where(.knopfgruppe-knoepfe){display:flex;flex-wrap:wrap;gap:var(--abstand-3)}a:where(.knopf),button:where(.knopf){position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:var(--ziel);padding:var(--abstand-3) var(--abstand-5);border:var(--strich) solid transparent;border-radius:var(--ecke);font-size:var(--gr-klein);font-weight:var(--gewicht-stark);line-height:1.2;text-decoration:none}a:where(.knopf-haupt),button:where(.knopf-haupt){background-color:var(--knopf-grund);color:var(--knopf-text)}a:where(.knopf-ruhig),button:where(.knopf-ruhig){border-color:var(--linie-stark);color:var(--text)}:where(.knopf-fuellung){display:none}:where(.sicherheiten){margin-top:var(--abstand-3);font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.handyknopf{position:fixed;left:var(--rand);right:var(--rand);bottom:calc(var(--abstand-3) + env(safe-area-inset-bottom,0px));z-index:var(--z-handyknopf);visibility:hidden;transform:translateY(calc(100% + var(--abstand-5)));transition:transform var(--dauer-mittel) var(--verlauf-aus),visibility 0s linear var(--dauer-mittel)}.handyknopf,.handyknopf.dunkel{background:none}.handyknopf.ist-sichtbar{visibility:visible;transform:none;transition-delay:0s}.handyknopf .knopf{width:100%;min-height:3rem}@media (min-width:600px){.handyknopf{display:none}}.symbol{flex:none;width:1.25em;height:1.25em}.knopf{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--ziel) + var(--abstand-1));padding:var(--abstand-3) var(--abstand-5);border:var(--strich) solid transparent;border-radius:var(--ecke);overflow:hidden;font-size:var(--gr-klein);font-weight:var(--gewicht-stark);line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--dauer-kurz),border-color var(--dauer-fuellung) var(--verlauf-fuellung)}.knopf-haupt{background-color:var(--knopf-grund);border-color:var(--knopf-grund);color:var(--knopf-text)}.knopf-ruhig{background-color:transparent;border-color:var(--linie-stark);color:var(--text)}.knopf-fuellung{position:absolute;inset:0;z-index:-1;display:block;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:var(--knopf-fuellung);transform:translateY(101%);transition:transform var(--dauer-fuellung) var(--verlauf-fuellung),border-radius var(--dauer-fuellung) var(--verlauf-fuellung)}.knopf-ruhig .knopf-fuellung{background:var(--knopf-grund)}.knopf-beschriftung,.rollen{position:relative;display:block;overflow:hidden}.knopf-beschriftung > span,.rollen > span{position:relative;display:block;transition:transform var(--dauer-lang) var(--verlauf-aus)}.knopf-beschriftung > span::after,.rollen > span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;top:100%;left:0;white-space:nowrap}@media (hover:hover) and (pointer:fine){.knopf:hover .knopf-fuellung{transform:none;border-radius:0}.knopf:hover .knopf-beschriftung > span,a:hover > .rollen > span,.pfeillink:hover .rollen > span{transform:translateY(-100%)}.knopf-haupt:hover{color:var(--knopf-fuellung-text);border-color:var(--knopf-kante)}.knopf-ruhig:hover{color:var(--knopf-text);border-color:var(--knopf-grund)}}.knopfgruppe-knoepfe{display:flex;flex-wrap:wrap;gap:var(--abstand-3)}.sicherheiten{max-width:none;margin-top:var(--abstand-4);font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}@media (max-width:599px){.knopfgruppe-knoepfe > .knopf{flex:1 1 100%}}.einstieg{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));column-gap:var(--luecke);row-gap:var(--abstand-6);padding-block:var(--abstand-5) var(--abschnitt-klein)}.einstieg > *{grid-column:1 / -1}.einstieg-titel{display:grid;gap:var(--abstand-4);font-size:var(--gr-titel)}.einstieg-gross{display:block;font-size:var(--gr-titel);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel)}.einstieg-klein{display:block;max-width:24em;font-size:var(--gr-vorspann);font-weight:var(--gewicht-text);line-height:var(--zh-vorspann);letter-spacing:var(--lw-h4)}.einstieg-satz{max-width:30em}.einstieg-buehne{position:relative;aspect-ratio:4 / 3;border-radius:var(--ecke);overflow:hidden}@media (min-width:900px){.einstieg{row-gap:var(--abstand-7);padding-top:var(--abstand-6)}.einstieg-titel{grid-column:1 / 12}.einstieg-satz{grid-column:1 / 8}.einstieg > .knopfgruppe{grid-column:1 / 6;align-self:start}.einstieg .knopf{min-height:calc(var(--ziel) + var(--abstand-2));font-size:var(--gr-text)}.einstieg-buehne{grid-column:6 / -1;aspect-ratio:16 / 9}}/* ---- Kreativer Moment „Zeilen aus der Maske“ und „Der Punkt setzt“ an der Hauptüberschrift:nur CSS,startet sofort (die Überschrift ist das größte Element). Jede Zeile steht in <span class="zeile">. ---- */ [data-moment~="zeilen"] .zeile{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}[data-moment~="zeilen"] .zeile > span{display:block}[data-moment~="punkt"] .punkt{display:inline-block;transform-origin:50% 80%}h1[data-moment~="zeilen"] .zeile > span{animation:zeile-ein var(--dauer-moment) var(--verlauf-aus) both}h1[data-moment~="zeilen"] .zeile + .zeile > span{animation-delay:90ms}h1[data-moment~="zeilen"] .zeile + .zeile + .zeile > span{animation-delay:180ms}h1[data-moment~="punkt"] .punkt{animation:punkt-setzt var(--dauer-mittel) var(--verlauf-aus) 800ms both}@keyframes zeile-ein{from{transform:translateY(110%)}}@keyframes punkt-setzt{from{transform:scale(0)}}</style>
+<link rel="stylesheet" href="/assets/css/seite.css?v=f6b656d44f" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/css/seite.css?v=f6b656d44f"></noscript>
+<script src="/assets/js/site.js?v=866b255fcf" defer></script>
+</head>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="kopf-zeile breite">
+    <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
+  </div>
+</header>
+<button class="menueknopf" type="button" aria-expanded="false" aria-controls="menue" data-menue-auf>
+  <span class="menueknopf-wort">Menü</span>
+  <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<div class="menue weiss" id="menue" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <div class="menue-kopf breite">
+    <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
+    <button class="menueknopf menueknopf-zu" type="button" data-menue-zu>
+      <span class="menueknopf-wort">Schließen</span>
+      <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="menue-inhalt breite">
+    <nav class="menue-nav" aria-label="Hauptmenü">
+      <ol class="menue-liste">
+        <li class="menue-eintrag"><a class="menue-link" href="/leistungen"><span class="menue-nummer ziffern" aria-hidden="true">01</span><span class="menue-text">Leistungen</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/projekte"><span class="menue-nummer ziffern" aria-hidden="true">02</span><span class="menue-text">Projekte</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/about"><span class="menue-nummer ziffern" aria-hidden="true">03</span><span class="menue-text">Über uns</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/ablauf"><span class="menue-nummer ziffern" aria-hidden="true">04</span><span class="menue-text">Ablauf</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/assistent"><span class="menue-nummer ziffern" aria-hidden="true">05</span><span class="menue-text">KI-Assistent</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link menue-kundenbereich" href="/ihr-projekt"><span class="menue-nummer ziffern" aria-hidden="true">06</span><span class="menue-text"><svg class="schloss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>Ihr Projekt</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/faq"><span class="menue-nummer ziffern" aria-hidden="true">07</span><span class="menue-text">FAQ</span></a></li>
+      </ol>
+    </nav>
+    <div class="menue-fuss">
+      <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+      <a class="menue-sprache" href="/en/" hreflang="en" lang="en">English</a>
+    </div>
+  </div>
+</div>
+<main id="inhalt" tabindex="-1">
+<style>
+  /* Nur für die Stilprobe: Bühne (bis die 3D-Szene kommt) und Katalog-Rahmen. Nicht in echten Seiten benutzen. */
+  .buehne-bild { position: absolute; width: 34%; aspect-ratio: 3 / 2; border: 1px solid var(--linie); border-radius: var(--ecke-klein); overflow: hidden; }
+  .buehne-bild img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .buehne-bild:nth-child(1) { left: 3%; top: 62%; }
+  .buehne-bild:nth-child(2) { left: 18%; top: 47%; }
+  .buehne-bild:nth-child(3) { left: 33%; top: 32%; }
+  .buehne-bild:nth-child(4) { left: 48%; top: 17%; }
+  .buehne-bild:nth-child(5) { left: 63%; top: 2%; }
+  @media (min-width: 900px) {
+    .buehne-bild:nth-child(1) { top: 56%; }
+    .buehne-bild:nth-child(2) { top: 42%; }
+    .buehne-bild:nth-child(3) { top: 28%; }
+    .buehne-bild:nth-child(4) { top: 14%; }
+    .buehne-bild:nth-child(5) { top: 2%; }
+  }
+  .buehne-hinweis { position: absolute; left: var(--abstand-4); bottom: var(--abstand-3); color: var(--nebentext); }
+
+  .projekt-raster { row-gap: var(--abstand-8); margin-top: var(--abstand-8); }
+  @media (min-width: 600px) { .projekt-raster > * { grid-column: span 4; } .projekt-raster > :nth-child(even) { margin-top: var(--abstand-9); } }
+  @media (min-width: 900px) { .projekt-raster > :nth-child(odd) { grid-column: 1 / 7; } .projekt-raster > :nth-child(even) { grid-column: 8 / -1; } }
+  .projekte-ende { margin-top: var(--abstand-8); }
+  .ablauf-ende { margin-top: var(--abstand-8); }
+
+  .probe + .probe { margin-top: var(--abstand-9); }
+  .probe-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--abstand-2) var(--abstand-5); margin-bottom: var(--abstand-5); }
+  .probe-kopf .mono { color: var(--nebentext); }
+  .probe-flaechen { display: grid; gap: var(--luecke); }
+  @media (min-width: 900px) { .probe-flaechen { grid-template-columns: repeat(2, minmax(0, 1fr)); } .probe-flaechen.untereinander { grid-template-columns: minmax(0, 1fr); } }
+  .probe-flaeche { display: grid; align-content: start; gap: var(--abstand-6); padding: var(--abstand-6); border: 1px solid var(--linie); border-radius: var(--ecke); }
+  .probe-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-5); }
+  .probe-karten { display: grid; gap: var(--luecke); }
+  @media (min-width: 900px) { .probe-karten { grid-template-columns: 5fr 4fr 3fr; } }
+  .probe-text { max-width: var(--zeilenbreite); }
+  .probe-symbole { display: flex; flex-wrap: wrap; gap: var(--abstand-6); margin: 0; padding: 0; list-style: none; }
+  .probe-symbole li { display: grid; justify-items: center; gap: var(--abstand-2); }
+  .probe-symbole .symbol { width: 2rem; height: 2rem; }
+  .probe-medien { display: grid; gap: var(--luecke); align-items: start; }
+  @media (min-width: 900px) { .probe-medien { grid-template-columns: 7fr 5fr; } }
+  .probe-geraete { display: grid; gap: var(--luecke); align-items: end; }
+  @media (min-width: 600px) { .probe-geraete { grid-template-columns: minmax(0, 1fr) auto; } }
+</style>
+
+<!-- 01 Einstieg: so könnte die Startseite beginnen -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="zeilen punkt">
+    <span class="einstieg-gross"><span class="zeile"><span>Vom ersten Schritt</span></span> <span class="zeile"><span>zum Gipfel<span class="punkt">.</span></span></span></span>
+    <span class="einstieg-klein">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</span>
+  </h1>
+  <div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+  <div class="einstieg-buehne flaeche" data-platzhalter="Bühne: Hier kommt die 3D-Szene aus stilprobe/3d-test hin">
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-kontorhaus-480.avif"><img src="/assets/bild/projekte/projekt-kontorhaus-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-480.avif"><img src="/assets/bild/projekte/projekt-ladehof-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-schlotz-480.avif"><img src="/assets/bild/projekte/projekt-schlotz-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif"><img src="/assets/bild/projekte/projekt-isarwave-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.avif"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <p class="buehne-hinweis mono">3D-Szene folgt</p>
+  </div>
+</section>
+
+<!-- 02 Leistungen: fünf Bereiche zum Aufklappen -->
+<section class="abschnitt weiss" id="leistungen" data-leiste="Leistungen">
+  <div class="breite">
+    <header class="abschnittskopf" data-moment="linie">
+      <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
+      <h2>Von der Website bis zur <em>Betreuung</em></h2>
+      <p>Zehn Leistungen in fünf Bereichen. webgipfel plant, gestaltet und programmiert alles selbst.</p>
+    </header>
+    <div class="aufklapper-liste">
+      <details class="aufklapper" open>
+        <summary class="aufklapper-kopf">
+          <span class="aufklapper-nummer ziffern" aria-hidden="true">01</span>
+          <h3 class="aufklapper-titel">Web</h3>
+          <span class="aufklapper-vorschau">Websites, Landing Pages, Onlineshops</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
+        </summary>
+        <div class="aufklapper-inhalt">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/webdesign"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Ihr Betrieb im Netz, gebaut für Anfragen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/landing-pages"><span class="leistungszeile-name">Landing Pages</span><span class="leistungszeile-text">Eine einzelne Seite für ein Angebot oder eine Anzeige.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/onlineshops"><span class="leistungszeile-name">Onlineshops</span><span class="leistungszeile-text">Ein Shop, in dem Ihre Kundschaft ohne Umwege bestellt.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="aufklapper">
+        <summary class="aufklapper-kopf">
+          <span class="aufklapper-nummer ziffern" aria-hidden="true">02</span>
+          <h3 class="aufklapper-titel">Sichtbarkeit</h3>
+          <span class="aufklapper-vorschau">SEO, Werbeanzeigen</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
+        </summary>
+        <div class="aufklapper-inhalt">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/seo"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Damit Ihr Betrieb bei Google gefunden wird.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/werbeanzeigen"><span class="leistungszeile-name">Werbeanzeigen</span><span class="leistungszeile-text">Google, Facebook, Instagram und TikTok: einrichten und laufend betreuen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="aufklapper">
+        <summary class="aufklapper-kopf">
+          <span class="aufklapper-nummer ziffern" aria-hidden="true">03</span>
+          <h3 class="aufklapper-titel">KI und 3D</h3>
+          <span class="aufklapper-vorschau">KI-Lösungen, 3D</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
+        </summary>
+        <div class="aufklapper-inhalt">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/ki-loesungen"><span class="leistungszeile-name">KI-Lösungen</span><span class="leistungszeile-text">Ein Assistent auf Ihrer Website, Automatisierungen und Beratung.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/3d"><span class="leistungszeile-name">3D</span><span class="leistungszeile-text">Für Websites, Produktmodelle, Werbung, Logo und Marke.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="aufklapper">
+        <summary class="aufklapper-kopf">
+          <span class="aufklapper-nummer ziffern" aria-hidden="true">04</span>
+          <h3 class="aufklapper-titel">Marke und Inhalte</h3>
+          <span class="aufklapper-vorschau">Logo und Erscheinungsbild, Texte, Fotos, Videos</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
+        </summary>
+        <div class="aufklapper-inhalt">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/logo"><span class="leistungszeile-name">Logo und Erscheinungsbild</span><span class="leistungszeile-text">Logo, Farben und Schrift, die überall gleich aussehen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/inhalte"><span class="leistungszeile-name">Texte, Fotos, Videos</span><span class="leistungszeile-text">Inhalte für Ihre Seite, ohne dass Sie selbst schreiben.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="aufklapper">
+        <summary class="aufklapper-kopf">
+          <span class="aufklapper-nummer ziffern" aria-hidden="true">05</span>
+          <h3 class="aufklapper-titel">Betreuung</h3>
+          <span class="aufklapper-vorschau">Betreuung und Hosting</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
+        </summary>
+        <div class="aufklapper-inhalt">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/betreuung"><span class="leistungszeile-name">Betreuung und Hosting</span><span class="leistungszeile-text">Hosting und Pflege Ihrer Seite, monatlich und ohne Mindestlaufzeit.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Ablauf: vier Schritte, steigen an -->
+<section class="abschnitt dunkel" id="ablauf" data-leiste="Ablauf">
+  <div class="breite">
+    <header class="abschnittskopf">
+      <p class="nummer"><span class="ziffern label">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p>
+      <h2>Vier Schritte bis <em>online</em></h2>
+    </header>
+    <ol class="schritte" data-moment="linie">
+      <li class="schritt">
+        <span class="schritt-nummer" aria-hidden="true">01</span>
+        <h3 class="schritt-titel">Erstgespräch und Analyse</h3>
+        <p class="schritt-text">Ein kostenloses Gespräch von 30 Minuten, per Video, Telefon oder persönlich in München. Innerhalb einer Woche danach haben Sie das Angebot.</p>
+      </li>
+      <li class="schritt">
+        <span class="schritt-nummer" aria-hidden="true">02</span>
+        <h3 class="schritt-titel">Konzept und Design</h3>
+        <p class="schritt-text">Aufbau, Texte und Gestaltung stimmt webgipfel mit Ihnen ab. Den Zwischenstand sehen Sie jederzeit unter „Ihr Projekt“.</p>
+      </li>
+      <li class="schritt">
+        <span class="schritt-nummer" aria-hidden="true">03</span>
+        <h3 class="schritt-titel">Entwicklung</h3>
+        <p class="schritt-text">webgipfel programmiert die Seite selbst und testet sie auf Handy und Rechner.</p>
+      </li>
+      <li class="schritt">
+        <span class="schritt-nummer" aria-hidden="true">04</span>
+        <h3 class="schritt-titel">Launch</h3>
+        <p class="schritt-text">Die Seite geht online. Code, Zugänge und Domain gehören Ihnen.</p>
+      </li>
+    </ol>
+    <p class="ablauf-ende"><a class="pfeillink" href="/ablauf"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+  </div>
+</section>
+
+<!-- 04 Projekte: Fallstudie und vier Karten mit Showreel -->
+<section class="abschnitt" id="projekte" data-leiste="Projekte">
+  <div class="breite">
+    <header class="abschnittskopf">
+      <p class="nummer"><span class="ziffern label">04</span><i aria-hidden="true"></i><span class="label">Projekte</span></p>
+      <h2>Arbeiten zum <em>Anklicken</em></h2>
+    </header>
+    <article class="fallstudie dunkel">
+      <div class="medium medium-oben" data-moment="ausschnitt">
+        <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.avif 480w, /assets/bild/projekte/projekt-mat-elektrotechnik-960.avif 960w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-960.webp" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.webp 480w, /assets/bild/projekte/projekt-mat-elektrotechnik-960.webp 960w" sizes="(min-width: 900px) 55vw, 100vw" width="960" height="640" alt="Startseite der Website von MAT Elektrotechnik" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="fallstudie-text">
+        <p class="nummer"><span class="label">Fallstudie</span></p>
+        <h3 class="h2">MAT Elektrotechnik</h3>
+        <p data-platzhalter="Ausgangslage MAT: Text kommt vom Kunden">Elektrofachbetrieb aus Germering bei München. Die neue Website zeigt die Leistungen des Betriebs und führt Anfragen direkt zum Team.</p>
+        <ul class="etiketten" aria-label="Leistungen"><li class="etikett">Website</li></ul>
+        <a class="pfeillink" href="/projekte/mat-elektrotechnik"><span class="rollen"><span data-text="Fallstudie ansehen">Fallstudie ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+      </div>
+    </article>
+    <div class="raster projekt-raster">
+      <a class="projektkarte" href="/referenzen/kontorhaus/" data-zeiger="karte" data-showreel>
+        <span class="projektkarte-bild">
+          <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-kontorhaus-480.avif 480w, /assets/bild/projekte/projekt-kontorhaus-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-kontorhaus-960.webp" srcset="/assets/bild/projekte/projekt-kontorhaus-480.webp 480w, /assets/bild/projekte/projekt-kontorhaus-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-kontorhaus.mp4"></video>
+        </span>
+        <span class="projektkarte-text"><span class="projektkarte-name h3">Kontorhaus</span><span class="etikett">Website</span></span>
+      </a>
+      <a class="projektkarte" href="/referenzen/ladehof/" data-zeiger="karte" data-showreel>
+        <span class="projektkarte-bild">
+          <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-480.avif 480w, /assets/bild/projekte/projekt-ladehof-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-ladehof-960.webp" srcset="/assets/bild/projekte/projekt-ladehof-480.webp 480w, /assets/bild/projekte/projekt-ladehof-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-ladehof.mp4"></video>
+        </span>
+        <span class="projektkarte-text"><span class="projektkarte-name h3">Ladehof</span><span class="etikett">Landing Page</span></span>
+      </a>
+      <a class="projektkarte" href="/referenzen/schlotz/" data-zeiger="karte" data-showreel>
+        <span class="projektkarte-bild">
+          <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-schlotz-480.avif 480w, /assets/bild/projekte/projekt-schlotz-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-schlotz-960.webp" srcset="/assets/bild/projekte/projekt-schlotz-480.webp 480w, /assets/bild/projekte/projekt-schlotz-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-schlotz.mp4"></video>
+        </span>
+        <span class="projektkarte-text"><span class="projektkarte-name h3">SCHLOTZ</span><span class="etikett">Landing Page</span></span>
+      </a>
+      <a class="projektkarte" href="/referenzen/isarwave/" data-zeiger="karte" data-showreel>
+        <span class="projektkarte-bild">
+          <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif 480w, /assets/bild/projekte/projekt-isarwave-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-isarwave-960.webp" srcset="/assets/bild/projekte/projekt-isarwave-480.webp 480w, /assets/bild/projekte/projekt-isarwave-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-isarwave.mp4"></video>
+        </span>
+        <span class="projektkarte-text"><span class="projektkarte-name h3">Isarwave</span><span class="etikett">Website</span></span>
+      </a>
+    </div>
+    <p class="projekte-ende"><a class="pfeillink" href="/projekte"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ================= Katalog: jeder Baustein auf hellem und dunklem Grund ================= -->
+
+<!-- 05 Knöpfe und Labels -->
+<section class="abschnitt weiss" id="knoepfe" data-leiste="Knöpfe und Labels">
+  <div class="breite">
+    <header class="abschnittskopf">
+      <p class="nummer"><span class="ziffern label">05</span><i aria-hidden="true"></i><span class="label">Katalog</span></p>
+      <h2>Die Bausteine einzeln</h2>
+      <p>Jeder Baustein steht hier auf hellem und auf dunklem Grund. Das HTML zum Kopieren und die Regeln stehen in quelle/BAUSTEINE.md.</p>
+    </header>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Knöpfe und Text-Link</h3><p class="mono">knopfgruppe · knopf-haupt · knopf-ruhig · pfeillink</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche hell">
+          <div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+          <div class="probe-reihe">
+            <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+            <a class="pfeillink" href="/ablauf"><span class="rollen"><span data-text="Zum Ablauf">Zum Ablauf</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+          </div>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+          <div class="probe-reihe">
+            <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+            <a class="pfeillink" href="/ablauf"><span class="rollen"><span data-text="Zum Ablauf">Zum Ablauf</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Nummer-Label und Abschnittskopf</h3><p class="mono">nummer · abschnittskopf</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche hell">
+          <div class="abschnittskopf">
+            <p class="nummer"><span class="ziffern label">01</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
+            <p class="h2">Gute Seite, aber <em>niemand</em> findet sie?</p>
+            <p>Die Einleitung steht unter der Überschrift, höchstens drei Zeilen.</p>
+          </div>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <div class="abschnittskopf">
+            <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Belege</span></p>
+            <p class="h2">Was sich <em>prüfen</em> lässt</p>
+            <p>Auf Dunkelblau trägt das betonte Wort Hellweiß, der Rest tritt zurück.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Nummern-Leiste</h3><p class="mono">data-leiste · id</p></div>
+      <p class="probe-text">Steht ab 900 px Breite rechts am Rand dieser Seite. Sie zeigt die Abschnitte, hebt den aktuellen hervor und füllt die Linie mit dem Scrollen. Mit der Maus erscheint der Name des Abschnitts, ein Klick springt hin. Am Handy ist sie aus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Karten -->
+<section class="abschnitt" id="karten" data-leiste="Karten">
+  <div class="breite">
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Karten</h3><p class="mono">karte flaeche · karte dunkel · leistungskarte</p></div>
+      <div class="probe-karten">
+        <article class="karte flaeche">
+          <p class="label">Helle Karte</p>
+          <h3>Antwort innerhalb von 24 Stunden</h3>
+          <p>Jede Anfrage liest einer der beiden Gründer selbst.</p>
+        </article>
+        <article class="karte dunkel">
+          <p class="label">Dunkle Karte</p>
+          <h3>Ihnen gehört alles</h3>
+          <p>Code, Zugänge und Domain bleiben bei Ihnen, auch nach dem Projekt.</p>
+        </article>
+        <a class="karte leistungskarte flaeche" href="/seo">
+          <p class="label">Sichtbarkeit</p>
+          <h3>SEO</h3>
+          <p>Damit Ihr Betrieb bei Google gefunden wird.</p>
+          <span class="karte-fuss pfeillink"><span class="rollen"><span data-text="Mehr zu SEO">Mehr zu SEO</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Leistungs-Zeilen</h3><p class="mono">leistungszeilen · leistungszeile</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche weiss">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/webdesign"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Ihr Betrieb im Netz, gebaut für Anfragen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/landing-pages"><span class="leistungszeile-name">Landing Pages</span><span class="leistungszeile-text">Eine einzelne Seite für ein Angebot oder eine Anzeige.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <ul class="leistungszeilen">
+            <li><a class="leistungszeile" href="/ki-loesungen"><span class="leistungszeile-name">KI-Lösungen</span><span class="leistungszeile-text">Ein Assistent auf Ihrer Website, Automatisierungen und Beratung.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="/3d"><span class="leistungszeile-name">3D</span><span class="leistungszeile-text">Für Websites, Produktmodelle, Werbung, Logo und Marke.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Projekt-Karte und Fallstudie</h3><p class="mono">projektkarte · fallstudie · etikett</p></div>
+      <p class="probe-text">Beide stehen oben im Abschnitt 04. Die Projekt-Karte spielt mit der Maus ihr Showreel, am Handy, solange sie gut im Bild ist. Das Etikett nennt nur die Leistung.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Listen, Aufklapper, Belege, Zitat, Verweise -->
+<section class="abschnitt weiss" id="listen" data-leiste="Listen und Belege">
+  <div class="breite">
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Aufklapper für Fragen</h3><p class="mono">aufklapper aufklapper-klein</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche hell">
+          <div>
+            <details class="aufklapper aufklapper-klein">
+              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Was kostet eine Website?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <div class="aufklapper-inhalt"><p>Das hängt vom Umfang ab. Nach dem kostenlosen Erstgespräch bekommen Sie innerhalb einer Woche ein Angebot.</p></div>
+            </details>
+            <details class="aufklapper aufklapper-klein">
+              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Gehört mir die Website danach?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <div class="aufklapper-inhalt"><p>Ja. Code, Zugänge und Domain gehören Ihnen.</p></div>
+            </details>
+          </div>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <div>
+            <details class="aufklapper aufklapper-klein" open>
+              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Muss ich die Texte selbst schreiben?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <div class="aufklapper-inhalt"><p>Nein. Bei Webprojekten schreibt webgipfel die Texte, sie sind im Preis enthalten.</p></div>
+            </details>
+            <details class="aufklapper aufklapper-klein">
+              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Kann ich später selbst etwas ändern?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <div class="aufklapper-inhalt"><p>Auf Wunsch ja. webgipfel richtet die Seite dann so ein, dass Sie Inhalte selbst ändern können.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Beleg-Zeilen</h3><p class="mono">belege · beleg</p></div>
+      <div class="probe-flaechen untereinander">
+        <div class="probe-flaeche dunkel">
+          <dl class="belege">
+            <div class="beleg"><dt class="beleg-aussage">Schnelle Seiten</dt><dd class="beleg-nachweis">Diese Seite lädt am Handy in <span class="mono" data-platzhalter="Messwert nach dem Bau mit PageSpeed Insights">0,0 s</span>, gemessen mit PageSpeed Insights.</dd></div>
+            <div class="beleg"><dt class="beleg-aussage">Schnelle Antwort</dt><dd class="beleg-nachweis">Antwort auf Anfragen innerhalb von <span class="mono">24</span> Stunden, ein Angebot innerhalb einer Woche nach dem Erstgespräch.</dd></div>
+            <div class="beleg"><dt class="beleg-aussage">Aus München</dt><dd class="beleg-nachweis">webgipfel arbeitet seit <span class="mono">2024</span> von München aus.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Zitat, Aufzählung, Verweise, Hinweis</h3><p class="mono">zitat · ul · verweise · hinweiszeile</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche hell">
+          <figure class="zitat" data-platzhalter="Kundenstimme MAT fehlt, Text ausgedacht">
+            <blockquote><p>„Die Seite zeigt endlich, was wir können. Anfragen kommen jetzt über die Website.“</p></blockquote>
+            <figcaption><span class="zitat-name">Inhaber</span><span class="zitat-rolle">MAT Elektrotechnik, Germering</span></figcaption>
+          </figure>
+          <ul>
+            <li>Erstgespräch kostenlos, 30 Minuten</li>
+            <li>Texte bei Webprojekten im Preis</li>
+            <li>Inhalte auf Wunsch selbst ändern</li>
+          </ul>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <nav class="verweise" aria-label="Verwandte Leistungen">
+            <p class="label">Passt dazu</p>
+            <ul class="verweise-liste">
+              <li><a class="pfeillink" href="/landing-pages"><span class="rollen"><span data-text="Landing Pages">Landing Pages</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+              <li><a class="pfeillink" href="/werbeanzeigen"><span class="rollen"><span data-text="Werbeanzeigen">Werbeanzeigen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            </ul>
+          </nav>
+          <aside class="hinweiszeile flaeche">
+            <p class="hinweiszeile-text"><strong>Noch Fragen?</strong> Der Assistent antwortet sofort.</p>
+            <a class="pfeillink" href="/assistent"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Medien und Rahmen -->
+<section class="abschnitt" id="medien" data-leiste="Medien">
+  <div class="breite">
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Bild und Video</h3><p class="mono">medium · medium-16-9 · video[data-video] · data-moment="ausschnitt"</p></div>
+      <div class="probe-medien">
+        <figure>
+          <div class="medium medium-16-9 medium-oben">
+            <video muted loop playsinline preload="none" data-video data-src="/assets/bild/projekte/projekt-isarwave.mp4" poster="/assets/bild/projekte/projekt-isarwave-960.webp" aria-label="Die Designreferenz Isarwave beim Durchscrollen"></video>
+          </div>
+          <figcaption class="bildunterschrift">Video: stumm, Standbild zuerst, spielt nur im Bild.</figcaption>
+        </figure>
+        <figure>
+          <div class="medium medium-4-5 medium-oben" data-moment="ausschnitt">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-schlotz-960.avif"><img src="/assets/bild/projekte/projekt-schlotz-960.webp" width="960" height="640" alt="Startseite der Designreferenz SCHLOTZ" loading="lazy" decoding="async"></picture>
+          </div>
+          <figcaption class="bildunterschrift">Bild 4 : 5 mit dem Moment „Ausschnitt öffnet sich“.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Rahmen für Oberflächen</h3><p class="mono">rahmen-browser · rahmen-handy</p></div>
+      <div class="probe-geraete">
+        <figure class="rahmen-browser">
+          <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">webgipfel.com/referenzen/ladehof</span></div>
+          <div class="medium medium-oben">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-480.avif 480w, /assets/bild/projekte/projekt-ladehof-960.avif 960w" sizes="(min-width: 900px) 60vw, 100vw"><img src="/assets/bild/projekte/projekt-ladehof-960.webp" srcset="/assets/bild/projekte/projekt-ladehof-480.webp 480w, /assets/bild/projekte/projekt-ladehof-960.webp 960w" sizes="(min-width: 900px) 60vw, 100vw" width="960" height="640" alt="Die Designreferenz Ladehof am Rechner" loading="lazy" decoding="async"></picture>
+          </div>
+        </figure>
+        <figure class="rahmen-handy">
+          <div class="medium">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-handy-390.avif 390w, /assets/bild/projekte/projekt-ladehof-handy-780.avif 780w" sizes="17rem"><img src="/assets/bild/projekte/projekt-ladehof-handy-390.webp" srcset="/assets/bild/projekte/projekt-ladehof-handy-390.webp 390w, /assets/bild/projekte/projekt-ladehof-handy-780.webp 780w" sizes="17rem" width="390" height="844" alt="Die Designreferenz Ladehof am Handy" loading="lazy" decoding="async"></picture>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Formular -->
+<section class="abschnitt weiss" id="formular" data-leiste="Formular">
+  <div class="breite">
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Wahl zwischen drei Wegen</h3><p class="mono">wege · weg · data-wege</p></div>
+      <fieldset class="wege" data-wege>
+        <legend class="nur-vorlesen">Wie möchten Sie anfangen?</legend>
+        <label class="weg"><input type="radio" name="weg" value="anfrage" data-weg-ziel="#weg-anfrage" checked><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Projekt anfragen</span><span class="weg-text">Beschreiben Sie Ihr Vorhaben. Antwort innerhalb von 24 Stunden.</span></label>
+        <label class="weg"><input type="radio" name="weg" value="termin" data-weg-ziel="#weg-termin"><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Kostenloses Erstgespräch</span><span class="weg-text">30 Minuten per Video, Telefon oder persönlich in München.</span></label>
+        <label class="weg"><input type="radio" name="weg" value="rueckruf" data-weg-ziel="#weg-rueckruf"><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Rückruf</span><span class="weg-text">Sie hinterlassen Ihre Nummer, webgipfel ruft zurück.</span></label>
+      </fieldset>
+      <p class="probe-text nebentext" id="weg-anfrage">Hier steht auf der Kontaktseite das Anfrage-Formular.</p>
+      <p class="probe-text nebentext" id="weg-termin" hidden>Hier steht auf der Kontaktseite der Kalender (Zwei-Klick, unten).</p>
+      <p class="probe-text nebentext" id="weg-rueckruf" hidden>Hier steht auf der Kontaktseite das kurze Rückruf-Formular.</p>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Felder, Auswahl, Meldungen</h3><p class="mono">fortschritt · feld · eingabe · wahlen · haken · meldung</p></div>
+      <div class="probe-flaechen">
+        <form class="probe-flaeche hell formular" action="#" onsubmit="return false" novalidate>
+          <div class="fortschritt" style="--schritte: 4">
+            <p class="fortschritt-stand mono">Schritt 2 von 4 · Beschreibung</p>
+            <ol class="fortschritt-liste">
+              <li class="ist-erledigt">Leistungen</li>
+              <li aria-current="step">Beschreibung</li>
+              <li>Kontakt</li>
+              <li>Absenden</li>
+            </ol>
+          </div>
+          <fieldset class="wahlfeld">
+            <legend class="feld-name">Worum geht es? <span class="feld-zusatz">Mehrere möglich</span></legend>
+            <div class="wahlen">
+              <label class="wahl"><input type="checkbox" name="leistungen" value="webdesign" checked><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Websites</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="landing-pages"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Landing Pages</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="onlineshops"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Onlineshops</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="seo" checked><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>SEO</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="werbeanzeigen"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Werbeanzeigen</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="ki-loesungen"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>KI-Lösungen</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="3d"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>3D</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="logo"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Logo und Erscheinungsbild</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="inhalte"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Texte, Fotos, Videos</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="betreuung"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Betreuung und Hosting</label>
+              <label class="wahl"><input type="checkbox" name="leistungen" value="unsicher"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Noch unsicher</label>
+            </div>
+          </fieldset>
+          <div class="feld">
+            <label class="feld-name" for="probe-name">Name</label>
+            <input class="eingabe" id="probe-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="probe-mail">E-Mail</label>
+            <input class="eingabe" id="probe-mail" name="email" type="email" autocomplete="email" value="name@betrieb" required aria-invalid="true" aria-describedby="probe-mail-fehler">
+            <p class="feld-fehler" id="probe-mail-fehler"><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>Bitte prüfen Sie die E-Mail-Adresse. Es fehlt die Endung, zum Beispiel „.de“.</p>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="probe-text">Ihr Vorhaben</label>
+            <p class="feld-hilfe" id="probe-text-hilfe">Ein paar Sätze reichen. Was soll die Seite können, und bis wann?</p>
+            <textarea class="eingabe" id="probe-text" name="beschreibung" rows="5" aria-describedby="probe-text-hilfe" required></textarea>
+          </div>
+          <label class="haken"><input type="checkbox" name="datenschutz" required><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span>Ich bin einverstanden, dass webgipfel meine Angaben zur Bearbeitung der Anfrage speichert. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
+          <div class="meldung meldung-fehler" role="alert">
+            <svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>
+            <div><p class="meldung-titel">Eine Angabe fehlt noch.</p><p>Bitte prüfen Sie die <a href="#probe-mail">E-Mail-Adresse</a>.</p></div>
+          </div>
+        </form>
+        <form class="probe-flaeche dunkel formular" action="#" onsubmit="return false" novalidate>
+          <div class="feld">
+            <label class="feld-name" for="probe-firma">Unternehmen</label>
+            <input class="eingabe" id="probe-firma" name="unternehmen" type="text" autocomplete="organization" placeholder="Name Ihres Betriebs" required>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="probe-tel">Telefonnummer <span class="feld-zusatz">für den Rückruf</span></label>
+            <input class="eingabe" id="probe-tel" name="telefon" type="tel" autocomplete="tel" aria-invalid="true" aria-describedby="probe-tel-fehler">
+            <p class="feld-fehler" id="probe-tel-fehler"><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>Bitte geben Sie eine Nummer an, unter der webgipfel Sie erreicht.</p>
+          </div>
+          <fieldset class="wahlfeld">
+            <legend class="feld-name">Worum geht es?</legend>
+            <div class="wahlen">
+              <label class="wahl"><input type="checkbox" name="leistungen-dunkel" value="seo" checked><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>SEO</label>
+              <label class="wahl"><input type="checkbox" name="leistungen-dunkel" value="unsicher"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Noch unsicher</label>
+            </div>
+          </fieldset>
+          <label class="haken"><input type="checkbox" name="datenschutz-dunkel" checked><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span>Ich bin einverstanden, dass webgipfel meine Angaben zur Bearbeitung der Anfrage speichert.</span></label>
+          <div class="meldung flaeche" role="status">
+            <svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg>
+            <div><p class="meldung-titel">Danke, Ihre Anfrage ist angekommen.</p><p>webgipfel meldet sich innerhalb von 24 Stunden.</p></div>
+          </div>
+          <div class="meldung meldung-fehler" role="alert">
+            <svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>
+            <div><p class="meldung-titel">Senden hat nicht geklappt.</p><p>Bitte versuchen Sie es noch einmal oder schreiben Sie an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>.</p></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Zwei-Klick für fremde Inhalte</h3><p class="mono">zweiklick · data-zweiklick · data-quelle</p></div>
+      <div class="probe-flaechen">
+        <div class="zweiklick hell" data-zweiklick data-titel="Kalender für das Erstgespräch">
+          <svg class="symbol" aria-hidden="true" focusable="false" data-zweiklick-hinweis><use href="/assets/symbol/symbole.svg#kalender"/></svg>
+          <p class="h4" data-zweiklick-hinweis>Termin für das Erstgespräch wählen</p>
+          <p class="zweiklick-text" data-zweiklick-hinweis>Der Kalender kommt von Calendly. Erst wenn Sie ihn laden, werden Daten an Calendly übertragen. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+          <button class="knopf knopf-haupt" type="button" data-zweiklick-laden data-zweiklick-hinweis><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kalender laden">Kalender laden</span></span></button>
+          <div data-zweiklick-ziel hidden></div>
+        </div>
+        <div class="zweiklick dunkel" data-zweiklick data-titel="Kalender für das Erstgespräch">
+          <svg class="symbol" aria-hidden="true" focusable="false" data-zweiklick-hinweis><use href="/assets/symbol/symbole.svg#kalender"/></svg>
+          <p class="h4" data-zweiklick-hinweis>Termin für das Erstgespräch wählen</p>
+          <p class="zweiklick-text" data-zweiklick-hinweis>Der Kalender kommt von Calendly. Erst wenn Sie ihn laden, werden Daten an Calendly übertragen.</p>
+          <button class="knopf knopf-haupt" type="button" data-zweiklick-laden data-zweiklick-hinweis><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kalender laden">Kalender laden</span></span></button>
+          <div data-zweiklick-ziel hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Kleines und Bewegung -->
+<section class="abschnitt" id="bewegung" data-leiste="Kleines und Bewegung">
+  <div class="breite">
+    <div class="probe">
+      <div class="probe-kopf"><h3 class="h4">Ladesymbol, Platzhalter, Symbole</h3><p class="mono">laden · data-platzhalter · symbole.svg</p></div>
+      <div class="probe-flaechen">
+        <div class="probe-flaeche hell">
+          <span class="laden" role="status"><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span>Der Assistent schreibt</span></span>
+          <p data-platzhalter="Beispiel für einen Platzhalter">Ausgedachtes trägt data-platzhalter. In der lokalen Vorschau hat es einen roten, gestrichelten Rahmen, live gibt es das nicht.</p>
+          <ul class="probe-symbole">
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><span class="mono">pfeil</span></li>
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><span class="mono">pfeil-schraeg</span></li>
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><span class="mono">haken</span></li>
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><span class="mono">hinweis</span></li>
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><span class="mono">kalender</span></li>
+            <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><span class="mono">schloss</span></li>
+          </ul>
+        </div>
+        <div class="probe-flaeche dunkel">
+          <span class="laden" role="status"><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span>Kalender lädt</span></span>
+          <p class="h2" data-moment="zeilen"><span class="zeile"><span>Zeilen kommen</span></span> <span class="zeile"><span>aus der <em>Maske</em></span></span></p>
+          <p class="schritt-nummer ziffern" data-moment="walze">01 02 03 04</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Abschluss am Seitenende -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <p class="nummer"><span class="ziffern label">11</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
+      <h2 class="h1 abschluss-titel">Ihr Betrieb als nächstes <em>Projekt</em>?</h2>
+      <div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="handyknopf" data-handyknopf>
+  <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+</div>
+<footer class="fuss dunkel">
+  <div class="fuss-oben breite">
+    <p class="fuss-satz">Webagentur aus München: Websites, die Anfragen bringen, mit SEO, KI und 3D.</p>
+  </div>
+  <div class="fuss-panorama">
+    <img src="/assets/bild/panorama-muenchen.svg" width="1600" height="400" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="fuss-spalten breite">
+    <div class="fuss-marke">
+      <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
+    </div>
+    <nav class="fuss-spalte fuss-spalte-leistungen" aria-labelledby="fuss-leistungen">
+      <h2 class="fuss-titel label" id="fuss-leistungen">Leistungen</h2>
+      <ul class="fuss-liste">
+        <li><a class="fuss-link" href="/webdesign">Websites</a></li>
+        <li><a class="fuss-link" href="/landing-pages">Landing Pages</a></li>
+        <li><a class="fuss-link" href="/onlineshops">Onlineshops</a></li>
+        <li><a class="fuss-link" href="/seo">SEO</a></li>
+        <li><a class="fuss-link" href="/werbeanzeigen">Werbeanzeigen</a></li>
+        <li><a class="fuss-link" href="/ki-loesungen">KI-Lösungen</a></li>
+        <li><a class="fuss-link" href="/3d">3D</a></li>
+        <li><a class="fuss-link" href="/logo">Logo und Erscheinungsbild</a></li>
+        <li><a class="fuss-link" href="/inhalte">Texte, Fotos, Videos</a></li>
+        <li><a class="fuss-link" href="/betreuung">Betreuung und Hosting</a></li>
+      </ul>
+    </nav>
+    <nav class="fuss-spalte" aria-labelledby="fuss-webgipfel">
+      <h2 class="fuss-titel label" id="fuss-webgipfel">webgipfel</h2>
+      <ul class="fuss-liste">
+        <li><a class="fuss-link" href="/projekte">Projekte</a></li>
+        <li><a class="fuss-link" href="/about">Über uns</a></li>
+        <li><a class="fuss-link" href="/ablauf">Ablauf</a></li>
+        <li><a class="fuss-link" href="/faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="fuss-spalte">
+      <h2 class="fuss-titel label" id="fuss-kontakt">Kontakt</h2>
+      <ul class="fuss-liste" aria-labelledby="fuss-kontakt">
+        <li><a class="fuss-link" href="/kontakt?weg=anfrage">Projekt anfragen</a></li>
+        <li><a class="fuss-link" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a></li>
+        <li><a class="fuss-link" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></li>
+      </ul>
+      <address class="fuss-adresse">Seitzstraße 23<br>80538 München</address>
+    </div>
+  </div>
+  <div class="fuss-unten breite">
+    <ul class="fuss-recht" aria-label="Rechtliches">
+      <li><a class="fuss-link" href="/impressum">Impressum</a></li>
+      <li><a class="fuss-link" href="/datenschutz">Datenschutz</a></li>
+      <li><button class="fuss-link" type="button" data-cookie-einstellungen>Cookie-Einstellungen</button></li>
+      <li><a class="fuss-link" href="/ihr-projekt">Ihr Projekt</a></li>
+    </ul>
+    <p class="fuss-copyright">© webgipfel, München</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{TITEL}} · 3D-Test · webgipfel</title>
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{STIL}}</style>
+</head>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<header class="kopf breite">
+  <a class="marke" href="/">webgipfel<span class="punkt">.</span></a>
+  <nav class="fassungen" aria-label="Fassungen des 3D-Tests">{{NAV}}</nav>
+</header>
+<main id="inhalt">
+  <section class="einstieg" aria-labelledby="titel">
+    <div class="einstieg__text breite">
+      <h1 class="titel" id="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></h1>
+      <p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+        <a class="knopf knopf--ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+      </div>
+      <p class="sicherheiten klein">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+    </div>
+    <div class="szene" data-szene role="img" aria-label="Fünf Projektseiten auf Rechner und Handy: MAT Elektrotechnik, Kontorhaus, Isarwave, SCHLOTZ und Ladehof.">
+      <div class="szene__raum"><div class="szene__gruppe">
+        <div class="geraet geraet--rechner geraet--kontorhaus"><picture><source media="(max-width: 599px)" srcset="bild/kontorhaus-rechner-640.webp"><img src="bild/kontorhaus-rechner-640.webp" srcset="bild/kontorhaus-rechner-640.webp 640w, bild/kontorhaus-rechner-1120.webp 1120w" sizes="(max-width: 599px) 66vw, 24vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--rechner geraet--isarwave"><picture><source media="(max-width: 599px)" srcset="bild/isarwave-rechner-640.webp"><img src="bild/isarwave-rechner-640.webp" srcset="bild/isarwave-rechner-640.webp 640w, bild/isarwave-rechner-1120.webp 1120w" sizes="(max-width: 599px) 60vw, 22vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--handy geraet--ladehof"><picture><source media="(max-width: 599px)" srcset="bild/ladehof-handy-240.webp"><img src="bild/ladehof-handy-240.webp" srcset="bild/ladehof-handy-240.webp 240w, bild/ladehof-handy-360.webp 360w" sizes="(max-width: 599px) 20vw, 8vw" width="360" height="780" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--rechner geraet--mat"><picture><source media="(max-width: 599px)" srcset="bild/mat-elektrotechnik-rechner-640.webp"><img src="bild/mat-elektrotechnik-rechner-640.webp" srcset="bild/mat-elektrotechnik-rechner-640.webp 640w, bild/mat-elektrotechnik-rechner-1120.webp 1120w" sizes="(max-width: 599px) 75vw, 27vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--handy geraet--schlotz"><picture><source media="(max-width: 599px)" srcset="bild/schlotz-handy-240.webp"><img src="bild/schlotz-handy-240.webp" srcset="bild/schlotz-handy-240.webp 240w, bild/schlotz-handy-360.webp 360w" sizes="(max-width: 599px) 22vw, 8vw" width="360" height="780" alt="" decoding="async" fetchpriority="low"></picture></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="danach breite abschnitt">
+    <p class="mono">Platzhalter: Hier folgt Abschnitt 02 der Startseite.</p>
+  </section>
+</main>
+<script type="module">
+// Szene erst nach dem Laden der Seite und in einer ruhigen Minute holen. Bei „Bewegung reduzieren“ bleibt das Standbild.
+const buehne = document.querySelector('[data-szene]');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const los = () => import('{{MODUL}}').then(m => { window.szene = m.erstelleSzene(buehne); window.szene.starten(); });
+  const spaeter = () => ('requestIdleCallback' in window ? requestIdleCallback(los, { timeout: 1200 }) : setTimeout(los, 200));
+  document.readyState === 'complete' ? spaeter() : addEventListener('load', spaeter, { once: true });
+}
+</script>
+</body>
+</html>

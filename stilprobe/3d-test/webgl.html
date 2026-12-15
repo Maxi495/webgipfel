@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WebGL2 · 3D-Test · webgipfel</title>
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root {
+--grau: #F0EFEC;
+--hellweiss: #FAFAF8;
+--alpenblau: #2F5B95;
+--dunkelblau: #1A2333;
+--schwarz: #111318;
+--schwarz-66: rgb(17 19 24 / .66);
+--schwarz-50: rgb(17 19 24 / .5);
+--schwarz-14: rgb(17 19 24 / .14);
+--hellweiss-66: rgb(250 250 248 / .66);
+--hellweiss-50: rgb(250 250 248 / .5);
+--hellweiss-18: rgb(250 250 248 / .18);
+--hellweiss-7: rgb(250 250 248 / .07);
+--signalrot: #A8281C;
+--schrift: "Host Grotesk", "Host Grotesk Ersatz", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+--schrift-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+--gr-titel: clamp(2.75rem, 1.5429rem + 4.9524vw, 6rem);
+--gr-h1: clamp(2.375rem, 1.5857rem + 3.2381vw, 4.5rem);
+--gr-h2: clamp(1.875rem, 1.3179rem + 2.2857vw, 3.375rem);
+--gr-h3: clamp(1.4375rem, 1.2286rem + .8571vw, 2rem);
+--gr-h4: clamp(1.1875rem, 1.1179rem + .2857vw, 1.375rem);
+--gr-vorspann: clamp(1.1875rem, 1.0714rem + .4762vw, 1.5rem);
+--gr-text: clamp(1.125rem, 1.1018rem + .0952vw, 1.1875rem);
+--gr-klein: clamp(.9375rem, .9143rem + .0952vw, 1rem);
+--gr-label: .8125rem;
+--gr-mono: .875rem;
+--gewicht-text: 400;
+--gewicht-stark: 600;
+--gewicht-kopf: 700;
+--gewicht-titel: 800;
+--zh-titel: 1.04;
+--zh-h2: 1.1;
+--zh-h3: 1.18;
+--zh-h4: 1.3;
+--zh-vorspann: 1.45;
+--zh-text: 1.6;
+--zh-klein: 1.5;
+--lw-titel: -.03em;
+--lw-h2: -.024em;
+--lw-h3: -.016em;
+--lw-h4: -.008em;
+--lw-label: .12em;
+--zeilenbreite: 34em;
+--abstand-1: .25rem;
+--abstand-2: .5rem;
+--abstand-3: .75rem;
+--abstand-4: 1rem;
+--abstand-5: 1.5rem;
+--abstand-6: 2rem;
+--abstand-7: 3rem;
+--abstand-8: 4rem;
+--abstand-9: 6rem;
+--abstand-10: 8rem;
+--breite: 82rem;
+--rand: clamp(1.25rem, .2286rem + 4.1905vw, 4rem);
+--luecke: clamp(1rem, .8143rem + .7619vw, 1.5rem);
+--spalten: 4;
+--abschnitt: clamp(4.5rem, 2.8286rem + 6.8571vw, 9rem);
+--abschnitt-klein: clamp(3rem, 1.8857rem + 4.5714vw, 6rem);
+--kopf-hoehe: clamp(4rem, 3.6286rem + 1.5238vw, 5rem);
+--ziel: 2.75rem;
+--ecke: 8px;
+--ecke-klein: 4px;
+--strich: 1px;
+--strich-fokus: 2px;
+--dauer-kurz: 160ms;
+--dauer-mittel: 320ms;
+--dauer-fuellung: 500ms;
+--dauer-lang: 800ms;
+--dauer-moment: 1100ms;
+--verlauf-aus: cubic-bezier(.16, 1, .3, 1);
+--verlauf-beide: cubic-bezier(.65, 0, .35, 1);
+--verlauf-fuellung: cubic-bezier(.4, 0, 0, 1);
+--weg: 1.5rem;
+--staffel: 70ms;
+--z-leiste: 50;
+--z-handyknopf: 90;
+--z-kopf: 100;
+--z-menue: 200;
+--z-fenster: 300;
+--z-zeiger: 900;
+}
+@media (min-width: 600px) { :root { --spalten: 8; } }
+@media (min-width: 900px) { :root { --spalten: 12; } }
+:root, .hell, .weiss {
+--grund: var(--grau);
+--flaeche: var(--hellweiss);
+--text: var(--schwarz);
+--nebentext: var(--schwarz-66);
+--akzent: var(--alpenblau);
+--kopf-ruhig: var(--schwarz);
+--linie: var(--schwarz-14);
+--linie-stark: var(--schwarz-50);
+--knopf-grund: var(--dunkelblau);
+--knopf-text: var(--hellweiss);
+--knopf-fuellung: var(--alpenblau);
+--knopf-fuellung-text: var(--hellweiss);
+--fokus: var(--alpenblau);
+--zeiger: var(--dunkelblau);
+--fehler: var(--signalrot);
+color-scheme: light;
+}
+.weiss {
+--grund: var(--hellweiss);
+--flaeche: var(--grau);
+}
+.dunkel {
+--grund: var(--dunkelblau);
+--flaeche: var(--hellweiss-7);
+--text: var(--hellweiss);
+--nebentext: var(--hellweiss-66);
+--akzent: var(--hellweiss);
+--kopf-ruhig: var(--hellweiss-66);
+--linie: var(--hellweiss-18);
+--linie-stark: var(--hellweiss-50);
+--knopf-grund: var(--hellweiss);
+--knopf-text: var(--dunkelblau);
+--knopf-fuellung: var(--dunkelblau);
+--knopf-fuellung-text: var(--hellweiss);
+--fokus: var(--hellweiss);
+--zeiger: var(--hellweiss);
+--fehler: var(--hellweiss);
+color-scheme: dark;
+}
+@font-face {
+font-family: "Host Grotesk";
+src: url("/assets/schrift/host-grotesk-variabel.woff2") format("woff2");
+font-weight: 300 800;
+font-style: normal;
+font-display: swap;
+}
+@font-face {
+font-family: "Geist Mono";
+src: url("/assets/schrift/geist-mono-variabel.woff2") format("woff2");
+font-weight: 100 900;
+font-style: normal;
+font-display: swap;
+}
+@font-face {
+font-family: "Host Grotesk Ersatz";
+src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+font-weight: 300 500;
+size-adjust: 103.4%;
+ascent-override: 98.2%;
+descent-override: 30.5%;
+line-gap-override: 0%;
+}
+@font-face {
+font-family: "Host Grotesk Ersatz";
+src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+font-weight: 600 800;
+size-adjust: 96.25%;
+ascent-override: 105.5%;
+descent-override: 32.7%;
+line-gap-override: 0%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+scrollbar-color: var(--schwarz-50) var(--grau);
+accent-color: var(--alpenblau);
+scroll-padding-top: calc(var(--kopf-hoehe) + var(--abstand-5));
+}
+body {
+margin: 0;
+min-height: 100svh;
+background: var(--grund);
+color: var(--text);
+font-family: var(--schrift);
+font-size: var(--gr-text);
+font-weight: var(--gewicht-text);
+line-height: var(--zh-text);
+font-synthesis: none;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-rendering: optimizeLegibility;
+overflow-wrap: break-word;
+}
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+a { color: inherit; }
+hr { margin: 0; border: 0; border-top: var(--strich) solid var(--linie); }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, .titel, .h1, .h2, .h3, .h4 {
+font-weight: var(--gewicht-kopf);
+text-wrap: balance;
+hyphens: auto;
+hyphenate-limit-chars: 12 5 5;
+}
+.titel { font-size: var(--gr-titel); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); }
+h1, .h1 { font-size: var(--gr-h1); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); }
+h2, .h2 { font-size: var(--gr-h2); line-height: var(--zh-h2); letter-spacing: var(--lw-h2); }
+h3, .h3 { font-size: var(--gr-h3); line-height: var(--zh-h3); letter-spacing: var(--lw-h3); }
+h4, .h4 { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+p, li, dd { max-width: var(--zeilenbreite); text-wrap: pretty; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+.vorspann { font-size: var(--gr-vorspann); line-height: var(--zh-vorspann); letter-spacing: var(--lw-h4); }
+.klein { font-size: var(--gr-klein); line-height: var(--zh-klein); }
+.label { font-size: var(--gr-label); font-weight: var(--gewicht-stark); line-height: 1.3; letter-spacing: var(--lw-label); text-transform: uppercase; }
+.mono, code, kbd, samp { font-family: var(--schrift-mono); font-size: var(--gr-mono); line-height: 1.45; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.ziffern { font-family: var(--schrift-mono); font-variant-numeric: tabular-nums; }
+.nebentext { color: var(--nebentext); }
+strong, b { font-weight: var(--gewicht-stark); }
+em, i { font-style: normal; font-weight: var(--gewicht-stark); }
+:is(h1, h2, h3, .titel, .h1, .h2, .h3) em { font-weight: inherit; color: var(--akzent); }
+:is(h1, h2, h3, .titel, .h1, .h2, .h3):has(em) { color: var(--kopf-ruhig); }
+.punkt { color: var(--akzent); }
+ul:not([class]), ol:not([class]) { padding: 0; list-style: none; }
+:is(ul, ol):not([class]) > li { position: relative; padding-left: 1.5em; }
+:is(ul, ol):not([class]) > li + li { margin-top: .5em; }
+ul:not([class]) > li::before {
+content: "";
+position: absolute;
+left: .15em;
+top: calc(.5lh - .19em);
+width: .38em;
+height: .38em;
+border-radius: 50%;
+background: var(--akzent);
+}
+ol:not([class]) { counter-reset: nummer; }
+ol:not([class]) > li { counter-increment: nummer; padding-left: 2.5em; }
+ol:not([class]) > li::before {
+content: counter(nummer, decimal-leading-zero);
+position: absolute;
+left: 0;
+top: .22em;
+font-family: var(--schrift-mono);
+font-size: .78em;
+font-variant-numeric: tabular-nums;
+color: var(--nebentext);
+}
+.fliesstext > * + * { margin-top: 1em; }
+.fliesstext > :is(h2, h3, h4) { margin-top: 2em; }
+.fliesstext > :is(h2, h3, h4) + * { margin-top: .6em; }
+a:not([class]) {
+color: var(--akzent);
+text-decoration: underline;
+text-decoration-thickness: 1px;
+text-underline-offset: .2em;
+}
+a:not([class]):hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: var(--strich-fokus) solid var(--fokus); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+::selection { background: var(--alpenblau); color: var(--hellweiss); }
+.dunkel ::selection { background: var(--hellweiss); color: var(--dunkelblau); }
+.dunkel :is(.hell, .weiss) ::selection { background: var(--alpenblau); color: var(--hellweiss); }
+input, textarea { caret-color: var(--akzent); }
+.breite { width: min(100% - 2 * var(--rand), var(--breite)); margin-inline: auto; }
+.raster { display: grid; grid-template-columns: repeat(var(--spalten), minmax(0, 1fr)); column-gap: var(--luecke); }
+:where(.raster > *) { grid-column: 1 / -1; }
+.hell, .weiss, .dunkel { background-color: var(--grund); color: var(--text); }
+.flaeche { background-color: var(--flaeche); }
+.abschnitt { padding-block: var(--abschnitt); }
+.abschnitt-klein { padding-block: var(--abschnitt-klein); }
+:is(.abschnitt, .abschnitt-klein):not(.weiss, .dunkel) + :is(.abschnitt, .abschnitt-klein):not(.weiss, .dunkel),
+.weiss:is(.abschnitt, .abschnitt-klein) + .weiss:is(.abschnitt, .abschnitt-klein),
+.dunkel:is(.abschnitt, .abschnitt-klein) + .dunkel:is(.abschnitt, .abschnitt-klein) { padding-top: 0; }
+.sprunglink {
+position: absolute;
+top: var(--abstand-3);
+left: var(--rand);
+z-index: var(--z-zeiger);
+padding: var(--abstand-3) var(--abstand-5);
+border-radius: var(--ecke);
+background: var(--knopf-grund);
+color: var(--knopf-text);
+font-weight: var(--gewicht-stark);
+text-decoration: none;
+transform: translateY(-300%);
+}
+.sprunglink:focus { transform: none; }
+.nur-vorlesen {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: .01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: .01ms !important;
+scroll-behavior: auto !important;
+}
+}
+.kopf {
+position: absolute;
+inset: 0 0 auto;
+z-index: var(--z-kopf);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: var(--abstand-5);
+height: var(--kopf-hoehe);
+}
+.marke { font-size: 1.375rem; font-weight: var(--gewicht-titel); letter-spacing: var(--lw-h3); text-decoration: none; }
+.fassungen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--abstand-1) var(--abstand-4); font-family: var(--schrift-mono); font-size: var(--gr-mono); }
+.fassungen a { color: var(--nebentext); text-decoration: none; }
+.fassungen a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 599px) { .fassungen .lang { display: none; } }
+.einstieg {
+position: relative;
+overflow-x: clip;
+padding-top: calc(var(--kopf-hoehe) + var(--abstand-5));
+}
+.einstieg__text { position: relative; z-index: 1; }
+.einstieg__text > * + * { margin-top: var(--abstand-5); }
+.einstieg h1 { max-width: 11ch; }
+.einstieg .vorspann { max-width: 26em; color: var(--nebentext); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: var(--abstand-3); padding-top: var(--abstand-3); }
+.sicherheiten { color: var(--nebentext); }
+.knopf {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: var(--ziel);
+padding: var(--abstand-3) var(--abstand-5);
+border: var(--strich) solid var(--knopf-grund);
+border-radius: var(--ecke);
+background: var(--knopf-grund);
+color: var(--knopf-text);
+font-weight: var(--gewicht-stark);
+text-decoration: none;
+transition: background-color var(--dauer-kurz), border-color var(--dauer-kurz);
+}
+.knopf--ruhig { border-color: var(--linie-stark); background: none; color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+.knopf:hover { background: var(--knopf-fuellung); border-color: var(--knopf-fuellung); color: var(--knopf-fuellung-text); }
+}
+.szene {
+--gx0: 7;
+--gy0: -17;
+--p: 150;
+position: relative;
+container-type: size;
+pointer-events: none;
+user-select: none;
+}
+.szene__raum { position: absolute; inset: 0; perspective: calc(var(--p) * 1cqw); }
+.szene__gruppe {
+position: absolute;
+inset: 0;
+transform-style: preserve-3d;
+transform: rotateX(calc((var(--gx0) + var(--dgx, 0)) * 1deg)) rotateY(calc((var(--gy0) + var(--dgy, 0)) * 1deg));
+}
+.geraet {
+position: absolute;
+left: calc(50% - var(--b) * .5cqw);
+top: calc(50% - var(--b) * .5cqw / var(--seite));
+width: calc(var(--b) * 1cqw);
+padding: calc(var(--b) * var(--rahmen) * 1cqw);
+border-radius: var(--ecke);
+background: var(--dunkelblau);
+backface-visibility: hidden;
+transform:
+translate3d(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw), calc(var(--z) * (1 + var(--spreizung, 0)) * 1cqw))
+rotateY(calc(var(--ry) * 1deg)) rotateX(calc(var(--rx) * 1deg));
+}
+.geraet picture, .geraet img {
+display: block;
+width: 100%;
+height: auto;
+aspect-ratio: var(--bild);
+border-radius: var(--ecke-klein);
+background: var(--hellweiss);
+}
+.geraet--rechner { --rahmen: .018; --bild: 16 / 10; --seite: 1.5662; }
+.geraet--handy { --rahmen: .045; --bild: 390 / 844; --seite: .4856; }
+.geraet--mat        { --x: -3;  --y: 2;   --z: 6;   --b: 50; --ry: 0;  --rx: 0; }
+.geraet--kontorhaus { --x: 21;  --y: -31; --z: -34; --b: 44; --ry: 4;  --rx: -2; }
+.geraet--isarwave   { --x: 25;  --y: 33;  --z: -24; --b: 40; --ry: 3;  --rx: 2; }
+.geraet--schlotz    { --x: -21; --y: 29;  --z: 32;  --b: 15; --ry: -4; --rx: 1; }
+.geraet--ladehof    { --x: -22; --y: -30; --z: -8;  --b: 14; --ry: -2; --rx: -2; }
+@media (max-width: 599px) {
+.einstieg { padding-bottom: var(--abstand-5); }
+.szene {
+--gx0: 6;
+--gy0: -14;
+width: 100vw;
+height: 80vw;
+margin-top: var(--abstand-6);
+}
+.geraet--mat        { --x: -8;  --y: 6;   --z: 6;   --b: 50; }
+.geraet--kontorhaus { --x: 30;  --y: -22; --z: -34; --b: 42; }
+.geraet--isarwave   { --x: 32;  --y: 27;  --z: -22; --b: 40; }
+.geraet--schlotz    { --x: -31; --y: 22;  --z: 26;  --b: 15; }
+.geraet--ladehof    { --x: -30; --y: -24; --z: -10; --b: 13; }
+}
+@media (min-width: 900px) {
+.einstieg {
+display: grid;
+align-content: center;
+min-height: max(40rem, min(100svh, 62rem));
+padding-bottom: var(--abstand-8);
+}
+.einstieg h1 { max-width: 7.6em; }
+.szene { position: absolute; inset: var(--kopf-hoehe) 0 0 46%; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+.szene { height: 70vw; margin-top: var(--abstand-6); }
+}
+.szene canvas { position: absolute; }
+.szene.ist-live .szene__raum { visibility: hidden; }
+.danach { min-height: 120svh; }
+.danach p { color: var(--nebentext); }</style>
+</head>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<header class="kopf breite">
+  <a class="marke" href="/">webgipfel<span class="punkt">.</span></a>
+  <nav class="fassungen" aria-label="Fassungen des 3D-Tests"><a href="three.html">Three.js</a><a href="css3d.html">CSS-3D</a><a href="webgl.html" aria-current="page">WebGL2</a><a class="lang" href="./">Übersicht</a></nav>
+</header>
+<main id="inhalt">
+  <section class="einstieg" aria-labelledby="titel">
+    <div class="einstieg__text breite">
+      <h1 class="titel" id="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></h1>
+      <p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+        <a class="knopf knopf--ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+      </div>
+      <p class="sicherheiten klein">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+    </div>
+    <div class="szene" data-szene role="img" aria-label="Fünf Projektseiten auf Rechner und Handy: MAT Elektrotechnik, Kontorhaus, Isarwave, SCHLOTZ und Ladehof.">
+      <div class="szene__raum"><div class="szene__gruppe">
+        <div class="geraet geraet--rechner geraet--kontorhaus"><picture><source media="(max-width: 599px)" srcset="bild/kontorhaus-rechner-640.webp"><img src="bild/kontorhaus-rechner-640.webp" srcset="bild/kontorhaus-rechner-640.webp 640w, bild/kontorhaus-rechner-1120.webp 1120w" sizes="(max-width: 599px) 66vw, 24vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--rechner geraet--isarwave"><picture><source media="(max-width: 599px)" srcset="bild/isarwave-rechner-640.webp"><img src="bild/isarwave-rechner-640.webp" srcset="bild/isarwave-rechner-640.webp 640w, bild/isarwave-rechner-1120.webp 1120w" sizes="(max-width: 599px) 60vw, 22vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--handy geraet--ladehof"><picture><source media="(max-width: 599px)" srcset="bild/ladehof-handy-240.webp"><img src="bild/ladehof-handy-240.webp" srcset="bild/ladehof-handy-240.webp 240w, bild/ladehof-handy-360.webp 360w" sizes="(max-width: 599px) 20vw, 8vw" width="360" height="780" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--rechner geraet--mat"><picture><source media="(max-width: 599px)" srcset="bild/mat-elektrotechnik-rechner-640.webp"><img src="bild/mat-elektrotechnik-rechner-640.webp" srcset="bild/mat-elektrotechnik-rechner-640.webp 640w, bild/mat-elektrotechnik-rechner-1120.webp 1120w" sizes="(max-width: 599px) 75vw, 27vw" width="1120" height="700" alt="" decoding="async" fetchpriority="low"></picture></div>
+        <div class="geraet geraet--handy geraet--schlotz"><picture><source media="(max-width: 599px)" srcset="bild/schlotz-handy-240.webp"><img src="bild/schlotz-handy-240.webp" srcset="bild/schlotz-handy-240.webp 240w, bild/schlotz-handy-360.webp 360w" sizes="(max-width: 599px) 22vw, 8vw" width="360" height="780" alt="" decoding="async" fetchpriority="low"></picture></div>
+      </div></div>
+    </div>
+  </section>
+  <section class="danach breite abschnitt">
+    <p class="mono">Platzhalter: Hier folgt Abschnitt 02 der Startseite.</p>
+  </section>
+</main>
+<script type="module">
+// Szene erst nach dem Laden der Seite und in einer ruhigen Minute holen. Bei „Bewegung reduzieren“ bleibt das Standbild.
+const buehne = document.querySelector('[data-szene]');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const los = () => import('./szene/webgl.js').then(m => { window.szene = m.erstelleSzene(buehne); window.szene.starten(); });
+  const spaeter = () => ('requestIdleCallback' in window ? requestIdleCallback(los, { timeout: 1200 }) : setTimeout(los, 200));
+  document.readyState === 'complete' ? spaeter() : addEventListener('load', spaeter, { once: true });
+}
+</script>
+</body>
+</html>

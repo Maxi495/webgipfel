@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grundlagen · Stilprobe webgipfel</title>
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/werte.css">
+<link rel="stylesheet" href="/assets/css/grund.css">
+<style>
+/* Nur für diese Stilprobe: Anordnung der Muster. Farben und Größen kommen ausschließlich aus werte.css. */
+.kopf-probe { padding-block: var(--abstand-8) var(--abstand-7); }
+.kopf-probe > * + * { margin-top: var(--abstand-4); }
+.teil > * + * { margin-top: var(--abstand-6); }
+.teil + .teil { margin-top: var(--abstand-9); }
+.nummer { display: flex; align-items: center; gap: var(--abstand-3); }
+.nummer i { width: var(--abstand-5); height: var(--strich); background: currentColor; }
+
+.farben { display: grid; gap: var(--luecke); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.farbe { border-radius: var(--ecke); overflow: hidden; background: var(--flaeche); }
+.farbe .muster { height: 7.5rem; border-bottom: var(--strich) solid var(--linie); }
+.farbe .angaben { padding: var(--abstand-4); }
+.farbe .angaben > * + * { margin-top: var(--abstand-1); }
+.farbe dl { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0 var(--abstand-4); margin-top: var(--abstand-3); }
+.farbe dd { text-align: right; }
+
+.stufen > div { display: grid; gap: var(--abstand-2); padding-block: var(--abstand-5); border-top: var(--strich) solid var(--linie); }
+@media (min-width: 900px) { .stufen > div { grid-template-columns: 14rem 1fr; align-items: baseline; gap: var(--luecke); } }
+
+.abstaende > div { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: var(--abstand-4); padding-block: var(--abstand-2); }
+.abstaende span:last-child { height: var(--abstand-4); background: var(--alpenblau); border-radius: var(--ecke-klein); }
+
+.formen { display: flex; flex-wrap: wrap; gap: var(--luecke); }
+.formen > div { width: 10rem; height: 6rem; border-radius: var(--ecke); background: var(--flaeche); display: grid; place-items: center; text-align: center; }
+.formen .rahmen { background: none; border: var(--strich) solid var(--linie-stark); }
+.formen .dunkel { background: var(--grund); }
+
+.beispiel { display: grid; gap: var(--abstand-7) var(--luecke); }
+.beispiel > * > * + * { margin-top: var(--abstand-5); }
+@media (min-width: 900px) {
+  .beispiel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .beispiel > :first-child { grid-column: 1 / span 7; }
+  .beispiel > :last-child { grid-column: 9 / -1; }
+}
+.karte { padding: var(--abstand-6); border-radius: var(--ecke); }
+.karte > * + * { margin-top: var(--abstand-3); }
+.zeichen { font-size: var(--gr-h3); line-height: 1.3; }
+</style>
+</head>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<main id="inhalt">
+
+<header class="breite kopf-probe">
+  <p class="mono nebentext">Stilprobe · Stand 15.12.2026 · nur lokal</p>
+  <h1>Grundlagen<span class="punkt">.</span></h1>
+  <p class="vorspann">Farben, Schrift, Abstände und Formen der neuen Seite. Alles hier kommt aus <span class="mono">assets/css/werte.css</span> und <span class="mono">assets/css/grund.css</span>.</p>
+</header>
+
+<section class="abschnitt-klein" aria-labelledby="t-farben">
+  <div class="breite">
+    <div class="teil">
+      <p class="nummer"><span class="ziffern label">01</span><i aria-hidden="true"></i><span class="label">Farben</span></p>
+      <h2 id="t-farben">Vier Farben, Schwarz nur für Text</h2>
+      <div class="farben">
+        <div class="farbe">
+          <div class="muster" style="background: var(--grau)"></div>
+          <div class="angaben">
+            <h3 class="h4">Grau</h3>
+            <p class="mono">#F0EFEC · --grau</p>
+            <p class="klein nebentext">Grund der Seite</p>
+            <dl class="mono"><dt>Schwarz</dt><dd>16,2 : 1</dd><dt>Nebentext</dt><dd>5,7 : 1</dd><dt>Alpenblau</dt><dd>6,0 : 1</dd><dt>Signalrot</dt><dd>6,1 : 1</dd></dl>
+          </div>
+        </div>
+        <div class="farbe">
+          <div class="muster" style="background: var(--hellweiss)"></div>
+          <div class="angaben">
+            <h3 class="h4">Hellweiß</h3>
+            <p class="mono">#FAFAF8 · --hellweiss</p>
+            <p class="klein nebentext">Karten, helle Flächen, Text auf Dunkelblau</p>
+            <dl class="mono"><dt>Schwarz</dt><dd>17,8 : 1</dd><dt>Nebentext</dt><dd>5,9 : 1</dd><dt>Alpenblau</dt><dd>6,6 : 1</dd><dt>Signalrot</dt><dd>6,7 : 1</dd></dl>
+          </div>
+        </div>
+        <div class="farbe">
+          <div class="muster" style="background: var(--alpenblau)"></div>
+          <div class="angaben">
+            <h3 class="h4">Alpenblau</h3>
+            <p class="mono">#2F5B95 · --alpenblau</p>
+            <p class="klein nebentext">Betonung, Links, Fokus, der Punkt</p>
+            <dl class="mono"><dt>Hellweiß darauf</dt><dd>6,6 : 1</dd><dt>auf Dunkelblau</dt><dd>2,3 : 1 verboten</dd></dl>
+          </div>
+        </div>
+        <div class="farbe">
+          <div class="muster" style="background: var(--dunkelblau)"></div>
+          <div class="angaben">
+            <h3 class="h4">Dunkelblau</h3>
+            <p class="mono">#1A2333 · --dunkelblau</p>
+            <p class="klein nebentext">Hauptknöpfe, dunkle Abschnitte, Fuß</p>
+            <dl class="mono"><dt>Hellweiß</dt><dd>15,1 : 1</dd><dt>Hellweiß 66 %</dt><dd>7,3 : 1</dd><dt>auf Grau</dt><dd>13,7 : 1</dd></dl>
+          </div>
+        </div>
+        <div class="farbe">
+          <div class="muster" style="background: var(--schwarz)"></div>
+          <div class="angaben">
+            <h3 class="h4">Schwarz</h3>
+            <p class="mono">#111318 · --schwarz</p>
+            <p class="klein nebentext">nur Text, Nebentext mit 66 % Deckkraft</p>
+          </div>
+        </div>
+        <div class="farbe">
+          <div class="muster" style="background: var(--signalrot)"></div>
+          <div class="angaben">
+            <h3 class="h4">Signalrot</h3>
+            <p class="mono">#A8281C · --signalrot</p>
+            <p class="klein nebentext">nur Fehlermeldungen in Formularen</p>
+            <dl class="mono"><dt>auf Grau</dt><dd>6,1 : 1</dd><dt>auf Hellweiß</dt><dd>6,7 : 1</dd></dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teil">
+      <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Schrift</span></p>
+      <h2>Host Grotesk und Geist Mono</h2>
+      <div class="stufen">
+        <div><p class="mono nebentext">Titel · 800 · 44 bis 96 px</p><p class="titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></p></div>
+        <div><p class="mono nebentext">H1 · 800 · 38 bis 72 px</p><p class="h1">Websites, die <em>Anfragen</em> bringen.</p></div>
+        <div><p class="mono nebentext">H2 · 700 · 30 bis 54 px</p><p class="h2">Gut aussehen reicht nicht.</p></div>
+        <div><p class="mono nebentext">H3 · 700 · 23 bis 32 px</p><p class="h3">Erstgespräch und Analyse</p></div>
+        <div><p class="mono nebentext">H4 · 700 · 19 bis 22 px</p><p class="h4">Texte gehören bei Webprojekten dazu</p></div>
+        <div><p class="mono nebentext">Vorspann · 400 · 19 bis 24 px</p><p class="vorspann">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</p></div>
+        <div><p class="mono nebentext">Text · 400 · 18 bis 19 px · 1,6</p><p>webgipfel plant, gestaltet und programmiert Ihre Website selbst. Fotos und Videos kommen auf Wunsch hinzu. Den Zwischenstand sehen Sie unter „Ihr Projekt“.</p></div>
+        <div><p class="mono nebentext">Klein · 400 · 15 bis 16 px</p><p class="klein">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p></div>
+        <div><p class="mono nebentext">Label · 600 · 13 px · gesperrt</p><p class="nummer"><span class="ziffern label">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p></div>
+        <div><p class="mono nebentext">Mono · 400 · 14 px</p><p class="mono">Seitzstraße 23, 80538 München · Antwort in 24 h</p></div>
+        <div><p class="mono nebentext">Zeichenprobe</p><p class="zeichen">ÄÖÜ äöü ß „Grüße“ ‚Straße‘ € &amp; § @ 0123456789<br><span class="mono">ÄÖÜ äöü ß „Grüße“ € 0123456789</span></p></div>
+      </div>
+    </div>
+
+    <div class="teil">
+      <p class="nummer"><span class="ziffern label">03</span><i aria-hidden="true"></i><span class="label">Abstände und Formen</span></p>
+      <h2>Stufen in 4-px-Schritten</h2>
+      <div class="abstaende mono">
+        <div><span>--abstand-1 · 4</span><span style="width: var(--abstand-1)"></span></div>
+        <div><span>--abstand-2 · 8</span><span style="width: var(--abstand-2)"></span></div>
+        <div><span>--abstand-3 · 12</span><span style="width: var(--abstand-3)"></span></div>
+        <div><span>--abstand-4 · 16</span><span style="width: var(--abstand-4)"></span></div>
+        <div><span>--abstand-5 · 24</span><span style="width: var(--abstand-5)"></span></div>
+        <div><span>--abstand-6 · 32</span><span style="width: var(--abstand-6)"></span></div>
+        <div><span>--abstand-7 · 48</span><span style="width: var(--abstand-7)"></span></div>
+        <div><span>--abstand-8 · 64</span><span style="width: var(--abstand-8)"></span></div>
+        <div><span>--abstand-9 · 96</span><span style="width: var(--abstand-9)"></span></div>
+        <div><span>--abstand-10 · 128</span><span style="width: var(--abstand-10)"></span></div>
+      </div>
+      <div class="formen mono">
+        <div>Fläche<br>8 px</div>
+        <div class="rahmen">Rahmen<br>1 px</div>
+        <div class="dunkel">dunkel<br>8 px</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" aria-labelledby="t-weiss">
+  <div class="breite beispiel">
+    <div>
+      <p class="nummer"><span class="ziffern label">04</span><i aria-hidden="true"></i><span class="label">Heller Abschnitt</span></p>
+      <h2 id="t-weiss">Websites, die <em>Anfragen</em> bringen.</h2>
+      <p class="vorspann">Gut aussehen reicht nicht. Eine Website muss Anfragen bringen.</p>
+      <p>webgipfel plant, gestaltet und programmiert alles selbst. Texte gehören bei Webprojekten dazu. Wie es weitergeht, steht auf der Seite <a href="#inhalt">Ablauf</a>.</p>
+      <ul>
+        <li>Erstgespräch kostenlos, 30 Minuten, per Video, Telefon oder persönlich in München</li>
+        <li>Angebot innerhalb einer Woche nach dem Erstgespräch</li>
+        <li>Antwort auf Anfragen innerhalb von 24 Stunden</li>
+        <li>Code, Zugänge und Domain gehören Ihnen</li>
+      </ul>
+    </div>
+    <div class="karte flaeche">
+      <h3>Ablauf</h3>
+      <ol>
+        <li>Erstgespräch und Analyse</li>
+        <li>Konzept und Design</li>
+        <li>Entwicklung</li>
+        <li>Launch</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel" aria-labelledby="t-dunkel">
+  <div class="breite beispiel">
+    <div>
+      <p class="nummer"><span class="ziffern label">05</span><i aria-hidden="true"></i><span class="label">Dunkler Abschnitt</span></p>
+      <h2 id="t-dunkel">Ihr Betrieb als nächstes <em>Projekt</em>?</h2>
+      <p class="vorspann">webgipfel antwortet innerhalb von 24 Stunden. Persönlich, ohne Verkaufsgespräch.</p>
+      <p class="nebentext">Schreiben Sie an <a href="#inhalt">webgipfel51@gmail.com</a> oder buchen Sie ein kostenloses Erstgespräch.</p>
+      <ul>
+        <li>Erstgespräch per Video, Telefon oder persönlich</li>
+        <li>Inhalte auf Wunsch selbst ändern</li>
+      </ul>
+      <p class="klein nebentext">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+    </div>
+    <div class="karte flaeche">
+      <p class="label nebentext">Adresse</p>
+      <p class="mono">Seitzstraße 23<br>80538 München</p>
+      <hr>
+      <p class="label nebentext">Antwort</p>
+      <p class="mono">innerhalb von 24 h</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" aria-labelledby="t-grau">
+  <div class="breite beispiel">
+    <div>
+      <p class="nummer"><span class="ziffern label">06</span><i aria-hidden="true"></i><span class="label">Grauer Abschnitt</span></p>
+      <h2 id="t-grau">Was zu einer Website gehört</h2>
+      <div class="fliesstext">
+      <p>Zu jedem Webprojekt gehören die Texte. webgipfel schreibt sie auf Grundlage des Erstgesprächs.</p>
+      <h3>Nach dem Start</h3>
+      <p>Auf Wunsch betreut webgipfel die Seite weiter, monatlich und ohne Mindestlaufzeit. Inhalte können Sie auf Wunsch auch selbst ändern.</p>
+      </div>
+    </div>
+    <div class="karte dunkel">
+      <h3>Dunkle Karte auf Grau</h3>
+      <p class="nebentext">Die Klasse <span class="mono">dunkel</span> stellt nur die Rollen um. Text, Nebentext, Linien und Links passen sich an.</p>
+      <p><a href="#inhalt">Link auf Dunkelblau</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

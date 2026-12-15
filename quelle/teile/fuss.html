@@ -1,0 +1,44 @@
+<!-- Teil: Fußbereich auf Dunkelblau mit München-Panorama. Die Listen setzt werkzeug/bauen.mjs ein. -->
+<footer class="fuss dunkel">
+  <div class="fuss-oben breite">
+    <p class="fuss-satz">{{fuss-satz}}</p>
+  </div>
+  <div class="fuss-panorama">
+    <img src="/assets/bild/panorama-muenchen.svg" width="1600" height="400" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="fuss-spalten breite">
+    <div class="fuss-marke">
+      <a class="wortmarke" href="{{start}}" aria-label="{{logo-name}}">webgipfel<span class="wortmarke-punkt">.</span></a>
+    </div>
+    <nav class="fuss-spalte fuss-spalte-leistungen" aria-labelledby="fuss-leistungen">
+      <h2 class="fuss-titel label" id="fuss-leistungen">{{fuss-leistungen}}</h2>
+      <ul class="fuss-liste">
+{{{fuss-leistungen-liste}}}
+      </ul>
+    </nav>
+    <nav class="fuss-spalte" aria-labelledby="fuss-webgipfel">
+      <h2 class="fuss-titel label" id="fuss-webgipfel">{{fuss-webgipfel}}</h2>
+      <ul class="fuss-liste">
+{{{fuss-webgipfel-liste}}}
+      </ul>
+    </nav>
+    <div class="fuss-spalte">
+      <h2 class="fuss-titel label" id="fuss-kontakt">{{fuss-kontakt}}</h2>
+      <ul class="fuss-liste" aria-labelledby="fuss-kontakt">
+        <li><a class="fuss-link" href="{{link-anfrage}}">{{knopf-anfrage}}</a></li>
+        <li><a class="fuss-link" href="{{link-termin}}">{{knopf-termin}}</a></li>
+        <li><a class="fuss-link" href="mailto:{{email}}">{{email}}</a></li>
+      </ul>
+      <address class="fuss-adresse">{{{adresse}}}</address>
+    </div>
+  </div>
+  <div class="fuss-unten breite">
+    <ul class="fuss-recht" aria-label="{{fuss-rechtliches}}">
+      <li><a class="fuss-link" href="{{impressum-adresse}}">{{impressum}}</a></li>
+      <li><a class="fuss-link" href="{{datenschutz-adresse}}">{{datenschutz}}</a></li>
+      <li><button class="fuss-link" type="button" data-cookie-einstellungen>{{cookie-einstellungen}}</button></li>
+      <li><a class="fuss-link" href="{{ihr-projekt-adresse}}">{{ihr-projekt}}</a></li>
+    </ul>
+    <p class="fuss-copyright">{{copyright}}</p>
+  </div>
+</footer>

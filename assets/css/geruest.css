@@ -1,0 +1,320 @@
+/* webgipfel: Gerüst. Kopfzeile, Menü-Knopf, Vollbild-Menü, Pfad-Anzeige, Handy-Knopf, Fuß, Mauszeiger,
+   Hereingleiten, Seitenübergänge. Braucht werte.css und grund.css. Regeln: DESIGN.md, Abschnitt „Gerüst“.
+   Alles vor der Marke „@kritisch-ende“ bettet werkzeug/bauen.mjs in jede Seite ein (erster Bildschirm),
+   der Rest lädt danach über assets/css/seite.css. */
+
+/* ---- Seitenübergänge: eingebaute Browser-Funktion, nur ohne „Bewegung reduzieren“ ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root) { animation: var(--dauer-kurz) var(--verlauf-beide) both seite-aus; }
+::view-transition-new(root) { animation: var(--dauer-mittel) var(--verlauf-aus) both seite-ein; }
+@keyframes seite-aus { to { opacity: 0; } }
+@keyframes seite-ein { from { opacity: 0; transform: translateY(var(--abstand-4)); } }
+
+html { scrollbar-gutter: stable; }
+html.menue-offen { overflow: hidden; }
+main:focus { outline: none; }
+
+/* ---- Kopfzeile: Wortmarke links. Der Menü-Knopf steht fest oben rechts (eigener Block unten) ---- */
+.kopf { position: relative; }
+.kopf-zeile { display: flex; align-items: center; min-height: var(--kopf-hoehe); }
+.wortmarke {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ziel);
+  color: var(--text);
+  font-size: var(--gr-h4);
+  font-weight: var(--gewicht-titel);
+  line-height: 1;
+  letter-spacing: var(--lw-h3);
+  text-decoration: none;
+}
+/* Der Punkt nimmt die Akzent-Rolle: Alpenblau auf hellem Grund, Hellweiß auf Dunkelblau (Nachtregel) */
+.wortmarke-punkt { color: var(--akzent); }
+
+/* ---- Menü-Knopf: Wort „Menü“ und ein Quadrat mit drei Strichen. Liegt fest oben rechts, bündig mit der
+   Inhaltsbreite. Über dunklen Abschnitten setzt site.js die Klasse „dunkel“, dann kippen die Rollen. ---- */
+.menueknopf {
+  position: fixed;
+  top: calc((var(--kopf-hoehe) - var(--ziel)) / 2);
+  right: calc((100% - min(100% - 2 * var(--rand), var(--breite))) / 2);
+  z-index: var(--z-kopf);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  height: var(--ziel);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  view-transition-name: menueknopf;
+}
+.menueknopf, .menueknopf.dunkel { background: none; }
+.menueknopf-wort {
+  font-size: var(--gr-label);
+  font-weight: var(--gewicht-stark);
+  line-height: 1;
+  letter-spacing: var(--lw-label);
+  text-transform: uppercase;
+  transition: opacity var(--dauer-kurz), transform var(--dauer-mittel) var(--verlauf-aus);
+}
+/* Beim Scrollen bleibt nur das Quadrat; der Name „Menü“ bleibt für Bildschirmleser erhalten */
+.ist-gescrollt .menueknopf:not(.menueknopf-zu) .menueknopf-wort { opacity: 0; transform: translateX(var(--abstand-2)); }
+.menueknopf-symbol {
+  position: relative;
+  flex: none;
+  width: var(--ziel);
+  height: var(--ziel);
+  border-radius: var(--ecke);
+  background: var(--knopf-grund);
+  color: var(--knopf-text);
+  transition: background-color var(--dauer-kurz), color var(--dauer-kurz);
+}
+.menueknopf-symbol i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: currentColor;
+  transition: transform var(--dauer-mittel) var(--verlauf-aus);
+}
+.menueknopf-symbol i:nth-child(1) { transform: translateY(-6px); }
+.menueknopf-symbol i:nth-child(3) { transform: translateY(6px); }
+.menueknopf-zu .menueknopf-symbol i:nth-child(1) { transform: rotate(45deg); }
+.menueknopf-zu .menueknopf-symbol i:nth-child(2) { transform: scaleX(0); }
+.menueknopf-zu .menueknopf-symbol i:nth-child(3) { transform: rotate(-45deg); }
+@media (hover: hover) and (pointer: fine) {
+  .menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(1) { transform: translateY(-7px); }
+  .menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(2) { transform: scaleX(.6); transform-origin: right; }
+  .menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(3) { transform: translateY(7px); }
+  .menueknopf-zu:hover .menueknopf-symbol { background: var(--knopf-fuellung); color: var(--knopf-fuellung-text); }
+}
+
+/* ---- Pfad-Anzeige: „Leistungen › SEO“ ---- */
+.pfad { padding-top: var(--abstand-2); }
+.pfad-liste { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.pfad-eintrag { max-width: none; }
+.pfad-eintrag + .pfad-eintrag::before { content: "›"; content: "›" / ""; margin-inline: var(--abstand-2); }
+.pfad-link { color: inherit; text-decoration: none; transition: color var(--dauer-kurz); }
+.pfad-link:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pfad-eintrag[aria-current] { color: var(--text); }
+
+/* ---- Vorläufige Grundform der Knöpfe, bis der Baustein „knopf“ (F3) da ist. a:where(…) wiegt nur so viel
+   wie „a“, jede Klassen-Regel aus bausteine.css geht vor. Knöpfe stehen im ersten Bildschirm, daher hier oben. ---- */
+:where(.knopfgruppe-knoepfe) { display: flex; flex-wrap: wrap; gap: var(--abstand-3); }
+a:where(.knopf), button:where(.knopf) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ziel);
+  padding: var(--abstand-3) var(--abstand-5);
+  border: var(--strich) solid transparent;
+  border-radius: var(--ecke);
+  font-size: var(--gr-klein);
+  font-weight: var(--gewicht-stark);
+  line-height: 1.2;
+  text-decoration: none;
+}
+a:where(.knopf-haupt), button:where(.knopf-haupt) { background-color: var(--knopf-grund); color: var(--knopf-text); }
+a:where(.knopf-ruhig), button:where(.knopf-ruhig) { border-color: var(--linie-stark); color: var(--text); }
+:where(.knopf-fuellung) { display: none; }
+:where(.sicherheiten) { margin-top: var(--abstand-3); font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+
+/* ---- Fester Knopf „Projekt anfragen“ am Handy: unten, erscheint beim Scrollen (site.js setzt „ist-sichtbar“) ---- */
+.handyknopf {
+  position: fixed;
+  left: var(--rand);
+  right: var(--rand);
+  bottom: calc(var(--abstand-3) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-handyknopf);
+  visibility: hidden;
+  transform: translateY(calc(100% + var(--abstand-5)));
+  transition: transform var(--dauer-mittel) var(--verlauf-aus), visibility 0s linear var(--dauer-mittel);
+}
+.handyknopf, .handyknopf.dunkel { background: none; }
+.handyknopf.ist-sichtbar { visibility: visible; transform: none; transition-delay: 0s; }
+.handyknopf .knopf { width: 100%; min-height: 3rem; }
+@media (min-width: 600px) { .handyknopf { display: none; } }
+
+/* @kritisch-ende */
+
+/* ---- Vollbild-Menü: hellweiße Fläche (Ihr Projekt steht in Alpenblau, das geht nicht auf Dunkelblau).
+   Öffnet sich als Ausschnitt von oben, die Einträge gleiten gestaffelt herein. ---- */
+.menue {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menue);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dauer-mittel) var(--verlauf-beide);
+}
+.menue.ist-offen { clip-path: inset(0); }
+.menue-kopf { display: flex; flex: none; align-items: center; justify-content: space-between; min-height: var(--kopf-hoehe); }
+.menueknopf-zu { position: static; view-transition-name: none; }
+.menue-inhalt {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  column-gap: var(--luecke);
+  row-gap: var(--abstand-7);
+  align-content: space-between;
+  padding-block: var(--abstand-6) var(--abstand-7);
+}
+.menue-nav, .menue-fuss { grid-column: 1 / -1; }
+.menue-liste { margin: 0; padding: 0; list-style: none; }
+.menue-eintrag { max-width: none; }
+.menue-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--abstand-4);
+  padding-block: var(--abstand-1);
+  color: var(--text);
+  font-size: var(--gr-h2);
+  font-weight: var(--gewicht-kopf);
+  line-height: var(--zh-h2);
+  letter-spacing: var(--lw-h2);
+  text-decoration: none;
+  transition: color var(--dauer-kurz);
+}
+.menue-nummer { flex: none; width: 2.5ch; padding-top: .55em; font-size: var(--gr-mono); font-weight: var(--gewicht-text); line-height: 1; letter-spacing: 0; color: var(--nebentext); }
+.menue-text { display: inline-flex; align-items: center; gap: .22em; }
+/* Aktuelle Seite und ihr Bereich: der Punkt aus der Wortmarke hinter dem Wort */
+.menue-link[aria-current] .menue-text::after {
+  content: "";
+  flex: none;
+  align-self: flex-end;
+  width: .19em;
+  height: .19em;
+  margin: 0 0 .2em -.12em;
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.menue-kundenbereich { color: var(--akzent); }
+.schloss { flex: none; width: .62em; height: .62em; }
+@media (hover: hover) and (pointer: fine) {
+  .menue-liste:hover .menue-link:not(:hover, .menue-kundenbereich) { color: var(--nebentext); }
+}
+.menue-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-5); }
+.menue-sprache {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ziel);
+  font-size: var(--gr-label);
+  font-weight: var(--gewicht-stark);
+  letter-spacing: var(--lw-label);
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}
+.menue-sprache:hover { text-decoration-thickness: 2px; }
+@media (min-width: 900px) {
+  .menue-nav { grid-column: 2 / 10; }
+  .menue-fuss { grid-column: 2 / -1; }
+  .menue-inhalt { padding-top: var(--abstand-7); }
+}
+/* Einträge gleiten gestaffelt herein */
+.menue-eintrag, .menue-fuss { opacity: 0; transform: translateY(var(--weg)); transition: opacity var(--dauer-mittel) var(--verlauf-aus), transform var(--dauer-lang) var(--verlauf-aus); }
+.menue.ist-offen :is(.menue-eintrag, .menue-fuss) { opacity: 1; transform: none; transition-delay: calc(var(--nr, 0) * var(--staffel) + 100ms); }
+.menue-eintrag:nth-child(2) { --nr: 1; }
+.menue-eintrag:nth-child(3) { --nr: 2; }
+.menue-eintrag:nth-child(4) { --nr: 3; }
+.menue-eintrag:nth-child(5) { --nr: 4; }
+.menue-eintrag:nth-child(n + 6), .menue-fuss { --nr: 5; }
+@media (prefers-reduced-motion: reduce) {
+  .menue, .menue.ist-offen { clip-path: none; }
+  .menue-eintrag, .menue-fuss { opacity: 1; transform: none; }
+}
+
+/* ---- Fuß auf Dunkelblau: Satz, Panorama, Spalten, unterste Zeile ---- */
+.fuss { padding-top: var(--abschnitt); overflow: hidden; }
+.fuss-satz {
+  max-width: 19em;
+  font-size: var(--gr-h2);
+  font-weight: var(--gewicht-kopf);
+  line-height: var(--zh-h2);
+  letter-spacing: var(--lw-h2);
+  text-wrap: balance;
+}
+.fuss-panorama { margin-top: var(--abstand-8); }
+.fuss-panorama img { width: 100%; height: clamp(10rem, 25vw, 28rem); object-fit: cover; object-position: 50% 100%; }
+.fuss-spalten {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  column-gap: var(--luecke);
+  row-gap: var(--abstand-7);
+  padding-block: var(--abstand-8) var(--abstand-7);
+}
+.fuss-spalten > * { grid-column: 1 / -1; }
+.fuss-titel { margin-bottom: var(--abstand-4); color: var(--nebentext); }
+.fuss-liste { margin: 0; padding: 0; list-style: none; font-size: var(--gr-klein); line-height: var(--zh-klein); }
+.fuss-liste li { max-width: none; hyphens: manual; }
+.fuss-link {
+  display: inline-block;
+  padding-block: var(--abstand-1);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  transition: color var(--dauer-kurz);
+}
+.fuss-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.fuss-link[aria-current] { color: var(--nebentext); }
+.fuss-adresse { margin-top: var(--abstand-4); font-size: var(--gr-klein); font-style: normal; line-height: var(--zh-klein); color: var(--nebentext); }
+.fuss-unten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3) var(--abstand-6);
+  padding-block: var(--abstand-5);
+  border-top: var(--strich) solid var(--linie);
+  font-size: var(--gr-klein);
+}
+.fuss-recht { display: flex; flex-wrap: wrap; gap: 0 var(--abstand-5); margin: 0; padding: 0; list-style: none; }
+.fuss-recht li { max-width: none; }
+.fuss-copyright { color: var(--nebentext); }
+@media (min-width: 600px) {
+  .fuss-marke { grid-column: 1 / -1; }
+  .fuss-spalte { grid-column: span 4; }
+  .fuss-spalte-leistungen { grid-column: 1 / -1; }
+  .fuss-spalte-leistungen .fuss-liste { columns: 2; column-gap: var(--luecke); }
+}
+@media (min-width: 900px) {
+  .fuss-marke { grid-column: 1 / 3; }
+  .fuss-spalte { grid-column: 8 / 10; }
+  .fuss-spalte:last-child { grid-column: 10 / -1; }
+  .fuss-spalte-leistungen { grid-column: 3 / 8; }
+}
+/* Am Handy hält der Fuß unten Platz für den festen Knopf frei */
+@media (max-width: 599px) {
+  [data-mit-handyknopf] .fuss-unten { padding-bottom: calc(3rem + var(--abstand-3) + var(--abstand-5)); }
+}
+
+/* ---- Eigener Mauszeiger: Punkt, über Links ein Ring, über Projekt-Karten groß. Nur bei feiner Maus,
+   das Element legt site.js an. Farbe aus der Rolle --zeiger der Stelle darunter. ---- */
+.zeiger { position: fixed; top: 0; left: 0; z-index: var(--z-zeiger); width: 0; height: 0; pointer-events: none; }
+.zeiger-punkt, .zeiger-ring { position: absolute; border-radius: 50%; transition: transform var(--dauer-mittel) var(--verlauf-aus), opacity var(--dauer-kurz), background-color var(--dauer-kurz), border-color var(--dauer-kurz); }
+.zeiger-punkt { top: -32px; left: -32px; width: 64px; height: 64px; background: var(--zeiger-farbe, var(--zeiger)); transform: scale(.15625); }
+.zeiger-ring { top: -12px; left: -12px; width: 24px; height: 24px; border: 1.5px solid var(--zeiger-farbe, var(--zeiger)); opacity: 0; transform: scale(.4); }
+.zeiger.ist-link .zeiger-punkt { transform: scale(0); }
+.zeiger.ist-link .zeiger-ring { opacity: 1; transform: scale(1); }
+.zeiger.ist-karte .zeiger-punkt { transform: scale(1); }
+.zeiger.ist-gedrueckt .zeiger-punkt { transform: scale(.11); }
+.zeiger.ist-gedrueckt.ist-karte .zeiger-punkt { transform: scale(.85); }
+.zeiger.ist-gedrueckt.ist-link .zeiger-ring { transform: scale(.8); }
+.zeiger.ist-knopf .zeiger-punkt, .zeiger.ist-weg .zeiger-punkt { transform: scale(0); }
+.zeiger.ist-knopf .zeiger-ring, .zeiger.ist-weg .zeiger-ring { opacity: 0; }
+
+/* ---- Hereingleiten (site.js): nur Blöcke unterhalb des ersten Bildschirms warten, ohne JavaScript ist alles sichtbar ---- */
+.herein-warten { opacity: 0; transform: translateY(var(--weg)); }
+@media print { .herein-warten { opacity: 1; transform: none; } }
+.herein-los { transition: opacity var(--dauer-lang) var(--verlauf-aus), transform var(--dauer-lang) var(--verlauf-aus); transition-delay: calc(var(--herein-nr, 0) * var(--staffel)); }
+
+/* ---- Platzhalter: nur in der lokalen Vorschau sichtbar markiert (site.js setzt „vorschau“ auf localhost) ---- */
+.vorschau [data-platzhalter] { outline: 2px dashed var(--signalrot); outline-offset: 3px; }
