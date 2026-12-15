@@ -1,0 +1,183 @@
+---
+titel: KI-Chatbot für Ihre Website und KI-Lösungen | webgipfel
+beschreibung: webgipfel baut KI-Chatbots für Websites, richtet Abläufe ein, die Anfragen vorsortieren, und zeigt in der KI-Beratung, wo KI im Betrieb Zeit spart.
+art: leistung
+pfad: Leistungen=leistungen > KI-Lösungen
+leistung: ki-loesungen
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/ki-loesungen.css
+---
+<!-- Leistungsseite „KI-Lösungen“ (Phase 3, Agent L3). Muster: quelle/seiten/webdesign.html und BAUSTEINE.md,
+     „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/ki-loesungen.md.
+     Folge A, C, B, D: Die Bühne steht an zweiter Stelle, weil „Wissen und Prüffragen“ das breiteste Bild ist (zwei Blätter).
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Punkt (Haken der Prüffragen), Linie (der Antwortentwurf füllt sich).
+     Der eigene Assistent ist kein Projekt: kein Projekte-Abschnitt, der Link „Alle Projekte ansehen“ steht bei den Verweisen.
+     Annahmen aus der Textdatei tragen data-platzhalter="Nr. 11, Annahme: Maxi bestätigt". -->
+
+<!-- Einstieg: nur Schrift. Große Zeile endet mit Punkt, darum data-moment="punkt". -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Fragen beantwortet, Anfragen vorsortiert<span class="punkt">.</span></span>
+    <span class="einstieg-klein">KI-Chatbot für Ihre Website und KI-Lösungen aus München</span>
+  </h1>
+  <p class="vorspann einstieg-satz">Ein KI-Assistent (oft KI-Chatbot genannt) beantwortet auf Ihrer Website die Fragen Ihrer Kundschaft. Im Hintergrund werden Anfragen vorsortiert, damit Sie dieselbe Antwort nicht jeden Tag neu tippen.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Baustein 1, Anordnung A. Oberfläche 5.6 (Gespräch mit dem Assistenten) als Ersatz für das Video aus der Bildidee.
+     Die Blasen gleiten nacheinander herein (data-herein="gruppe" im Inneren), darum an der Figur kein data-herein. -->
+<section class="abschnitt weiss" id="assistent" data-leiste="Assistent">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Assistent auf Ihrer Website</h2>
+      <p>Wer Ihre Seite besucht, tippt eine Frage in eigenen Worten und liest sofort die Antwort. Auf dieser Website läuft so ein Assistent, im Menü unter <a href="{{seite:assistent}}">„KI-Assistent“</a>. Probieren Sie ihn aus, bevor Sie anfragen.</p>
+      <ul>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Von Anfang an als KI erkennbar</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Knopf zum Kontaktformular unter jeder Antwort</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Die gestellte Frage geht ins Formular mit</li>
+      </ul>
+    </div>
+    <figure class="rahmen-browser" role="img" aria-label="Gespräch mit dem Assistenten von webgipfel: die Frage „Wie läuft ein Projekt ab?“, darunter eine Antwort aus grauen Zeilen und der Knopf „Kostenloses Erstgespräch“.">
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">webgipfel.com/assistent</span></div>
+      <div class="ob">
+        <div class="ob-chat" data-herein="gruppe">
+          <p class="ob-blase ob-blase-dunkel">Wie läuft ein Projekt ab?</p>
+          <div class="ob-blase ob-blase-lang"><span class="ob-zeilen"><i></i><i></i></span></div>
+          <span class="ob-knopf ob-knopf-ruhig">Kostenloses Erstgespräch</span>
+        </div>
+        <span class="ob-eingabe"><i class="ob-zeile ob-m"></i><svg class="symbol" aria-hidden="true"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2, Anordnung C (Bühne, dunkel). Neue Oberfläche aus Grundteilen: links das Blatt „Wissen“, rechts die Prüffragen.
+     Moment „Punkt“: die Haken hinter den Prüffragen setzen sich nacheinander. Alles hier stützt sich auf Annahmen. -->
+<section class="abschnitt dunkel" id="wissen" data-leiste="Wissen">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>Was der Assistent sagt und was nicht</h2>
+        <p data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Alles, was der Assistent über Ihren Betrieb sagt, steht in einem Text, den webgipfel aus Ihren Angaben schreibt. Fehlt dort etwas, sagt er das offen. Bevor ihn jemand zu sehen bekommt, beantwortet er Prüffragen, und webgipfel bessert nach.</p>
+      </div>
+      <ul data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">
+        <li>Grundlage: Ihr Angebot und die Fragen, die bei Ihnen häufig ankommen</li>
+        <li>Regeln für Preise und Zusagen, von Ihnen vorgegeben</li>
+        <li>Gestellte Fragen werden gespeichert und ausgewertet</li>
+        <li>Das Wissen wächst mit diesen Fragen</li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Zwei Blätter. Links „Wissen“ mit vier Abschnitten: Angebot, Ablauf, Häufige Fragen und „Dazu sagt der Assistent nichts“. Rechts „Prüffragen“: Hinter „Haben Sie samstags geöffnet?“ und „Wie läuft eine Bestellung ab?“ steht je ein Haken, hinter „Was kostet das bei mir?“ der Vermerk „nennt keine Zahl, verweist an Sie“." data-moment="punkt" data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Wissen</span></p>
+        <div class="ob-ki-loesungen-blatt">
+          <div class="ob-stapel ob-stapel-eng"><p class="ob-stark">Angebot</p><span class="ob-zeilen"><i></i><i></i></span></div>
+          <div class="ob-stapel ob-stapel-eng"><p class="ob-stark">Ablauf</p><span class="ob-zeilen"><i></i><i></i></span></div>
+          <div class="ob-stapel ob-stapel-eng"><p class="ob-stark">Häufige Fragen</p><span class="ob-zeilen"><i></i><i></i><i></i></span></div>
+          <div class="ob-stapel ob-stapel-eng"><p class="ob-stark">Dazu sagt der Assistent nichts</p><span class="ob-zeilen"><i></i><i></i></span></div>
+        </div>
+      </div>
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Prüffragen</span></p>
+        <ul class="ob-liste">
+          <li><span>Haben Sie samstags geöffnet?</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li><span>Wie läuft eine Bestellung ab?</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li><span class="ob-stapel ob-stapel-eng"><span>Was kostet das bei mir?</span><span class="ob-mono ob-neben">nennt keine Zahl, verweist an Sie</span></span></li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3, Anordnung B (gedreht): Kapitel im Quelltext zuerst, ab 900 px steht der Posteingang links.
+     Neue Oberfläche aus Grundteilen: Posteingang, die erste Anfrage aufgeklappt mit Antwortentwurf.
+     Moment „Linie“: die Zeilen des Entwurfs füllen sich (ob-fuellen). Etikett „Termin“ und die Knöpfe stützen sich auf Annahmen. -->
+<section class="abschnitt weiss" id="automatisierung" data-leiste="Automatisierung">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Automatisierung im Hintergrund</h2>
+      <p>Eine Anfrage kommt an, jemand liest sie, ordnet sie ein, leitet sie weiter und tippt die Antwort. Diese Handgriffe baut webgipfel als Ablauf nach. <span data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Gesendet wird erst mit Ihrem Ja.</span></p>
+      <ul>
+        <li>Anfragen nach Thema vorsortiert</li>
+        <li>Antwort als Entwurf vorbereitet</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Terminwünsche gesammelt, Vorschlag vorbereitet</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Läuft mit Kontaktformular, Postfach und Kalender</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="Posteingang mit drei Anfragen über das Kontaktformular, jede mit einem Etikett: Angebot, Termin, Frage. Die erste ist aufgeklappt und zeigt einen Antwortentwurf aus grauen Zeilen, darunter die Knöpfe „Ändern“ und „Senden“." data-moment="linie" data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">
+      <p class="ob-kopf"><span>Posteingang</span></p>
+      <div class="ob-kasten ob-stapel">
+        <p class="ob-reihe ob-zwischen"><span class="ob-stark">Anfrage über das Kontaktformular</span><span class="ob-etikett">Angebot</span></p>
+        <div class="ob-feld">
+          <span>Antwortentwurf</span>
+          <span class="ob-ki-loesungen-entwurf ob-fuellen"><span class="ob-zeilen"><i></i><i></i></span></span>
+        </div>
+        <p class="ob-reihe ob-ki-loesungen-knoepfe"><span class="ob-knopf ob-knopf-ruhig">Ändern</span><span class="ob-knopf">Senden</span></p>
+      </div>
+      <ul class="ob-liste">
+        <li><span>Anfrage über das Kontaktformular</span><span class="ob-etikett">Termin</span></li>
+        <li><span>Anfrage über das Kontaktformular</span><span class="ob-etikett">Frage</span></li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4, Anordnung D: Kapitel breit links, rechts eine kleine Oberfläche (Korrektur Phase 3, statt des Sinnbilds
+     „pruefliste“, das wie ein fehlendes Bild wirkte): Aufgaben als Liste, zu jeder Ja oder Nein, darunter der erste Schritt.
+     Die Beispiele kommen aus den Bausteinen 1 und 3 dieser Seite. Die Liste beschreibt, wie die Beratung abläuft; das ist
+     offen (Frage 7), darum alle drei Punkte und die Oberfläche als Annahme.
+     Kein Link zum Ablauf: Die Seite Ablauf beschreibt Webprojekte, zur KI-Beratung passt er nicht. -->
+<section class="abschnitt weiss" id="beratung" data-leiste="Beratung">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Wo KI sich lohnt</h2>
+      <p>In der KI-Beratung zeigt webgipfel, wo KI in Ihrem Betrieb Zeit spart und wo sich der Aufwand nicht lohnt.</p>
+      <ul>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Ihre wiederkehrenden Aufgaben als Liste</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Zu jeder ein Ja oder ein Nein, mit Begründung</li>
+        <li data-platzhalter="Nr. 11, Annahme: Maxi bestätigt">Empfehlung für den ersten Schritt</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte" data-platzhalter="Nr. 11, Annahme: Maxi bestätigt" role="img" aria-label="Ergebnis einer Beratung als Liste: Wiederkehrende Fragen beantworten mit Haken, Anfragen vorsortieren mit Haken, Persönliches Gespräch mit Kreuz. Darunter: Erster Schritt, Assistent auf der Website." data-herein>
+      <p class="ob-kopf"><span>Ihre Aufgaben</span><span>KI lohnt sich</span></p>
+      <ul class="ob-liste">
+        <li><span>Wiederkehrende Fragen beantworten</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+        <li><span>Anfragen vorsortieren</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+        <li><span>Persönliches Gespräch</span><svg class="symbol ob-kreuz" aria-hidden="true"><use href="/assets/symbol/symbole.svg#kreuz"/></svg></li>
+      </ul>
+      <p class="ob-reihe ob-zwischen"><span class="ob-mono ob-neben">Erster Schritt</span><span class="ob-stark">Assistent auf der Website</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- Projekte: entfällt (Fall d der Vorlage). Der eigene Assistent ist kein Projekt und steht nur bei den Verweisen
+     (Nachtrag der Leitung vom 15.12.2026). -->
+
+<!-- Verweise: verwandte Leistungen, dann der Link „Alle Projekte ansehen“ als Absatz, dann die Hinweis-Zeile zum Assistenten. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:webdesign}}"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Falls die Seite, auf der er antworten soll, gleich mit entsteht.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:betreuung}}"><span class="leistungszeile-name">Betreuung und Hosting</span><span class="leistungszeile-text">Damit das Wissen des Assistenten mitzieht, wenn sich Ihr Angebot ändert.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Weil die Fragen an den Assistenten zeigen, wonach Ihre Kundschaft sucht.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <p data-herein><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu KI?</strong> Der Assistent antwortet sofort, und Sie sehen gleich, wie er arbeitet.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Überschrift ist eine Frage, darum ohne Punkt; ein betontes Wort. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Wo fängt <em>KI</em> bei Ihnen an?</h2>
+      <p class="vorspann abschluss-satz">Bringen Sie eine Aufgabe mit, die Sie jede Woche Zeit kostet.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

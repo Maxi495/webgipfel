@@ -8,7 +8,7 @@ Alle Befehle laufen im Ordner `website`. Nötig ist nur Node 22, keine weiteren 
 
 | Befehl | Was er tut |
 |---|---|
-| `node werkzeug/bauen.mjs` | baut alle Seiten aus `quelle/seiten/` und schreibt `assets/css/seite.css` |
+| `node werkzeug/bauen.mjs` | baut alle Seiten aus `quelle/seiten/` und schreibt `assets/css/seite.css` und `sitemap.xml` |
 | `node werkzeug/bauen.mjs --pruefen` | schreibt nichts, meldet nur, ob das fertige HTML zu den Quellen passt (Ende mit Fehlercode 1, wenn nicht) |
 | `node werkzeug/bauen.mjs --platzhalter` | listet alle Stellen mit `data-platzhalter` (Datei, Zeile, Auszug) |
 | `node werkzeug/bauen.mjs --verweise` | listet die internen Links der echten Seiten (ohne Stilproben): `neu` (Seite aus `quelle/seiten/`), `ref` (Referenzseite), `alt` (Seite der alten Website), `fehlt` (gibt es nicht). Vor dem Live-Gang darf nichts `alt` oder `fehlt` sein |
@@ -38,7 +38,7 @@ Seiten der alten Website (ohne die Kennzeile „Gebaut mit werkzeug/bauen.mjs“
 
 ## So sieht eine Seitenquelle aus
 
-Oben ein **Kopfblock** zwischen zwei Zeilen `---`, darunter nur der Inhalt der Seite. `<html>`, `<head>`, Kopfzeile, Menü, `<main>`, Handy-Knopf und Fuß setzt das Skript selbst. **Für eine neue Seite immer `quelle/vorlagen/seite.html` kopieren** (Leistungsseite mit allen Abschnitten und Hinweisen); die Bausteine darin stehen in `quelle/BAUSTEINE.md`. Kurz gefasst:
+Oben ein **Kopfblock** zwischen zwei Zeilen `---`, darunter nur der Inhalt der Seite. `<html>`, `<head>`, Kopfzeile, Menü, `<main>`, Handy-Knopf und Fuß setzt das Skript selbst. **Für eine neue Leistungsseite `quelle/vorlagen/leistung.html` kopieren** (alle Abschnitte mit Hinweisen; Muster `quelle/seiten/webdesign.html`, Regeln in `quelle/BAUSTEINE.md`, „Seitenmuster Leistungsseite“), **für jede andere Unterseite `quelle/vorlagen/seite.html`**. Die Bausteine stehen in `quelle/BAUSTEINE.md`. Kurz gefasst:
 
 ```html
 ---
@@ -74,7 +74,7 @@ leistung: seo
 </section>
 ```
 
-- Endet die große Zeile mit einem Punkt: `<span class="punkt">.</span>` und `data-moment="punkt"` an der `h1`.
+- Endet die große Zeile mit einem Punkt: `<span class="punkt">.</span>` und `data-moment="punkt"` an der `h1`. Das letzte Wort und den Punkt setzt das Skript selbst in `<span class="punkt-wort">` (bricht nicht um); kein `<nobr>` schreiben.
 - Nummer-Labels („02 — LEISTUNGEN“) nur auf der Startseite; auf Unterseiten zählt die Nummern-Leiste selbst (der Einstieg ist 01).
 - Andere Unterseiten als Leistungsseiten (Über uns, Ablauf, FAQ, Kontakt …): `class="einstieg einstieg-unterseite breite"`, dann ist die große Zeile etwas kleiner.
 - **HTML-Kommentare** `<!-- … -->` sind Notizen: Sie fallen beim Bauen weg, und Marker darin zählen nicht (außer `<!-- teil:… -->`, das ist selbst ein Marker).
@@ -99,7 +99,9 @@ leistung: seo
 
 Unbekannte Schlüssel, falsche Werte und unbekannte Marker brechen den Bau mit einer deutschen Fehlermeldung samt Zeilennummer ab.
 
-**Strukturdaten:** Unterseiten mit `pfad:` bekommen eine BreadcrumbList. Die Startseite (`art: start`) bekommt die Angaben zu webgipfel als `ProfessionalService` (Name, Adresse, E-Mail, Gründer, seit 2024, die zehn Leistungen), alles aus `texte.json`. Keine Bewertungen, Preise oder Öffnungszeiten eintragen.
+**Strukturdaten:** Unterseiten mit `pfad:` bekommen eine BreadcrumbList. Die Startseite (`art: start`) bekommt die Angaben zu webgipfel als `ProfessionalService` (Name, Adresse, E-Mail, Gründer, seit 2024, die zehn Leistungen), alles aus `texte.json`. Keine Bewertungen, Preise oder Öffnungszeiten eintragen. **FAQ (seit Korrektur Phase 3):** Jede Seite mit Fragen als `details.aufklapper.aufklapper-klein` bekommt zusätzlich `FAQPage` (Frage aus `h3.aufklapper-titel`, Antwort aus `.aufklapper-inhalt` als Text). Fragen mit `data-platzhalter` (am `details` oder in der Antwort) kommen nicht hinein; sie erscheinen von selbst, sobald die Markierung nach Maxis Prüfung entfernt ist.
+
+**Sitemap (seit Korrektur Phase 3):** `sitemap.xml` entsteht beim Bauen aus allen Quellen, die in Suchmaschinen sollen (ohne Stilproben, Fehlerseite und `index: nein`), ohne Datum (zweimal bauen ergibt dasselbe). Seiten der alten Website ohne Quelle (heute Kontakt, Assistent, Ihr Projekt, Impressum, Datenschutz und `en/`) stehen erst darin, wenn ihre Quelle da ist. `robots.txt` verweist schon darauf.
 
 ### Marker im Inhalt
 
@@ -185,7 +187,7 @@ Jede Datei `<name>.html` in `quelle/teile/` oder einem Unterordner (z. B. `quell
 
 - `assets/css/werte.css` und `grund.css` (F1) sowie der Teil von `geruest.css` vor der Zeile `/* @kritisch-ende */` werden verkleinert in jede Seite eingebettet. Das ist alles, was der erste Bildschirm braucht.
 - Der Rest von `geruest.css` und `assets/css/bausteine.css` (F3, falls vorhanden) landet in `assets/css/seite.css`. Diese Datei erzeugt das Skript; nie von Hand ändern. Sie lädt, ohne das erste Bild aufzuhalten.
-- Braucht ein Baustein im ersten Bildschirm CSS (z. B. Knöpfe, Einstieg), gehört es in `bausteine.css` **vor** eine eigene Zeile `/* @kritisch-ende */`. Eingebettetes CSS so klein wie möglich halten: gemessen am 15.12.2026 17,6 kB (gzip 4,9 kB, Brotli 4,4 kB); gepackt soll es deutlich unter 14 kB bleiben. `seite.css` 30 kB (Brotli 5,1 kB), `site.js` 27 kB (Brotli 7,7 kB).
+- Braucht ein Baustein im ersten Bildschirm CSS (z. B. Knöpfe, Einstieg), gehört es in `bausteine.css` **vor** eine eigene Zeile `/* @kritisch-ende */`. Seit der Korrektur von Phase 3 stehen dort auch Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte und Kapitel: Auf Unterseiten steht am Rechner schon der zweite Abschnitt im ersten Bildschirm, und ohne diese Regeln verrutschte er beim Nachladen (CLS bis 0,14). Eingebettetes CSS so klein wie möglich halten: gemessen am 15.12.2026 nach der Korrektur 25 kB (gzip 6,0 kB); gepackt soll es deutlich unter 14 kB bleiben. `seite.css` 30 kB (Brotli 5,1 kB), `site.js` 27 kB (Brotli 7,7 kB).
 - `assets/js/site.js` lädt mit `defer`. Neue Teile dort mit `teil('name', () => { … })` anhängen (Stelle ist markiert).
 
 ## Vorschau und Aufnahmen
@@ -242,7 +244,7 @@ node werkzeug/tempo.mjs /stilprobe/                    # Handy und Rechner, je 3
 node werkzeug/tempo.mjs /stilprobe/ --laeufe 1 --profile handy
 ```
 
-Das Skript startet selbst einen Messserver (Port 8777, Brotli wie bei Vercel) und nimmt Lighthouse 13 aus dem npx-Zwischenspeicher. Ziel für jede Seite: **Das größte Element ist die `h1`** (genauer `.einstieg-gross`), Handy unter 1 s, Rechner unter 2 s. Die Werte sind lokal und zum Vergleichen gedacht; nach dem Live-Gang zählt PageSpeed Insights.
+Das Skript startet selbst einen Messserver (Port 8777 oder `--port <eigener Port>`, Brotli wie bei Vercel) und nimmt Lighthouse 13 aus dem npx-Zwischenspeicher. Die Berichte liegen je Port in `$TMPDIR/wg-tempo-<port>` (mehrere Agenten überschreiben sich nicht). Der Messserver liefert wie Vercel mit cleanUrls `/projekte` aus `projekte.html`, auch wenn es daneben den Ordner `projekte/` gibt. **Achtung:** `.scratch/dev.mjs` (Vorschau) kann das nicht und antwortet auf `/projekte` mit „nicht gefunden“; dort `/projekte.html` aufrufen (gilt später auch für `/en/projects`). Ziel für jede Seite: **Das größte Element ist die `h1`** (genauer `.einstieg-gross`), Handy unter 1 s, Rechner unter 2 s. Die Werte sind lokal und zum Vergleichen gedacht; nach dem Live-Gang zählt PageSpeed Insights.
 
 ## Logo und Symbole tauschen
 

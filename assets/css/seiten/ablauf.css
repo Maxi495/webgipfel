@@ -1,0 +1,49 @@
+/* Ablauf: nur Anordnungen dieser Seite. Nur Variablen aus werte.css, keine eigenen Farben, Ecken oder Bewegungen. */
+
+/* Im Einzelnen: je Schritt Nummer, Titel und Text. Handy untereinander,
+   ab 900 px Nummer über dem Titel links (5 Spalten), Text rechts (7 Spalten). */
+.s-ablauf-liste { max-width: none; margin: 0; padding: 0; list-style: none; }
+.s-ablauf-schritt {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  column-gap: var(--luecke);
+  row-gap: var(--abstand-3);
+  padding-block: var(--abstand-6) var(--abstand-7);
+  border-top: var(--strich) solid var(--linie-stark);
+}
+.s-ablauf-schritt > * { grid-column: 1 / -1; min-width: 0; }
+.s-ablauf-nummer { font-family: var(--schrift-mono); font-size: var(--gr-h3); line-height: 1; font-variant-numeric: tabular-nums; color: var(--akzent); }
+.s-ablauf-titel { font-size: var(--gr-h3); line-height: var(--zh-h3); letter-spacing: var(--lw-h3); }
+.s-ablauf-text { display: grid; gap: var(--abstand-4); margin-top: var(--abstand-2); }
+.s-ablauf-text > p { max-width: var(--zeilenbreite); }
+.s-ablauf-ergebnis { padding-left: var(--abstand-4); border-left: var(--strich-fokus) solid var(--akzent); }
+.s-ablauf-ergebnis strong { font-weight: var(--gewicht-stark); }
+@media (min-width: 900px) {
+  .s-ablauf-schritt { grid-template-rows: auto 1fr; }
+  .s-ablauf-nummer { grid-column: 1 / 6; grid-row: 1; }
+  .s-ablauf-titel { grid-column: 1 / 6; grid-row: 2; }
+  .s-ablauf-text { grid-column: 6 / -1; grid-row: 1 / 3; margin-top: 0; }
+}
+
+/* Andere Leistungen: Name links, die vier Schritte als nummerierte Reihe rechts */
+.s-ablauf-variante {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  column-gap: var(--luecke);
+  row-gap: var(--abstand-4);
+  padding-block: var(--abstand-5);
+  border-top: var(--strich) solid var(--linie);
+}
+.s-ablauf-variante:last-child { border-bottom: var(--strich) solid var(--linie); }
+.s-ablauf-variante > * { grid-column: 1 / -1; min-width: 0; }
+.s-ablauf-variante h3 { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+.s-ablauf-variante ol { max-width: none; display: grid; gap: var(--abstand-3) var(--luecke); }
+.s-ablauf-variante ol > li + li { margin-top: 0; }
+@media (min-width: 600px) { .s-ablauf-variante ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .s-ablauf-variante { align-items: baseline; }
+  .s-ablauf-variante h3 { grid-column: 1 / 4; }
+  .s-ablauf-variante > :not(h3) { grid-column: 4 / -1; }
+  .s-ablauf-variante ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

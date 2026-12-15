@@ -1,0 +1,23 @@
+/* Fallstudie MAT Elektrotechnik: nur Anordnungen dieser Seite (dazu projekte.css für den Steckbrief).
+   Nur Variablen aus werte.css, keine eigenen Farben, Ecken, Schatten oder Bewegungen. */
+
+/* Ausgangslage und Ziel: Zwischentitel und Absatz eng beieinander */
+.s-fallstudie-ziel { display: grid; gap: var(--abstand-3); }
+
+/* Lösung: Teile mit Linie und Abstand voneinander getrennt */
+.s-fallstudie-teil { display: grid; gap: var(--abstand-3); }
+.s-fallstudie-teil > p { max-width: var(--zeilenbreite); }
+
+/* Am Handy: Text, daneben zwei Handys. Am Handy selbst stehen die beiden Bilder nebeneinander. */
+.s-fallstudie-handys { display: grid; gap: var(--abstand-7) var(--luecke); }
+.s-fallstudie-handys-bilder { display: flex; gap: var(--luecke); justify-content: flex-start; }
+.s-fallstudie-handys-bilder > .rahmen-handy { flex: 1 1 0; min-width: 0; }
+@media (min-width: 900px) {
+  .s-fallstudie-handys { grid-template-columns: repeat(var(--spalten), minmax(0, 1fr)); align-items: center; }
+  .s-fallstudie-handys > .s-fallstudie-teil { grid-column: 1 / 6; }
+  .s-fallstudie-handys-bilder { grid-column: 7 / -1; justify-content: center; }
+  .s-fallstudie-handys-bilder > .rahmen-handy { flex: 0 1 17rem; }
+}
+
+/* Technik: Liste rechts neben der Überschrift, etwas Luft zwischen den Punkten */
+.s-fallstudie-technik > li + li { margin-top: var(--abstand-4); }

@@ -1,0 +1,200 @@
+---
+# Vorlage für eine Leistungsseite. Kopieren nach quelle/seiten/<kennung>.html, dann ausfüllen. Muster: quelle/seiten/webdesign.html.
+# Regeln: quelle/BAUSTEINE.md, „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/<kennung>.md (verbindlich).
+# Zeilen mit # im Kopfblock sind Kommentare. Diese Datei selbst wird nicht gebaut.
+# titel höchstens 60 Zeichen, beschreibung höchstens 155, beide wörtlich aus der Textdatei („Suchmaschinen“).
+titel: Titel aus der Textdatei | webgipfel
+beschreibung: Beschreibung aus der Textdatei.
+art: leistung
+# Letzter Eintrag: Name der Leistung genau wie in quelle/teile/texte.json (Websites, Landing Pages, SEO, Werbeanzeigen …)
+pfad: Leistungen=leistungen > Name der Leistung
+# Kennung: webdesign, landing-pages, onlineshops, seo, werbeanzeigen, ki-loesungen, 3d, logo, inhalte, betreuung
+leistung: kennung
+# oberflaechen.css nur, wenn die Seite nachgebaute Oberflächen zeigt. Eigene Oberflächen der Seite in
+# /assets/css/seiten/<kennung>.css (Klassen mit ob-<kennung>- oder s-<kennung>-), mit Komma dahinter.
+css-spaet: /assets/css/oberflaechen.css
+---
+<!-- AUFBAU (fest, in dieser Reihenfolge): Einstieg · vier Bausteine („Was dazugehört“) · Projekte · Verweise · Abschluss.
+     FARBEN (drei Zonen): Einstieg grau · Bausteine hellweiß (weiss), genau einer davon dunkel als Bühne über die volle
+     Breite (Baustein 2 oder 3, der mit dem breitesten Bild) · Projekte und Verweise grau · Abschluss dunkel · Fuß dunkel.
+     ANORDNUNGEN der Bausteine: A Kapitel 5 Spalten, Bild 7 · B gedreht (Bild 7 links, Kapitel 5 rechts) · C Bühne (dunkel)
+     · D Kapitel 7, Bild 5. Reihenfolge A, B, C, D oder A, C, B, D. Nie mehr als zwei Teilungen (A, B, D) hintereinander
+     ohne die Bühne dazwischen. Passt ein Bild besser in die andere Breite, dürfen A und D ihre Plätze tauschen.
+     MOMENTE: höchstens drei je Seite, höchstens einer je Abschnitt. Der Punkt der Hauptüberschrift zählt mit. Erlaubt in den
+     Bausteinen: data-moment="punkt" oder "linie" am äußersten Element einer Oberfläche, data-moment="ausschnitt" an einem
+     Foto (medium). Die Fallstudien-Karte bringt selbst einen Moment mit (Ausschnitt). Alles andere gleitet mit data-herein.
+     NICHT auf die Seite: die nummerierten Stichpunkte der Textdatei (Prüfliste für Maxi), „Stützt sich auf …“, Bau-Hinweise,
+     offene Fragen, eigener Ablauf, FAQ, Preise, Zahlen, Nummer-Labels, Links auf Branchen oder Wissen.
+     ANNAHMEN: Stützt sich ein Satz oder Listenpunkt auf einen Stichpunkt mit „(Annahme, bitte prüfen)“, bekommt genau diese
+     Stelle data-platzhalter="Annahme: Maxi bestätigt" und kommt in den Bericht.
+     HTML-Kommentare wie dieser fallen beim Bauen weg. In Kommentaren nie einen Kommentar-Anfang schreiben. -->
+
+<!-- EINSTIEG (grau): nur Schrift, kein Bild, keine Oberfläche, kein data-herein. Große Zeile und Leistungszeile wörtlich aus
+     der Textdatei. Endet die große Zeile mit einem Punkt: der Punkt als span mit Klasse punkt und data-moment="punkt" an der
+     h1 (wie hier). Endet sie mit „?“: ohne span und ohne data-moment. Leistungszeile ohne Punkt am Ende.
+     Nutzen: ein Satz, höchstens zwei kurze. Am Handy (390 × 844) müssen beide Knöpfe ohne Scrollen sichtbar sein. -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Große Zeile aus der Textdatei<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Leistungszeile mit dem Suchbegriff</span>
+  </h1>
+  <p class="vorspann einstieg-satz">Der Nutzen der Leistung in einem Satz.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- BAUSTEIN 1, Anordnung A: Kapitel schmal links, Bild groß rechts. Jeder Baustein ist ein eigener Abschnitt mit h2
+     (Titel des Bausteins aus der Textdatei, ohne Punkt, ohne Nummer), sprechender id und data-leiste (ein bis zwei Wörter).
+     Kapitel = h2, ein Absatz, die kurze Liste aus der Textdatei (ul ohne Klasse, höchstens sechs Punkte). Links auf andere
+     Leistungen dürfen im Absatz oder in der Liste stehen, wenn die Textdatei sie nennt.
+     Bild nach der Bildidee, eine der vier Arten:
+     1. Nachgebaute Oberfläche: HTML aus quelle/OBERFLAECHEN.md (Abschnitt 5 fertig, Abschnitt 6 Bauvorschläge),
+        äußerstes Element mit role="img" und aria-label.
+     2. Linien-Symbol: figure mit den Klassen sinnbild flaeche, darin ein Symbol (siehe Baustein 4 unten).
+     3. Foto: figure mit div.medium und picture (BAUSTEINE.md Nr. 16), nur Dateien aus assets/bild/foto/.
+     4. Video: div.medium mit Standbild und video data-video (BAUSTEINE.md Nr. 16), nur Dateien aus assets/video/. -->
+<section class="abschnitt weiss" id="baustein-eins" data-leiste="Kurzname">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Titel des ersten Bausteins</h2>
+      <p>Absatz des Bausteins aus der Textdatei.</p>
+      <ul>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="Ein bis drei Sätze: was zu sehen ist." data-herein>
+      <p class="ob-kopf"><span>Kopfzeile der Oberfläche</span></p>
+      <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i><i></i></span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- BAUSTEIN 2, Anordnung B (gedreht): im Quelltext das Kapitel zuerst (Handy, Vorlesen), ab 900 px steht das Bild links.
+     Gleiche Farbe wie Baustein 1, darum teilen sich beide einen Abstand. Hier darf ein Moment sitzen, z. B.
+     data-moment="linie" an einer Oberfläche mit ob-fuellen oder ob-verlauf (dann kein data-herein am selben Element). -->
+<section class="abschnitt weiss" id="baustein-zwei" data-leiste="Kurzname">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Titel des zweiten Bausteins</h2>
+      <p>Absatz des Bausteins aus der Textdatei.</p>
+      <ul>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+      </ul>
+    </div>
+    <figure class="rahmen-browser" role="img" aria-label="Ein bis drei Sätze: was zu sehen ist." data-herein>
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+      <div class="ob"><div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i></span></div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- BAUSTEIN 3, Anordnung C (Bühne): der eine dunkle Baustein über die volle Breite. Oben das Kapitel (h2 und Absatz)
+     links und die kurze Liste rechts, unten bündig; darunter das Bild über alle zwölf Spalten: ein Oberflächen-Paar
+     (ob-paar), ein breiter Browser-Rahmen, ein Foto oder Video in 16 : 9. Oberflächen bekommen in dunklen Abschnitten am
+     äußersten Teil die Klasse hell (bei ob-paar an jedem der beiden Teile). Nie Alpenblau auf Dunkelblau: Betonung mit em
+     ist hier hellweiß. Steht die Bühne an zweiter Stelle, tauschen Baustein 2 und 3 nur die Anordnung, nicht den Text. -->
+<section class="abschnitt dunkel" id="baustein-drei" data-leiste="Kurzname">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>Titel des dritten Bausteins</h2>
+        <p>Absatz des Bausteins aus der Textdatei.</p>
+      </div>
+      <ul>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Ein bis drei Sätze: was zu sehen ist." data-herein>
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Kopfzeile der Oberfläche</span></p>
+        <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="rahmen-browser hell">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+        <div class="ob"><div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i></span></div></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- BAUSTEIN 4, Anordnung D: Kapitel breit links, Bild schmal rechts. Der Platz für schmale Bilder: Linien-Symbol
+     (wie hier), Handy-Rahmen, schmale Karte, Foto im Hochformat (medium medium-4-5). Das Symbol heißt wie in
+     BAUSTEINE.md Nr. 24; trägt es eine Bedeutung, bekommt es role="img" und aria-label, sonst aria-hidden="true".
+     Höchstens ein Link zum Ablauf je Seite: als Text-Link am Ende dieses Kapitels (Absatz mit pfeillink, Ziel ablauf,
+     Text „So läuft ein Projekt ab“). Weglassen, wenn er nicht passt. -->
+<section class="abschnitt weiss" id="baustein-vier" data-leiste="Kurzname">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Titel des vierten Bausteins</h2>
+      <p>Absatz des Bausteins aus der Textdatei.</p>
+      <ul>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+        <li>Punkt der kurzen Liste</li>
+      </ul>
+    </div>
+    <figure class="sinnbild flaeche" data-herein>
+      <svg class="symbol" role="img" aria-label="Was das Symbol zeigt" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg>
+    </figure>
+  </div>
+</section>
+
+<!-- PROJEKTE (grau), nach der Textdatei „Passende Projekte“. Keine Einleitung, kein Hinweis an den Karten, keine Wörter wie
+     Kunde, Auftrag, Zusammenarbeit. Texte der Karten nur aus quelle/teile/projekte/daten.json. Vier Fälle:
+     Der Link „Alle Projekte ansehen“ steht im Abschnittskopf (abschnittskopf-zeile: ab 900 px rechts neben der h2).
+     a) zwei Projekte: zwei Projekt-Karten in aufteilung-versetzt (wie hier).
+     b) nur MAT Elektrotechnik: statt der Aufteilung der Marker teil:fallstudie name=mat-elektrotechnik (zählt als Moment).
+     c) eine Designreferenz: die Aufteilung wird aufteilung-5-7, links der Abschnittskopf mit dem Link „Alle Projekte
+        ansehen“ darunter, rechts die eine Karte (kein Stapel).
+     d) kein Projekt: den ganzen Abschnitt weglassen; der Link „Alle Projekte ansehen“ steht dann bei den Verweisen.
+     Namen für die Marker: kontorhaus, schlotz, isarwave, ladehof, mat-elektrotechnik. -->
+<section class="abschnitt" id="projekte" data-leiste="Projekte">
+  <div class="breite stapel">
+    <header class="abschnittskopf abschnittskopf-zeile" data-herein>
+      <h2>Passende <em>Projekte</em></h2>
+      <p><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </header>
+    <div class="aufteilung aufteilung-versetzt" data-herein="gruppe">
+      <!-- teil:projekt-karte name=mat-elektrotechnik -->
+      <!-- teil:projekt-karte name=isarwave -->
+    </div>
+  </div>
+</section>
+
+<!-- VERWEISE (grau, kleiner Abschnitt ohne Überschrift, darum ohne data-leiste): zwei bis vier verwandte Leistungen als
+     Leistungs-Zeilen. Name genau wie in texte.json, dazu der Satz aus der Textdatei, groß begonnen, höchstens etwa zwölf
+     Wörter. Darunter die Hinweis-Zeile zum Assistenten: Frage aus der Textdatei fett, dann „Der Assistent antwortet sofort.“
+     Im Fall d) oben steht zwischen beiden ein Absatz mit dem Text-Link „Alle Projekte ansehen“.
+     Keine Links auf Branchen oder Wissen (kommen im Februar). -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:webdesign}}"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Wenn … (Satz aus der Textdatei).</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Wenn … (Satz aus der Textdatei).</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu …?</strong> Der Assistent antwortet sofort.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- ABSCHLUSS (dunkel): Überschrift und Satz aus der Textdatei („Abschluss“). Überschrift ohne Punkt am Ende, höchstens ein
+     betontes Wort (em). Die Knöpfe kreuzen die Leistung aus dem Kopfblock an. Keine weiteren Knöpfe, keine Zahlen. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Überschrift aus der Textdatei mit <em>einem</em> betonten Wort</h2>
+      <p class="vorspann abschluss-satz">Satz aus der Textdatei.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

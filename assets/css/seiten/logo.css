@@ -1,0 +1,37 @@
+/* webgipfel: nur für /logo. Nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. Echte Farbwerte nur in den Feldern,
+   die die Farben von webgipfel zeigen (wie ob-farbe-… im Baukasten). */
+
+/* Logo in vier Fassungen (5.8) in der breiten Spalte: Zeichen etwas größer als im Baukasten */
+.ob-logo-fassungen .ob-zeichen { font-size: min(1.6em, 5cqi); }
+
+/* Farbtafel: vier Felder, Name und Wert stehen in der Schriftfarbe, die auf dem Feld lesbar ist */
+.ob-logo-farbtafel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand-2); }
+.ob-logo-farbfeld { display: grid; align-content: end; gap: var(--abstand-1); aspect-ratio: 3 / 2; padding: var(--abstand-3); border: var(--strich) solid transparent; border-radius: var(--ecke-klein); }
+.ob-logo-farbfeld > b { font-size: 1.15em; font-weight: var(--gewicht-stark); }
+.ob-logo-grau { border-color: var(--linie); background-color: var(--grau); color: var(--schwarz); }
+.ob-logo-hellweiss { border-color: var(--linie); background-color: var(--hellweiss); color: var(--schwarz); }
+.ob-logo-alpenblau { background-color: var(--alpenblau); color: var(--hellweiss); }
+.ob-logo-dunkelblau { background-color: var(--dunkelblau); color: var(--hellweiss); }
+
+/* Schriftprobe: großes „Aa“, daneben Name und Probezeile */
+.ob-logo-schrift { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: center; gap: var(--abstand-4); }
+.ob-logo-schrift > b { white-space: nowrap; font-size: 3em; font-weight: var(--gewicht-titel); line-height: 1; letter-spacing: var(--lw-titel); }
+.ob-logo-schrift-mono, .ob-logo-schrift-mono > b { font-family: var(--schrift-mono); }
+.ob-logo-schrift-mono > b { font-weight: var(--gewicht-text); letter-spacing: 0; }
+
+/* Prüfung der Lesbarkeit: Probetext auf dem Farbfeld */
+.ob-logo-probe { display: inline-block; padding: var(--abstand-1) var(--abstand-3); border: var(--strich) solid transparent; border-radius: var(--ecke-klein); font-weight: var(--gewicht-stark); }
+
+/* Erste Anwendungen: Visitenkarte (Format 85 : 55), Signatur, Kopf eines Angebots */
+.ob-logo-anwendungen { gap: var(--abstand-3); }
+.ob-logo-wortmarke { font-size: 1.3em; font-weight: var(--gewicht-titel); letter-spacing: var(--lw-h3); line-height: 1; }
+.ob-logo-visitenkarte { display: grid; align-content: space-between; width: min(100%, 18rem); aspect-ratio: 85 / 55; padding: var(--abstand-4); border-radius: var(--ecke); }
+.ob-logo-visitenkarte .ob-zeile { background-color: var(--linie-stark); }
+.ob-logo-signatur { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--abstand-3); }
+
+/* Farbtafel in breiter Karte: vier schmale Felder nebeneinander, damit beide Karten der Bühne etwa gleich hoch sind */
+@container (min-width: 30rem) {
+  .ob-logo-farbtafel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ob-logo-farbfeld { aspect-ratio: 3 / 4; }
+}

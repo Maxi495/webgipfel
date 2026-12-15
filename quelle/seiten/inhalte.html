@@ -1,0 +1,183 @@
+---
+titel: Website-Texte, Fotos und Videos aus München | webgipfel
+beschreibung: Die Texte Ihrer Website schreibt webgipfel aus einem Gespräch mit Ihnen, bei Webprojekten im Preis. Fotos und Videos gibt es als Zusatz.
+art: leistung
+pfad: Leistungen=leistungen > Texte, Fotos, Videos
+leistung: inhalte
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/inhalte.css
+---
+<!-- Leistungsseite „Texte, Fotos, Videos“ (Phase 3, Agent L4). Muster: quelle/seiten/webdesign.html, Regeln: BAUSTEINE.md,
+     „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/inhalte.md.
+     Folge A, C, B, D: Texte aus dem Gespräch (A) · Auch die kleinen Texte als Bühne (C, dunkel, das breiteste Bild)
+     · Fotos und Videos (B, Foto F9) · Ihr eigenes Material (D, Sinnbild). Kein passendes Projekt: Link „Alle Projekte
+     ansehen“ steht bei den Verweisen.
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Linie (die Zeilen der Seite füllen sich), Ausschnitt (Foto). -->
+
+<!-- Einstieg: nur Schrift, kein Bild. Große Zeile endet mit Punkt, darum data-moment="punkt". -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Texte für Ihre Website, ohne dass Sie selbst schreiben<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Website-Texte, Fotos und Videos aus München</span>
+  </h1>
+  <p class="vorspann einstieg-satz">Aus dem, was Sie im Gespräch über Ihren Betrieb erzählen, schreibt webgipfel die Texte Ihrer Website; Fotos und Videos gibt es als Zusatz.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Baustein 1. Anordnung A: Kapitel schmal links, Bild groß rechts. Oberfläche 5.9 aus OBERFLAECHEN.md.
+     Moment „Linie“: Titel und Zeilen der Seite ziehen nacheinander (ob-fuellen). -->
+<section class="abschnitt weiss" id="texte" data-leiste="Texte">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Texte aus dem Gespräch</h2>
+      <p>webgipfel fragt, was Ihr Betrieb macht und was Ihre Kundschaft immer wieder wissen will. Aus Ihren Antworten schreibt das Team die Texte für jede Seite. Sie lesen den Entwurf und sagen, was nicht stimmt.</p>
+      <ul>
+        <li>Im Preis, wenn webgipfel Ihre Seite baut</li>
+        <li>Entwurf zum Mitlesen unter „Ihr Projekt“</li>
+        <li>Korrekturen im vereinbarten Umfang</li>
+        <li data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">KI für die Rohfassung, jeder Text vom Team geprüft</li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Links ein Notizblatt „Aus dem Gespräch“ mit drei Fragen: Was machen Sie? Für wen? Was wird oft gefragt? Rechts ein Seitenabschnitt im Browser mit der Überschrift „Ihre Leistung in Ihrer Stadt“, zwei Sätzen, weiteren Zeilen und einem Knopf. Die Zeilen füllen sich nacheinander." data-moment="linie">
+      <div class="ob ob-karte">
+        <p class="ob-kopf"><span>Aus dem Gespräch</span></p>
+        <div class="ob-stapel"><p class="ob-stark">Was machen Sie?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+        <div class="ob-stapel"><p class="ob-stark">Für wen?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+        <div class="ob-stapel"><p class="ob-stark">Was wird oft gefragt?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+      </div>
+      <div class="rahmen-browser">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+        <div class="ob">
+          <div class="ob-stapel ob-fuellen">
+            <p class="ob-gross ob-stark">Ihre Leistung in Ihrer Stadt</p>
+            <p>Was Ihr Betrieb macht und für wen, in zwei Sätzen.</p>
+            <p class="ob-neben">Darunter die Antwort auf die Frage, die Ihre Kundschaft am häufigsten stellt.</p>
+            <span class="ob-zeilen"><i></i><i></i></span>
+            <span class="ob-knopf">Anfrage</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2. Anordnung C (Bühne, dunkel): Kapitel links, Liste rechts unten bündig, darunter das Oberflächen-Paar über
+     die volle Breite. Neue Oberfläche (assets/css/seiten/inhalte.css): links das Suchergebnis mit Titel und Beschreibung,
+     rechts eine Seite im Browser, an der Bild, Feld mit Hinweis und Knopf am Rand beschriftet sind (ob-erklaert).
+     Knöpfe, Formulare, Hinweise und Bildbeschreibungen stützen sich auf Stichpunkt 12 (Annahme). -->
+<section class="abschnitt dunkel" id="kleine-texte" data-leiste="Kleine Texte">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>Auch die kleinen Texte</h2>
+        <p>Wer bei Google sucht, liest zuerst den Titel und die kurze Beschreibung Ihrer Seite. Auf der Seite selbst führen Knöpfe und Formulare zur Anfrage. <span data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">webgipfel schreibt auch diese Texte.</span></p>
+      </div>
+      <ul>
+        <li>Seitentitel und Beschreibung für Google</li>
+        <li data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">Beschriftung von Knöpfen und Formularen</li>
+        <li data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">Fehlermeldungen und Hinweise</li>
+        <li data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">Bildbeschreibungen für Vorleseprogramme</li>
+      </ul>
+    </div>
+    <figure class="ob-paar ob-inhalte-paar" role="img" aria-label="Links ein nachgebautes Suchergebnis ohne Logo einer Suchmaschine: Adresse, der Titel „Ihre Leistung in Ihrer Stadt | Ihr Betrieb“ und zwei Zeilen Beschreibung, beschriftet mit Titel und Beschreibung. Rechts eine Seite im Browser: ein Bild, beschriftet mit Bildbeschreibung, ein Feld „E-Mail“ mit dem Hinweis „Bitte prüfen Sie die Adresse.“, beschriftet mit Hinweis, und ein Knopf „Termin anfragen“, beschriftet mit Knopf." data-herein data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Suche</span></p>
+        <div class="ob-erklaert">
+          <p class="ob-pfad">ihre-domain.de › leistungen</p><span></span>
+          <p class="ob-treffer-titel">Ihre Leistung in Ihrer Stadt | Ihr Betrieb</p><span class="ob-vermerk">Titel</span>
+          <span class="ob-zeilen"><i></i><i></i></span><span class="ob-vermerk">Beschreibung</span>
+        </div>
+      </div>
+      <div class="rahmen-browser hell">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+        <div class="ob">
+          <div class="ob-erklaert ob-inhalte-seite">
+            <span class="ob-bild ob-bild-breit"><svg class="ob-bild-kreuz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l100 100M100 0L0 100"/></svg></span><span class="ob-vermerk">Bildbeschreibung</span>
+            <span class="ob-feld"><span>E-Mail</span><span class="ob-eingabe"></span><span class="ob-hinweis"><svg class="symbol" aria-hidden="true"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>Bitte prüfen Sie die Adresse.</span></span><span class="ob-vermerk">Hinweis</span>
+            <span><span class="ob-knopf">Termin anfragen</span></span><span class="ob-vermerk">Knopf</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3. Anordnung B (gedreht): im Quelltext das Kapitel zuerst, ab 900 px das Bild groß links.
+     Bild: Foto F9 (Objektiv, Bildkonzept „Arbeit mit Bildern“) statt der Motivliste aus der Bildidee: Es zeigt, wovon der
+     Text spricht (Aufnahmen mit der Kamera), und gibt der Seite ein echtes Bild neben drei Oberflächen. Moment „Ausschnitt“.
+     Motive abstimmen (Stichpunkt 14) und der Satz zu KI (Stichpunkt 8, erst nach dem Anwaltstermin) sind Annahmen. -->
+<section class="abschnitt weiss" id="fotos-videos" data-leiste="Fotos und Videos">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Fotos und Videos</h2>
+      <p>Fotos und Videos gibt es als Zusatz. Sie entstehen mit der Kamera, <span data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">die Motive stimmt webgipfel vorher mit Ihnen ab</span>. <span data-platzhalter="Nr. 14, Annahme: Maxi bestätigt">Mit KI wird nur gearbeitet, wo sie zum gewünschten Stil passt.</span></p>
+      <ul>
+        <li>Für Ihre Website</li>
+        <li>Für Ihre Werbeanzeigen</li>
+        <li>Social-Media-Kanäle bespielt webgipfel nicht</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="medium" data-moment="ausschnitt">
+        <picture><source type="image/avif" srcset="/assets/bild/foto/inhalte-objektiv-480.avif 480w, /assets/bild/foto/inhalte-objektiv-960.avif 960w, /assets/bild/foto/inhalte-objektiv-1440.avif 1440w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/foto/inhalte-objektiv-960.webp" srcset="/assets/bild/foto/inhalte-objektiv-480.webp 480w, /assets/bild/foto/inhalte-objektiv-960.webp 960w, /assets/bild/foto/inhalte-objektiv-1440.webp 1440w" sizes="(min-width: 900px) 55vw, 100vw" width="1440" height="960" alt="Kameraobjektiv in Nahaufnahme vor dunklem Grund, in den Linsen spiegeln sich farbige Lichtpunkte." loading="lazy" decoding="async"></picture>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4. Anordnung D: Kapitel breit links, rechts schmal eine kleine Oberfläche (Korrektur Phase 3, statt des
+     Sinnbilds, das wie ein fehlendes Bild wirkte): Ihr Material als Liste mit Haken, darunter mit offenem Punkt, was
+     webgipfel dazuschreibt. Der eine erlaubte Link zum Ablauf steht am Ende des letzten Bausteins. -->
+<section class="abschnitt weiss" id="eigenes-material" data-leiste="Eigenes Material">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Ihr eigenes Material</h2>
+      <p>Texte und Fotos, die Sie schon haben, kommen auf die neue Seite. Was fehlt, schreibt webgipfel dazu.</p>
+      <ul>
+        <li>Texte, die Sie schon haben</li>
+        <li>Fotos aus Ihrem Betrieb</li>
+        <li>Logo und Farben, wenn es sie schon gibt</li>
+      </ul>
+      <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="Liste Ihr Material: Texte, Fotos, Logo und Farben, jeweils mit Haken als vorhanden. Darunter eine Zeile mit offenem Punkt: Was fehlt, schreibt webgipfel." data-herein>
+      <p class="ob-kopf"><span>Ihr Material</span><span>vorhanden</span></p>
+      <ul class="ob-liste">
+        <li><span>Texte</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+        <li><span>Fotos aus dem Betrieb</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+        <li><span>Logo und Farben</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+      </ul>
+      <p class="ob-reihe"><span class="ob-punkt ob-punkt-hohl"></span><span>Was fehlt, schreibt webgipfel</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- Kein passendes Projekt (Textdatei: nur „Alle Projekte ansehen“): Abschnitt Projekte entfällt, der Link steht als Absatz
+     zwischen Verweis-Zeile und Hinweis-Zeile. Kleiner Abschnitt, nicht in der Leiste. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:webdesign}}"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Weil die Texte dort schon im Preis sind.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Wenn bestehende Seiten für Google neue Texte brauchen (dort nicht automatisch im Preis).</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:werbeanzeigen}}"><span class="leistungszeile-name">Werbeanzeigen</span><span class="leistungszeile-text">Wenn Bilder und Videos für Ihre Anzeigen gebraucht werden.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <p data-herein><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu Texten, Fotos oder Videos?</strong> Der Assistent antwortet sofort.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Frage, darum ohne Punkt-Moment; ein Satz, beide Knöpfe mit angekreuzter Leistung. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Was soll auf Ihrer Seite <em>stehen</em>?</h2>
+      <p class="vorspann abschluss-satz">Für das Erstgespräch reichen Stichworte. Den Rest schreibt webgipfel.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

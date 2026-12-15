@@ -1,0 +1,28 @@
+/* webgipfel: nur für /onlineshops. Drei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Kasse im Handy (Bühne): drei Schritte nebeneinander, Haken = erledigt, Punkt = jetzt */
+.ob-onlineshops-kasse { grid-template-rows: auto auto 1fr auto; gap: var(--abstand-3); }
+.ob-onlineshops-kasse > .ob-onlineshops-summe { align-self: end; } /* Summe und Knopf unten wie in einer echten Kasse */
+.ob-onlineshops-schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-1); padding-bottom: var(--abstand-3); border-bottom: var(--strich) solid var(--linie); }
+.ob-onlineshops-schritte > li { display: grid; justify-items: center; gap: var(--abstand-1); color: var(--nebentext); text-align: center; }
+.ob-onlineshops-schritte .ob-punkt { margin: .25em 0; }
+.ob-onlineshops-schritte > .ob-onlineshops-jetzt { color: var(--text); font-weight: var(--gewicht-stark); }
+.ob-onlineshops-kasse .ob-liste > li { min-height: 2.25em; padding: var(--abstand-1) 0; }
+.ob-onlineshops-summe { border-top: var(--strich) solid var(--linie-stark); }
+.ob-onlineshops-mails { align-self: center; }
+/* Die Karte neben dem Handy füllt den Rest der Breite (bis 15 rem neben dem Handy, darunter untereinander) */
+.ob-onlineshops-paar > .ob-karte { flex: 1 1 18rem; }
+
+/* Letzter Schritt der Kasse (Recht): Knopf mit sichtbarem Fokus wie bei der Bedienung per Tastatur */
+.ob-onlineshops-pruefen { gap: var(--abstand-5); }
+.ob-onlineshops-bestellen { gap: var(--abstand-4); }
+.ob-onlineshops-fokus { outline: var(--strich-fokus) solid var(--fokus); outline-offset: var(--abstand-1); }
+.ob-onlineshops-fuss { padding-top: var(--abstand-3); border-top: var(--strich) solid var(--linie); }
+
+/* Probebestellungen: Haken mittig, Zeile für Zeile nacheinander (Reihenfolge über --ob-nr aus oberflaechen.css) */
+.ob-onlineshops-probe > :not(:nth-child(3n + 1)) { justify-content: center; padding-right: 0; }
+.ob-onlineshops-probe > :nth-child(n + 4) { --ob-nr: 1; }
+.ob-onlineshops-probe > :nth-child(n + 7) { --ob-nr: 2; }
+.ob-onlineshops-probe > :nth-child(n + 10) { --ob-nr: 3; }
+.ob-onlineshops-probe > :nth-child(n + 13) { --ob-nr: 4; }

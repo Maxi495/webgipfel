@@ -1,0 +1,16 @@
+/* webgipfel: nur für /3d. Nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Produktansicht (5.7) in der breiten Spalte: die Leuchte nicht größer als nötig, mittig */
+.ob-3d-ansicht > .ob-ding { justify-self: center; max-width: 24rem; }
+
+/* Anzeige im Handy: das Bild füllt den Platz zwischen Kopf und Knopf (statt fester 4 : 3) */
+.ob-3d-anzeige { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.ob-3d-anzeige > .ob-bild { aspect-ratio: auto; height: 100%; }
+
+/* Quadrat und Querformat immer nebeneinander (auch schmal) und unten bündig, Beschriftungen auf einer Linie */
+.ob-3d-formate { grid-template-columns: 5fr 7fr; align-items: end; }
+
+/* Logo als Körper (Baustein 4): Zeichnung so groß wie die Spalte, Beschriftungen unter den beiden Fassungen */
+.ob-3d-logo { gap: var(--abstand-3); }
+.ob-3d-logo > .ob-reihe { padding-inline: 4% 6%; }

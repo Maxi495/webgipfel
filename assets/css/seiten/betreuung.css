@@ -1,0 +1,21 @@
+/* webgipfel: nur für /betreuung. Drei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Sicherungen (Technik auf Stand): links das Schloss, rechts drei gestapelte Kopien der Seite, leicht versetzt */
+.ob-betreuung-sicherung-bild { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: min(var(--abstand-5), 5cqi); }
+.ob .ob-betreuung-schloss { width: min(4em, 14cqi); height: min(4em, 14cqi); color: var(--text); }
+.ob-betreuung-kopien { display: grid; }
+.ob-betreuung-kopien > * { grid-area: 1 / 1; background-color: var(--flaeche); }
+.ob-betreuung-kopien > :nth-child(1) { margin: 0 0 var(--abstand-6) var(--abstand-6); }
+.ob-betreuung-kopien > :nth-child(2) { margin: var(--abstand-3) var(--abstand-3) var(--abstand-3) var(--abstand-3); }
+.ob-betreuung-kopien > :nth-child(3) { margin: var(--abstand-6) var(--abstand-6) 0 0; }
+.ob-betreuung-kopien .ob-reihe { flex-wrap: nowrap; }
+
+/* Nachricht (Änderungen inklusive): Leiste „Stunden diesen Monat“, zum Teil gefüllt, ohne Zahl */
+.ob-betreuung-stunden { padding-top: var(--abstand-3); border-top: var(--strich) solid var(--linie); }
+.ob-betreuung-leiste { display: block; background-color: var(--linie); }
+.ob-betreuung-paar > .ob-karte { align-content: space-between; }
+
+/* Auswertung als Mail: Werte als Balken in fester Spalte, „Zuletzt geändert“ mit einem Punkt davor */
+.ob-betreuung-wert { flex: 0 0 50%; }
+.ob-betreuung-geaendert { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--abstand-3); }

@@ -1,0 +1,168 @@
+---
+titel: Fallstudie MAT Elektrotechnik | webgipfel
+beschreibung: Fallstudie: Für MAT Elektrotechnik, einen Elektrofachbetrieb aus Germering, hat webgipfel eine Website mit einer eigenen Seite je Leistung gebaut.
+art: projekt
+pfad: Projekte=projekte > MAT Elektrotechnik
+css-spaet: /assets/css/seiten/projekte.css, /assets/css/seiten/fallstudie.css
+---
+<!-- Fallstudie MAT Elektrotechnik (Phase 3, Agent PR). Aufbau nach Gesamtplan 9: Ausgangslage und Ziel, Lösung, Kundenstimme;
+     dazu Bilder der Seite, die verwendete Leistung mit Link und der Link zur Seite (Kopie unter /referenzen/mat-elektrotechnik/).
+     Lösung und Technik beschreiben nur, was sich an der Kopie ablesen lässt (gezählt am 15.12.2026). Ausgangslage, Ziel und
+     Kundenstimme sind Muster-Texte nach Gesamtplan 14 (data-platzhalter); fehlt bis zum Live-Gang echtes Material, entfällt die Seite.
+     Farbfolge: Einstieg grau, Überblick grau, Ausgangslage hellweiß, Lösung grau (die weißen MAT-Seiten heben sich von Grau ab),
+     Technik dunkel, Kundenstimme hellweiß, Anfrage dunkel, Fuß dunkel.
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Ausschnitt am großen Bild, Linie über der Technik.
+     Bilder: eigene Aufnahmen der Kopie (assets/bild/projekte/fallstudie/), Leiste „Gebaut von webgipfel“ ausgeblendet. -->
+
+<!-- 01 Einstieg -->
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Acht Leistungen, acht eigene Seiten<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Fallstudie: die Website von MAT Elektrotechnik aus Germering</span>
+  </h1>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Überblick: erst der Steckbrief, dann das große Bild (so steht kein Bild im ersten Bildschirm, die h1 bleibt das größte Element) -->
+<section class="abschnitt" id="ueberblick" data-leiste="Überblick">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-herein>
+      <h2>Auf einen Blick</h2>
+    </header>
+    <dl class="s-projekte-fakten" data-herein="gruppe">
+      <div><dt>Betrieb</dt><dd>Elektrofachbetrieb in Germering bei München</dd></div>
+      <div><dt>Umfang</dt><dd>16 Seiten, acht davon für je eine Leistung</dd></div>
+      <div><dt>Leistung</dt><dd><a href="{{seite:webdesign}}">Websites</a></dd></div>
+      <div><dt>Website</dt><dd><a class="pfeillink" href="/referenzen/mat-elektrotechnik/"><span class="rollen"><span data-text="Website ansehen">Website ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></dd></div>
+    </dl>
+    <figure>
+      <div class="medium" data-moment="ausschnitt">
+        <picture><source type="image/avif" srcset="/assets/bild/projekte/fallstudie/mat-bereiche-960.avif 960w, /assets/bild/projekte/fallstudie/mat-bereiche-1440.avif 1440w, /assets/bild/projekte/fallstudie/mat-bereiche-1920.avif 1920w" sizes="(min-width: 1440px) 1312px, 94vw"><img src="/assets/bild/projekte/fallstudie/mat-bereiche-1440.webp" srcset="/assets/bild/projekte/fallstudie/mat-bereiche-960.webp 960w, /assets/bild/projekte/fallstudie/mat-bereiche-1440.webp 1440w, /assets/bild/projekte/fallstudie/mat-bereiche-1920.webp 1920w" sizes="(min-width: 1440px) 1312px, 94vw" width="1440" height="960" alt="Startseite der Website von MAT Elektrotechnik am Rechner, Abschnitt „Acht Bereiche, ein Team.“ mit den Karten Elektroinstallation und Verteilerbau, jede mit Foto und Link „Mehr dazu“" loading="lazy" decoding="async"></picture>
+      </div>
+      <figcaption class="bildunterschrift">Die Startseite stellt die acht Bereiche des Betriebs vor, jeden mit Foto und Link zur eigenen Seite.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Ausgangslage und Ziel: Muster-Texte (Gesamtplan 14). Die Ausgangslage steht gleich lautend in quelle/teile/projekte/daten.json (Fallstudien-Karte). -->
+<section class="abschnitt weiss" id="ausgangslage" data-leiste="Ausgangslage">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-herein>
+      <h2>Ausgangslage und Ziel</h2>
+    </header>
+    <div class="aufteilung aufteilung-6-6" data-herein="gruppe">
+      <div class="s-fallstudie-ziel">
+        <h3>Ausgangslage</h3>
+        <p data-platzhalter="Nr. 2, Ausgangslage MAT: Muster-Text, kommt vom Kunden (gleicher Text wie in daten.json)">Die bisherige Website zeigte die Leistungen des Betriebs nur knapp und war am Handy mühsam zu bedienen.</p>
+      </div>
+      <div class="s-fallstudie-ziel">
+        <h3>Ziel</h3>
+        <p data-platzhalter="Nr. 3, Ziel MAT: Muster-Text, kommt vom Kunden">Privatleute und Firmen sollen schnell sehen, welche Arbeiten MAT übernimmt, und zu jeder Leistung direkt anfragen können.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lösung: nur, was sich an der Kopie ablesen lässt. Drei verschiedene Anordnungen: Text neben Bild, zwei Bilder, zwei Handys. -->
+<section class="abschnitt" id="loesung" data-leiste="Lösung">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-herein>
+      <h2>Die <em>Lösung</em></h2>
+      <p>Eine Website mit 16 Seiten, aufgebaut rund um die acht Leistungen des Betriebs und den Weg zur Anfrage.</p>
+    </header>
+
+    <div class="aufteilung aufteilung-5-7 aufteilung-mitte">
+      <div class="s-fallstudie-teil" data-herein>
+        <h3>Eine Seite für jede Leistung</h3>
+        <p>Elektroinstallation, Photovoltaik, Ladeinfrastruktur und fünf weitere Bereiche haben je eine eigene Seite. Jede erklärt die Arbeiten und zeigt Beispielfotos, am Ende stehen Anfrage und Telefonnummer. Eine Übersicht führt zu allen acht.</p>
+      </div>
+      <figure class="rahmen-browser" data-herein>
+        <div class="medium">
+          <picture><source type="image/avif" srcset="/assets/bild/projekte/fallstudie/mat-leistung-960.avif 960w, /assets/bild/projekte/fallstudie/mat-leistung-1440.avif 1440w" sizes="(min-width: 900px) 55vw, 94vw"><img src="/assets/bild/projekte/fallstudie/mat-leistung-960.webp" srcset="/assets/bild/projekte/fallstudie/mat-leistung-960.webp 960w, /assets/bild/projekte/fallstudie/mat-leistung-1440.webp 1440w" sizes="(min-width: 900px) 55vw, 94vw" width="960" height="640" alt="Leistungsseite Elektroinstallation am Rechner: Pfad, Überschrift, kurze Einleitung und zwei Fotos von Verteilern und Kabeln" loading="lazy" decoding="async"></picture>
+        </div>
+      </figure>
+    </div>
+
+    <div class="aufteilung aufteilung-6-6" data-herein="gruppe">
+      <div class="s-fallstudie-teil">
+        <div class="rahmen-browser">
+          <div class="medium">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/fallstudie/mat-referenzen-960.avif 960w, /assets/bild/projekte/fallstudie/mat-referenzen-1440.avif 1440w" sizes="(min-width: 900px) 46vw, 94vw"><img src="/assets/bild/projekte/fallstudie/mat-referenzen-960.webp" srcset="/assets/bild/projekte/fallstudie/mat-referenzen-960.webp 960w, /assets/bild/projekte/fallstudie/mat-referenzen-1440.webp 1440w" sizes="(min-width: 900px) 46vw, 94vw" width="960" height="640" alt="Referenzseite am Rechner: Fotos von Verteilern und Schaltanlagen, jedes mit einer kurzen Beschreibung darunter" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
+        <h3>Referenzen nach Gewerken</h3>
+        <p>Die Fotos aus der Arbeit des Betriebs sind nach Gewerken sortiert, von Verteilern bis Photovoltaik. Jedes Bild hat eine kurze Beschreibung.</p>
+      </div>
+      <div class="s-fallstudie-teil">
+        <div class="rahmen-browser">
+          <div class="medium">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/fallstudie/mat-kontakt-960.avif 960w, /assets/bild/projekte/fallstudie/mat-kontakt-1440.avif 1440w" sizes="(min-width: 900px) 46vw, 94vw"><img src="/assets/bild/projekte/fallstudie/mat-kontakt-960.webp" srcset="/assets/bild/projekte/fallstudie/mat-kontakt-960.webp 960w, /assets/bild/projekte/fallstudie/mat-kontakt-1440.webp 1440w" sizes="(min-width: 900px) 46vw, 94vw" width="960" height="640" alt="Kontaktseite am Rechner: links Telefon, E-Mail und Adresse auf dunklem Grund, rechts das Formular „Ihre Anfrage“" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
+        <h3>Anfrage mit Formular</h3>
+        <p>Das Formular prüft die Eingaben, bevor es sendet, und fragt nach Ort und Anliegen. Darunter stehen Antworten auf sechs Fragen, die oft vor einem Auftrag kommen.</p>
+      </div>
+    </div>
+
+    <div class="s-fallstudie-handys">
+      <div class="s-fallstudie-teil" data-herein>
+        <h3>Am Handy</h3>
+        <p>Anfrage und Telefonnummer stehen gleich unter der Überschrift, die Nummer lässt sich antippen. Weiter unten erklärt die Startseite in sechs Schritten, wie eine Anfrage abläuft, vom ersten Anruf bis zur Abnahme.</p>
+      </div>
+      <div class="s-fallstudie-handys-bilder" data-herein="gruppe">
+        <figure class="rahmen-handy">
+          <div class="medium">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-handy-390.avif 390w, /assets/bild/projekte/projekt-mat-elektrotechnik-handy-780.avif 780w" sizes="(min-width: 900px) 16rem, 44vw"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-handy-780.webp" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-handy-390.webp 390w, /assets/bild/projekte/projekt-mat-elektrotechnik-handy-780.webp 780w" sizes="(min-width: 900px) 16rem, 44vw" width="780" height="1688" alt="Startseite am Handy: Überschrift „Elektrotechnik für den Großraum München“, darunter die Knöpfe „Anfrage senden“ und die Telefonnummer" loading="lazy" decoding="async"></picture>
+          </div>
+        </figure>
+        <figure class="rahmen-handy">
+          <div class="medium">
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/fallstudie/mat-handy-ablauf-390.avif 390w, /assets/bild/projekte/fallstudie/mat-handy-ablauf-780.avif 780w" sizes="(min-width: 900px) 16rem, 44vw"><img src="/assets/bild/projekte/fallstudie/mat-handy-ablauf-780.webp" srcset="/assets/bild/projekte/fallstudie/mat-handy-ablauf-390.webp 390w, /assets/bild/projekte/fallstudie/mat-handy-ablauf-780.webp 780w" sizes="(min-width: 900px) 16rem, 44vw" width="780" height="1688" alt="Startseite am Handy: „Wie eine Anfrage bei uns läuft.“ mit den ersten drei von sechs nummerierten Schritten" loading="lazy" decoding="async"></picture>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technik: nur Angaben, die sich an der Kopie prüfen lassen (Quelltext, stil.css, _redirects, strukturierte Daten) -->
+<section class="abschnitt dunkel" id="technik" data-leiste="Technik">
+  <div class="breite">
+    <div class="aufteilung aufteilung-5-7">
+      <header class="abschnittskopf" data-moment="linie">
+        <h2>Wie die Seite gebaut ist</h2>
+      </header>
+      <ul class="s-fallstudie-technik" data-herein="gruppe">
+        <li>Von webgipfel selbst programmiert, mit wenig Skript.</li>
+        <li>Schrift und Bilder gehören zur Website selbst. Beim Aufruf lädt nichts von fremden Servern.</li>
+        <li>Die Fotos liegen in einem sparsamen Bildformat vor, jeweils mit einer kleineren Fassung für das Handy.</li>
+        <li>Jede Seite hat einen eigenen Titel und eine eigene Beschreibung für Google, dazu Angaben zum Betrieb, die Suchmaschinen direkt lesen können.</li>
+        <li>Die <span class="mono">20</span> Adressen der alten Website leiten auf die passenden neuen Seiten weiter.</li>
+        <li>Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht die Seite ohne Animationen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Kundenstimme: Muster-Zitat ohne Namen und ohne Zahlen (Gesamtplan 14). Geht nicht live; kommt kein echtes Zitat, entfällt der Abschnitt. -->
+<section class="abschnitt weiss" id="kundenstimme" data-leiste="Kundenstimme">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf" data-herein>
+      <h2>Was der Betrieb sagt</h2>
+    </header>
+    <figure class="zitat" data-platzhalter="Nr. 4, Kundenzitat MAT: Muster-Text ohne Namen, kommt mit Freigabe und Foto vom Kunden" data-herein>
+      <blockquote><p>„Wir haben erzählt, was wir machen, und webgipfel hat daraus eine Website gebaut, die zu unserem Betrieb passt. Rückfragen kamen kurz und verständlich.“</p></blockquote>
+      <figcaption><span class="zitat-name">Name folgt</span><span class="zitat-rolle">MAT Elektrotechnik, Germering</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Anfrage -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Ihr Betrieb als nächste <em>Fallstudie</em>?</h2>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

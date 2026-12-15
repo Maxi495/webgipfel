@@ -1,0 +1,20 @@
+/* webgipfel: nur für /werbeanzeigen. Drei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Weg einer Anfrage (Messen, was ankommt): vier Stationen, eine Linie verbindet die Mitten der Zeichen.
+   Die Linie ist ein ob-verlauf ohne Grundlinie; sie zieht mit dem Moment „Linie“ von links nach rechts. */
+.ob-werbeanzeigen-weg { gap: var(--abstand-6); }
+.ob-werbeanzeigen-strecke { position: relative; }
+.ob-werbeanzeigen-strecke > .ob-verlauf { position: absolute; top: calc(2rem - .25rem); left: 12.5%; width: 75%; height: .5rem; border-bottom: 0; }
+.ob-werbeanzeigen-stationen { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--abstand-2); }
+.ob-werbeanzeigen-stationen > li { display: grid; justify-items: center; gap: var(--abstand-2); text-align: center; }
+.ob-werbeanzeigen-zeichen { display: grid; place-items: center; width: 4rem; height: 4rem; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); background-color: var(--flaeche); }
+.ob .ob-werbeanzeigen-zeichen .symbol { width: 1.75rem; height: 1.75rem; }
+.ob-werbeanzeigen-ziel { border-color: var(--akzent); color: var(--akzent); }
+
+/* Suche und Anzeige im Verlauf (Bühne): Suche breit, Handy schmal, beide gleich hoch (ob-paar-gleich, ob-suche) */
+.ob-werbeanzeigen-teile { display: grid; gap: var(--abstand-5); align-items: start; }
+@container (min-width: 40rem) { .ob-werbeanzeigen-teile { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+/* Kampagnen (Abstellen, was nichts bringt): Budget-Zeile unter der Tabelle */
+.ob-werbeanzeigen-budget { padding-top: var(--abstand-3); border-top: var(--strich) solid var(--linie); }

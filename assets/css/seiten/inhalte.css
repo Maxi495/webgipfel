@@ -1,0 +1,12 @@
+/* webgipfel: nur für /inhalte. Nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Bühne „Auch die kleinen Texte“: Suchergebnis schmaler, die beschriftete Seite breiter */
+.ob-inhalte-paar > .ob-karte { flex: 5 1 15rem; }
+.ob-inhalte-paar > .rahmen-browser { flex: 7 1 18rem; }
+
+/* Beschriftete Seite: Teile links, Beschriftung rechts. Teile nicht breiter als nötig */
+.ob-inhalte-seite { row-gap: var(--abstand-5); }
+.ob-inhalte-seite > .ob-bild { width: min(100%, 20rem); }
+.ob-inhalte-seite > .ob-feld { max-width: 20rem; }
+.ob-inhalte-seite .ob-hinweis > .symbol { flex: none; }

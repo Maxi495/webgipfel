@@ -2,6 +2,17 @@
 
 Verbindliche Kurzfassung von `Gesamtplan.md` (Stand 14.12.2026) für Agenten, damit nicht jeder alle Planungsdateien lesen muss. Bei Zweifeln und für Details gilt der Gesamtplan (Abschnitt in Klammern), danach die Einzeldateien `01` bis `18`.
 
+## Nachträge der Leitung zu Phase 3 (15.12.2026; sie gehen deinem Auftrag vor, wenn er etwas anderes sagt)
+- **Alte Fassungen von Seiten** (about, leistungen, webdesign, landing-pages, seo, index): Die Dateien im Wurzelordner sind zum Teil schon neu gebaut. Alte Texte und Angaben liest du nur mit `git show origin/main:<datei>` (nur lesen), nie aus der Datei im Wurzelordner.
+- **Annahme-Stellen der Leistungsseiten:** Stützt sich ein Satz, ein Listenpunkt oder eine Beschriftung in einer nachgebauten Oberfläche auf einen Stichpunkt mit dem Vermerk „(Annahme, bitte prüfen)“, bleibt der Text stehen und bekommt `data-platzhalter="Annahme: Maxi bestätigt"` (bei einer Oberfläche am äußersten Element). Er wird nicht durch eine Beschreibung ersetzt. Die Regel „ein Platzhalter beschreibt nur, was später dort steht“ gilt für alles andere.
+- **Bau-Hinweise zu MAT** in den Textdateien („Link nur setzen, wenn die Fallstudie live ist“) setzt du nicht um: MAT steht über den Marker `teil:fallstudie` mit Link auf die Fallstudie. Was ohne echtes Material passiert, entscheidet der Live-Gang (Gesamtplan 14).
+- **`/ki-loesungen`:** Der eigene KI-Assistent ist kein Projekt und bekommt keine Projekt-Karte. Er steht bei den Verweisen (Zeile zum Assistenten, zum Ausprobieren unter `/assistent`); bei den Projekten steht nur „Alle Projekte ansehen“.
+- **Leistungsübersicht `/leistungen`:** Grundlage sind Gesamtplan Abschnitt 7, Abschnitt 4 „Leistungen“ und in Abschnitt 9 „Wer verlinkt wohin“ (alle zehn Leistungsseiten, nach Bereichen).
+- **Ablauf `/ablauf`:** Die Website-Bausteine Strategie und Konzept gehören in die Schritte 1 und 2 (`09-Seitenstruktur.md`).
+- **FAQ:** Was in den „Offenen Fragen an Maxi“ der Leistungstexte offen ist oder dort als Annahme steht (z. B. Standort des Hostings von Kundenseiten, Postfächer, Sicherungen, Stundenkontingent, Kündigungsfrist), beantwortet die FAQ nicht als Tatsache, höchstens als markierter Platzhalter. Gesamtplan 13 (Vercel, Supabase) beschreibt nur webgipfels eigene Seite, nicht die Seiten von Kunden.
+- **Für die Prüfer:** „Suchbegriff in Titel und h1“ gilt nur für Seiten, für die Gesamtplan 12 oder `Texte/leistungen/UEBERSICHT.md` einen Suchbegriff nennt (Startseite und Leistungsseiten), nicht für Über uns, Ablauf, FAQ, Projekte und Fallstudie. Weiterleitungen alter Adressen nur prüfen und auflisten.
+- **Für die Korrektur:** Weiterleitungen werden erst in Phase 5 eingetragen; `vercel.json` in Phase 3 nur ändern, wenn eine neue Adresse sonst nicht erreichbar wäre. Fragen an Maxi und Platzhalter aus den Berichten entscheidest du nicht selbst, und du entfernst keine Markierung: Du sammelst sie im Bericht unter „offen“. Fehlt eine der 16 Seiten ganz (ein Bau-Agent ohne Ergebnis), baust du sie nicht nebenbei: Melde es als ersten Punkt unter „offen“, die Leitung holt den Bau nach.
+
 ## Worum es geht
 - Neubau von **webgipfel.com**, Webagentur aus München (Gründer Maximilian Pfeiffer und Aleksandar Djukic). Die alte Seite bleibt bis zum Umschalten online. Live Ende Januar 2027, nur auf Maxis Ja.
 - Ziele: Anfragen gewinnen und zeigen, was webgipfel kann; die Seite ist das beste eigene Referenzprojekt (1).

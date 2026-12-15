@@ -1,0 +1,195 @@
+---
+titel: Website-Betreuung und Hosting in München | webgipfel
+beschreibung: Hosting, Domain, Sicherheit und Änderungen an Ihrer Website in einem monatlichen Paket von webgipfel. Ohne Mindestlaufzeit.
+art: leistung
+pfad: Leistungen=leistungen > Betreuung und Hosting
+leistung: betreuung
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/betreuung.css
+---
+<!-- Leistungsseite „Betreuung und Hosting“ (Phase 3, Agent L5). Muster: quelle/seiten/webdesign.html und BAUSTEINE.md,
+     „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/betreuung.md.
+     Anordnungen: D (Statuskarte schmal rechts) · B (Sicherungen groß links) · C Bühne dunkel (Nachricht und geänderte
+     Seite) · A (Auswertung groß rechts). A und D haben getauscht, weil die Statuskarte flach ist und in die schmale Spalte
+     gehört, die Auswertung dagegen hoch.
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Punkt (Statuskarte), Linie (Balken der Auswertung).
+     Kein passendes Projekt: Abschnitt Projekte entfällt, „Alle Projekte ansehen“ steht bei den Verweisen.
+     Annahmen aus den Stichpunkten 5 bis 8 der Textdatei tragen data-platzhalter. -->
+
+<!-- Einstieg: nur Schrift, kein Bild. Große Zeile endet mit Punkt, darum data-moment="punkt".
+     Letztes Wort und Punkt hält bauen.mjs zusammen (Klasse punkt-wort). -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Nach dem Start bleibt webgipfel an Ihrer Seite dran<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Website-Betreuung und Hosting aus München</span>
+  </h1>
+  <p class="vorspann einstieg-satz">webgipfel betreibt Ihre Seite und erledigt Ihre Änderungswünsche, monatlich und ohne Mindestlaufzeit.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Baustein 1. Anordnung D: Kapitel breit links, Statuskarte (OBERFLAECHEN.md 5.10) schmal rechts.
+     Moment „Punkt“: die Punkte der Statuskarte setzen sich nacheinander.
+     Stichpunkte 7 und 8 (Meldung bei Ausfall, Formular getestet) sind Annahmen. -->
+<section class="abschnitt weiss" id="hosting" data-leiste="Hosting">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Hosting und Domain</h2>
+      <p>Ihre Seite liegt auf einem Server, den webgipfel einrichtet und im Blick behält. Die Domain ist auf Ihren Namen eingetragen, um Verlängerung und Einstellungen kümmert sich das Team. <span data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">Fällt die Seite aus, kommt automatisch eine Meldung.</span></p>
+      <ul>
+        <li>Hosting im monatlichen Paket</li>
+        <li>Domain auf Ihren Namen</li>
+        <li data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">Meldung bei Ausfall</li>
+        <li data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">Kontaktformular getestet</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="Statuskarte für ihre-domain.de: Erreichbar, Verbindung verschlüsselt, Domain auf Ihren Namen, Kontaktformular, jeweils mit gefülltem Punkt. Darunter die Zeile „Zuletzt geprüft“ ohne Datum." data-moment="punkt" data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">
+      <p class="ob-kopf"><span>ihre-domain.de</span></p>
+      <ul class="ob-liste">
+        <li><span>Erreichbar</span><span class="ob-punkt"></span></li>
+        <li><span>Verbindung verschlüsselt</span><span class="ob-punkt"></span></li>
+        <li><span>Domain auf: Ihr Name</span><span class="ob-punkt"></span></li>
+        <li><span>Kontaktformular</span><span class="ob-punkt"></span></li>
+      </ul>
+      <p class="ob-reihe ob-zwischen ob-neben"><span>Zuletzt geprüft</span><i class="ob-zeile ob-wert-l"></i></p>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2. Anordnung B (gedreht): im Quelltext das Kapitel zuerst, ab 900 px das Bild groß links.
+     Bild nach der Bildidee „Schloss mit gestapelten Kopien“, als Oberfläche in der breiten Spalte (ob-betreuung-sicherung
+     in assets/css/seiten/betreuung.css). Stichpunkte 5 und 6 sind Annahmen. -->
+<section class="abschnitt weiss" id="technik" data-leiste="Technik">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Technik auf Stand</h2>
+      <p>webgipfel <span data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">spielt Aktualisierungen ein,</span> hält die Verbindung verschlüsselt und legt regelmäßig Sicherungen an. Geht etwas schief, kommt ein früherer Stand zurück.</p>
+      <ul>
+        <li>Verschlüsselte Verbindung</li>
+        <li>Regelmäßige Sicherungen<span data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">, getrennt von der Seite</span></li>
+        <li data-platzhalter="Nr. 15, Annahme: Maxi bestätigt">Bekannte Sicherheitslücken geschlossen</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte ob-betreuung-sicherung" role="img" aria-label="Sicherungen von ihre-domain.de: links ein Schloss für die verschlüsselte Verbindung, rechts drei gestapelte Kopien der Seite, auf der obersten ein Punkt für den aktuellen Stand. Darunter die Zeile „Früherer Stand“ mit dem Knopf „Zurückholen“." data-herein>
+      <p class="ob-kopf"><span>Sicherungen · ihre-domain.de</span></p>
+      <div class="ob-betreuung-sicherung-bild">
+        <svg class="symbol ob-betreuung-schloss" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg>
+        <div class="ob-betreuung-kopien">
+          <span class="ob-kasten ob-kasten-ruhig"></span>
+          <span class="ob-kasten ob-kasten-ruhig"></span>
+          <div class="ob-kasten">
+            <p class="ob-reihe ob-zwischen"><i class="ob-titel"></i><span class="ob-punkt"></span></p>
+            <span class="ob-zeilen"><i></i><i></i><i></i></span>
+            <span class="ob-zeilen"><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+      <p class="ob-reihe ob-zwischen"><span class="ob-neben">Früherer Stand</span><span class="ob-knopf ob-knopf-ruhig">Zurückholen</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3. Anordnung C (Bühne): dunkel, oben Kapitel und Liste, darunter über die volle Breite links das
+     Nachrichtenfenster mit der Stunden-Leiste (Bildidee), rechts dieselbe Bitte umgesetzt auf der Seite.
+     Teile mit hell (dunkler Abschnitt). Alpenblau nur innerhalb der hellen Teile. -->
+<section class="abschnitt dunkel" id="aenderungen" data-leiste="Änderungen">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>Änderungen inklusive</h2>
+        <p>Ändern sich die Öffnungszeiten oder kommt ein neues Angebot dazu, schreiben Sie kurz, was auf die Seite soll. Das Team setzt es um. Dafür enthält das Paket ein festes Stundenkontingent. Wer Kleinigkeiten lieber selbst ändert, kann das auf Wunsch. Wie, wird für Ihre Seite gemeinsam festgelegt.</p>
+      </div>
+      <ul>
+        <li>Festes Stundenkontingent im Monat</li>
+        <li>Wünsche per Nachricht durchgeben</li>
+        <li>Texte, Bilder, neue Seiten</li>
+        <li>Selbst ändern auf Wunsch</li>
+      </ul>
+    </div>
+    <figure class="ob-paar ob-paar-gleich ob-betreuung-paar" role="img" aria-label="Links ein Nachrichtenfenster: Ihre Bitte „Ab Januar montags geschlossen. Bitte auf der Seite ändern.“ und die Antwort „Ist online.“ Darunter eine Leiste „Stunden diesen Monat“, zum Teil gefüllt, ohne Zahl. Rechts die Seite ihre-domain.de mit den Öffnungszeiten, beim Montag steht jetzt „geschlossen“." data-herein>
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Nachrichten</span></p>
+        <div class="ob-chat">
+          <p class="ob-blase">Ab Januar montags geschlossen. Bitte auf der Seite ändern.</p>
+          <p class="ob-blase ob-blase-dunkel">Ist online.</p>
+        </div>
+        <div class="ob-stapel ob-stapel-eng ob-betreuung-stunden">
+          <span class="ob-mono ob-neben">Stunden diesen Monat</span>
+          <span class="ob-betreuung-leiste"><i class="ob-zeile ob-akzent ob-anteil ob-a40"></i></span>
+        </div>
+      </div>
+      <div class="rahmen-browser hell">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+        <div class="ob">
+          <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i></span></div>
+          <p class="ob-stark">Öffnungszeiten</p>
+          <ul class="ob-liste">
+            <li><span>Montag</span><span class="ob-akzent-text ob-stark">geschlossen</span></li>
+            <li><span>Dienstag</span><i class="ob-zeile ob-wert-l"></i></li>
+            <li><span>Mittwoch</span><i class="ob-zeile ob-wert-l"></i></li>
+            <li><span>Donnerstag</span><i class="ob-zeile ob-wert-l"></i></li>
+            <li><span>Freitag</span><i class="ob-zeile ob-wert-l"></i></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4. Anordnung A: Kapitel schmal links, Auswertung als Mail groß rechts (ob-betreuung-auswertung).
+     Moment „Linie“: die Balken der drei Werte ziehen nacheinander (ob-fuellen). -->
+<section class="abschnitt weiss" id="auswertung" data-leiste="Auswertung">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Sehen, was die Seite bringt</h2>
+      <p>Regelmäßig bekommen Sie eine kurze Auswertung: wie viele Menschen Ihre Seite besuchen, woher sie kommen und wie viele anfragen. Mit diesen Zahlen bessert webgipfel Titel, Texte und Seiten für Google nach. Ziel sind mehr Anfragen. Ob sie kommen, zeigt die nächste Auswertung.</p>
+      <ul>
+        <li>Zahlen zu Besuchern und Anfragen</li>
+        <li>Woher die Besucher kommen</li>
+        <li>Laufende SEO aus der Auswertung</li>
+        <li>Nächste Schritte vorgeschlagen</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte ob-betreuung-auswertung" role="img" aria-label="Auswertung als kurze Mail mit dem Betreff „Auswertung · ihre-domain.de“. Drei Zeilen Besuche, Anfragen und Über Google gekommen, die Werte als graue Balken unterschiedlicher Länge statt Zahlen. Darunter der Abschnitt „Zuletzt geändert“ mit einem Punkt und zwei Textzeilen." data-moment="linie">
+      <p class="ob-kopf"><span>Auswertung · ihre-domain.de</span><span>an: Ihr Name</span></p>
+      <ul class="ob-liste ob-fuellen">
+        <li><span>Besuche</span><span class="ob-betreuung-wert"><i class="ob-zeile ob-anteil ob-a80"></i></span></li>
+        <li><span>Anfragen</span><span class="ob-betreuung-wert"><i class="ob-zeile ob-anteil ob-a25"></i></span></li>
+        <li><span>Über Google gekommen</span><span class="ob-betreuung-wert"><i class="ob-zeile ob-anteil ob-a60"></i></span></li>
+      </ul>
+      <div class="ob-stapel">
+        <p class="ob-stark">Zuletzt geändert</p>
+        <div class="ob-betreuung-geaendert"><span class="ob-punkt"></span><span class="ob-zeilen"><i></i><i></i></span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Verweise: kein passendes Projekt (Fall d), darum steht „Alle Projekte ansehen“ zwischen Verweis-Zeile und Hinweis-Zeile.
+     Sätze aus der Textdatei auf etwa zwölf Wörter gekürzt. Kleiner Abschnitt, nicht in der Leiste. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:webdesign}}"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Wenn die Seite erst entstehen soll. Die Betreuung schließt direkt an.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Wenn Ihre Seite gründlich geprüft werden soll oder neue Seiten braucht.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:ki-loesungen}}"><span class="leistungszeile-name">KI-Lösungen</span><span class="leistungszeile-text">Wenn ein Assistent auf Ihrer Seite Fragen beantworten soll.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <p data-herein><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu Hosting oder Änderungen?</strong> Der Assistent antwortet sofort.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Frage aus der Textdatei, ein Satz, beide Knöpfe mit angekreuzter Leistung. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Was ändert sich bei Ihnen <em>oft</em>?</h2>
+      <p class="vorspann abschluss-satz">Nennen Sie es in der Anfrage, etwa Öffnungszeiten, Angebote oder Termine.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

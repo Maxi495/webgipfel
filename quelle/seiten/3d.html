@@ -1,0 +1,191 @@
+---
+titel: 3D-Website und 3D-Animation erstellen lassen | webgipfel
+beschreibung: 3D-Szenen für Websites, Produktmodelle zum Drehen, 3D-Animationen für Anzeigen und Logos in 3D. webgipfel baut sie als Teil Ihrer Website oder einzeln.
+art: leistung
+pfad: Leistungen=leistungen > 3D
+leistung: 3d
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/3d.css
+---
+<!-- Leistungsseite „3D“ (Phase 3, Agent L3). Muster: quelle/seiten/webdesign.html und BAUSTEINE.md,
+     „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/3d.md.
+     Folge A, B, C, D: Die Bühne steht an dritter Stelle (Anzeige in drei Formaten ist das breiteste Bild).
+     Bilder: Video der Startseiten-Szene (eigene Aufnahme, assets/bild/leistung/3d), Oberfläche 5.7, neue Oberfläche
+     „Anzeige in drei Formaten“ und „Logo als Körper“ (assets/css/seiten/3d.css).
+     Kreative Momente (einer): Punkt der Hauptüberschrift (F8 und sein Ausschnitt sind in der Korrektur weggefallen).
+     Annahmen aus der Textdatei tragen data-platzhalter="Nr. 12, Annahme: Maxi bestätigt". -->
+
+<!-- Einstieg: nur Schrift. Große Zeile endet mit Punkt, darum data-moment="punkt".
+     „aus demselben Modell“ stützt sich auf Stichpunkt 9 (Annahme). -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Ihr Produkt in 3D, von allen Seiten<span class="punkt">.</span></span>
+    <span class="einstieg-klein">3D-Websites und 3D-Animationen aus München</span>
+  </h1>
+  <p class="vorspann einstieg-satz">Ihre Kundschaft dreht Ihr Produkt auf der Website selbst, und <span data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">aus demselben Modell</span> entstehen Bilder und kurze Videos für Ihre Werbung.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Baustein 1, Anordnung A. Bildidee Video: stumme Aufnahme des 3D-Einstiegs der Startseite, die Maus fährt einmal quer,
+     die Geräte neigen sich mit. Standbild davor: dieselbe Szene in Ruhe. Eigene Aufnahme vom 15.12.2026. -->
+<section class="abschnitt weiss" id="website" data-leiste="Website">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>3D auf der Website</h2>
+      <p>Ein Gegenstand neigt sich, sobald die Maus näher kommt. Eine Szene dreht sich weiter, während jemand scrollt. webgipfel baut solche Elemente und ganze Szenen direkt in Ihre Seite.</p>
+      <ul>
+        <li>Reagiert auf Maus und Scrollen, am Handy auf den Finger</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Standbild zuerst, die Szene lädt danach</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Ruhigere Fassung am Handy und bei „Bewegung reduzieren“</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Texte bleiben normaler Seitentext, lesbar für Google und Vorleseprogramme</li>
+      </ul>
+    </div>
+    <figure class="rahmen-browser" data-herein>
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">webgipfel.com</span></div>
+      <div class="medium medium-16-9">
+        <picture><source type="image/avif" srcset="/assets/bild/leistung/3d/3d-szene-standbild-640.avif 640w, /assets/bild/leistung/3d/3d-szene-standbild-960.avif 960w, /assets/bild/leistung/3d/3d-szene-standbild-1280.avif 1280w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/leistung/3d/3d-szene-standbild-960.webp" srcset="/assets/bild/leistung/3d/3d-szene-standbild-640.webp 640w, /assets/bild/leistung/3d/3d-szene-standbild-960.webp 960w, /assets/bild/leistung/3d/3d-szene-standbild-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 100vw" width="1280" height="720" alt="Startseite von webgipfel.com: links die Überschrift „Vom ersten Schritt zum Gipfel.“, rechts schweben Rechner, Tablets und Handys mit Projektseiten schräg im Raum und neigen sich mit der Maus." loading="lazy" decoding="async"></picture>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/bild/leistung/3d/3d-szene.mp4"></video>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2, Anordnung B (gedreht): Kapitel im Quelltext zuerst, ab 900 px steht die Produktansicht links.
+     Oberfläche 5.7 aus OBERFLAECHEN.md, statisch (bedienbare Oberflächen gibt es noch nicht). Die Liste stützt sich ganz
+     auf Annahmen (Stichpunkte 7 bis 9 und 14). -->
+<section class="abschnitt weiss" id="produkte" data-leiste="Produkte">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Produkte zum Drehen</h2>
+      <p>Ihr Produkt steht als 3D-Modell auf Ihrer Website. Mit Maus oder Finger lässt es sich drehen und nah heranholen. So sieht man auch die Rückseite, von der es oft kein Foto gibt.</p>
+      <ul>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Gebaut nach Konstruktionsdaten, Zeichnungen oder Fotos mit Maßen</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Erst die Form, dann Material und Licht</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Das Modell dient auch Ihrer Werbung</li>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Die fertigen 3D-Dateien bekommen Sie</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte ob-3d-ansicht" role="img" aria-label="Produktansicht einer Tischleuchte ohne Marke als schlichte 3D-Form. Darunter ein Bogen mit Griff zum Drehen, rechts ein Regler zum Heranholen, unten drei kleine Ansichten: vorn, Seite, oben." data-herein>
+      <svg class="ob-ding" viewBox="0 0 160 152" aria-hidden="true">
+        <path class="f2" d="M52 24h48l12 40H40z"/><path class="f3" d="M100 24l16-7 14 39-18 8z"/><path class="f1" d="M52 24l16-7h48l-16 7z"/>
+        <path d="M76 64v50"/>
+        <path class="f2" d="M50 114h52v10H50z"/><path class="f1" d="M50 114l12-6h52l-12 6z"/><path class="f3" d="M102 114l12-6v10l-12 6z"/>
+        <path class="spur" d="M24 136q56 16 112 0M148 30v80"/>
+        <circle class="griff" cx="80" cy="144" r="4"/><circle class="griff" cx="148" cy="52" r="4"/>
+      </svg>
+      <div class="ob-ansichten">
+        <span class="ob-aktiv"><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f2" d="M14 9h12l4 10H10z"/><path d="M20 19v11M13 31h14"/></svg></span>vorn</span>
+        <span><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f3" d="M16 9h8l3 10H13z"/><path d="M20 19v11M15 31h10"/></svg></span>Seite</span>
+        <span><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f2" d="M9 9h22v22H9z"/><path class="f1" d="M15 15h10v10H15z"/></svg></span>oben</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3, Anordnung C (Bühne, dunkel). Neue Oberfläche aus Grundteilen: Anzeige im Hochformat im Handy-Rahmen,
+     daneben dasselbe Bild quadratisch und quer. Die drei Formate stützen sich auf Stichpunkt 13 (Annahme). -->
+<section class="abschnitt dunkel" id="werbung" data-leiste="Werbung">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>3D für Ihre Werbung</h2>
+        <p>Für Anzeigen und Social Media macht webgipfel aus dem Modell Standbilder und kurze Videos. Blickwinkel und Hintergrund legen Sie mit webgipfel fest.</p>
+      </div>
+      <ul>
+        <li data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">Quer-, Hoch- und Quadratformat</li>
+        <li>Schaltung der Anzeigen über die Leistung <a href="{{seite:werbeanzeigen}}">Werbeanzeigen</a></li>
+        <li>Ihre Kanäle bespielen Sie weiter selbst</li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Anzeige im Hochformat auf einem Handy: oben der Absender als Balken und das Wort „Anzeige“, darunter füllend das 3D-Bild einer Tischleuchte vor einfarbigem Grund, unten der Knopf „Mehr erfahren“. Daneben dasselbe Bild quadratisch und im Querformat." data-herein data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">
+      <div class="rahmen-handy hell">
+        <div class="ob ob-3d-anzeige">
+          <p class="ob-reihe ob-zwischen"><i class="ob-zeile ob-m"></i><span class="ob-etikett">Anzeige</span></p>
+          <span class="ob-bild dunkel"><svg class="ob-ding" viewBox="26 6 118 126" aria-hidden="true"><path class="f2" d="M52 24h48l12 40H40z"/><path class="f3" d="M100 24l16-7 14 39-18 8z"/><path class="f1" d="M52 24l16-7h48l-16 7z"/><path d="M76 64v50"/><path class="f2" d="M50 114h52v10H50z"/><path class="f1" d="M50 114l12-6h52l-12 6z"/><path class="f3" d="M102 114l12-6v10l-12 6z"/></svg></span>
+          <span class="ob-zeilen"><i></i><i></i></span>
+          <span class="ob-knopf ob-knopf-breit">Mehr erfahren</span>
+        </div>
+      </div>
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Dasselbe Bild in anderen Formaten</span></p>
+        <div class="ob-spalten ob-spalten-5-7 ob-3d-formate">
+          <span class="ob-stapel ob-stapel-eng"><span class="ob-bild ob-bild-quadrat dunkel"><svg class="ob-ding" viewBox="26 6 118 126" aria-hidden="true"><path class="f2" d="M52 24h48l12 40H40z"/><path class="f3" d="M100 24l16-7 14 39-18 8z"/><path class="f1" d="M52 24l16-7h48l-16 7z"/><path d="M76 64v50"/><path class="f2" d="M50 114h52v10H50z"/><path class="f1" d="M50 114l12-6h52l-12 6z"/><path class="f3" d="M102 114l12-6v10l-12 6z"/></svg></span><span class="ob-mono ob-neben">Quadrat</span></span>
+          <span class="ob-stapel ob-stapel-eng"><span class="ob-bild ob-bild-breit dunkel"><svg class="ob-ding" viewBox="26 6 118 126" aria-hidden="true"><path class="f2" d="M52 24h48l12 40H40z"/><path class="f3" d="M100 24l16-7 14 39-18 8z"/><path class="f1" d="M52 24l16-7h48l-16 7z"/><path d="M76 64v50"/><path class="f2" d="M50 114h52v10H50z"/><path class="f1" d="M50 114l12-6h52l-12 6z"/><path class="f3" d="M102 114l12-6v10l-12 6z"/></svg></span><span class="ob-mono ob-neben">Querformat</span></span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4, Anordnung D: Kapitel breit links, rechts eine nachgebaute Oberfläche (Korrektur Phase 3): ein neutrales
+     Beispiel-Logo (Quadrat mit Raute, kein Zeichen von webgipfel) erst flach, dann als Körper mit Vorder-, Ober- und
+     Seitenfläche, darunter der Bogen zum Drehen wie in 5.7. Vorher stand hier Foto F8 (Bergrelief); es zeigte nicht,
+     was der Text sagt. Die Bildidee bleibt ein Video des 3D-Zeichens, sobald das Zeichen entschieden ist. -->
+<section class="abschnitt weiss" id="marke" data-leiste="Marke">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Logo und Marke in 3D</h2>
+      <p>Aus Ihrem Logo wird ein Körper mit Material und Licht. Auf der Website dreht er sich unter der Maus, im Video steht er am Anfang. Form und Farben bleiben so, wie Ihre Marke sie vorgibt.</p>
+      <ul>
+        <li>3D-Fassung Ihres bestehenden Logos</li>
+        <li>Als Animation oder zum Drehen auf der Website</li>
+        <li>Auch für weitere Markenelemente</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte ob-3d-logo" role="img" aria-label="Ein Beispiel-Logo, ein Quadrat mit einer Raute darin: links flach, rechts dasselbe Zeichen als Körper mit Vorderseite, Oberseite und Seite. Darunter ein Bogen mit Griff zum Drehen." data-herein>
+      <svg class="ob-ding" viewBox="0 0 240 150" aria-hidden="true">
+        <rect class="f2" x="16" y="42" width="64" height="64" rx="4"/><path class="f4" d="M48 56l18 18-18 18-18-18z"/>
+        <path class="spur" d="M96 74h32M122 68l6 6-6 6"/>
+        <path class="f1" d="M146 42l18-14h64l-18 14z"/><path class="f3" d="M210 42l18-14v64l-18 14z"/>
+        <rect class="f2" x="146" y="42" width="64" height="64"/><path class="f4" d="M178 56l18 18-18 18-18-18z"/>
+        <path class="spur" d="M138 130q48 14 96 0"/><circle class="griff" cx="186" cy="137" r="4"/>
+      </svg>
+      <p class="ob-reihe ob-zwischen ob-neben"><span>Ihr Logo</span><span>als Körper</span></p>
+    </figure>
+  </div>
+</section>
+
+<!-- Projekte (Korrektur Phase 3): nur Isarwave als einzelne Designreferenz (Fall c der Vorlage). Ihre Karte nennt die
+     bewegte Partikel-Bühne; die Karte von SCHLOTZ zeigt nichts in 3D und ist darum hier weggefallen. Die Textdatei führt
+     beide als Annahme (Frage 8: Herkunft der Animationen), darum trägt der Block weiter data-platzhalter. -->
+<section class="abschnitt" id="projekte" data-leiste="Projekte">
+  <div class="breite aufteilung aufteilung-5-7">
+    <div class="stapel" data-herein>
+      <header class="abschnittskopf">
+        <h2>Passendes <em>Projekt</em></h2>
+      </header>
+      <p><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
+    <div data-herein data-platzhalter="Nr. 12, Annahme: Maxi bestätigt">
+      <!-- teil:projekt-karte name=isarwave -->
+    </div>
+  </div>
+</section>
+
+<!-- Verweise: verwandte Leistungen und die Hinweis-Zeile zum Assistenten. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:webdesign}}"><span class="leistungszeile-name">Websites</span><span class="leistungszeile-text">Wenn die Szene Teil einer neuen Seite werden soll.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:werbeanzeigen}}"><span class="leistungszeile-name">Werbeanzeigen</span><span class="leistungszeile-text">Für das Schalten Ihrer 3D-Bilder und Videos bei Google, Facebook, Instagram und TikTok.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:logo}}"><span class="leistungszeile-name">Logo und Erscheinungsbild</span><span class="leistungszeile-text">Wenn das Logo erst noch entstehen soll.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu 3D?</strong> Der Assistent antwortet sofort.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Überschrift ohne Punkt, ein betontes Wort. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Zeigen Sie, was sich <em>drehen</em> soll</h2>
+      <p class="vorspann abschluss-satz">Ein Foto oder eine Skizze reicht, um darüber zu sprechen.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

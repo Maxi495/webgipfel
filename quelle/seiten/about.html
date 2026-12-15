@@ -1,0 +1,167 @@
+---
+titel: Über uns | webgipfel, Webagentur aus München
+beschreibung: webgipfel ist eine Webagentur aus München, gegründet 2024 von Maximilian Pfeiffer und Aleksandar Djukic. Sie sprechen direkt mit den Gründern.
+art: seite
+pfad: Über uns
+css-spaet: /assets/css/seiten/about.css
+---
+<!-- Über uns (Phase 3, Agent UA). Ersetzt die alte about.html.
+     Farbfolge: Einstieg grau, Team hellweiß, Name und Bergfoto grau, München hellweiß, Haltung dunkel, Arbeitsweise grau, Anfrage dunkel, Fuß dunkel.
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Ausschnitt am Bergfoto, Linie über der Haltung.
+     Keine Belege auf dieser Seite (Gesamtplan 9). Fakten zu den Gründern nur von der alten Über-uns-Seite (Stand 08.10.2026). -->
+
+<!-- 01 Einstieg: kein Foto im ersten Bildschirm, die h1 bleibt das größte Element -->
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Sie sprechen direkt mit den Gründern<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Über webgipfel, Webagentur aus München</span>
+  </h1>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Team: zwei Porträts versetzt (KI-Porträts, laut Maxi übergangsweise erlaubt, keine Platzhalter) -->
+<section class="abschnitt weiss" id="team" data-leiste="Team">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-herein>
+      <h2>Wer Ihre Seite baut</h2>
+      <p>Maximilian Pfeiffer und Aleksandar Djukic bauen jede Seite selbst.</p>
+    </header>
+    <div class="aufteilung aufteilung-versetzt" data-herein="gruppe">
+      <figure class="s-about-person">
+        <div class="medium medium-4-5">
+          <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-portrait-maximilian-480.avif 480w, /assets/bild/foto/ueber-uns-portrait-maximilian-900.avif 900w" sizes="(min-width: 900px) 45vw, 100vw"><img src="/assets/bild/foto/ueber-uns-portrait-maximilian-900.webp" srcset="/assets/bild/foto/ueber-uns-portrait-maximilian-480.webp 480w, /assets/bild/foto/ueber-uns-portrait-maximilian-900.webp 900w" sizes="(min-width: 900px) 45vw, 100vw" width="900" height="1117" alt="Porträt von Maximilian Pfeiffer" decoding="async"></picture>
+        </div>
+        <figcaption>
+          <h3>Maximilian Pfeiffer</h3>
+          <p class="klein nebentext">Mitgründer</p>
+          <p>Programmiert seit sechs Jahren, erst Apps, dann Websites. Seit drei Jahren gestaltet er sie auch.</p>
+        </figcaption>
+      </figure>
+      <figure class="s-about-person">
+        <div class="medium medium-4-5">
+          <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-portrait-alexander-480.avif 480w, /assets/bild/foto/ueber-uns-portrait-alexander-900.avif 900w" sizes="(min-width: 900px) 40vw, 100vw"><img src="/assets/bild/foto/ueber-uns-portrait-alexander-900.webp" srcset="/assets/bild/foto/ueber-uns-portrait-alexander-480.webp 480w, /assets/bild/foto/ueber-uns-portrait-alexander-900.webp 900w" sizes="(min-width: 900px) 40vw, 100vw" width="900" height="1117" alt="Porträt von Aleksandar Djukic" loading="lazy" decoding="async"></picture>
+        </div>
+        <figcaption>
+          <h3>Aleksandar Djukic</h3>
+          <p class="klein nebentext">Mitgründer</p>
+          <p>Programmiert seit vier Jahren und hat schon mehrere Landing Pages und Websites umgesetzt.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Name: F1 Bergfoto groß (16 : 9, am Handy 4 : 5), Moment „Ausschnitt öffnet sich“ -->
+<section class="abschnitt" id="name" data-leiste="Der Name">
+  <div class="breite stapel">
+    <div class="medium medium-16-9 medium-handy-4-5" data-moment="ausschnitt">
+      <picture>
+        <source media="(max-width: 599px)" type="image/avif" srcset="/assets/bild/foto/ueber-uns-berg-hoch-640.avif 640w, /assets/bild/foto/ueber-uns-berg-hoch-960.avif 960w" sizes="100vw">
+        <source media="(max-width: 599px)" type="image/webp" srcset="/assets/bild/foto/ueber-uns-berg-hoch-640.webp 640w, /assets/bild/foto/ueber-uns-berg-hoch-960.webp 960w" sizes="100vw">
+        <source type="image/avif" srcset="/assets/bild/foto/ueber-uns-berg-960.avif 960w, /assets/bild/foto/ueber-uns-berg-1440.avif 1440w, /assets/bild/foto/ueber-uns-berg-1920.avif 1920w" sizes="(min-width: 1440px) 1312px, 92vw">
+        <img src="/assets/bild/foto/ueber-uns-berg-1440.webp" srcset="/assets/bild/foto/ueber-uns-berg-960.webp 960w, /assets/bild/foto/ueber-uns-berg-1440.webp 1440w, /assets/bild/foto/ueber-uns-berg-1920.webp 1920w" sizes="(min-width: 1440px) 1312px, 92vw" width="1920" height="1080" alt="Die Zugspitze im klaren Winterlicht, davor verschneite Hänge" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="s-about-name" data-herein>
+      <h2>Woher der <em>Name</em> kommt</h2>
+      <p>Von München aus sieht man an klaren Tagen die Alpen. Daher kommt der Name: Websites von webgipfel sollen ganz oben stehen, bei Google und im Kopf Ihrer Kundschaft.</p>
+      <p>Der Leitsatz dazu lautet „Vom ersten Schritt zum Gipfel.“ Gemeint ist der ganze Weg, vom ersten Gespräch bis zur fertigen Seite und darüber hinaus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- München: F2 (4 : 5) groß, F3 und F4 (3 : 2) ungleich darunter; Anordnung in about.css -->
+<section class="abschnitt weiss" id="muenchen" data-leiste="München">
+  <div class="breite s-about-galerie">
+    <header class="abschnittskopf s-about-galerie-text" data-herein>
+      <h2>Zu Hause in <em>München</em></h2>
+      <p>webgipfel arbeitet für Betriebe in München und im Umland, genauso für Betriebe aus ganz Deutschland. Das Erstgespräch findet per Video, am Telefon oder persönlich in München statt.</p>
+    </header>
+    <figure class="s-about-galerie-gross">
+      <div class="medium medium-4-5">
+        <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-muenchen-alpen-480.avif 480w, /assets/bild/foto/ueber-uns-muenchen-alpen-960.avif 960w, /assets/bild/foto/ueber-uns-muenchen-alpen-1440.avif 1440w" sizes="(min-width: 900px) 40vw, 100vw"><img src="/assets/bild/foto/ueber-uns-muenchen-alpen-960.webp" srcset="/assets/bild/foto/ueber-uns-muenchen-alpen-480.webp 480w, /assets/bild/foto/ueber-uns-muenchen-alpen-960.webp 960w, /assets/bild/foto/ueber-uns-muenchen-alpen-1440.webp 1440w" sizes="(min-width: 900px) 40vw, 100vw" width="1440" height="1800" alt="München vom Olympiaberg aus, dahinter die verschneite Alpenkette" loading="lazy" decoding="async"></picture>
+      </div>
+    </figure>
+    <figure class="s-about-galerie-breit">
+      <div class="medium">
+        <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-frauenkirche-480.avif 480w, /assets/bild/foto/ueber-uns-frauenkirche-960.avif 960w, /assets/bild/foto/ueber-uns-frauenkirche-1440.avif 1440w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/foto/ueber-uns-frauenkirche-960.webp" srcset="/assets/bild/foto/ueber-uns-frauenkirche-480.webp 480w, /assets/bild/foto/ueber-uns-frauenkirche-960.webp 960w, /assets/bild/foto/ueber-uns-frauenkirche-1440.webp 1440w" sizes="(min-width: 900px) 55vw, 100vw" width="1440" height="960" alt="Die Türme der Frauenkirche über den Dächern der Altstadt" loading="lazy" decoding="async"></picture>
+      </div>
+    </figure>
+    <figure class="s-about-galerie-klein">
+      <div class="medium">
+        <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-isar-480.avif 480w, /assets/bild/foto/ueber-uns-isar-960.avif 960w" sizes="(min-width: 900px) 30vw, 75vw"><img src="/assets/bild/foto/ueber-uns-isar-960.webp" srcset="/assets/bild/foto/ueber-uns-isar-480.webp 480w, /assets/bild/foto/ueber-uns-isar-960.webp 960w" sizes="(min-width: 900px) 30vw, 75vw" width="1440" height="960" alt="Die Isar mit der Kirche St. Maximilian am Ufer" loading="lazy" decoding="async"></picture>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Haltung: Antrieb und Werte (02-Wofuer-webgipfel-steht.md), daneben V1 Wolken am Grat mit Standbild und Pausenknopf -->
+<section class="abschnitt dunkel" id="haltung" data-leiste="Haltung">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-moment="linie">
+      <h2>Wofür webgipfel steht</h2>
+      <p>Viele Websites kleiner Betriebe laden langsam und sehen aus wie die der Konkurrenz. Ihre Seite soll zeigen, wie gut Ihr Betrieb arbeitet.</p>
+    </header>
+    <div class="aufteilung aufteilung-5-7 aufteilung-mitte">
+      <dl class="s-about-werte" data-herein="gruppe">
+        <div>
+          <dt>Sorgfalt</dt>
+          <dd>Jede Seite wird selbst geplant, programmiert <span data-platzhalter="Nr. 17, Annahme: Maxi bestätigt">und auf Handy und Rechner getestet</span>, bevor sie online geht.</dd>
+        </div>
+        <div>
+          <dt>Tempo</dt>
+          <dd>Kurze Wege, schnelle Antworten. Den Zwischenstand Ihres Projekts sehen Sie unter <a href="{{seite:ihr-projekt}}">„Ihr Projekt“</a>.</dd>
+        </div>
+        <div>
+          <dt>Nahbar</dt>
+          <dd>Sie sprechen mit den Leuten, die Ihre Seite bauen, und bekommen Antworten, die man ohne Fachwissen versteht.</dd>
+        </div>
+        <div>
+          <dt>Modern</dt>
+          <dd>KI gehört zur Arbeitsweise, und webgipfel sagt das offen. Was online geht, hat vorher ein Mensch geprüft.</dd>
+        </div>
+      </dl>
+      <figure data-herein>
+        <div class="medium medium-16-9">
+          <picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-wolken-grat-standbild-640.avif 640w, /assets/bild/foto/ueber-uns-wolken-grat-standbild-960.avif 960w, /assets/bild/foto/ueber-uns-wolken-grat-standbild-1280.avif 1280w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/foto/ueber-uns-wolken-grat-standbild-960.webp" srcset="/assets/bild/foto/ueber-uns-wolken-grat-standbild-640.webp 640w, /assets/bild/foto/ueber-uns-wolken-grat-standbild-960.webp 960w, /assets/bild/foto/ueber-uns-wolken-grat-standbild-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 100vw" width="1280" height="720" alt="Wolken ziehen an einem verschneiten Berggrat vorbei" loading="lazy" decoding="async"></picture>
+          <video muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/video/ueber-uns-wolken-grat.mp4"></video>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Arbeitsweise: drei ungleiche Karten (5 + 4 + 3), hell und dunkel gemischt; verlinkt Ablauf und Projekte (Gesamtplan 9, „Wer verlinkt wohin“) -->
+<section class="abschnitt" id="arbeitsweise" data-leiste="Arbeitsweise">
+  <div class="breite stapel">
+    <header class="abschnittskopf" data-herein>
+      <h2>So arbeitet webgipfel</h2>
+    </header>
+    <div class="aufteilung aufteilung-5-4-3" data-herein="gruppe">
+      <a class="karte dunkel" href="{{seite:ablauf}}">
+        <h3>Vier Schritte bis online</h3>
+        <p>Erstgespräch und Analyse, Konzept und Design, Entwicklung, Launch. Den Zwischenstand sehen Sie unter „Ihr Projekt“.</p>
+        <span class="karte-fuss pfeillink"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></span>
+      </a>
+      <article class="karte flaeche">
+        <h3>Alles aus einer Hand</h3>
+        <p>Strategie, Texte, Gestaltung, Programmierung und SEO kommen von einem Team. Die Texte sind bei Webprojekten im Preis.</p>
+      </article>
+      <a class="karte flaeche" href="{{seite:projekte}}">
+        <h3>Arbeiten ansehen</h3>
+        <p>Die Fallstudie MAT Elektrotechnik und vier Designreferenzen.</p>
+        <span class="karte-fuss pfeillink"><span class="rollen"><span data-text="Alle Projekte">Alle Projekte</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Anfrage: Abschluss dunkel (davor grau, danach der Fuß: zwei dunkle Flächen) -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Lernen Sie die <em>Gründer</em> kennen</h2>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

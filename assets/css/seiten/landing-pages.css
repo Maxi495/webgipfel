@@ -1,0 +1,33 @@
+/* webgipfel: nur für /landing-pages. Zwei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-)
+   und die Lage der Handy-Rahmen. Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Handy-Rahmen mittig in ihrer Spalte (Baustein 1 und 3) */
+.s-landing-pages-handy { justify-self: center; }
+.s-landing-pages-paar { justify-content: center; }
+
+/* Anzeige und Kopf der Landing Page (Baustein 2, ob-landing-pages-abgleich): nebeneinander, die Überschriften in derselben Zeile (subgrid),
+   dazwischen eine Linie in der Akzentfarbe. In schmalen Oberflächen untereinander, die Linie senkrecht. */
+.ob-landing-pages-raster { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ob-landing-pages-teil { display: grid; align-content: start; gap: var(--abstand-2); padding: var(--abstand-4); border: var(--strich) solid var(--linie); border-radius: var(--ecke-klein); }
+.ob-landing-pages-seite { border-color: var(--linie-stark); background-color: var(--grund); }
+.ob-landing-pages-seite > .ob-pfad { padding-bottom: var(--abstand-2); border-bottom: var(--strich) solid var(--linie); }
+.ob-landing-pages-titel { font-size: 1.3em; font-weight: var(--gewicht-titel); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+.ob-landing-pages-teil .ob-zeilen { align-content: start; margin-top: var(--abstand-1); }
+.ob-landing-pages-linie { justify-self: start; width: var(--strich-fokus); height: var(--abstand-6); margin-left: var(--abstand-4); }
+@container (min-width: 34rem) {
+  /* Auf der Bühne breit: größer gesetzt, damit die Oberfläche die zwölf Spalten trägt */
+  .ob-landing-pages-raster { grid-template-columns: minmax(0, 1fr) var(--abstand-8) minmax(0, 1fr); grid-template-rows: auto auto auto; font-size: 1.2em; }
+  .ob-landing-pages-teil { padding: var(--abstand-5); gap: var(--abstand-3); }
+  .ob-landing-pages-teil { grid-row: 1 / 4; grid-template-rows: subgrid; }
+  .ob-landing-pages-raster > .ob-landing-pages-teil:first-child { grid-column: 1; }
+  .ob-landing-pages-raster > .ob-landing-pages-seite { grid-column: 3; }
+  .ob-landing-pages-linie { grid-column: 2; grid-row: 2; align-self: center; justify-self: stretch; width: auto; height: var(--strich-fokus); margin: 0 calc(var(--strich) * -1); }
+}
+
+/* Auswertung ohne Zahlen (Baustein 4): Beschriftung links, Balken rechts, jeder kürzer als der vorige */
+.ob-landing-pages-balken > li { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); align-items: center; gap: var(--abstand-3); }
+.ob-landing-pages-balken .ob-zeile { height: 1.25em; }
+.ob-landing-pages-fassungen .ob-kasten { gap: var(--abstand-3); }
+@container (max-width: 22rem) {
+  .ob-landing-pages-balken > li { grid-template-columns: minmax(0, 1fr); gap: var(--abstand-1); }
+}

@@ -1,0 +1,238 @@
+---
+titel: Webdesign München: Website erstellen lassen | webgipfel
+beschreibung: Webdesign aus München: webgipfel plant, schreibt, gestaltet und programmiert Ihre Website. Code, Zugänge und Domain gehören Ihnen.
+art: leistung
+pfad: Leistungen=leistungen > Websites
+leistung: webdesign
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/webdesign.css
+---
+<!-- Leistungsseite „Websites“ (Phase 3, Agent L0). Muster für alle zehn Leistungsseiten: quelle/vorlagen/leistung.html und
+     BAUSTEINE.md, „Seitenmuster Leistungsseite“. Text: Neuaufbau/Texte/leistungen/webdesign.md.
+     Drei Zonen: Einstieg grau · „Was dazugehört“ hellweiß (Strategie, Konzept, Umsetzung) mit einem dunklen Baustein über
+     die volle Breite (Design) · Projekte und Verweise grau · Abschluss dunkel, Fuß dunkel.
+     Kreative Momente (drei): Punkt der Hauptüberschrift, Linie (die Skizze füllt sich), Punkt (Haken der Prüfliste).
+     Die nummerierten Stichpunkte der Textdatei stehen nicht als Abschnitt auf der Seite; ihr Inhalt steckt in den Bausteinen. -->
+
+<!-- Einstieg: nur Schrift, kein Bild. Große Zeile endet mit Punkt, darum data-moment="punkt". -->
+<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Jede Seite führt zur Anfrage<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Webdesign aus München</span>
+  </h1>
+  <p class="vorspann einstieg-satz">Planung, Texte, Design und Code kommen von webgipfel, damit Besucher schnell sehen, was Sie anbieten, und bei Ihnen anfragen.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Was dazugehört, Baustein 1. Anordnung A: Kapitel schmal links (5 Spalten), Bild groß rechts (7 Spalten).
+     Oberfläche 5.1 aus OBERFLAECHEN.md. -->
+<section class="abschnitt weiss" id="strategie" data-leiste="Strategie">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Strategie</h2>
+      <p>Am Anfang steht die Frage, wen die Website erreichen soll und was diese Menschen bei Ihnen suchen. Danach ordnet webgipfel Ihr Angebot und legt fest, welche wenigen Sätze ein Besucher behalten soll. Sie bekommen einen Seitenplan mit allen Seiten und ihren Verbindungen.</p>
+      <ul>
+        <li>Wen die Website erreichen soll</li>
+        <li>Ihr Angebot in klarer Ordnung</li>
+        <li>Wenige Sätze, die hängen bleiben</li>
+        <li>Seitenplan mit allen Seiten</li>
+      </ul>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="Seitenplan als Baum: oben die Startseite, darunter Leistungen, Über uns und Kontakt, unter Leistungen drei Unterseiten. Hervorgehoben ist der Weg von der Startseite über eine Leistung bis zum Kontakt." data-herein>
+      <p class="ob-kopf"><span>Seitenplan</span></p>
+      <div class="ob-baum">
+        <span class="ob-knoten ob-weg ob-baum-wurzel">Startseite</span>
+        <span class="ob-knoten ob-weg">Leistungen</span>
+        <span class="ob-knoten">Über uns</span>
+        <span class="ob-knoten ob-weg ob-ziel">Kontakt</span>
+        <span class="ob-baum-unter">
+          <span class="ob-knoten"><i class="ob-zeile"></i></span>
+          <span class="ob-knoten ob-weg"><i class="ob-zeile ob-akzent"></i></span>
+          <span class="ob-knoten"><i class="ob-zeile"></i></span>
+        </span>
+        <span class="ob-baum-rueckweg"></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2. Anordnung B (gedreht): im Quelltext das Kapitel zuerst (Handy, Vorlesen), ab 900 px Bild groß links,
+     Kapitel rechts. Gleiche Farbe wie Baustein 1, darum teilen sich beide einen Abstand.
+     Moment „Linie“: Balken der Skizze ziehen nacheinander (ob-fuellen). -->
+<section class="abschnitt weiss" id="konzept" data-leiste="Konzept">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Konzept und Texte</h2>
+      <p>Bevor gestaltet wird, sehen Sie die wichtigen Seiten als Skizze. Darauf steht, welche Inhalte in welcher Reihenfolge kommen und wo der Weg zur Anfrage verläuft. Die Texte schreibt webgipfel aus dem, was Sie im Gespräch erzählen. Eigene Texte und Fotos können Sie mitbringen.</p>
+      <ul>
+        <li>Skizze der wichtigen Seiten</li>
+        <li>Klarer Weg bis zur Anfrage</li>
+        <li>Texte im Preis</li>
+        <li>Eigenes Material möglich</li>
+        <li><a href="{{seite:inhalte}}">Fotos und Videos</a> als Zusatz</li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Skizze einer Seite, einmal für den Rechner und einmal schmal für das Handy: Überschrift, Text, Bildplatz, drei Kästen und ein Knopf „Anfrage“. Am Rand stehen die Nummern 01 bis 04 für die Reihenfolge." data-moment="linie">
+      <div class="rahmen-browser">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+        <div class="ob ob-webdesign-skizze ob-fuellen">
+          <span class="ob-mono ob-neben">01</span>
+          <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+          <span class="ob-mono ob-neben">02</span>
+          <span class="ob-bild ob-bild-breit"><svg class="ob-bild-kreuz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l100 100M100 0L0 100"/></svg></span>
+          <span class="ob-mono ob-neben">03</span>
+          <div class="ob-webdesign-kaesten">
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+          </div>
+          <span class="ob-mono ob-neben">04</span>
+          <span class="ob-knopf">Anfrage</span>
+        </div>
+      </div>
+      <div class="rahmen-handy">
+        <div class="ob ob-webdesign-skizze ob-fuellen">
+          <span class="ob-mono ob-neben">01</span>
+          <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+          <span class="ob-mono ob-neben">02</span>
+          <span class="ob-bild"><svg class="ob-bild-kreuz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l100 100M100 0L0 100"/></svg></span>
+          <span class="ob-mono ob-neben">03</span>
+          <div class="ob-webdesign-kaesten">
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-l"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+          </div>
+          <span class="ob-mono ob-neben">04</span>
+          <span class="ob-knopf ob-knopf-breit">Anfrage</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3. Anordnung C (Bühne): dunkel, oben Kapitel links und die kurze Liste rechts unten bündig, darunter das
+     Bild über die volle Breite. Die Oberfläche zeigt die echten Werte von webgipfel.com (Frage 9 in webdesign.md ist
+     offen). In dunklen Abschnitten bekommen die Teile der Oberfläche die Klasse hell. -->
+<section class="abschnitt dunkel" id="design" data-leiste="Design">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>Design mit festen Regeln</h2>
+        <p>Das Design zeichnet webgipfel für Ihre Seite neu. Haben Sie schon Logo und Farben, baut es darauf auf oder entwickelt sie weiter. Farben, Schrift, Art der Fotos und Bausteine werden einmal festgelegt, damit auch eine Seite passt, die später dazukommt. Den Entwurf sehen Sie unter „Ihr Projekt“.</p>
+      </div>
+      <ul>
+        <li>Entwurf für Handy und Rechner</li>
+        <li>Farben, Schrift und Bausteine als feste Regeln</li>
+        <li>Fotos, die zu Ihrem Betrieb passen</li>
+        <li>Noch kein Logo? Siehe <a href="{{seite:logo}}">Logo und Erscheinungsbild</a></li>
+      </ul>
+    </div>
+    <figure class="ob-paar" role="img" aria-label="Stilblatt von webgipfel.com: die vier Farben Grau, Hellweiß, Alpenblau und Dunkelblau, die Schriften Host Grotesk und Geist Mono, ein Knopf in Ruhe und beim Überfahren und eine leere Karte. Daneben dieselben Teile, zusammengesetzt zum Anfang der Startseite." data-herein>
+      <div class="ob ob-karte hell">
+        <p class="ob-kopf"><span>Stilblatt · webgipfel.com</span></p>
+        <div class="ob-farben">
+          <span class="ob-farbe ob-farbe-grau"><i></i><span>Grau</span></span>
+          <span class="ob-farbe ob-farbe-hellweiss"><i></i><span>Hellweiß</span></span>
+          <span class="ob-farbe ob-farbe-alpenblau"><i></i><span>Alpenblau</span></span>
+          <span class="ob-farbe ob-farbe-dunkelblau"><i></i><span>Dunkelblau</span></span>
+        </div>
+        <div class="ob-spalten">
+          <span class="ob-schrift"><b>Aa</b><span class="ob-neben">Host Grotesk</span></span>
+          <span class="ob-schrift ob-schrift-mono"><b>Aa</b><span class="ob-neben">Geist Mono</span></span>
+        </div>
+        <div class="ob-spalten">
+          <div class="ob-reihe"><span class="ob-knopf">Projekt anfragen</span><span class="ob-knopf ob-webdesign-knopf-ueber">Projekt anfragen</span></div>
+          <div class="ob-kasten ob-kasten-ruhig"><i class="ob-zeile ob-m"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+        </div>
+      </div>
+      <div class="rahmen-browser hell">
+        <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">webgipfel.com</span></div>
+        <div class="ob ob-webdesign-seite">
+          <p class="ob-stark">webgipfel<span class="wortmarke-punkt">.</span></p>
+          <p class="ob-webdesign-titel">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></p>
+          <span class="ob-zeilen"><i></i><i></i></span>
+          <div class="ob-reihe"><span class="ob-knopf">Projekt anfragen</span><span class="ob-knopf ob-knopf-ruhig">Kostenloses Erstgespräch</span></div>
+          <div class="ob-kasten ob-kasten-ruhig dunkel"><i class="ob-zeile ob-m"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4. Anordnung D: Kapitel breit links (7 Spalten), Bild schmal rechts (5 Spalten).
+     Moment „Punkt“: Die Haken der Prüfliste setzen sich nacheinander.
+     Was sich auf die Stichpunkte 15 und 16 der Textdatei stützt („Annahme, bitte prüfen“), trägt data-platzhalter.
+     Der eine erlaubte Link zum Ablauf steht am Ende des letzten Bausteins. -->
+<section class="abschnitt weiss" id="umsetzung" data-leiste="Umsetzung">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Umsetzung</h2>
+      <p>webgipfel programmiert die Seite so, dass sie schnell lädt, <span data-platzhalter="Nr. 6, Annahme: Maxi bestätigt">und prüft sie vor dem Start auf Handy und Rechner</span>. Die SEO-Grundlage ist eingebaut: klare Seitenstruktur, Titel und Beschreibung je Seite, Links zwischen den Seiten. <span data-platzhalter="Nr. 6, Annahme: Maxi bestätigt">Ersetzt die neue Seite eine alte, leiten die alten Adressen auf die neuen weiter.</span> Nach dem Start zählt die Messung Besuche und Anfragen.</p>
+      <ul>
+        <li>Schnelle Ladezeit</li>
+        <li>Inhalte, die Google lesen kann</li>
+        <li data-platzhalter="Nr. 6, Annahme: Maxi bestätigt">Alte Adressen leiten weiter</li>
+        <li>Inhalte auf Wunsch selbst ändern</li>
+        <li>Pflege und Ausbau in der Betreuung, ohne Mindestlaufzeit</li>
+      </ul>
+      <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
+    <figure class="rahmen-browser" role="img" aria-label="Browserfenster mit der Adresse ihre-domain.de. Unter dem Seitenkopf steht eine Prüfliste mit fünf abgehakten Zeilen: Lädt schnell, Handy und Rechner geprüft, Titel und Beschreibung je Seite, Alte Adressen leiten weiter, Messung läuft." data-moment="punkt">
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+      <div class="ob">
+        <div class="ob-stapel"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i></span></div>
+        <ul class="ob-liste">
+          <li><span>Lädt schnell</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li data-platzhalter="Nr. 6, Annahme: Maxi bestätigt"><span>Handy und Rechner geprüft</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li><span>Titel und Beschreibung je Seite</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li data-platzhalter="Nr. 6, Annahme: Maxi bestätigt"><span>Alte Adressen leiten weiter</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+          <li><span>Messung läuft</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Projekte: ein bis zwei Karten über die Marker, ohne Einleitung und ohne eigenen Hinweis an den Karten. -->
+<section class="abschnitt" id="projekte" data-leiste="Projekte">
+  <div class="breite stapel">
+    <header class="abschnittskopf abschnittskopf-zeile" data-herein>
+      <h2>Passende <em>Projekte</em></h2>
+      <p><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </header>
+    <div class="aufteilung aufteilung-versetzt" data-herein="gruppe">
+      <!-- teil:projekt-karte name=mat-elektrotechnik -->
+      <!-- teil:projekt-karte name=isarwave -->
+    </div>
+  </div>
+</section>
+
+<!-- Verweise: verwandte Leistungen als Leistungs-Zeilen (Satz aus der Textdatei, groß begonnen) und die Hinweis-Zeile zum Assistenten.
+     Kleiner Abschnitt, nicht in der Leiste. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen" data-herein>
+      <p class="label">Passt dazu</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Wenn Ihre Seite über die Grundlage hinaus bei Google gefunden werden soll.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:landing-pages}}"><span class="leistungszeile-name">Landing Pages</span><span class="leistungszeile-text">Wenn für ein einzelnes Angebot eine Seite reicht.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:onlineshops}}"><span class="leistungszeile-name">Onlineshops</span><span class="leistungszeile-text">Wenn Sie über die Website auch verkaufen wollen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:betreuung}}"><span class="leistungszeile-name">Betreuung und Hosting</span><span class="leistungszeile-text">Für Hosting, Sicherheit und Änderungen nach dem Start.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Noch Fragen zu Ihrer Website?</strong> Der Assistent antwortet sofort.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Überschrift ohne Punkt (der Punkt gehört nur der h1), ein Satz, beide Knöpfe mit angekreuzter Leistung. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Der erste Schritt dauert <em>30 Minuten</em></h2>
+      <p class="vorspann abschluss-satz">Im Erstgespräch geht es um Ihren Betrieb und um das, was die Website leisten soll. Das Angebot kommt innerhalb einer Woche danach.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

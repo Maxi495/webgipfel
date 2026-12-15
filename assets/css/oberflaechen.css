@@ -31,6 +31,8 @@
 .ob-paar { display: flex; flex-wrap: wrap; align-items: start; gap: var(--luecke); margin: 0; }
 .ob-paar > * { flex: 1 1 15rem; min-width: 0; }
 .ob-paar > .rahmen-handy { flex: 0 1 15rem; }
+/* Paar mit gleich hohen Teilen (z. B. Karte neben Profil, Suche neben Handy) */
+.ob-paar-gleich { align-items: stretch; }
 
 /* ---- 2. Anordnung innerhalb der Oberfläche ---- */
 .ob-stapel { display: grid; align-content: start; gap: var(--abstand-3); min-width: 0; }
@@ -114,6 +116,7 @@
 .ob-liste > li { display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-1) var(--abstand-3); min-height: 2.75em; padding: var(--abstand-2) 0; border-top: var(--strich) solid var(--linie); }
 .ob-liste > li:first-child { border-top: 0; }
 .ob-liste > li > :first-child { flex: 1 1 auto; min-width: 0; }
+.ob-liste .ob-haken { flex: none; } /* Haken am Zeilenende werden nie schmaler */
 .ob-liste-links > li { justify-content: start; }
 /* Zeilen mit zwei Teilen: in schmalen Oberflächen untereinander */
 @container (max-width: 30rem) { .ob-liste-stapeln > li { flex-direction: column; align-items: start; justify-content: center; } }
@@ -128,6 +131,9 @@
 .ob-treffer { display: grid; gap: var(--abstand-1); min-width: 0; }
 .ob-treffer-titel { color: var(--akzent); font-size: 1.3em; line-height: var(--zh-h4); }
 .ob-treffer .ob-zeilen { margin-top: var(--abstand-1); }
+/* Suchergebnisseite: Suchfeld, darunter Treffer, jeder mit einer feinen Linie darüber (SEO 2, Werbeanzeigen 3) */
+.ob-suche { gap: var(--abstand-5); }
+.ob-suche > .ob-treffer { padding-top: var(--abstand-4); border-top: var(--strich) solid var(--linie); }
 /* Vermerke rechts neben einem Suchergebnis: dünne Linie + Wort in Monospace, Zeile für Zeile */
 .ob-erklaert { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--abstand-3); row-gap: var(--abstand-1); align-items: center; }
 .ob-erklaert > .ob-vermerk { display: flex; align-items: center; gap: var(--abstand-2); min-width: 4.5rem; font-family: var(--schrift-mono); font-size: .92em; color: var(--nebentext); }
@@ -183,17 +189,19 @@
 
 /* Mitte: Bestätigung, Danke-Ansicht */
 .ob-mitte { align-content: center; justify-items: center; text-align: center; }
+.ob-mitte > .ob-zeilen { justify-self: stretch; justify-items: center; } /* graue Zeilen unter einer Meldung, mittig */
 .ob .ob-haken-gross { width: 2.5em; height: 2.5em; }
 
 /* ---- 14. Zeichen-Platzhalter „Ihr Name“ mit Kreis (Logo-Ansichten, solange es kein Kundenlogo gibt) ---- */
 .ob-zeichen { display: inline-flex; align-items: center; gap: .4em; font-size: min(1.3em, 6cqi); color: var(--text); font-weight: var(--gewicht-titel); letter-spacing: var(--lw-h3); white-space: nowrap; }
-.ob-zeichen::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background-color: var(--akzent); }
+/* Neutrales Zeichen eines Kundenlogos: kleines Quadrat, nie der runde Punkt von webgipfel */
+.ob-zeichen::before { content: ""; width: .8em; height: .8em; border-radius: var(--ecke-klein); background-color: var(--akzent); }
 .ob-zeichen-einfarbig::before { background-color: var(--text); }
 .ob-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand-4) var(--abstand-3); }
 .ob-logo { display: grid; gap: var(--abstand-2); color: var(--nebentext); }
 .ob-feld-logo { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: var(--abstand-3); border-radius: var(--ecke-klein); background-color: var(--grund); }
 .ob-reiter { display: flex; align-items: center; gap: .4em; max-width: 100%; padding: .4em .6em; border: var(--strich) solid var(--linie-stark); border-bottom: 0; border-radius: var(--ecke-klein) var(--ecke-klein) 0 0; background-color: var(--flaeche); font-size: .92em; white-space: nowrap; }
-.ob-reiter::before { content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%; background-color: var(--akzent); }
+.ob-reiter::before { content: ""; flex: none; width: .7em; height: .7em; border-radius: var(--ecke-klein); background-color: var(--akzent); }
 .ob-profil { display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; background-color: var(--knopf-grund); }
 .ob-profil::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background-color: var(--knopf-text); }
 

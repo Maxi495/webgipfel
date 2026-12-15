@@ -9,8 +9,10 @@ Grundlage bleiben `DESIGN.md` (Abschnitt „Bilder, Videos, Symbole“), `quelle
 Im Kopfblock der Seite:
 
 ```
-css: /assets/css/oberflaechen.css
+css-spaet: /assets/css/oberflaechen.css
 ```
+
+(`css-spaet`, nicht `css`: Die Datei lädt dann, ohne die erste Anzeige aufzuhalten. Oberflächen stehen nie im ersten Bildschirm.)
 
 Die Datei ist klein (etwa 20 kB, gepackt etwa 5 kB) und lädt nur auf Seiten, die sie nennen. Kein eigenes CSS in der Seite, keine `style`-Angaben. Fehlt ein Teil, nicht selbst bauen, sondern im Bericht melden.
 
@@ -24,7 +26,7 @@ Die Datei ist klein (etwa 20 kB, gepackt etwa 5 kB) und lädt nur auf Seiten, di
 - **Balken sind eckig,** Kästen haben 4 px Ecken (`--ecke-klein`), Karten 8 px. Keine Schatten, keine Verläufe, kein Glas, keine Ampel-Punkte, keine Schraffur.
 - **Der runde Punkt (`ob-punkt`) steht nur für einen Zustand:** erledigt oder aktiv (gefüllt), offen (`ob-punkt-hohl`), Griff zum Ziehen. Kein Punkt als Schmuck vor jeder Zeile.
 - **Wo die Oberfläche steht:** in grauen oder hellweißen Abschnitten. In einem dunklen Abschnitt bekommt das äußerste Element zusätzlich die Klasse `hell`.
-- **Neben Text:** mit `aufteilung aufteilung-7-5` bzw. `5-7` (BAUSTEINE Nr. 26). Eine Oberfläche je Baustein, nicht mehrere nebeneinander als Raster.
+- **Neben Text:** mit `aufteilung aufteilung-7-5` bzw. `5-7` (BAUSTEINE Nr. 26). Eine Oberfläche je Baustein, nicht mehrere nebeneinander als Raster. Auf Leistungsseiten gibt das „Seitenmuster Leistungsseite“ in BAUSTEINE.md die Plätze vor (Anordnungen A bis D); über die volle Breite steht eine Oberfläche nur in der Bühne, als `ob-paar` oder breiter Browser.
 - **Nicht im ersten Bildschirm** einer Seite (die Hauptüberschrift muss das größte Element bleiben).
 
 ### Bildschirmleser
@@ -95,6 +97,7 @@ Adresse im Browser: „ihre-domain.de“ (so in den Bildideen), bei webgipfels e
 | `ob-kopf` | Kopfzeile einer Karte oder Mail in Monospace, Linie darunter | `<p class="ob-kopf"><span>Prüfung · ihre-domain.de</span></p>` |
 | `ob-pfad` | Pfadzeile in Monospace, kürzt mit „…“ | `<p class="ob-pfad">Shop › Kategorie › Produkt</p>` |
 | `ob-etikett` | kleines Etikett („Anzeige“, „Termin“) | `<span class="ob-etikett">Anzeige</span>` |
+| `ob-suche` | Suchergebnisseite (seit Phase 3): Suchfeld (`ob-eingabe`), darunter `ob-treffer`, jeder mit feiner Linie darüber; die übrigen Treffer mit `ob-blass` | siehe SEO 2 und Werbeanzeigen 3 in Abschnitt 6 |
 | `ob-treffer`, `ob-treffer-titel` | Suchergebnis | `<div class="ob-treffer"><p class="ob-pfad">ihre-domain.de › leistungen</p><p class="ob-treffer-titel">Ihre Leistung in München</p><span class="ob-zeilen"><i></i><i></i></span></div>` |
 | `ob-erklaert`, `ob-vermerk` | Teile links, rechts je eine dünne Linie mit Beschriftung | siehe 5.11 |
 | `ob-anzeige` | Anzeigen-Vorschau (Rahmen) | `<div class="ob-anzeige"><p class="ob-reihe"><span class="ob-etikett">Anzeige</span><i class="ob-zeile ob-k"></i></p><p class="ob-treffer-titel">Ihr Angebot in einem Satz</p><span class="ob-zeilen"><i></i><i></i></span></div>` |
@@ -103,12 +106,12 @@ Adresse im Browser: „ihre-domain.de“ (so in den Bildideen), bei webgipfels e
 | `ob-verlauf` | Verlaufslinie ohne Achsen und Zahlen | `<svg class="ob-verlauf" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 30 69 60 70 90 63 120 60 150 52 180 54 210 43 240 37 270 30 300 21"/></svg>` |
 | `ob-farben`, `ob-farbe-grau/-hellweiss/-alpenblau/-dunkelblau` | Farbfelder (echte Farben von webgipfel) | `<div class="ob-farben"><span class="ob-farbe ob-farbe-grau"><i></i><span>Grau</span></span>…</div>` |
 | `ob-schrift`, `ob-schrift-mono` | Schriftprobe „Aa“ | `<span class="ob-schrift"><b>Aa</b><span class="ob-neben">Host Grotesk</span></span>` |
-| `ob-zeichen`, `ob-zeichen-einfarbig`, `ob-feld-logo`, `ob-reiter`, `ob-profil` | Logo-Platzhalter „Ihr Name“ mit Kreis und seine Fassungen | siehe 5.8 |
+| `ob-zeichen`, `ob-zeichen-einfarbig`, `ob-feld-logo`, `ob-reiter`, `ob-profil` | Logo-Platzhalter „Ihr Name“ mit neutralem Zeichen (kleines Quadrat, seit Phase 3; nie der runde Punkt von webgipfel) und seine Fassungen | siehe 5.8 |
 | `ob-ding` | Zeichnung eines neutralen Gegenstands als Inline-SVG; Flächen `f1` bis `f4`, `spur`, `griff` | siehe 5.3 und 5.7 |
 | `ob-ansichten`, `ob-varianten`, `ob-variante` | kleine Vorschaubilder, Farbvarianten | siehe 5.3 |
 | `ob-lp`, `ob-lp-strecke`, `ob-lp-ziel` | schmale Seite, Linie verbindet die Knöpfe | siehe 5.2 |
 
-**Anordnung in der Oberfläche:** `ob-stapel` (untereinander, 12 px; `ob-stapel-eng` 4 px), `ob-reihe` (nebeneinander, bricht um; mit `ob-zwischen` an die Ränder), `ob-spalten` (zwei Spalten ab 30 rem Oberflächenbreite, `ob-spalten-5-7` ungleich), `ob-mitte` (alles mittig, z. B. Danke-Ansicht). Schrift: `ob-mono`, `ob-neben` (Nebentext), `ob-stark`, `ob-gross`, `ob-akzent-text`.
+**Anordnung in der Oberfläche:** `ob-paar` (zwei Teile nebeneinander, brechen um; mit `ob-paar-gleich` gleich hoch, seit Phase 3), `ob-stapel` (untereinander, 12 px; `ob-stapel-eng` 4 px, wirkt nur zusammen mit `ob-stapel`), `ob-reihe` (nebeneinander, bricht um; mit `ob-zwischen` an die Ränder), `ob-spalten` (zwei Spalten ab 30 rem Oberflächenbreite, `ob-spalten-5-7` ungleich), `ob-mitte` (alles mittig, z. B. Danke-Ansicht). Schrift: `ob-mono`, `ob-neben` (Nebentext), `ob-stark`, `ob-gross`, `ob-akzent-text`. **`ob-blass` (halbe Deckkraft) nur für Balken, Bildplätze und ganze Treffer aus Balken, nie für lesbaren Text** (Kontrast unter 4,5 : 1); nebensächlicher Text bekommt `ob-neben`.
 
 ### Was nicht geht
 
@@ -364,6 +367,7 @@ Zwei Handys, am Handy untereinander. Stilprobe: `#ob-12-landing-pages-formular`.
     <div class="ob ob-mitte">
       <svg class="symbol ob-haken ob-haken-gross" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg>
       <p class="ob-gross ob-stark">Danke. Ihre Anfrage ist angekommen.</p>
+      <span class="ob-zeilen"><i></i><i></i></span>
     </div>
   </div>
 </figure>
@@ -387,37 +391,52 @@ Die Linie zieht beim Hereinscrollen von links nach rechts. Stilprobe: `#ob-13-se
 </figure>
 ```
 
-## 6. Noch offene Bildideen (für Phase 3, aus den Grundteilen)
+## 6. Oberflächen der Leistungsseiten (Phase 3)
 
-| Leistung | Bildidee | Bauvorschlag |
-|---|---|---|
-| Websites 2 | Skizze einer Seite mit Nummern 01 bis 04, daneben schmal fürs Handy | `ob-paar` aus `rahmen-browser` und `rahmen-handy`; `ob-titel`, `ob-zeilen`, `ob-bild` mit `ob-bild-kreuz`, drei `ob-kasten`, `ob-knopf` „Anfrage“; Nummern als `ob-mono ob-neben` in einer `ob-reihe` |
-| Websites 3 | Stilblatt von webgipfel | `ob-farben`, `ob-schrift`, `ob-knopf` und `ob-knopf-ruhig`, leere `ob-kasten`; rechts dieselben Teile als Seitenausschnitt im `rahmen-browser` (Frage 9 in webdesign.md offen) |
-| Websites 4 | Browser mit Prüfliste, Haken erscheinen nacheinander | `rahmen-browser`, oben `ob-titel` + `ob-zeilen`, darunter `ob-liste` mit `ob-haken`, `data-moment="punkt"` |
-| Landing Pages 2 | Anzeige und Kopf der Landing Page, Linie verbindet die Überschriften | `ob-paar` aus `ob-anzeige` und `rahmen-browser`; die verbindende Linie gibt es noch nicht, siehe „offen“ |
-| Landing Pages 4 | Auswertung: drei abnehmende Balken, zwei Karten „Fassung A/B“ | `ob-liste` mit `ob-anteil ob-a80/ob-a60/ob-a25`, darunter `ob-spalten` mit zwei `ob-kasten` (Wort + `ob-titel`) |
-| Onlineshops 2 | Kasse im Handy mit drei Schritten | `rahmen-handy`; Schritte als `ob-reihe` mit `ob-punkt` (erledigt) und `ob-punkt-hohl`; Zahlungsarten als `ob-liste` mit `ob-punkt-hohl`/`ob-punkt`; `ob-tabelle-1` mit Beträgen als `ob-betrag`; `ob-knopf ob-knopf-breit` „Zahlungspflichtig bestellen“; die Bestätigung nach dem Klick als zweites Handy (keine Bedienung) |
-| Onlineshops 3 | Linien-Symbol Bestellknopf mit Fokusrahmen und § | neues Symbol, nicht gebaut |
-| Onlineshops 4 | Foto Packtisch, Ersatz: Bestell-Liste | Foto suchen; Ersatz `ob-liste` mit Balken statt Namen und Beträgen |
-| SEO 3 | Kartenausschnitt mit Punkt, Karte „Ihr Betrieb“ | Straßen als Inline-SVG mit Klasse `ob-ding` und `spur` (feine Linien), Punkt `ob-punkt-gross`; daneben `ob-kasten` mit „Ihr Betrieb“, `ob-zeile`, „Geöffnet“, „Bewertungen“ + `ob-wert` |
-| Werbeanzeigen 2 | Weg aus vier Stationen (Anzeige, Klick, Seite, Anfrage) | aus Symbolen `leistung-werbeanzeigen`, `bereich-web`, `brief` in einer `ob-reihe`; dazu das Symbol `mauszeiger` (seit 15.12.2026); die verbindende Linie zwischen getrennten Teilen fehlt noch, siehe „offen“ |
-| Werbeanzeigen 3 | Suchanzeige und Handy-Anzeige | `ob-paar` aus `ob-anzeige` (mit „ihre-domain.de“ als `ob-pfad`) und `rahmen-handy` mit `ob-bild ob-bild-hoch`, `ob-zeile`, `ob-knopf` „Mehr erfahren“ |
-| Werbeanzeigen 4 | Tabelle Kampagnen, B pausiert, Pfeil B → C | `ob-tabelle ob-tabelle-3` wie in der Stilprobe; Zeile B mit `ob-blass` und `ob-etikett` „pausiert“; Pfeil als Symbol `pfeil` mit `ob-akzent-text` |
-| KI-Lösungen 1 | Video vom Assistenten | aufnehmen, sobald der Assistent fertig ist; bis dahin 5.6 |
-| KI-Lösungen 2 | Wissen und Prüffragen | `ob-spalten`: links `ob-kasten` mit `ob-kopf` „Wissen“ und `ob-liste`, rechts `ob-liste` mit `ob-haken` bzw. `ob-neben`-Vermerk „nennt keine Zahl, verweist an Sie“ |
-| KI-Lösungen 3 | Posteingang mit Etiketten und Antwortentwurf | `ob-liste` mit Betreff + `ob-etikett`; erste Zeile aufgeklappt: `ob-feld` „Antwortentwurf“ mit `ob-zeilen`, `ob-reihe` mit `ob-knopf-ruhig` „Ändern“ und `ob-knopf` „Senden“ |
-| KI-Lösungen 4 | Linien-Symbol Liste mit Haken und Kreuz | gebaut: `pruefliste` |
-| 3D 1 und 4 | Videos | aufnehmen; bis dahin für 4 das Symbol `leistung-3d` |
-| 3D 3 | Anzeigen-Vorschau im Handy mit der Tischleuchte | `rahmen-handy`, `ob-reihe` mit `ob-zeile` + `ob-etikett` „Anzeige“, `ob-bild` mit der Leuchte aus 5.7 (`ob-ding`), `ob-knopf` „Mehr erfahren“; daneben klein `ob-bild-quadrat` und `ob-bild-breit` |
-| Logo 2 | Farbfelder, Schriftproben, Lesbarkeit | `ob-farben`, zwei `ob-schrift`, zwei Zeilen in `ob-liste` mit `ob-haken` und dem Wort „lesbar“ (eine davon in einem `ob-kasten dunkel`) |
-| Logo 3 | Linien-Symbol Ordner mit Blättern | Symbol `ordner` (seit 15.12.2026) |
-| Logo 4 | Visitenkarte, E-Mail-Signatur, Kopf eines Angebots | drei `ob-kasten` in `ob-spalten`; `ob-zeichen`, „Vorname Nachname“ als Platzhalter, `ob-zeilen` |
-| Inhalte 2 | Drei kleine Ansichten mit Etikett | `ob-stapel` aus `ob-treffer`, `ob-knopf` „Termin anfragen“, `ob-feld` mit `ob-hinweis`; je ein `ob-etikett` daneben in einer `ob-reihe` |
-| Inhalte 3 | Motivliste Fototermin | `ob-liste` mit `ob-bild ob-bild-quadrat` + Wort, zwei Zeilen mit `ob-haken`; daneben `ob-bild` mit Symbol `abspielen` |
-| Inhalte 4 | Linien-Symbol Blatt und Bild, Pfeil in ein Browserfenster | `leistung-inhalte`, `pfeil`, `bereich-web` in einer Reihe |
-| Betreuung 2 | Linien-Symbol Schloss mit gestapelten Kopien | Symbol `sicherung` (seit 15.12.2026) |
-| Betreuung 3 | Nachrichtenfenster mit Bitte und Antwort, Stunden-Leiste | `ob-chat` mit `ob-blase` (echte Bitte aus der Bildidee) und `ob-blase-dunkel` „Ist online.“; die Leiste als `ob-reihe` mit `ob-mono` „Stunden diesen Monat“ und `ob-zeile ob-anteil ob-a60` |
-| Betreuung 4 | Auswertung als Mail | `ob-kopf` „Auswertung · ihre-domain.de“, `ob-liste` mit `ob-anteil`-Balken, Abschnitt „Zuletzt geändert“ mit `ob-punkt` + `ob-zeilen` |
+Gebaut aus den Grundteilen, das HTML steht in der Seitenquelle, eigenes CSS in `assets/css/seiten/<kennung>.css` mit der Vorsilbe `ob-<kennung>-`. Zum Wiederverwenden: Abschnitt in der Quelle kopieren, Klassen mitnehmen. Was mehrere Seiten brauchen, steht in `oberflaechen.css` (`ob-suche`, `ob-paar-gleich`).
+
+| Leistung, Baustein | Seite, Abschnitt | Was | Klassen |
+|---|---|---|---|
+| Websites 1 | `/webdesign` `#strategie` | Seitenplan | 5.1 |
+| Websites 2 | `/webdesign` `#konzept` | Skizze im Browser und am Handy, Linie füllt die Balken | `ob-webdesign-skizze` |
+| Websites 3 | `/webdesign` `#design` (Bühne) | Stilblatt und Seitenausschnitt von webgipfel | `ob-webdesign-seite`, `ob-farben`, `ob-schrift` |
+| Websites 4 | `/webdesign` `#umsetzung` | Browser mit Prüfliste, Haken setzen sich | nur Grundteile |
+| Landing Pages 1 | `/landing-pages` `#ein-ziel` | schmale Seite im Handy | 5.2 |
+| Landing Pages 2 | `/landing-pages` `#anzeige` (Bühne) | Anzeige und Kopf der Landing Page, Linie verbindet die Überschriften (subgrid) | `ob-landing-pages-abgleich`, `-raster`, `-teil`, `-seite`, `-linie`, `-titel` |
+| Landing Pages 3 | `/landing-pages` `#formular` | Formular und Danke in zwei Handys | 5.12 |
+| Landing Pages 4 | `/landing-pages` `#messung` | Auswertung mit drei kürzer werdenden Balken, Fassung A und B | `ob-landing-pages-auswertung`, `-balken`, `-fassungen` |
+| Onlineshops 1 | `/onlineshops` `#sortiment` | Produktseite | 5.3 |
+| Onlineshops 2 | `/onlineshops` `#kasse` (Bühne) | Kasse im Handy, daneben Bestätigung und Nachricht an den Shop | `ob-onlineshops-kasse`, `-schritte`, `-jetzt`, `-summe`, `-mails`, `-paar` |
+| Onlineshops 3 | `/onlineshops` `#recht` | letzter Schritt der Kasse mit Fokusrahmen am Bestellknopf | `ob-onlineshops-pruefen`, `-bestellen`, `-fokus`, `-fuss` |
+| Onlineshops 4 | `/onlineshops` `#start` | Probebestellungen als Tabelle, Haken Zeile für Zeile | `ob-onlineshops-probe` |
+| SEO 1 | `/seo` `#pruefung` | Prüfbericht | 5.4 |
+| SEO 2 | `/seo` `#seiten` | Suchergebnisseite, erstes Ergebnis beschriftet | `ob-suche`, `ob-erklaert` (5.11) |
+| SEO 3 | `/seo` `#naehe` (Bühne) | Kartenausschnitt aus Linien mit Punkt, Profil „Ihr Betrieb“ | `ob-seo-naehe`, `ob-seo-karte`, `-strasse`, `-umkreis`, `-ort` |
+| SEO 4 | `/seo` `#auswertung` | Auswertung | 5.13 |
+| Werbeanzeigen 1 | `/werbeanzeigen` `#werbekonten` | Werbekonten | 5.5 |
+| Werbeanzeigen 2 | `/werbeanzeigen` `#messung` | Weg in vier Stationen, Linie zieht durch | `ob-werbeanzeigen-weg`, `-strecke`, `-stationen`, `-zeichen`, `-ziel` |
+| Werbeanzeigen 3 | `/werbeanzeigen` `#zielgruppe` (Bühne) | Suche mit Suchanzeige und Einstellungen, Handy mit Anzeige im Verlauf | `ob-werbeanzeigen-paar`, `-teile`, `ob-suche`, `ob-paar-gleich` |
+| Werbeanzeigen 4 | `/werbeanzeigen` `#auswertung` | Kampagnen-Tabelle, B pausiert (Name in `ob-neben`, Balken in `ob-blass`), Budget B → C | `ob-werbeanzeigen-tabelle`, `-budget` |
+| KI-Lösungen 1 | `/ki-loesungen` `#assistent` | Assistent im Gespräch | 5.6 |
+| KI-Lösungen 2 | `/ki-loesungen` `#wissen` (Bühne) | Blätter „Wissen“ und „Prüffragen“, Haken setzen sich | `ob-ki-loesungen-blatt` |
+| KI-Lösungen 3 | `/ki-loesungen` `#automatisierung` | Posteingang mit aufgeklapptem Antwortentwurf | `ob-ki-loesungen-entwurf`, `-knoepfe` |
+| KI-Lösungen 4 | `/ki-loesungen` `#beratung` | Aufgaben mit Ja (Haken) oder Nein (Kreuz), erster Schritt (statt Sinnbild, Korrektur Phase 3) | nur Grundteile |
+| 3D 1 | `/3d` `#website` | Video der Startseiten-Szene im Browser | Medium mit Video |
+| 3D 2 | `/3d` `#produkte` | Produktansicht | 5.7, `ob-3d-ansicht` |
+| 3D 3 | `/3d` `#werbung` (Bühne) | Anzeige im Handy, daneben Quadrat und Querformat | `ob-3d-anzeige`, `ob-3d-formate` |
+| 3D 4 | `/3d` `#marke` | Beispiel-Logo flach und als Körper, Bogen zum Drehen (statt Foto F8, Korrektur Phase 3) | `ob-3d-logo` |
+| Logo 1 | `/logo` `#logo` | Logo in vier Fassungen | 5.8, `ob-logo-fassungen` |
+| Logo 2 | `/logo` `#farben` (Bühne) | Farbtafel mit den Werten von webgipfel, Schriften, Lesbarkeit | `ob-logo-farbtafel`, `-farbfeld`, `-grau`, `-hellweiss`, `-alpenblau`, `-dunkelblau`, `-schrift`, `-schrift-mono`, `-probe` |
+| Logo 4 | `/logo` `#anwendungen` | Visitenkarte, Signatur, Kopf eines Angebots | `ob-logo-anwendungen`, `-wortmarke`, `-visitenkarte`, `-signatur` |
+| Inhalte 1 | `/inhalte` `#texte` | Notizen und Seitenabschnitt | 5.9 |
+| Inhalte 2 | `/inhalte` `#kleine-texte` (Bühne) | Suchergebnis und Seite mit beschrifteten kleinen Texten | `ob-inhalte-paar`, `ob-inhalte-seite` |
+| Inhalte 4 | `/inhalte` `#eigenes-material` | Ihr Material mit Haken, offener Punkt für das, was webgipfel schreibt (statt Sinnbild, Korrektur Phase 3) | nur Grundteile |
+| Betreuung 1 | `/betreuung` `#hosting` | Statuskarte | 5.10 |
+| Betreuung 2 | `/betreuung` `#technik` | Schloss und gestapelte Kopien, „Zurückholen“ | `ob-betreuung-sicherung`, `-sicherung-bild`, `-schloss`, `-kopien` |
+| Betreuung 3 | `/betreuung` `#aenderungen` (Bühne) | Nachrichtenfenster und geänderte Seite | `ob-betreuung-paar`, `-stunden`, `-leiste`, `ob-paar-gleich` |
+| Betreuung 4 | `/betreuung` `#auswertung` | Auswertung als Mail | `ob-betreuung-auswertung`, `-wert`, `-geaendert` |
+
+**Noch offen:** Video des Assistenten (KI 1), Video des 3D-Zeichens (3D 4, sobald das Zeichen entschieden ist), Linien-Symbol „Bestellknopf mit Fokusrahmen und §“ (Onlineshops 3, heute Oberfläche), Foto Packtisch (Onlineshops 4, heute Tabelle), eigene Aufnahmen für Inhalte 3 (heute Foto F9). Die verbindende Linie zwischen getrennten Teilen gibt es zweimal mit verschiedener Technik (Landing Pages 2: Raster mit subgrid; Werbeanzeigen 2: `ob-verlauf` über einer Reihe); eine gemeinsame Grundform lohnt erst, wenn eine dritte Seite sie braucht.
 
 ## 7. Linien-Symbole
 

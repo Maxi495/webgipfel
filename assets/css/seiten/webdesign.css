@@ -1,0 +1,13 @@
+/* webgipfel: nur für /webdesign. Drei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Skizze einer Seite (Konzept und Texte): links die Nummer der Reihenfolge, rechts der Teil der Seite */
+.ob-webdesign-skizze { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--abstand-4); align-items: start; }
+.ob-webdesign-kaesten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--abstand-2); }
+.rahmen-handy .ob-webdesign-skizze { column-gap: var(--abstand-3); }
+.rahmen-handy .ob-webdesign-kaesten { grid-template-columns: minmax(0, 1fr); }
+
+/* Stilblatt (Design mit festen Regeln): Knopf beim Überfahren und die Überschrift der Startseite im Kleinen */
+.ob-webdesign-knopf-ueber { border-color: var(--knopf-fuellung); background-color: var(--knopf-fuellung); color: var(--knopf-fuellung-text); }
+.ob-webdesign-seite { gap: var(--abstand-5); }
+.ob-webdesign-titel { max-width: 9em; font-size: var(--gr-h3); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); }

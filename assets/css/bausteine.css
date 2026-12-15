@@ -65,9 +65,17 @@
 }
 .einstieg > * { grid-column: 1 / -1; }
 .einstieg-titel { display: grid; gap: var(--abstand-4); font-size: var(--gr-titel); }
-.einstieg-gross { display: block; font-size: var(--gr-titel); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); text-wrap: wrap; }
+.einstieg-gross { display: block; font-size: var(--gr-titel); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); text-wrap: wrap; hyphens: manual; }
 .einstieg-klein { display: block; hyphens: manual; text-wrap: pretty; max-width: 24em; font-size: var(--gr-vorspann); font-weight: var(--gewicht-text); line-height: var(--zh-vorspann); letter-spacing: var(--lw-h4); }
 .einstieg-satz { max-width: 30em; }
+/* Leistungsseiten am Handy: Große Zeile und Leistungszeile sind zusammen die Hauptüberschrift. Hier laufen beide als
+   Text der h1 (kein eigener Block je Teil), damit der Browser sie zusammen als größtes Element misst und nicht den
+   Nutzen-Satz darunter. Das Aussehen bleibt gleich: Umbruch und Abstand setzt der leere Block vor der Leistungszeile. */
+@media (max-width: 599px) {
+  [data-art="leistung"] .einstieg-titel { display: block; font-size: var(--gr-vorspann); line-height: var(--zh-vorspann); text-wrap: wrap; }
+  [data-art="leistung"] :is(.einstieg-gross, .einstieg-klein) { display: inline; }
+  [data-art="leistung"] .einstieg-klein::before { content: ""; display: block; height: var(--abstand-4); }
+}
 .einstieg-unterseite .einstieg-gross { font-size: var(--gr-h1); }
 .einstieg-buehne { position: relative; aspect-ratio: 4 / 3; border-radius: var(--ecke); overflow: hidden; }
 @media (min-width: 600px) and (max-width: 899px) { .einstieg-buehne { aspect-ratio: 16 / 10; } }
@@ -94,6 +102,151 @@
 h1[data-moment~="punkt"] .punkt { animation: punkt-setzt var(--dauer-mittel) var(--verlauf-aus) var(--dauer-mittel) both; }
 @keyframes punkt-setzt { from { transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) { h1 .punkt { animation: none; } }
+
+/* ---- Anordnung im ersten Bildschirm: Auf Unterseiten mit kurzem Einstieg steht am Rechner schon der zweite
+   Abschnitt im Bild. Damit er beim Nachladen von seite.css nicht verrutscht (Layout-Verschiebung), stehen
+   Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte und Kapitel hier im eingebetteten Teil. ---- */
+/* ---- Abschnittskopf: Label, Überschrift, Einleitung ---- */
+.abschnittskopf { position: relative; display: grid; gap: var(--abstand-5); margin-bottom: var(--abstand-8); }
+.abschnittskopf > :is(h2, .h2) { max-width: 18em; }
+.abschnittskopf > p:not(.nummer) { max-width: var(--zeilenbreite); }
+.abschnittskopf-neben > p:not(.nummer) { color: var(--nebentext); }
+@media (min-width: 900px) { .abschnittskopf { margin-bottom: var(--abstand-9); } }
+/* Zeile: Überschrift links, ein Text-Link rechts unten bündig (Projekte auf Leistungsseiten: „Alle Projekte ansehen“) */
+@media (min-width: 900px) { .abschnittskopf-zeile { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--luecke); } }
+
+/* ---- Aufteilung: Bausteine nebeneinander im 12er-Raster. Am Handy steht alles untereinander.
+   aufteilung-7-5 / -5-7 (Text neben Bild), -6-6, -5-4-3 (drei ungleiche Karten), -versetzt (Projekt-Karten,
+   zwei je Reihe, die zweite tiefer). Kein eigenes CSS in Seiten: nur diese Klassen. ---- */
+.aufteilung {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+  column-gap: var(--luecke);
+  row-gap: var(--abstand-7);
+  align-items: start;
+}
+.aufteilung > * { grid-column: 1 / -1; min-width: 0; }
+.aufteilung-mitte { align-items: center; }
+@media (min-width: 600px) {
+  .aufteilung-5-4-3 > *, .aufteilung-versetzt > * { grid-column: span 4; }
+  .aufteilung-versetzt > :nth-child(even) { margin-top: var(--abstand-9); }
+}
+@media (min-width: 900px) {
+  .aufteilung-7-5 > :nth-child(odd) { grid-column: 1 / 8; }
+  .aufteilung-7-5 > :nth-child(even) { grid-column: 8 / -1; }
+  .aufteilung-5-7 > :nth-child(odd) { grid-column: 1 / 6; }
+  .aufteilung-5-7 > :nth-child(even) { grid-column: 6 / -1; }
+  .aufteilung-6-6 > * { grid-column: span 6; }
+  .aufteilung-5-4-3 > :nth-child(3n + 1) { grid-column: span 5; }
+  .aufteilung-5-4-3 > :nth-child(3n + 2) { grid-column: span 4; }
+  .aufteilung-5-4-3 > :nth-child(3n) { grid-column: span 3; }
+  .aufteilung-versetzt { row-gap: var(--abstand-8); }
+  .aufteilung-versetzt > :nth-child(odd) { grid-column: 1 / 7; }
+  .aufteilung-versetzt > :nth-child(even) { grid-column: 8 / -1; }
+}
+/* Stapel: Bausteine eines Abschnitts untereinander mit festem Abstand (z. B. Fallstudie, Projekt-Karten, Link) */
+.stapel > * + * { margin-top: var(--abstand-8); }
+/* Gleich hohe Karten in einer Reihe */
+.aufteilung > .karte { align-self: stretch; }
+
+/* ---- Leistungs-Zeile: Name, ein Satz, Pfeil. Für Aufklapper, Übersicht, Verweise ---- */
+.leistungszeilen { margin: 0; padding: 0; list-style: none; }
+.leistungszeilen > li { max-width: none; }
+.leistungszeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--abstand-5);
+  row-gap: var(--abstand-1);
+  align-items: baseline;
+  padding-block: var(--abstand-4);
+  border-top: var(--strich) solid var(--linie);
+  color: var(--text);
+  text-decoration: none;
+}
+.leistungszeile-name { font-size: var(--gr-h4); font-weight: var(--gewicht-kopf); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); transition: color var(--dauer-kurz); }
+.leistungszeile-text { grid-column: 1; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.leistungszeile .symbol { grid-column: 2; grid-row: 1; align-self: center; color: var(--akzent); }
+@media (min-width: 600px) {
+  .leistungszeile { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; }
+  .leistungszeile-text { grid-column: 2; grid-row: 1; }
+  .leistungszeile .symbol { grid-column: 3; }
+}
+@media (hover: hover) and (pointer: fine) { .leistungszeile:hover .leistungszeile-name { color: var(--akzent); } }
+
+/* ---- Aufklapper: <details> und <summary>. Bewegung: site.js (Höhe und Deckkraft), ohne Skript sofort ---- */
+.aufklapper { border-top: var(--strich) solid var(--linie); }
+.aufklapper:last-child { border-bottom: var(--strich) solid var(--linie); }
+.aufklapper-kopf {
+  display: grid;
+  grid-template-columns: var(--ziel) minmax(0, 1fr);
+  column-gap: var(--abstand-3);
+  row-gap: var(--abstand-1);
+  align-items: baseline;
+  padding-block: var(--abstand-5);
+  list-style: none;
+  cursor: pointer;
+}
+.aufklapper-kopf::-webkit-details-marker { display: none; }
+.aufklapper-kopf:focus-visible { outline-offset: 2px; }
+.aufklapper-titel { font-size: var(--gr-h3); line-height: var(--zh-h3); letter-spacing: var(--lw-h3); transition: color var(--dauer-kurz); }
+.aufklapper-titel { grid-column: 2; }
+.aufklapper-vorschau { grid-column: 2; max-width: none; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+/* Zeichen: Quadrat links vor dem Titel (nicht in der rechten Spalte, wo der feste Menü-Knopf liegt), Plus wird zu Minus */
+.aufklapper-zeichen { position: relative; grid-column: 1; grid-row: 1 / span 2; align-self: center; width: var(--ziel); height: var(--ziel); border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke); transition: border-color var(--dauer-kurz), background-color var(--dauer-kurz), color var(--dauer-kurz); }
+.aufklapper-zeichen::before, .aufklapper-zeichen::after { content: ""; position: absolute; top: 50%; left: calc(var(--abstand-3) + 1px); right: calc(var(--abstand-3) + 1px); height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform var(--dauer-mittel) var(--verlauf-aus); }
+.aufklapper-zeichen::after { transform: rotate(90deg); }
+.aufklapper[open] .aufklapper-zeichen { background-color: var(--knopf-grund); border-color: var(--knopf-grund); color: var(--knopf-text); }
+.aufklapper[open] .aufklapper-zeichen::after { transform: rotate(90deg) scaleX(0); }
+.aufklapper-inhalt { padding-bottom: var(--abstand-6); }
+.aufklapper-inhalt > .fliesstext, .aufklapper-inhalt > p { color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .aufklapper-kopf:hover .aufklapper-titel { color: var(--akzent); }
+  .aufklapper:not([open]) .aufklapper-kopf:hover .aufklapper-zeichen { border-color: var(--text); }
+}
+@media (min-width: 900px) {
+  /* Spalten wie die Leistungs-Zeilen darunter (2 : 3 : Pfeil), damit Vorschau und Satz bündig stehen */
+  .aufklapper-kopf { grid-template-columns: var(--ziel) minmax(0, 2fr) minmax(0, 3fr) 1.25em; column-gap: var(--abstand-5); align-items: center; }
+  .aufklapper-vorschau { grid-column: 3; grid-row: 1; }
+  .aufklapper-zeichen { grid-row: 1; }
+  .aufklapper-inhalt { padding-left: calc(var(--ziel) + var(--abstand-5)); }
+}
+/* Kleine Fassung für Fragen (FAQ): Frage in H4, ohne Vorschau */
+.aufklapper-klein .aufklapper-kopf { grid-template-columns: var(--ziel) minmax(0, 1fr); column-gap: var(--abstand-4); padding-block: var(--abstand-4); }
+.aufklapper-klein .aufklapper-titel { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+.aufklapper-klein .aufklapper-zeichen { grid-row: 1; }
+.aufklapper-klein .aufklapper-inhalt { padding-left: calc(var(--ziel) + var(--abstand-4)); }
+
+/* ---- Schritte (Ablauf): steigen ab 900 px wie eine Treppe an ---- */
+.schritte { display: grid; gap: var(--abstand-7); margin: 0; padding: 0; list-style: none; }
+.schritt { position: relative; display: grid; align-content: start; gap: var(--abstand-3); max-width: none; padding-top: var(--abstand-5); }
+.schritt::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--strich); background: var(--linie-stark); transform-origin: left; }
+.schritt-nummer { font-family: var(--schrift-mono); font-size: var(--gr-h3); line-height: 1; font-variant-numeric: tabular-nums; color: var(--akzent); }
+.schritt-titel { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+.schritt-text { color: var(--nebentext); }
+@media (min-width: 600px) { .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--luecke); } }
+@media (min-width: 900px) {
+  .schritte { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .schritt:nth-child(1) { margin-top: calc(var(--abstand-8) * 3); }
+  .schritt:nth-child(2) { margin-top: calc(var(--abstand-8) * 2); }
+  .schritt:nth-child(3) { margin-top: var(--abstand-8); }
+}
+
+/* ---- Seitenmuster Leistungsseite (BAUSTEINE.md Nr. 26 bis 28 und „Seitenmuster Leistungsseite“) ---- */
+/* Kapitel: Textblock eines Bausteins der Leistungsseite (Überschrift, Absatz, kurze Liste, höchstens ein Text-Link) */
+.kapitel { display: grid; align-content: start; gap: var(--abstand-5); }
+.kapitel > :is(h2, .h2) { max-width: 12em; }
+.kapitel > p { max-width: var(--zeilenbreite); }
+.kapitel > :is(ul, ol) { margin-top: var(--abstand-2); }
+.kapitel > p:has(> .pfeillink) { margin-top: var(--abstand-3); }
+/* Gedreht: im Quelltext steht der Text zuerst (Handy, Vorlesen), ab 900 px steht das Bild links in 7 Spalten */
+@media (min-width: 900px) {
+  .aufteilung-gedreht > :nth-child(odd) { grid-column: 8 / -1; grid-row: 1; }
+  .aufteilung-gedreht > :nth-child(even) { grid-column: 1 / 8; grid-row: 1; }
+}
+/* Abschnittskopf als Teil einer Aufteilung (Projekte mit nur einer Karte): ohne Abstand nach unten */
+.aufteilung > .abschnittskopf { margin-bottom: 0; }
+/* Unten: Teile einer Aufteilung schließen unten bündig ab (Bühne: Kapitel links, kurze Liste rechts) */
+.aufteilung-unten { align-items: end; }
 
 /* @kritisch-ende */
 
@@ -126,13 +279,6 @@ h1[data-moment~="punkt"] .punkt { animation: punkt-setzt var(--dauer-mittel) var
 .nummer { display: flex; align-items: center; gap: var(--abstand-3); max-width: none; color: var(--text); }
 .nummer > .ziffern { color: var(--akzent); letter-spacing: 0; }
 .nummer > i { flex: none; width: var(--abstand-5); height: var(--strich); background: currentColor; }
-
-/* ---- Abschnittskopf: Label, Überschrift, Einleitung ---- */
-.abschnittskopf { position: relative; display: grid; gap: var(--abstand-5); margin-bottom: var(--abstand-8); }
-.abschnittskopf > :is(h2, .h2) { max-width: 18em; }
-.abschnittskopf > p:not(.nummer) { max-width: var(--zeilenbreite); }
-.abschnittskopf-neben > p:not(.nummer) { color: var(--nebentext); }
-@media (min-width: 900px) { .abschnittskopf { margin-bottom: var(--abstand-9); } }
 
 /* ---- Nummern-Leiste am linken Rand, ab 1200 px (legt site.js an, Abschnitte mit data-leiste und id).
    Oben die Nummer des aktuellen Abschnitts, darunter eine Spur mit einer Marke je Abschnitt, auf der der
@@ -198,64 +344,6 @@ a.karte { transition: color var(--dauer-kurz); }
 .leistungskarte { min-height: 18rem; }
 .leistungskarte > p { color: var(--nebentext); }
 
-/* ---- Aufteilung: Bausteine nebeneinander im 12er-Raster. Am Handy steht alles untereinander.
-   aufteilung-7-5 / -5-7 (Text neben Bild), -6-6, -5-4-3 (drei ungleiche Karten), -versetzt (Projekt-Karten,
-   zwei je Reihe, die zweite tiefer). Kein eigenes CSS in Seiten: nur diese Klassen. ---- */
-.aufteilung {
-  display: grid;
-  grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
-  column-gap: var(--luecke);
-  row-gap: var(--abstand-7);
-  align-items: start;
-}
-.aufteilung > * { grid-column: 1 / -1; min-width: 0; }
-.aufteilung-mitte { align-items: center; }
-@media (min-width: 600px) {
-  .aufteilung-5-4-3 > *, .aufteilung-versetzt > * { grid-column: span 4; }
-  .aufteilung-versetzt > :nth-child(even) { margin-top: var(--abstand-9); }
-}
-@media (min-width: 900px) {
-  .aufteilung-7-5 > :nth-child(odd) { grid-column: 1 / 8; }
-  .aufteilung-7-5 > :nth-child(even) { grid-column: 8 / -1; }
-  .aufteilung-5-7 > :nth-child(odd) { grid-column: 1 / 6; }
-  .aufteilung-5-7 > :nth-child(even) { grid-column: 6 / -1; }
-  .aufteilung-6-6 > * { grid-column: span 6; }
-  .aufteilung-5-4-3 > :nth-child(3n + 1) { grid-column: span 5; }
-  .aufteilung-5-4-3 > :nth-child(3n + 2) { grid-column: span 4; }
-  .aufteilung-5-4-3 > :nth-child(3n) { grid-column: span 3; }
-  .aufteilung-versetzt { row-gap: var(--abstand-8); }
-  .aufteilung-versetzt > :nth-child(odd) { grid-column: 1 / 7; }
-  .aufteilung-versetzt > :nth-child(even) { grid-column: 8 / -1; }
-}
-/* Stapel: Bausteine eines Abschnitts untereinander mit festem Abstand (z. B. Fallstudie, Projekt-Karten, Link) */
-.stapel > * + * { margin-top: var(--abstand-8); }
-/* Gleich hohe Karten in einer Reihe */
-.aufteilung > .karte { align-self: stretch; }
-
-/* ---- Leistungs-Zeile: Name, ein Satz, Pfeil. Für Aufklapper, Übersicht, Verweise ---- */
-.leistungszeilen { margin: 0; padding: 0; list-style: none; }
-.leistungszeilen > li { max-width: none; }
-.leistungszeile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--abstand-5);
-  row-gap: var(--abstand-1);
-  align-items: baseline;
-  padding-block: var(--abstand-4);
-  border-top: var(--strich) solid var(--linie);
-  color: var(--text);
-  text-decoration: none;
-}
-.leistungszeile-name { font-size: var(--gr-h4); font-weight: var(--gewicht-kopf); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); transition: color var(--dauer-kurz); }
-.leistungszeile-text { grid-column: 1; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
-.leistungszeile .symbol { grid-column: 2; grid-row: 1; align-self: center; color: var(--akzent); }
-@media (min-width: 600px) {
-  .leistungszeile { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; }
-  .leistungszeile-text { grid-column: 2; grid-row: 1; }
-  .leistungszeile .symbol { grid-column: 3; }
-}
-@media (hover: hover) and (pointer: fine) { .leistungszeile:hover .leistungszeile-name { color: var(--akzent); } }
-
 /* ---- Etikett: nur die Leistung (Projekt-Karten, Fallstudie) ---- */
 .etiketten { display: flex; flex-wrap: wrap; gap: var(--abstand-2); margin: 0; padding: 0; list-style: none; }
 .etiketten > li { max-width: none; }
@@ -293,64 +381,6 @@ a.karte { transition: color var(--dauer-kurz); }
   .fallstudie-text { padding: var(--abstand-5) var(--abstand-5) var(--abstand-3); }
 }
 
-/* ---- Aufklapper: <details> und <summary>. Bewegung: site.js (Höhe und Deckkraft), ohne Skript sofort ---- */
-.aufklapper { border-top: var(--strich) solid var(--linie); }
-.aufklapper:last-child { border-bottom: var(--strich) solid var(--linie); }
-.aufklapper-kopf {
-  display: grid;
-  grid-template-columns: var(--ziel) minmax(0, 1fr);
-  column-gap: var(--abstand-3);
-  row-gap: var(--abstand-1);
-  align-items: baseline;
-  padding-block: var(--abstand-5);
-  list-style: none;
-  cursor: pointer;
-}
-.aufklapper-kopf::-webkit-details-marker { display: none; }
-.aufklapper-kopf:focus-visible { outline-offset: 2px; }
-.aufklapper-titel { font-size: var(--gr-h3); line-height: var(--zh-h3); letter-spacing: var(--lw-h3); transition: color var(--dauer-kurz); }
-.aufklapper-titel { grid-column: 2; }
-.aufklapper-vorschau { grid-column: 2; max-width: none; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
-/* Zeichen: Quadrat links vor dem Titel (nicht in der rechten Spalte, wo der feste Menü-Knopf liegt), Plus wird zu Minus */
-.aufklapper-zeichen { position: relative; grid-column: 1; grid-row: 1 / span 2; align-self: center; width: var(--ziel); height: var(--ziel); border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke); transition: border-color var(--dauer-kurz), background-color var(--dauer-kurz), color var(--dauer-kurz); }
-.aufklapper-zeichen::before, .aufklapper-zeichen::after { content: ""; position: absolute; top: 50%; left: calc(var(--abstand-3) + 1px); right: calc(var(--abstand-3) + 1px); height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform var(--dauer-mittel) var(--verlauf-aus); }
-.aufklapper-zeichen::after { transform: rotate(90deg); }
-.aufklapper[open] .aufklapper-zeichen { background-color: var(--knopf-grund); border-color: var(--knopf-grund); color: var(--knopf-text); }
-.aufklapper[open] .aufklapper-zeichen::after { transform: rotate(90deg) scaleX(0); }
-.aufklapper-inhalt { padding-bottom: var(--abstand-6); }
-.aufklapper-inhalt > .fliesstext, .aufklapper-inhalt > p { color: var(--text); }
-@media (hover: hover) and (pointer: fine) {
-  .aufklapper-kopf:hover .aufklapper-titel { color: var(--akzent); }
-  .aufklapper:not([open]) .aufklapper-kopf:hover .aufklapper-zeichen { border-color: var(--text); }
-}
-@media (min-width: 900px) {
-  /* Spalten wie die Leistungs-Zeilen darunter (2 : 3 : Pfeil), damit Vorschau und Satz bündig stehen */
-  .aufklapper-kopf { grid-template-columns: var(--ziel) minmax(0, 2fr) minmax(0, 3fr) 1.25em; column-gap: var(--abstand-5); align-items: center; }
-  .aufklapper-vorschau { grid-column: 3; grid-row: 1; }
-  .aufklapper-zeichen { grid-row: 1; }
-  .aufklapper-inhalt { padding-left: calc(var(--ziel) + var(--abstand-5)); }
-}
-/* Kleine Fassung für Fragen (FAQ): Frage in H4, ohne Vorschau */
-.aufklapper-klein .aufklapper-kopf { grid-template-columns: var(--ziel) minmax(0, 1fr); column-gap: var(--abstand-4); padding-block: var(--abstand-4); }
-.aufklapper-klein .aufklapper-titel { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
-.aufklapper-klein .aufklapper-zeichen { grid-row: 1; }
-.aufklapper-klein .aufklapper-inhalt { padding-left: calc(var(--ziel) + var(--abstand-4)); }
-
-/* ---- Schritte (Ablauf): steigen ab 900 px wie eine Treppe an ---- */
-.schritte { display: grid; gap: var(--abstand-7); margin: 0; padding: 0; list-style: none; }
-.schritt { position: relative; display: grid; align-content: start; gap: var(--abstand-3); max-width: none; padding-top: var(--abstand-5); }
-.schritt::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--strich); background: var(--linie-stark); transform-origin: left; }
-.schritt-nummer { font-family: var(--schrift-mono); font-size: var(--gr-h3); line-height: 1; font-variant-numeric: tabular-nums; color: var(--akzent); }
-.schritt-titel { font-size: var(--gr-h4); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
-.schritt-text { color: var(--nebentext); }
-@media (min-width: 600px) { .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--luecke); } }
-@media (min-width: 900px) {
-  .schritte { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
-  .schritt:nth-child(1) { margin-top: calc(var(--abstand-8) * 3); }
-  .schritt:nth-child(2) { margin-top: calc(var(--abstand-8) * 2); }
-  .schritt:nth-child(3) { margin-top: var(--abstand-8); }
-}
-
 /* ---- Beleg-Zeilen: eine Aussage, ein Beleg je Zeile. Keine Kennzahlen-Kacheln ---- */
 .belege { margin: 0; }
 .beleg { display: grid; gap: var(--abstand-2) var(--luecke); padding-block: var(--abstand-5); border-top: var(--strich) solid var(--linie); }
@@ -378,6 +408,10 @@ a.karte { transition: color var(--dauer-kurz); }
 .verweise-liste { display: flex; flex-wrap: wrap; gap: 0 var(--abstand-6); margin: 0; padding: 0; list-style: none; }
 .verweise-liste > li { max-width: none; }
 @media (min-width: 900px) { .verweise { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: center; column-gap: var(--luecke); } }
+/* Fassung mit Leistungs-Zeilen (Leistungsseiten: Name und ein Satz je Verweis). Die Zeilen bringen ihre Linien mit */
+.verweise-zeilen { align-items: start; padding-top: 0; border-top: 0; }
+.verweise-zeilen > .label { padding-top: var(--abstand-4); }
+.verweise-zeilen > .leistungszeilen { border-bottom: var(--strich) solid var(--linie); }
 .hinweiszeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--abstand-3) var(--abstand-6); padding: var(--abstand-4) var(--abstand-5); border-radius: var(--ecke); }
 .hinweiszeile-text { max-width: none; }
 .hinweiszeile-text strong { font-weight: var(--gewicht-kopf); }
@@ -526,7 +560,16 @@ textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: verti
 /* ---- Abschluss am Seitenende: große Frage, beide Knöpfe, Sicherheiten-Zeile ---- */
 .abschluss-inhalt { display: grid; gap: var(--abstand-7); }
 .abschluss-titel { max-width: 14em; }
+/* Ein Satz zwischen Überschrift und Knöpfen (Leistungsseiten): rückt näher an die Überschrift */
+.abschluss-satz { max-width: 30em; margin-top: calc(var(--abstand-5) - var(--abstand-7)); }
 @media (min-width: 900px) { .abschluss-inhalt { grid-column: 1 / 11; } }
+
+/* Sinnbild: ein einzelnes großes Linien-Symbol als Bild eines Bausteins (nie als Reihe oder Raster) */
+.sinnbild { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--ecke); color: var(--akzent); }
+.sinnbild > .symbol { width: var(--abstand-9); height: var(--abstand-9); }
+/* Bild eines Bausteins als Teil eines Stapels (Bühne): Rahmen und Oberflächen-Paar setzen ihren Außenabstand
+   selbst auf null, darum bekommt der Stapel-Abstand hier Vorrang */
+.stapel > * + :is(.rahmen-browser, .rahmen-handy, .ob-paar, .sinnbild, .medium) { margin-top: var(--abstand-8); }
 
 /* ---- Kreative Momente, die site.js beim Hereinscrollen auslöst (data-moment). Bei „Bewegung reduzieren“
    setzt site.js nichts, dann steht alles sofort. ---- */

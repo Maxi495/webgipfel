@@ -1,41 +1,45 @@
 ---
-# Startvorlage für eine neue Seite. Kopieren nach quelle/seiten/<adresse>.html, dann ausfüllen.
-# Zeilen mit # im Kopfblock sind Kommentare. Alle Schlüssel: werkzeug/LIESMICH.md
-titel: SEO in München | webgipfel
-beschreibung: Ein Satz für Google, bis etwa 155 Zeichen, mit Leistung und München.
-art: leistung
-pfad: Leistungen=leistungen > SEO
-leistung: seo
+# Startvorlage für eine Unterseite, die keine Leistungsseite ist (Über uns, Ablauf, FAQ, Kontakt, Rechtliches …).
+# LEISTUNGSSEITEN entstehen aus quelle/vorlagen/leistung.html (Seitenmuster in quelle/BAUSTEINE.md).
+# Kopieren nach quelle/seiten/<adresse>.html, dann ausfüllen. Zeilen mit # im Kopfblock sind Kommentare.
+# Alle Schlüssel: werkzeug/LIESMICH.md
+titel: Kurzer Titel mit Thema | webgipfel
+beschreibung: Ein Satz für Google, bis etwa 155 Zeichen.
+pfad: Name der Seite
 ---
 <!-- Diese Datei selbst wird nicht gebaut (werkzeug/bauen.mjs liest nur quelle/seiten/). Nur Bausteine aus
-     quelle/BAUSTEINE.md, nur Werte aus assets/css/werte.css, kein eigenes CSS in der Seite.
+     quelle/BAUSTEINE.md, nur Werte aus assets/css/werte.css, kein eigenes CSS in der Seite; was die Seite
+     zusätzlich braucht, in assets/css/seiten/<seite>.css mit „css-spaet:“ und der Vorsilbe s-<seite>-.
      Texte: Sie, Absender „webgipfel“, Checkliste in Neuaufbau/08-Tonalitaet.md, Skill humanizer.
      Interne Links immer mit seite-Markern (siehe werkzeug/LIESMICH.md, „Marker im Inhalt“).
-     Ausgedachtes bekommt data-platzhalter="Grund". HTML-Kommentare wie dieser fallen beim Bauen weg. -->
+     Ausgedachtes bekommt data-platzhalter="Nr. …, Grund" und eine Zeile in Neuaufbau/Platzhalter.md.
+     HTML-Kommentare wie dieser fallen beim Bauen weg. -->
 
 <!-- Einstieg (zählt in der Leiste als 01, ohne sichtbares Label): genau eine h1 aus zwei Teilen, Knöpfe sofort
-     sichtbar, auch am Handy. Endet die große Zeile mit einem Punkt: <span class="punkt">.</span> und
-     data-moment="punkt" an der h1. Fragen enden mit „?“, dann ohne data-moment. Kein data-herein hier. -->
-<section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
-  <h1 class="einstieg-titel">
-    <span class="einstieg-gross">Gute Seite, aber niemand findet sie?</span>
-    <span class="einstieg-klein">SEO aus München</span>
+     sichtbar, auch am Handy. Endet die große Zeile mit einem Punkt: span.punkt und data-moment="punkt" an der h1
+     (letztes Wort und Punkt hält bauen.mjs zusammen). Fragen enden mit „?“, dann ohne data-moment.
+     Kein data-herein hier. Am Handy kein Absatz im ersten Bildschirm, der größer ist als die h1. -->
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Eine klare Aussage als große Zeile<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Worum es auf der Seite geht</span>
   </h1>
-  <p class="vorspann einstieg-satz">Der Nutzen der Leistung in einem Satz.</p>
   <!-- teil:knoepfe -->
 </section>
 
-<!-- Inhalt: Abschnitte wechseln Grau (ohne Klasse), weiss, dunkel. Höchstens zwei dunkle hintereinander
-     (Fuß zählt mit). Unterseiten tragen kein Nummer-Label, die Leiste zählt selbst (Label nur auf der Startseite). -->
-<section class="abschnitt weiss" id="was-dazugehoert" data-leiste="Was dazugehört">
+<!-- Der erste Abschnitt steht am Rechner schon im ersten Bildschirm: nur Bausteine, deren Anordnung eingebettet ist
+     (Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte, Kapitel), sonst verrutscht er beim Laden.
+     Abschnitte wechseln Grau (ohne Klasse), weiss, dunkel; höchstens zwei dunkle hintereinander (Fuß zählt mit).
+     Unterseiten tragen kein Nummer-Label, die Leiste zählt selbst. Betonung (em) nur für ein Wort, das etwas trägt. -->
+<section class="abschnitt weiss" id="thema" data-leiste="Thema">
   <div class="breite">
     <header class="abschnittskopf" data-moment="linie">
-      <h2>Eine klare Aussage mit <em>einem</em> betonten Wort</h2>
+      <h2>Eine klare Aussage mit einem <em>tragenden</em> Wort</h2>
       <p>Einleitung, höchstens drei Zeilen.</p>
     </header>
     <!-- Text neben Bild oder Oberfläche: aufteilung-7-5 bzw. aufteilung-5-7 (BAUSTEINE.md Nr. 26) -->
     <div class="aufteilung aufteilung-7-5 aufteilung-mitte">
-      <div class="fliesstext" data-herein>
+      <div class="kapitel" data-herein>
         <h3>Zwischentitel</h3>
         <p>Zwei bis vier Sätze.</p>
       </div>
@@ -44,26 +48,7 @@ leistung: seo
   </div>
 </section>
 
-<!-- Projekte: ein bis zwei passende Projekt-Karten (aufteilung-versetzt), sonst nur der Link -->
-<section class="abschnitt" id="projekte" data-leiste="Projekte">
-  <div class="breite stapel">
-    <header class="abschnittskopf">
-      <h2>Überschrift</h2>
-    </header>
-    <!-- Projekt-Karte(n) aus BAUSTEINE.md -->
-    <p><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
-  </div>
-</section>
-
-<!-- Verweise: verwandte Leistungen und die Hinweis-Zeile zum KI-Assistenten. Kleiner Abschnitt ohne Überschrift,
-     darum nicht in der Leiste (kein data-leiste). -->
-<section class="abschnitt-klein" id="verweise">
-  <div class="breite stapel">
-    <!-- Verweis-Zeile und Hinweis-Zeile aus BAUSTEINE.md -->
-  </div>
-</section>
-
-<!-- Ende: Abschluss mit beiden Knöpfen. Auf Leistungsseiten kreuzt der Knopf die Leistung aus dem Kopfblock an. -->
+<!-- Ende: Abschluss mit beiden Knöpfen. Ist der Abschnitt davor dunkel, den Abschluss grau oder weiss setzen. -->
 <section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
   <div class="breite raster">
     <div class="abschluss-inhalt">

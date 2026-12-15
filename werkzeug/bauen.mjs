@@ -202,6 +202,16 @@ function pruefeWahl(q, kopf, schluessel, erlaubt, standard) {
   return w;
 }
 
+/* ---------- Sitemap ----------
+   sitemap.xml entsteht aus allen Quellen, die in Suchmaschinen sollen (ohne Stilproben, Fehlerseite und „index: nein“).
+   Seiten der alten Website ohne Quelle stehen nicht darin; sie kommen mit ihrer Quelle dazu. Ohne Datum, damit
+   zweimal bauen dasselbe ergibt. */
+const inSitemap = [];
+function sitemap() {
+  const zeilen = [...inSitemap].sort((a, b) => a.localeCompare(b)).map(a => `  <url><loc>${esc(texte.domain + a)}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${KENNZEICHEN} aus allen Quellen in quelle/seiten/. Nicht hier ändern. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${zeilen.join('\n')}\n</urlset>\n`;
+}
+
 /* ---------- Eine Seite bauen ---------- */
 function baueSeite(q) {
   const { kopf, inhalt: rohInhalt, versatz } = leseKopfblock(q, readFileSync(q.datei, 'utf8'));
@@ -212,6 +222,7 @@ function baueSeite(q) {
   const handyknopf = pruefeWahl(q, kopf, 'handyknopf', ['ja', 'nein'], art === 'kontakt' ? 'nein' : 'ja') === 'ja';
   // noindex als Standard für Stilproben und die Fehlerseite
   const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], art === 'stilprobe' || art === 'fehler' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja') === 'ja';
+  if (index) inSitemap.push(q.adresse);
   const kopfFarbe = pruefeWahl(q, kopf, 'kopf', ['hell', 'dunkel'], 'hell');
   const leistung = kopf.leistung || '';
   if (leistung && !KENNUNGEN.includes(leistung)) fehler(q.name, `„leistung: ${leistung}“ ist keine Kennung. Erlaubt: ${KENNUNGEN.join(', ')}`);
@@ -338,6 +349,9 @@ function baueSeite(q) {
   if (rest) fehler(q.name, `Zeile ${versatz + zeileVon(nachPruefung, rest.index)}: „${rest[0]}“ ist kein bekannter Marker.`);
   const knoepfeZahl = (geprueft.match(/<!--\s*teil:knoepfe\b/g) || []).length;
   let inhalt = ersetze(rohInhalt.replace(KOMMENTAR, ''), false);
+  // Der runde Punkt ist ein inline-block; davor dürfte der Browser umbrechen. Letztes Wort und Punkt halten zusammen
+  // (Klasse punkt-wort in grund.css, white-space: nowrap). Kein <nobr> in den Quellen nötig.
+  inhalt = inhalt.replace(/(?<![^\s>])(?<!class="punkt-wort">)([^\s<>]+)(<span class="punkt">\.<\/span>)/g, '<span class="punkt-wort">$1$2</span>');
   if (/<main[\s>]/.test(inhalt)) fehler(q.name, 'Die Seitenquelle enthält <main>. Das setzt das Skript selbst; in die Quelle gehört nur der Inhalt.');
   if (/<h1[\s>]/.test(inhalt) && (inhalt.match(/<h1[\s>]/g) || []).length > 1) warne(q.name, 'mehr als eine Hauptüberschrift (<h1>).');
 
@@ -377,6 +391,19 @@ function baueSeite(q) {
     strukturdaten = `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: liste.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, item: texte.domain + p.adresse })),
+    }).replaceAll('<', '\\u003c')}</script>`;
+  }
+  // FAQ: Fragen als FAQPage, aus den Aufklappern der kleinen Fassung (details.aufklapper-klein). Fragen mit
+  // data-platzhalter (ausgedacht, noch nicht geprüft) kommen nicht hinein; erst wenn Maxi sie freigibt.
+  if (art !== 'stilprobe') {
+    const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/\s([.,;:?])/g, '$1').trim();
+    const fragen = [...inhalt.matchAll(/<details class="aufklapper aufklapper-klein"([^>]*)>([\s\S]*?)<\/details>/g)]
+      .filter(m => !m[1].includes('data-platzhalter') && !m[2].includes('data-platzhalter'))
+      .map(m => ({ frage: text((m[2].match(/<h3 class="aufklapper-titel">([\s\S]*?)<\/h3>/) || [])[1] || ''), antwort: text((m[2].match(/<div class="aufklapper-inhalt">([\s\S]*)<\/div>/) || [])[1] || '') }))
+      .filter(f => f.frage && f.antwort);
+    if (fragen.length) strukturdaten += `\n<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: fragen.map(f => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
     }).replaceAll('<', '\\u003c')}</script>`;
   }
 
@@ -485,6 +512,7 @@ try {
 
   const ergebnis = [{ ziel: CSS_SPAETER, html: cssSpaeterDatei, name: 'CSS' }];
   for (const q of quellen) ergebnis.push({ ziel: q.pfad, html: baueSeite(q), name: q.name });
+  ergebnis.push({ ziel: 'sitemap.xml', html: sitemap(), name: 'Sitemap' });
 
   // --verweise: Wohin führen die internen Links der echten Seiten (ohne Stilproben)? Neue Seite, alte Seite oder nichts
   if (args.includes('--verweise')) {
@@ -497,7 +525,7 @@ try {
     };
     const liste = new Map();
     for (const e of ergebnis) {
-      if (e.name === 'CSS' || e.ziel.startsWith('stilprobe/')) continue;
+      if (e.name === 'CSS' || e.name === 'Sitemap' || e.ziel.startsWith('stilprobe/')) continue;
       for (const m of e.html.matchAll(/href="(\/[^"#?]*)/g)) {
         const a = m[1];
         if (a.startsWith('/assets/')) continue;
@@ -516,7 +544,7 @@ try {
   for (const e of ergebnis) {
     const pfad = join(WURZEL, e.ziel);
     e.alt = existsSync(pfad) ? readFileSync(pfad, 'utf8') : null;
-    if (e.alt !== null && e.name !== 'CSS' && !e.alt.includes(KENNZEICHEN) && !ersetzen.has(e.ziel))
+    if (e.alt !== null && !['CSS', 'Sitemap'].includes(e.name) && !e.alt.includes(KENNZEICHEN) && !ersetzen.has(e.ziel))
       fehler(e.name, `Das Ziel „${e.ziel}“ ist eine Seite der alten Website und wird nicht überschrieben. Wenn sie bewusst ersetzt werden soll: node werkzeug/bauen.mjs --ersetzen ${e.ziel}`);
   }
   let anders = 0;

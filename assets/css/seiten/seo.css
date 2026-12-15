@@ -1,0 +1,9 @@
+/* webgipfel: nur für /seo. Die Suche ist die Grundform ob-suche (oberflaechen.css). Zwei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* In der Nähe (Bühne): Kartenausschnitt breiter als das Profil, Straßen als feine Linien, der Ort als Punkt */
+.ob-seo-naehe > .ob-seo-karte { flex: 2 1 20rem; display: flex; align-items: center; padding: 0; }
+.ob-seo-karte .ob-ding .ob-seo-strasse { stroke: var(--linie-stark); stroke-width: 4; }
+.ob-seo-karte .ob-ding .ob-seo-umkreis { fill: none; stroke: var(--akzent); }
+.ob-seo-karte .ob-ding .ob-seo-ort { fill: var(--akzent); stroke: none; }
+.ob-seo-karte .ob-ding .f2 { stroke: var(--linie-stark); }

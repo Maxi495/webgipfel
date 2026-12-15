@@ -1,0 +1,19 @@
+/* Projekte und Fallstudie: nur Anordnungen dieser Seiten. Nur Variablen aus werte.css,
+   keine eigenen Farben, Ecken, Schatten oder Bewegungen. Die Fallstudie lädt diese Datei mit. */
+
+/* Steckbrief: zwei bis vier genaue Angaben je Projekt als Datenblatt, Begriff links, Wert rechts, Linien dazwischen.
+   Bewusst untereinander (keine Reihe): Was im ersten Bildschirm steht, springt so nicht zur Seite, wenn das CSS nachlädt. */
+.s-projekte-fakten { display: grid; max-width: 48rem; border-bottom: var(--strich) solid var(--linie); }
+.s-projekte-fakten > div { display: grid; grid-template-columns: var(--abstand-9) minmax(0, 1fr); align-items: baseline; gap: var(--luecke); padding-block: var(--abstand-3); border-top: var(--strich) solid var(--linie); }
+.s-projekte-fakten dt { font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.s-projekte-fakten dd { max-width: var(--zeilenbreite); }
+
+/* Weitere Projekte: je Projekt eine eigene Zeile, Karte links (7 Spalten), Angaben rechts unten */
+.s-projekte-liste { display: grid; gap: var(--abstand-9); }
+.s-projekte-eintrag { display: grid; gap: var(--abstand-5); }
+@media (min-width: 900px) {
+  .s-projekte-liste { gap: var(--abstand-10); }
+  .s-projekte-eintrag { grid-template-columns: repeat(var(--spalten), minmax(0, 1fr)); column-gap: var(--luecke); align-items: end; }
+  .s-projekte-eintrag > .projektkarte { grid-column: 1 / 8; }
+  .s-projekte-eintrag > .s-projekte-fakten { grid-column: 9 / -1; padding-bottom: var(--abstand-2); }
+}

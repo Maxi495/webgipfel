@@ -37,7 +37,7 @@
       "satz": { "de": "Für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung.", "en": "For an electrical contractor in Germering, with a page for each service." },
       "ziel": "{{seite:mat-elektrotechnik}}",
       "bild-alt": { "de": "Startseite der Website von MAT Elektrotechnik", "en": "Home page of the MAT Elektrotechnik website" },
-      "ausgangslage": { "de": "Hier steht die Ausgangslage in ein bis zwei Sätzen, sobald der Kunde sie freigegeben hat.", "en": "The starting point will appear here in one or two sentences once the client has approved it." }
+      "ausgangslage": { "de": "Die bisherige Website zeigte die Leistungen des Betriebs nur knapp und war am Handy mühsam zu bedienen.", "en": "The previous website described the company's services only briefly and was awkward to use on a phone." }
     }
   }
 }

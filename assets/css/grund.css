@@ -114,6 +114,8 @@ em, i { font-style: normal; font-weight: var(--gewicht-stark); }
   vertical-align: -.004em;
 }
 @media (forced-colors: active) { .punkt, .wortmarke-punkt { forced-color-adjust: none; background: CanvasText; } }
+/* Letztes Wort und Punkt brechen nicht um (bauen.mjs setzt die Klasse um beide), sonst stünde der Punkt allein */
+.punkt-wort { white-space: nowrap; }
 
 /* Listen im Fließtext: der Punkt als Aufzählungszeichen, Nummern in Monospace */
 ul:not([class]), ol:not([class]) { padding: 0; list-style: none; }

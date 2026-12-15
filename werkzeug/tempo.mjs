@@ -29,7 +29,8 @@ const ziel = args.find((a, i) => !a.startsWith('--') && !MIT_WERT.includes(args[
 const LAEUFE = Number(schalter('laeufe', 3));
 const PROFILE = schalter('profile', 'handy,rechner').split(',');
 const PORT = Number(schalter('port', 8777));
-const AUSGABE = schalter('ziel', join(tmpdir(), 'wg-tempo'));
+// Berichte je Port in einen eigenen Ordner, damit sich gleichzeitig messende Agenten nicht überschreiben
+const AUSGABE = schalter('ziel', join(tmpdir(), 'wg-tempo-' + PORT));
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 // 1. Messserver: liefert den Ordner website aus wie Vercel (Brotli oder gzip für Text, Adressen ohne .html, Ordner mit index.html)
@@ -44,7 +45,9 @@ function server() {
       const pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname);
       let datei = normalize(join(WURZEL, pfad));
       if (!datei.startsWith(WURZEL)) { res.writeHead(403).end(); return; }
-      if (existsSync(datei) && statSync(datei).isDirectory()) datei = join(datei, 'index.html');
+      // Wie Vercel mit cleanUrls: /projekte liefert projekte.html, auch wenn es daneben den Ordner projekte/ (ohne index.html) gibt
+      const ohneStrich = datei.replace(/[\\/]+$/, '');
+      if (existsSync(datei) && statSync(datei).isDirectory()) datei = !existsSync(join(datei, 'index.html')) && existsSync(ohneStrich + '.html') ? ohneStrich + '.html' : join(datei, 'index.html');
       else if (!existsSync(datei) && existsSync(datei + '.html')) datei += '.html';
       if (!existsSync(datei)) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('fehlt'); return; }
       const ext = extname(datei);

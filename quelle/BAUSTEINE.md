@@ -1,6 +1,6 @@
 # Bausteine der neuen Website
 
-Stand 15.12.2026 (Phase 1, Agent F3; überarbeitet nach den Prüfungen R1 bis R3; ergänzt nach den Prüfungen von Phase 2). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`.
+Stand 15.12.2026 (Phase 1, Agent F3; überarbeitet nach den Prüfungen R1 bis R3; ergänzt nach den Prüfungen von Phase 2 und der Korrektur von Phase 3). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`. **Leistungsseiten** entstehen aus `quelle/vorlagen/leistung.html` nach dem Abschnitt „Seitenmuster Leistungsseite“ am Ende dieser Datei (seit Phase 3).
 
 Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), diese Datei (Bausteine mit HTML) und `werkzeug/LIESMICH.md` (Seitenquelle, Marker, Bauen).
 
@@ -47,6 +47,9 @@ Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), 
 | 24 | Symbol | `symbol` | überall |
 | 25 | Kreative Momente | `data-moment` | gezielt |
 | 26 | Aufteilung und Stapel | `aufteilung`, `stapel` | überall, wo Bausteine neben- oder untereinander stehen |
+| 27 | Kapitel | `kapitel` | Textblock eines Bausteins auf Leistungsseiten |
+| 28 | Sinnbild | `sinnbild` | einzelnes großes Linien-Symbol als Bild eines Bausteins |
+| – | Seitenmuster Leistungsseite | | Aufbau, Farben, Anordnungen der zehn Leistungsseiten |
 
 ---
 
@@ -108,13 +111,14 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 
 **Varianten:**
 - Startseite mit `einstieg-buehne`: ab 900 px Überschrift und Knöpfe links (6 Spalten, mittig in der Höhe), die Bühne rechts über die volle Höhe des Einstiegs (wie im 3D-Test, dort kommt die Szene hinein). Am Handy steht die Bühne unter den Knöpfen (4 : 3).
-- Leistungsseite ohne Bühne, mit `einstieg-satz` (Nutzen in einem Satz). Große Zeile in `--gr-titel`.
+- Leistungsseite ohne Bühne, mit `einstieg-satz` (Nutzen in einem Satz). Große Zeile in `--gr-titel`. Auf Leistungsseiten (`art: leistung`) laufen unter 600 px große Zeile und Leistungszeile als fortlaufender Text der `h1` (seit Phase 3); das Aussehen ist gleich, aber der Browser misst die `h1` dann als Ganzes als größtes Element und nicht den Nutzen-Satz darunter (gemessen: vorher `p.vorspann`, danach `h1.einstieg-titel`). Deshalb im Einstieg einer Leistungsseite nichts zwischen die beiden Teile der `h1` setzen.
 - Andere Unterseiten (Über uns, Ablauf, FAQ, Projekte, Kontakt, Rechtliches): Klasse `einstieg-unterseite` an der `section`, dann steht die große Zeile in `--gr-h1`.
 - Auf Unterseiten steht die Pfad-Anzeige automatisch darüber.
+- **Erster Bildschirm von Unterseiten (seit Korrektur Phase 3):** Der Einstieg ist kurz, am Rechner (1350 × 940) steht oft schon der nächste Abschnitt im Bild. Dort nur Bausteine benutzen, deren Anordnung im eingebetteten CSS steht (Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte, Kapitel); Anordnungen aus seiteneigenem CSS (`css-spaet`) laden später, und der Inhalt verrutscht (CLS). Am Handy darf kein Absatz im ersten Bildschirm größer sein als die `h1` (sonst ist er das größte Element).
 
 **3D-Szene (Startseite, Phase 2):** Die Bühne der Startseite nicht von Hand schreiben, sondern `<!-- teil:einstieg-szene -->` als letztes Kind der `section.einstieg` nach `<!-- teil:knoepfe -->` setzen. Der Teil bringt die Bühne (`div.einstieg-buehne.szene`, ohne Fläche), das CSS (`assets/css/szene.css`) und das kleine Skript (`assets/js/szene.js`) eingebettet mit. Fünf Geräte als ansteigende Linie, MAT oben und am größten; Maus und Scrollen neigen die Gruppe, am Handy nur Scrollen und halb so viel, bei „Bewegung reduzieren“ und ohne JavaScript Standbild. Die Geräte verlinken nicht (Bild für Bildschirmleser mit Beschreibung); die Projekt-Karten weiter unten führen zu den Projekten. Lage der Geräte nur in `szene.css` ändern. Probe: `stilprobe/szene`.
 
-**Regeln:** Die große Zeile ist ein Satz ohne eigene Zeilen-Spans; der Browser bricht um. Endet sie mit einem Punkt, steht er als `<span class="punkt">.</span>` und die `h1` bekommt `data-moment="punkt"`. Fragen enden mit „?“ ohne Klasse und ohne `data-moment`. Kein `data-herein` im Einstieg. Bilder in der Bühne nie `loading="lazy"` und nie größer als die Überschrift (Faustwert: jedes Bild unter 60 % der Fläche der `h1`). Keine Unterzeile unter den Knöpfen außer der Sicherheiten-Zeile.
+**Regeln:** Die große Zeile ist ein Satz ohne eigene Zeilen-Spans; der Browser bricht um, trennt aber nie (`hyphens: manual`); passt ein langes Wort bei 320 px nicht, ein `&shy;` an die richtige Stelle setzen. Endet sie mit einem Punkt, steht er als `<span class="punkt">.</span>` und die `h1` bekommt `data-moment="punkt"`. Letztes Wort und Punkt hält `bauen.mjs` zusammen (Klasse `punkt-wort`), kein `<nobr>` in der Quelle. Fragen enden mit „?“ ohne Klasse und ohne `data-moment`. Kein `data-herein` im Einstieg. Bilder in der Bühne nie `loading="lazy"` und nie größer als die Überschrift (Faustwert: jedes Bild unter 60 % der Fläche der `h1`). Keine Unterzeile unter den Knöpfen außer der Sicherheiten-Zeile.
 
 ## 3. Nummer-Label und Abschnittskopf
 
@@ -128,7 +132,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </header>
 ```
 
-**Varianten:** ohne Einleitung; `abschnittskopf-neben` setzt die Einleitung in Nebentext-Farbe; mit `data-moment="linie"` zieht beim Hereinscrollen eine Linie über die Breite, danach gleiten Label, Überschrift und Einleitung herein. Das Nummer-Label allein (ohne Nummer, nur Wort) geht als kleines Etikett in Karten: `<p class="nummer"><span class="label">Fallstudie</span></p>`.
+**Varianten:** ohne Einleitung; `abschnittskopf-zeile` stellt ab 900 px einen Text-Link rechts neben die Überschrift, unten bündig (Projekte auf Leistungsseiten: `<h2>` und `<p><a class="pfeillink" …>Alle Projekte ansehen</a></p>`); `abschnittskopf-neben` setzt die Einleitung in Nebentext-Farbe; mit `data-moment="linie"` zieht beim Hereinscrollen eine Linie über die Breite, danach gleiten Label, Überschrift und Einleitung herein. Das Nummer-Label allein (ohne Nummer, nur Wort) geht als kleines Etikett in Karten: `<p class="nummer"><span class="label">Fallstudie</span></p>`.
 **Regeln:** Nummer zweistellig, der Strich ist das `<i>` (nie „—“ tippen). Höchstens ein betontes Wort (`<em>`) je Überschrift. Überschrift ohne Punkt am Ende (der Punkt gehört nur der `h1`).
 
 ## 4. Nummern-Leiste
@@ -332,6 +336,17 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </aside>
 ```
 
+**Fassung mit Leistungs-Zeilen (Leistungsseiten, seit Phase 3):** `verweise-zeilen` zusätzlich an der `nav`, statt `verweise-liste` eine Liste `leistungszeilen` (Nr. 6). Jeder Verweis hat dann Name und einen Satz, wann die Leistung passt. Die Zeilen bringen ihre Linien mit, das Label steht ab 900 px links oben.
+
+```html
+<nav class="verweise verweise-zeilen" aria-label="Verwandte Leistungen">
+  <p class="label">Passt dazu</p>
+  <ul class="leistungszeilen">
+    <li><a class="leistungszeile" href="{{seite:seo}}"><span class="leistungszeile-name">SEO</span><span class="leistungszeile-text">Wenn Ihre Seite über die Grundlage hinaus bei Google gefunden werden soll.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+  </ul>
+</nav>
+```
+
 **Regeln:** zwei bis vier Verweise. Die Hinweis-Zeile höchstens einmal je Seite.
 
 ## 16. Medium (Bild und Video)
@@ -488,7 +503,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 <p data-platzhalter="Ausgangslage MAT: Text kommt vom Kunden">…</p>
 ```
 
-In der lokalen Vorschau gestrichelt rot umrandet, live unsichtbar. `node werkzeug/bauen.mjs --platzhalter` listet alle Stellen. Jede Stelle auch in `Neuaufbau/Platzhalter.md` eintragen (Stilproben ausgenommen).
+In der lokalen Vorschau gestrichelt rot umrandet, live unsichtbar. `node werkzeug/bauen.mjs --platzhalter` listet alle Stellen. Jede Stelle auch in `Neuaufbau/Platzhalter.md` eintragen (Stilproben ausgenommen); der Grund beginnt mit der Nummer dort, z. B. `data-platzhalter="Nr. 7, Annahme: Maxi bestätigt"`. Annahme-Stellen einer Leistungsseite teilen sich eine Nummer (eine Zeile je Seite), die ausgedachten FAQ-Fragen ebenso.
 
 ## 23. Abschluss
 
@@ -506,7 +521,7 @@ In der lokalen Vorschau gestrichelt rot umrandet, live unsichtbar. `node werkzeu
 </section>
 ```
 
-**Varianten:** `dunkel` (Standard) oder grau/`weiss`, wenn der Abschnitt davor schon dunkel ist (sonst drei dunkle Flächen mit dem Fuß).
+**Varianten:** `dunkel` (Standard) oder grau/`weiss`, wenn der Abschnitt davor schon dunkel ist (sonst drei dunkle Flächen mit dem Fuß). Mit einem Satz zwischen Überschrift und Knöpfen (Leistungsseiten, seit Phase 3): `<p class="vorspann abschluss-satz">Ein bis zwei Sätze.</p>` direkt nach der `h2`; er rückt von selbst näher an die Überschrift.
 **Regeln:** keine weiteren Knöpfe, keine Formularfelder, keine Zahlen.
 
 ## 24. Symbol
@@ -569,7 +584,72 @@ Vorhanden (33, Stand 15.12.2026; Bedeutung und Verwendung in `quelle/OBERFLAECHE
 | `aufteilung-6-6` | untereinander | zwei gleich breite Hälften |
 | `aufteilung-5-4-3` | zwei je Reihe | 5 + 4 + 3 Spalten |
 | `aufteilung-versetzt` | zwei je Reihe, die zweite 96 px tiefer | Spalten 1–6 und 8–12, die zweite tiefer |
+| `aufteilung-gedreht` | untereinander, das erste Kind (Text) oben | das zweite Kind (Bild) links in 7 Spalten, das erste (Text) rechts in 5 (seit Phase 3) |
 | `aufteilung-mitte` | Zusatz: Teile senkrecht mittig statt oben | |
+| `aufteilung-unten` | Zusatz: Teile schließen unten bündig ab (seit Phase 3) | |
 | `stapel` | 64 px zwischen den Kindern | |
 
-**Regeln:** Kinder einer Aufteilung sind ganze Bausteine (Karte, Figur, Textblock), keine losen Absätze. Karten in einer Reihe werden gleich hoch. Mehr als drei nebeneinander gibt es nicht. Wird eine andere Anordnung gebraucht, nicht selbst bauen, sondern melden.
+**Regeln:** Kinder einer Aufteilung sind ganze Bausteine (Karte, Figur, Textblock), keine losen Absätze. Karten in einer Reihe werden gleich hoch. Mehr als drei nebeneinander gibt es nicht. Wird eine andere Anordnung gebraucht, nicht selbst bauen, sondern melden. Ein Abschnittskopf als Kind einer Aufteilung verliert seinen Abstand nach unten. Rahmen, Oberflächen-Paar, Sinnbild und Medium halten als zweites oder späteres Kind eines Stapels die 64 px ein (ihr eigener Außenabstand null zählt dort nicht).
+
+## 27. Kapitel
+
+**Zweck:** der Textblock eines Bausteins auf einer Leistungsseite: Überschrift, ein Absatz, die kurze Liste. Steht in einer Aufteilung neben dem Bild oder (Bühne) über dem Bild.
+
+```html
+<div class="kapitel" data-herein>
+  <h2>Konzept und Texte</h2>
+  <p>Ein Absatz, drei bis fünf Sätze.</p>
+  <ul>
+    <li>Skizze der wichtigen Seiten</li>
+    <li>Texte im Preis</li>
+  </ul>
+  <p><a class="pfeillink" href="{{seite:ablauf}}">…</a></p>   <!-- höchstens ein Text-Link, nur wenn er etwas bringt -->
+</div>
+```
+
+**Regeln:** genau eine `h2` (höchstens 12 em breit), ein Absatz, eine Liste ohne Klasse mit höchstens sechs kurzen Punkten (Nr. 13). Keine Nummern, kein Label über der Überschrift, kein Symbol davor. In der Bühne steht die Liste nicht im Kapitel, sondern daneben als zweites Kind der Aufteilung.
+
+## 28. Sinnbild
+
+**Zweck:** Bild eines Bausteins, dessen Bildidee ein Linien-Symbol ist: ein einzelnes großes Symbol (96 px) auf einer ruhigen Fläche im Format 4 : 3.
+
+```html
+<figure class="sinnbild flaeche" data-herein>
+  <svg class="symbol" role="img" aria-label="Ordner mit Blättern" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg>
+</figure>
+```
+
+**Seit der Korrektur von Phase 3 auf keiner Seite mehr:** Ein einzelnes Symbol auf großer Fläche wirkte wie ein fehlendes Bild. Stattdessen eine kleine Oberfläche aus den Grundteilen, die zeigt, was der Text sagt (z. B. `ob-liste` mit `ob-haken`, Kreuz und `ob-punkt-hohl`, siehe `/ki-loesungen` `#beratung` und `/inhalte` `#eigenes-material`). Das Sinnbild nur noch, wenn wirklich keine Oberfläche passt.
+
+**Regeln:** höchstens einmal je Seite und immer allein, nie als Reihe oder Raster (keine Symbol-Kacheln). Steht in der schmalen Spalte (Anordnung D). Das Symbol nimmt die Akzentfarbe des Bereichs (auf Dunkelblau Hellweiß). Ohne Bedeutung über den Text hinaus: `aria-hidden="true"` statt `role` und `aria-label`.
+
+## Seitenmuster Leistungsseite
+
+Gilt für alle zehn Leistungsseiten (Phase 3). **Muster:** `quelle/seiten/webdesign.html`. **Vorlage zum Kopieren:** `quelle/vorlagen/leistung.html` (mit Kommentaren je Abschnitt). **Text:** `Neuaufbau/Texte/leistungen/<kennung>.md`, wörtlich; gekürzt wird nur, wo die Seite es verlangt.
+
+**Reihenfolge und Farben (drei Zonen):**
+
+| Abschnitt | Farbe | Bausteine | In der Leiste |
+|---|---|---|---|
+| Einstieg | grau | Nr. 2 ohne Bühne: große Zeile, Leistungszeile, Nutzen in einem Satz, Knöpfe | Einstieg |
+| Baustein 1 | `weiss` | Anordnung A: Kapitel 5 Spalten, Bild 7 (`aufteilung-5-7 aufteilung-mitte`) | Kurzname |
+| Baustein 2 | `weiss` | Anordnung B: gedreht, Bild 7 links, Kapitel 5 rechts (`aufteilung-gedreht aufteilung-mitte`) | Kurzname |
+| Baustein 3 | `dunkel` | Anordnung C, die Bühne: Kapitel und Liste oben (`aufteilung-7-5 aufteilung-unten`), Bild über zwölf Spalten, beides in einem `stapel` | Kurzname |
+| Baustein 4 | `weiss` | Anordnung D: Kapitel 7 Spalten, Bild 5 (`aufteilung-7-5 aufteilung-mitte`) | Kurzname |
+| Projekte | grau | `abschnittskopf abschnittskopf-zeile` mit `h2` und dem Link „Alle Projekte ansehen“, darunter ein bis zwei Projekte über die Marker | Projekte |
+| Verweise | grau, `abschnitt-klein` | Verweis-Zeile in der Fassung `verweise-zeilen`, Hinweis-Zeile zum Assistenten (Nr. 15) | nein |
+| Abschluss | `dunkel` | Nr. 23 mit `abschluss-satz` | Anfrage |
+
+**Regeln:**
+
+1. Jeder Baustein ist ein eigener Abschnitt mit `h2` (Titel aus der Textdatei), sprechender `id` und `data-leiste`. Kein gemeinsamer Abschnitt „Was dazugehört“, keine Zwischenüberschrift darüber, keine Nummer-Labels.
+2. Genau ein Baustein ist dunkel (die Bühne), und zwar der zweite oder dritte: der mit dem breitesten Bild (Oberflächen-Paar, breiter Browser, Foto oder Video in 16 : 9). Steht die Bühne an zweiter Stelle, ist die Folge A, C, B, D.
+3. Nie mehr als zwei Teilungen (A, B, D) hintereinander ohne die Bühne dazwischen. A und D dürfen ihre Plätze tauschen, wenn ein Bild besser in die andere Breite passt: flache oder schmale Bilder (Suchergebnis, Handy-Rahmen, Symbol) gehören in die schmale Spalte, hohe und breite in die breite.
+4. Das Bild folgt der Bildidee der Textdatei und zeigt, was der Text sagt (keine Bild-Metaphern): nachgebaute Oberfläche (`quelle/OBERFLAECHEN.md`, im dunklen Abschnitt mit `hell`; ist die Bildidee ein Linien-Symbol, lieber eine kleine Oberfläche als das Sinnbild Nr. 28), Foto oder Video (Nr. 16, nur aus `assets/bild/foto/` und `assets/video/`). Eigenes CSS für neue Oberflächen in `assets/css/seiten/<kennung>.css`.
+5. Die nummerierten Stichpunkte der Textdatei sind die Prüfliste für Maxi und stehen nicht auf der Seite; ebenso wenig „Stützt sich auf …“, Bau-Hinweise und offene Fragen. Stützt sich ein Satz oder Listenpunkt auf einen Stichpunkt mit „(Annahme, bitte prüfen)“, bekommt genau diese Stelle `data-platzhalter="Annahme: Maxi bestätigt"`.
+6. Projekte: nur Projekte, deren Karte die Leistung erkennbar zeigt (Designreferenzen sind nie ein Beleg). Zwei Projekte als Projekt-Karten in `aufteilung-versetzt`; nur MAT Elektrotechnik als Fallstudien-Karte; eine einzelne Designreferenz in `aufteilung-5-7` mit dem Abschnittskopf und dem Link links und der Karte rechts; kein Projekt: Abschnitt weglassen, der Link „Alle Projekte ansehen“ steht als Absatz zwischen Verweis-Zeile und Hinweis-Zeile. Keine Einleitung, kein Hinweis an den Karten, keine Wörter wie Kunde, Auftrag oder Zusammenarbeit.
+7. Verweise: Name der Leistung wie in `texte.json`, der Satz aus der Textdatei groß begonnen und höchstens etwa zwölf Wörter. Hinweis-Zeile: die Frage aus der Textdatei fett, danach „Der Assistent antwortet sofort.“
+8. Momente: höchstens drei je Seite, einer je Abschnitt, der Punkt der Hauptüberschrift zählt mit. Die Fallstudien-Karte bringt einen mit (Ausschnitt). Alles andere gleitet mit `data-herein` (nie am selben Element wie `data-moment`).
+9. Kein eigener Ablauf (höchstens ein Text-Link zur Seite Ablauf am Ende des letzten Kapitels), keine FAQ, keine Preise, keine Zahlen, keine Links auf Branchen oder Wissen.
+10. Tempo: `node werkzeug/tempo.mjs /<kennung> --port <eigener Port>`. Ziel am Handy unter 1 s, größtes Element die `h1` (am Handy `h1.einstieg-titel`, am Rechner `span.einstieg-gross`). Meldet die Messung am Handy den Nutzen-Satz (`p.vorspann`), ist er zu lang: kürzen, bis er am Handy höchstens fünf Zeilen hat. `/webdesign` am 15.12.2026: Handy 0,79 s, Rechner 0,16 s.
+11. Länge: mittellang wie im Plan. `/webdesign` misst am Rechner (1440 px breit) ohne Fuß rund 6000 px (nach der Korrektur 5992 px); länger soll keine Leistungsseite werden. Am Handy (390 × 844) sind beide Knöpfe des Einstiegs ohne Scrollen sichtbar; ist der Nutzen-Satz dafür zu lang, wird er gekürzt.

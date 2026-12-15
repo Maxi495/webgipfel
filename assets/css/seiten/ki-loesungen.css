@@ -1,0 +1,9 @@
+/* webgipfel: nur für /ki-loesungen. Zwei nachgebaute Oberflächen aus dem Baukasten (oberflaechen.css, Vorsilbe ob-).
+   Nur Rollen und Werte aus werte.css, keine neuen Farben, Ecken oder Bewegungen. */
+
+/* Blatt „Wissen“ (Bühne): vier Abschnitte untereinander, etwas mehr Luft als ein Stapel */
+.ob-ki-loesungen-blatt { display: grid; gap: var(--abstand-4); }
+
+/* Posteingang: Feld „Antwortentwurf“ wie ein Eingabefeld, darin die grauen Zeilen des Entwurfs */
+.ob-ki-loesungen-entwurf { display: block; padding: .75em; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); background-color: var(--grund); }
+.ob-ki-loesungen-knoepfe { justify-content: end; }
