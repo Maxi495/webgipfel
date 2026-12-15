@@ -106,6 +106,7 @@ Hier steht jede Entscheidung, die beim Bau gefallen ist und nicht wörtlich im `
 | 15.12.2026 | `bauen.mjs` schreibt die Sitemap und die Strukturdaten der FAQ selbst; in die Strukturdaten kommen nur Fragen ohne Platzhalter-Markierung (heute 5 von 21). | Ausgedachtes soll nicht in die Daten für Google. |
 | 15.12.2026 | Die Sinnbilder (ein Symbol auf einer Fläche) sind wieder abgelöst: Statt ihrer stehen kleine nachgebaute Oberflächen. Auf `/3d` steht statt des Bergfotos eine Oberfläche „Logo als Körper“; als Projekt nur noch Isarwave. | Ein Prüfer: Die Sinnbilder wirkten wie fehlende Bilder; das Foto zeigte nicht, was der Text sagt. |
 | 15.12.2026 | Nicht übernommen (Grund im Bericht): feste Mindesthöhe für den Einstieg, kleinere Showreels fürs Handy, gemeinsame Grundform für verbindende Linien, WordPress-Frage der FAQ streichen (Platzhalter, entscheidet Maxi). | Fundament-Fragen oder Entscheidungen von Maxi. |
+| 15.12.2026 | **Antwort von Maxi (21:37): webgipfel hat für MAT Elektrotechnik auch SEO gemacht.** In der Fallstudie und auf `/projekte` steht bei MAT jetzt „Leistungen: Websites, SEO“ (beide verlinkt); die MAT-Karte auf `/seo` bleibt. Was bei der SEO-Arbeit herauskam, steht nirgends, solange es keine belegten Ergebnisse gibt. | Maxi im Chat. Plan: Fallstudien und Zahlen nur von echten Projekten, nur echte Ergebnisse. |
 
 ## Phase 4: Funktionen und Recht (vorbereitet am 15.12.2026, Start nach Phase 3)
 
