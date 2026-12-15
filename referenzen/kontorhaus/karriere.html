@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/karriere.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="karriere">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 
 <main>
@@ -48,12 +59,12 @@
       <div class="kr-hero__visual" aria-hidden="true">
         <div class="kr-team-card fade-up">
           <div class="kr-team-card__top">Wer gerade sucht<span>5 Stellen</span></div>
-          <div class="kr-team-card__row"><img src="assets/img/team-murat.webp" alt="" width="40" height="40"><div><b>Murat Kaya</b><span>sucht Steuerberater für Augsburg</span></div></div>
-          <div class="kr-team-card__row"><img src="assets/img/team-maximilian.webp" alt="" width="40" height="40"><div><b>Maximilian Huber</b><span>sucht Steuerfachangestellte und Azubis</span></div></div>
-          <div class="kr-team-card__row"><img src="assets/img/team-anna.webp" alt="" width="40" height="40"><div><b>Anna Petrović</b><span>sucht Senior Mobile Developer</span></div></div>
-          <div class="kr-team-card__row"><img src="assets/img/team-mia.webp" alt="" width="40" height="40"><div><b>Mia Gruber</b><span>sucht Werkstudent Content &amp; Social</span></div></div>
+          <div class="kr-team-card__row"><img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="40" height="40"><div><b>Murat Kaya</b><span>sucht Steuerberater für Augsburg</span></div></div>
+          <div class="kr-team-card__row"><img loading="lazy" src="assets/img/team-maximilian-klein.webp" alt="" width="40" height="40"><div><b>Maximilian Huber</b><span>sucht Steuerfachangestellte und Azubis</span></div></div>
+          <div class="kr-team-card__row"><img loading="lazy" src="assets/img/team-anna-klein.webp" alt="" width="40" height="40"><div><b>Anna Petrović</b><span>sucht Senior Mobile Developer</span></div></div>
+          <div class="kr-team-card__row"><img loading="lazy" src="assets/img/team-mia-klein.webp" alt="" width="40" height="40"><div><b>Mia Gruber</b><span>sucht Werkstudent Content &amp; Social</span></div></div>
         </div>
-        <div class="kr-hero__msg" data-par="-26"><img src="assets/img/team-theresa.webp" alt="" width="32" height="32"><div><small>Theresa · Office &amp; People</small><p>Servus! Passt dir Dienstag fürs Kennenlernen? Es gibt Brezn.</p></div></div>
+        <div class="kr-hero__msg" data-par="-26"><img loading="lazy" src="assets/img/team-theresa-klein.webp" alt="" width="32" height="32"><div><small>Theresa · Office &amp; People</small><p>Servus! Passt dir Dienstag fürs Kennenlernen? Es gibt Brezn.</p></div></div>
       </div>
     </div>
   </section>
@@ -68,9 +79,9 @@
       </div>
       <div class="mosaic">
         <figure class="tile tile--a" data-scale-in="0.85"><img src="assets/img/buero-team.webp" alt="Das Kontorhaus-Team bespricht sich an einem langen Holztisch im Loft" width="1400" height="900" data-par="28" loading="lazy"><figcaption>Dienstag, 10 Uhr, am langen Tisch</figcaption></figure>
-        <figure class="tile tile--b" data-scale-in="0.85"><img src="assets/img/riesenrad.webp" alt="Das Riesenrad im Werksviertel vom Fenster aus gesehen" width="1200" height="900" data-par="22" loading="lazy"><figcaption>Blick aus dem 4. Stock</figcaption></figure>
-        <figure class="tile tile--c" data-scale-in="0.85"><img src="assets/img/brezn.webp" alt="Ein Korb mit frischen Brezn" width="1200" height="900" data-par="18" loading="lazy"><figcaption>Brezn-Montag</figcaption></figure>
-        <figure class="tile tile--d" data-scale-in="0.85"><img src="assets/img/isar.webp" alt="Die Isar mit Kiesbank an einem sonnigen Nachmittag" width="1200" height="900" data-par="18" loading="lazy"><figcaption>Freitagslauf an der Isar</figcaption></figure>
+        <figure class="tile tile--b" data-scale-in="0.85"><img src="assets/img/riesenrad-800.webp" alt="Das Riesenrad im Werksviertel vom Fenster aus gesehen" width="1200" height="900" data-par="22" loading="lazy"><figcaption>Blick aus dem 4. Stock</figcaption></figure>
+        <figure class="tile tile--c" data-scale-in="0.85"><img src="assets/img/brezn-800.webp" alt="Ein Korb mit frischen Brezn" width="1200" height="900" data-par="18" loading="lazy"><figcaption>Brezn-Montag</figcaption></figure>
+        <figure class="tile tile--d" data-scale-in="0.85"><img src="assets/img/isar-800.webp" alt="Die Isar mit Kiesbank an einem sonnigen Nachmittag" width="1200" height="900" data-par="18" loading="lazy"><figcaption>Freitagslauf an der Isar</figcaption></figure>
       </div>
     </div>
   </section>
@@ -135,7 +146,7 @@
   <section class="section pad-y" id="buero">
     <div class="container split2 kr-office">
       <div class="kr-office__media">
-        <div class="photo kr-office__photo" data-scale-in="0.8"><img src="assets/img/werkstatt.webp" alt="Werkbank in der Schreinerei Brandl, in der unsere Bürotische entstanden sind" width="1400" height="1000" loading="lazy"></div>
+        <div class="photo kr-office__photo" data-scale-in="0.8"><img src="assets/img/werkstatt-800.webp" alt="Werkbank in der Schreinerei Brandl, in der unsere Bürotische entstanden sind" width="1400" height="1000" loading="lazy"></div>
         <div class="kr-rooms" data-par="-26" aria-hidden="true">
           <div class="kr-rooms__top"><svg><use href="assets/img/icons.svg#calendar"/></svg>Räume heute<span>Do, 23. Okt</span></div>
           <div class="kr-rooms__row"><i class="busy"></i><b>Hauptbuch</b><span>Brandl · bis 10:15</span></div>
@@ -308,12 +319,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/karriere.js?v=5"></script>
 </body>
 </html>

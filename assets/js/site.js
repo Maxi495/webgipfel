@@ -51,7 +51,10 @@
   const unterGrund = el => {
     const r = el.getBoundingClientRect();
     if (!r.width) return;
-    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    // Gemessen wird an der Endlage: Eine laufende Verschiebung (Handy-Knopf gleitet herein) wird abgezogen,
+    // sonst trifft die Messung nach einem Sprung den Grund unter der Startlage.
+    const t = getComputedStyle(el).transform, m = t && t !== 'none' ? new DOMMatrixReadOnly(t) : null;
+    const x = r.left + r.width / 2 - (m ? m.m41 : 0), y = r.top + r.height / 2 - (m ? m.m42 : 0);
     const drunter = document.elementsFromPoint(x, y).find(n => !el.contains(n) && !n.closest('.zeiger'));
     const bereich = drunter && drunter.closest('.dunkel, .hell, .weiss');
     el.classList.toggle('dunkel', !!bereich && bereich.classList.contains('dunkel'));

@@ -47,8 +47,8 @@ Nicht im Angebot: Social-Media-Betreuung. Bedingungen, die genannt werden dürfe
 
 ## Design (6; ausführlich in `website/DESIGN.md`, Werte in `website/assets/css/werte.css`)
 - Vorbilder zum Orientieren, nie kopieren: linksderisar.com (System, Bewegung, Schrift, Hover), dept.global/de-dach (vier Farben, kreative Animationen), airlst.com (Gesamteindruck).
-- **Vier Farben plus Schwarz nur für Text:** Grau `#F0EFEC` (Grund), Hellweiß `#FAFAF8` (Karten, helle Flächen, Text auf Dunkelblau), Alpenblau `#2F5B95` (betonte Wörter, Links, Fokus, Punkt im Logo), Dunkelblau `#1A2333` (Hauptknöpfe, dunkle Abschnitte und Karten im Wechsel, Fuß), Schwarz `#111318`. **Kein Alpenblau auf Dunkelblau.** Keine Verläufe, keine Schatten, keine weiteren Farben (einzige Ausnahme: Signalrot für Fehlermeldungen in Formularen). Projektansichten behalten ihre eigenen Farben.
-- **Schrift:** Host Grotesk (Entscheidung im Entwurf statt Inter, weil eigenständiger; selbst gehostet), Monospace Geist Mono für Zahlen und technische Details. Überschriften 700 bis 800, eng, normal geschrieben. Labels klein, Großbuchstaben, gesperrt, nummeriert („01 — LEISTUNGEN“). Fließtext etwa 18 px, Zeilenabstand 1,6.
+- **Vier Farben plus Schwarz nur für Text:** Grau `#F4F3F0` (Grund; am 15.12.2026 auf Maxis Wunsch etwas weißer), Hellweiß `#FAFAF8` (Karten, helle Flächen, Text auf Dunkelblau), Alpenblau `#2F5B95` (betonte Wörter, Links, Fokus, Punkt im Logo), Dunkelblau `#1A2333` (Hauptknöpfe, dunkle Abschnitte und Karten im Wechsel, Fuß), Schwarz `#111318`. **Kein Alpenblau auf Dunkelblau.** Keine Verläufe, keine Schatten, keine weiteren Farben (einzige Ausnahme: Signalrot für Fehlermeldungen in Formularen). Projektansichten behalten ihre eigenen Farben.
+- **Schrift:** Host Grotesk (statt Inter, weil eigenständiger; von Maxi am 15.12.2026 bestätigt; selbst gehostet), Monospace Geist Mono für Zahlen und technische Details. Überschriften 700 bis 800, eng, normal geschrieben. Labels klein, Großbuchstaben, gesperrt, nummeriert („01 — LEISTUNGEN“). Fließtext etwa 18 px, Zeilenabstand 1,6.
 - **Formen:** Ecken etwa 8 px, flach. Knöpfe: abgerundete Rechtecke, Hauptknopf Dunkelblau mit Hellweiß; Hover nur bei Maus: Füllung steigt von unten, Text rollt nach oben. Ebenen nur über Farbe.
 - **Bewegung mittel:** Inhalte gleiten herein, Nummern-Leiste links ab 1200 px (ein Punkt wandert als Fortschritt), weiches Scrollen, Seitenübergänge (Browser-Funktion), eigener Mauszeiger (Punkt, nur Maus), fünf benannte kreative Momente (DESIGN.md). **Die Hauptüberschrift steht sofort und bewegt sich nicht** (Tempo); nur der Punkt setzt sich.
 - **Der Punkt ist überall rund.** Nummer-Labels („02 — LEISTUNGEN“) nur auf der Startseite, je Bildschirm nur eine Zählweise. Menü-Knopf rund.
@@ -79,6 +79,17 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 - **Tempo:** Handy unter 1 Sekunde bis zum größten Element (die Überschrift ist das größte Element, nötiges CSS in der Seite, Schrift blockiert nicht, 3D und Videos danach), Rechner unter 2 Sekunden. Bilder AVIF/WebP in passenden Größen, Videos kurz, stumm, mit Standbild, erst bei Bedarf.
 - **Barrierefreiheit WCAG AA:** Kontraste, Tastatur, Bildschirmleser, Alternativtexte, sichtbarer Fokus, ruhige Fassungen.
 - Bleibt technisch: KI-Assistent (`api/frage.js`), Mails über Resend (`api/kontakt.js`), Kundenbereich (`api/anmelden.js`, Supabase).
+
+## Stand nach Phase 2 (15.12.2026): was es schon gibt
+- **Zuerst lesen:** `Neuaufbau/Berichte/phase-2b-uebergaben.md` (Übergaben aller Agenten aus Phase 2: Marker, Dateinamen, Fallstricke). Bei Widersprüchen gilt der letzte Abschnitt (Korrektur).
+- Die Startseite (`website/quelle/seiten/index.html`) ist fertig und das Muster für Aufbau, Nummern, Farbfolge und Momente.
+- Teile: `<!-- teil:knoepfe -->`, `teil:einstieg-szene`, `teil:fallstudie name=mat-elektrotechnik`, `teil:projekt-karte name=kontorhaus|schlotz|isarwave|ladehof`. Projekttexte nur in `quelle/teile/projekte/daten.json` ändern.
+- Oberflächen: `quelle/OBERFLAECHEN.md` (13 fertige, Baukasten mit Vorsilbe `ob-`), einbinden mit `css-spaet: /assets/css/oberflaechen.css` im Kopfblock. 33 Symbole in `assets/symbol/symbole.svg` (Liste in `quelle/BAUSTEINE.md` Nr. 24).
+- Fotos und Videos: `assets/bild/foto/`, `assets/video/`; Plätze F1 bis F10 und V1 bis V3 in `Neuaufbau/Bildkonzept.md`. Jede Datei steht in `website/Bildquellen.md`. Neue Bilder nur mit geklärter Lizenz und Eintrag dort.
+- **Belege-Regel:** Designreferenzen nie als Beweis für eigene Gestaltung anführen (ihre Fußtexte nennen fremde Vorbilder). Beweise sind die Fallstudie MAT, die gemessene Ladezeit, die Antwort innerhalb von 24 Stunden und „seit 2024“.
+- Neue Platzhalter mit Nummer in `Neuaufbau/Platzhalter.md` eintragen und im Grund von `data-platzhalter` auf die Nummer verweisen.
+- Vor dem Abgeben im Ordner `website`: `node werkzeug/bauen.mjs --pruefen`, `--platzhalter`, `--verweise`.
+- Fallstricke: `aufnahme.mjs` mit Abbruch-Schleife starten (kann hängen; „timeout“ gibt es am Mac nicht), `tempo.mjs --port <eigener Port>`, Kommentare in Teilen ohne `<!--`.
 
 ## Werkzeuge für Agenten
 - Lokale Vorschau: im Ordner `website` „node .scratch/dev.mjs PORT“ (liefert wie Vercel aus). Jeder Agent hat einen eigenen Port.

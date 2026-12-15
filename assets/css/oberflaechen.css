@@ -1,0 +1,248 @@
+/* webgipfel: Baukasten für nachgebaute Oberflächen (Leistungsseiten). Einbinden je Seite über den Kopfblock
+   „css: /assets/css/oberflaechen.css“. Anleitung mit HTML zum Kopieren: quelle/OBERFLAECHEN.md, Übersicht:
+   stilprobe/oberflaechen. Nur Rollen und Werte aus werte.css. Grundteile heißen „ob-…“.
+   Regeln: flach, keine Schatten, keine Verläufe; graue Balken statt Text, wo Text nichts erklärt; Balken eckig
+   (präzise statt Pillen); der runde Punkt nur für einen echten Zustand (erledigt, aktiv, Griff). */
+
+/* ---- 1. Die Oberfläche selbst: eine Seite in hellweiß (auf Grau) bzw. grau (in „weiss“) ---- */
+.ob {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--abstand-4);
+  padding: var(--abstand-5);
+  background-color: var(--flaeche);
+  color: var(--text);
+  font-size: var(--gr-label);
+  line-height: var(--zh-klein);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.ob :is(p, li) { max-width: none; hyphens: none; }
+.ob :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.ob svg { max-width: none; }
+.ob .symbol { width: 1.25em; height: 1.25em; }
+/* Ohne Rahmen als schlichte Karte */
+.ob-karte { border-radius: var(--ecke); }
+/* Im Rahmen (Baustein 17): Browser oben bündig, Handy im Seitenverhältnis 390 : 844 */
+.rahmen-browser > .ob { border-radius: 0; }
+.rahmen-handy > .ob { aspect-ratio: 390 / 844; padding: var(--abstand-4); border-radius: var(--ecke-klein); }
+/* Zwei Teile nebeneinander (Karte + Rahmen, zwei Handys); am Handy untereinander */
+.ob-paar { display: flex; flex-wrap: wrap; align-items: start; gap: var(--luecke); margin: 0; }
+.ob-paar > * { flex: 1 1 15rem; min-width: 0; }
+.ob-paar > .rahmen-handy { flex: 0 1 15rem; }
+
+/* ---- 2. Anordnung innerhalb der Oberfläche ---- */
+.ob-stapel { display: grid; align-content: start; gap: var(--abstand-3); min-width: 0; }
+.ob-stapel-eng { gap: var(--abstand-1); }
+.ob-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-2) var(--abstand-3); min-width: 0; }
+.ob-zwischen { justify-content: space-between; }
+.ob-spalten { display: grid; gap: var(--abstand-5); }
+@container (min-width: 30rem) {
+  .ob-spalten { grid-template-columns: 1fr 1fr; align-items: start; }
+  .ob-spalten-5-7 { grid-template-columns: 5fr 7fr; }
+}
+
+/* ---- 3. Balken und Zeilen (graue Platzhalter statt Text) ---- */
+.ob-zeile, .ob-titel, .ob-zeilen > i { display: block; height: .5em; background-color: var(--linie); }
+.ob-titel { height: .75em; width: 70%; background-color: var(--text); }
+.ob-titel.ob-akzent, .ob-zeile.ob-akzent { background-color: var(--akzent); }
+.ob-zeilen { display: grid; gap: .6em; min-width: 0; }
+.ob-zeilen > i:nth-child(3n + 2) { width: 92%; }
+.ob-zeilen > i:nth-child(3n + 3) { width: 96%; }
+.ob-zeilen > i:last-child { width: 58%; }
+.ob-zeile-hoch { height: 1em; }
+.ob-k { width: 28%; }
+.ob-m { width: 50%; }
+.ob-l { width: 78%; }
+/* Wert als Balken fester Länge rechts in einer Zeile (statt Zahl) */
+.ob-wert { flex: none; width: 4em; }
+.ob-wert-k { flex: none; width: 2.5em; }
+.ob-wert-l { flex: none; width: 6em; }
+/* Abnehmende Balken ohne Werte (Auswertung): Länge über --ob-anteil an der Zeile, Standard 100 % */
+.ob-anteil { width: var(--ob-anteil, 100%); }
+.ob-a80 { --ob-anteil: 80%; } .ob-a60 { --ob-anteil: 60%; } .ob-a40 { --ob-anteil: 40%; } .ob-a25 { --ob-anteil: 25%; }
+
+/* ---- 4. Kleine Schrift-Teile ---- */
+.ob-mono { font-family: var(--schrift-mono); font-size: .92em; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.ob-neben { color: var(--nebentext); }
+.ob-stark { font-weight: var(--gewicht-stark); }
+.ob-gross { font-size: 1.3em; line-height: var(--zh-h4); }
+/* Betrag als Balken in der Breite von fünf Ziffern (keine erfundenen Preise, „00,00 €“ wirkt live wie ein Fehler) */
+.ob-betrag { display: inline-block; width: 5ch; height: .7em; vertical-align: -.05em; background-color: var(--text); }
+.ob-akzent-text { color: var(--akzent); }
+/* Kopfzeile einer Karte oder Mail, Monospace, mit Linie darunter */
+.ob-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-2); padding-bottom: var(--abstand-3); border-bottom: var(--strich) solid var(--linie); font-family: var(--schrift-mono); font-size: .92em; color: var(--nebentext); }
+/* Pfadzeile („Shop › Kategorie › Produkt“) */
+.ob-pfad { font-family: var(--schrift-mono); font-size: .92em; color: var(--nebentext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Etikett in der Oberfläche (Angebot, Termin, Anzeige) */
+.ob-etikett { display: inline-flex; align-items: center; padding: .15em .5em; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); font-size: .92em; font-weight: var(--gewicht-stark); line-height: 1.3; white-space: nowrap; }
+
+/* ---- 5. Flächen: Bildplatz, Kasten ---- */
+.ob-bild { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--ecke-klein); background-color: var(--grund); overflow: hidden; }
+.ob-bild-breit { aspect-ratio: 16 / 9; }
+.ob-bild-quadrat { aspect-ratio: 1; }
+.ob-bild-hoch { aspect-ratio: 4 / 5; }
+.ob-bild > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Bildplatz mit Kreuz (Skizze): <svg class="ob-bild-kreuz" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0l100 100M100 0L0 100"/></svg> */
+.ob-bild-kreuz { fill: none; stroke: var(--linie-stark); stroke-width: 1; }
+.ob-bild-kreuz * { vector-effect: non-scaling-stroke; }
+.ob-kasten { display: grid; gap: var(--abstand-2); padding: var(--abstand-3); border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); min-width: 0; }
+.ob-kasten-ruhig { border-color: var(--linie); }
+.ob-kasten.ob-aktiv { border-color: var(--akzent); color: var(--akzent); }
+.ob-blass { opacity: .5; }
+
+/* ---- 6. Knopf und Formularfeld ---- */
+.ob-knopf { display: inline-flex; align-items: center; justify-content: center; gap: var(--abstand-2); justify-self: start; height: 2.5em; padding: 0 1em; border: var(--strich) solid var(--knopf-grund); border-radius: var(--ecke-klein); background-color: var(--knopf-grund); color: var(--knopf-text); font-weight: var(--gewicht-stark); line-height: 1; white-space: nowrap; }
+.ob-knopf-ruhig { border-color: var(--linie-stark); background-color: transparent; color: var(--text); }
+.ob-knopf-breit { justify-self: stretch; }
+.ob-feld { display: grid; gap: var(--abstand-1); }
+.ob-feld > span:first-child { font-weight: var(--gewicht-stark); }
+.ob-eingabe { display: flex; align-items: center; gap: var(--abstand-2); height: 2.5em; padding: 0 .75em; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); background-color: var(--grund); }
+.ob-eingabe-hoch { height: 5em; align-items: start; padding-top: .75em; }
+.ob-eingabe > .symbol:last-child { margin-left: auto; color: var(--akzent); }
+.ob-hinweis { display: flex; align-items: center; gap: var(--abstand-1); color: var(--nebentext); }
+
+/* ---- 7. Der Punkt als Zustand: gefüllt = erledigt oder aktiv, hohl = offen ---- */
+.ob-punkt { flex: none; display: inline-block; width: .75em; height: .75em; border: 1.5px solid var(--akzent); border-radius: 50%; background-color: var(--akzent); }
+.ob-punkt-hohl { background-color: transparent; }
+.ob-punkt-gross { width: 1.25em; height: 1.25em; }
+.ob-haken { color: var(--akzent); }
+.ob-kreuz { color: var(--nebentext); }
+
+/* ---- 8. Liste: Zeilen mit Linie dazwischen, rechts ein Zustand (Punkt, Haken, Balken, Vermerk) ---- */
+.ob-liste > li { display: flex; align-items: center; justify-content: space-between; gap: var(--abstand-1) var(--abstand-3); min-height: 2.75em; padding: var(--abstand-2) 0; border-top: var(--strich) solid var(--linie); }
+.ob-liste > li:first-child { border-top: 0; }
+.ob-liste > li > :first-child { flex: 1 1 auto; min-width: 0; }
+.ob-liste-links > li { justify-content: start; }
+/* Zeilen mit zwei Teilen: in schmalen Oberflächen untereinander */
+@container (max-width: 30rem) { .ob-liste-stapeln > li { flex-direction: column; align-items: start; justify-content: center; } }
+/* Tabelle ohne Zahlen: Kopfzeile + Zeilen in Spalten */
+.ob-tabelle { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(var(--ob-spalten, 2), minmax(5em, 1fr)); }
+.ob-tabelle > * { display: flex; align-items: center; padding: var(--abstand-2) var(--abstand-2) var(--abstand-2) 0; border-top: var(--strich) solid var(--linie); min-width: 0; }
+.ob-tabelle > .ob-tabelle-kopf { border-top: 0; white-space: nowrap; color: var(--nebentext); font-family: var(--schrift-mono); font-size: .92em; }
+.ob-tabelle-1 { --ob-spalten: 1; }
+.ob-tabelle-3 { --ob-spalten: 3; }
+
+/* ---- 9. Suchergebnis und Anzeigen-Vorschau ---- */
+.ob-treffer { display: grid; gap: var(--abstand-1); min-width: 0; }
+.ob-treffer-titel { color: var(--akzent); font-size: 1.3em; line-height: var(--zh-h4); }
+.ob-treffer .ob-zeilen { margin-top: var(--abstand-1); }
+/* Vermerke rechts neben einem Suchergebnis: dünne Linie + Wort in Monospace, Zeile für Zeile */
+.ob-erklaert { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--abstand-3); row-gap: var(--abstand-1); align-items: center; }
+.ob-erklaert > .ob-vermerk { display: flex; align-items: center; gap: var(--abstand-2); min-width: 4.5rem; font-family: var(--schrift-mono); font-size: .92em; color: var(--nebentext); }
+.ob-erklaert > .ob-vermerk::before { content: ""; flex: 1; height: var(--strich); background-color: var(--linie-stark); }
+.ob-anzeige { display: grid; gap: var(--abstand-2); padding: var(--abstand-4); border: var(--strich) solid var(--linie); border-radius: var(--ecke-klein); }
+
+/* ---- 10. Gespräch: Blasen ---- */
+.ob-chat { display: grid; gap: var(--abstand-3); }
+.ob-blase { justify-self: start; display: grid; gap: .6em; width: fit-content; max-width: 85%; min-width: 40%; padding: .75em 1em; border-radius: var(--ecke) var(--ecke) var(--ecke) var(--ecke-klein); background-color: var(--grund); }
+.ob-blase-lang { width: 85%; }
+.ob-blase-dunkel { justify-self: end; border-radius: var(--ecke) var(--ecke) var(--ecke-klein) var(--ecke); background-color: var(--knopf-grund); color: var(--knopf-text); }
+
+/* ---- 11. Seitenplan: Baum aus Kästen und Linien. Drei Spalten, Weg über ob-weg in Alpenblau.
+   Maße fest in em, damit die Linien die Kästen treffen: Kasten 2,25 em, Unterkasten 1,75 em, Abstand 0,5 em. ---- */
+.ob-baum { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2em; font-size: max(.75rem, min(1em, 5cqi)); }
+.ob-knoten { position: relative; display: flex; align-items: center; justify-content: center; height: 2.25em; margin: 0 .25em; padding: 0 .4em; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); background-color: var(--flaeche); white-space: nowrap; overflow: visible; }
+.ob-knoten.ob-weg { border-color: var(--akzent); color: var(--akzent); font-weight: var(--gewicht-stark); }
+.ob-baum-wurzel { grid-column: 2; }
+.ob-baum > .ob-knoten:not(.ob-baum-wurzel) { grid-row: 2; }
+.ob-baum-wurzel::after, .ob-baum > .ob-knoten:not(.ob-baum-wurzel)::before { content: ""; position: absolute; left: 50%; width: var(--strich); height: 1em; background-color: var(--linie-stark); }
+.ob-baum-wurzel::after { top: 100%; background-color: var(--akzent); }
+.ob-baum > .ob-knoten:not(.ob-baum-wurzel)::before { bottom: 100%; }
+.ob-baum > .ob-knoten.ob-weg:not(.ob-ziel)::before { background-color: var(--akzent); }
+.ob-baum::before, .ob-baum::after { content: ""; position: absolute; top: 3.25em; height: var(--strich); background-color: var(--linie-stark); }
+.ob-baum::before { left: 16.667%; right: 16.667%; }
+.ob-baum::after { left: 16.667%; width: 33.333%; background-color: var(--akzent); }
+.ob-baum-unter { position: relative; grid-column: 1; grid-row: 3; display: grid; gap: .5em; padding-left: 1.25em; }
+.ob-baum-unter::before, .ob-baum-unter::after { content: ""; position: absolute; left: .75em; top: -2em; width: var(--strich); height: 7.375em; background-color: var(--linie-stark); }
+.ob-baum-unter::after { height: 5.125em; background-color: var(--akzent); }
+.ob-baum-unter > .ob-knoten { height: 1.75em; margin: 0 .25em 0 0; }
+.ob-baum-unter > .ob-knoten::before { content: ""; position: absolute; top: 50%; right: 100%; width: .5em; height: var(--strich); background-color: var(--linie-stark); }
+.ob-baum-unter > .ob-knoten.ob-weg::before { background-color: var(--akzent); }
+.ob-baum-unter .ob-zeile { width: 70%; }
+/* Rückweg vom gewählten Unterkasten (der zweite) zu „Kontakt“ in der dritten Spalte */
+.ob-baum-rueckweg { grid-column: 2 / 4; grid-row: 3; align-self: start; height: 5.125em; margin: -2em 25% 0 -.25em; border-right: var(--strich) solid var(--akzent); border-bottom: var(--strich) solid var(--akzent); }
+
+/* ---- 12. Verlaufslinie ohne Zahlen: steigt über die Breite, keine Achsenwerte ---- */
+.ob-verlauf { display: block; width: 100%; height: 5em; border-bottom: var(--strich) solid var(--linie-stark); fill: none; stroke: var(--akzent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ob-verlauf * { vector-effect: non-scaling-stroke; }
+
+/* ---- 13. Farbfeld und Schriftprobe (Stilblatt, Erscheinungsbild). Echte Farben von webgipfel. ---- */
+.ob-farben { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand-3); }
+@container (min-width: 26rem) { .ob-farben { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ob-farbe { display: grid; gap: var(--abstand-1); }
+.ob-farbe > i { display: block; aspect-ratio: 3 / 2; border: var(--strich) solid var(--linie); border-radius: var(--ecke-klein); }
+.ob-farbe-grau > i { background-color: var(--grau); }
+.ob-farbe-hellweiss > i { background-color: var(--hellweiss); }
+.ob-farbe-alpenblau > i { background-color: var(--alpenblau); }
+.ob-farbe-dunkelblau > i { background-color: var(--dunkelblau); }
+.ob-schrift { display: grid; gap: var(--abstand-1); }
+.ob-schrift > b { font-size: 3em; font-weight: var(--gewicht-titel); line-height: 1; letter-spacing: var(--lw-titel); }
+.ob-schrift-mono > b { font-family: var(--schrift-mono); font-weight: var(--gewicht-text); letter-spacing: 0; }
+
+/* Mitte: Bestätigung, Danke-Ansicht */
+.ob-mitte { align-content: center; justify-items: center; text-align: center; }
+.ob .ob-haken-gross { width: 2.5em; height: 2.5em; }
+
+/* ---- 14. Zeichen-Platzhalter „Ihr Name“ mit Kreis (Logo-Ansichten, solange es kein Kundenlogo gibt) ---- */
+.ob-zeichen { display: inline-flex; align-items: center; gap: .4em; font-size: min(1.3em, 6cqi); color: var(--text); font-weight: var(--gewicht-titel); letter-spacing: var(--lw-h3); white-space: nowrap; }
+.ob-zeichen::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background-color: var(--akzent); }
+.ob-zeichen-einfarbig::before { background-color: var(--text); }
+.ob-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--abstand-4) var(--abstand-3); }
+.ob-logo { display: grid; gap: var(--abstand-2); color: var(--nebentext); }
+.ob-feld-logo { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: var(--abstand-3); border-radius: var(--ecke-klein); background-color: var(--grund); }
+.ob-reiter { display: flex; align-items: center; gap: .4em; max-width: 100%; padding: .4em .6em; border: var(--strich) solid var(--linie-stark); border-bottom: 0; border-radius: var(--ecke-klein) var(--ecke-klein) 0 0; background-color: var(--flaeche); font-size: .92em; white-space: nowrap; }
+.ob-reiter::before { content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%; background-color: var(--akzent); }
+.ob-profil { display: grid; place-items: center; width: 2.75em; height: 2.75em; border-radius: 50%; background-color: var(--knopf-grund); }
+.ob-profil::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background-color: var(--knopf-text); }
+
+/* ---- 15. Produkt (3D, Shop): Zeichnung in einer Fläche, Formen aus Rollen ---- */
+.ob-ding { display: block; width: 100%; height: auto; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ob-ding * { vector-effect: non-scaling-stroke; }
+.ob-bild > .ob-ding { padding: 8%; }
+.ob-ding .f1 { fill: var(--flaeche); }
+.ob-ding .f2 { fill: var(--grund); }
+.ob-ding .f3 { fill: var(--linie); }
+.ob-ding .f4 { fill: var(--knopf-grund); }
+.ob-ding .spur { stroke: var(--linie-stark); }
+.ob-ding .griff { fill: var(--nebentext); stroke: none; } /* nicht Alpenblau: soll nicht wie ein Bedienelement wirken */
+.ob-ansichten { display: grid; grid-template-columns: repeat(3, minmax(0, 6em)); gap: var(--abstand-2); }
+.ob-ansichten > span { display: grid; gap: var(--abstand-1); justify-items: center; color: var(--nebentext); }
+.ob-ansichten .ob-bild { width: 100%; }
+.ob-ansichten .ob-aktiv { color: var(--text); } /* gewählte Ansicht nur dunkler beschriftet, ohne Auswahlrahmen */
+.ob-varianten { display: flex; gap: var(--abstand-2); }
+.ob-variante { width: 1.25em; height: 1.25em; border: var(--strich) solid var(--linie-stark); border-radius: 50%; background-color: var(--grund); }
+.ob-variante-dunkel { border-color: var(--knopf-grund); background-color: var(--knopf-grund); }
+.ob-variante.ob-aktiv { outline: 1.5px solid var(--akzent); outline-offset: 2px; }
+
+/* ---- 16. Landing Page: eine dünne Linie verbindet die Knöpfe (erster bis letzter Knopf in ob-lp-strecke) ---- */
+.ob-lp { --ob-einzug: 1.5em; }
+.ob-lp > :not(.ob-lp-strecke), .ob-lp-strecke > :not(.ob-lp-ziel) { margin-left: var(--ob-einzug); }
+.ob-lp-strecke { position: relative; display: grid; gap: var(--abstand-4); }
+.ob-lp-strecke::before { content: ""; position: absolute; top: 1.25em; bottom: 1.25em; left: calc(.375em - .5px); width: var(--strich); background-color: var(--akzent); }
+.ob-lp-ziel { position: relative; display: flex; align-items: center; gap: calc(var(--ob-einzug) - .75em); }
+
+/* ---- 17. Bewegung. Nur benannte Muster, ausgelöst von site.js (data-moment am äußersten Element):
+   data-moment="punkt": „Der Punkt setzt“ – Punkte und Haken wachsen nacheinander aus der Mitte.
+   data-moment="linie": „Linie zieht“ – Verlaufslinie und Zeilen mit ob-fuellen ziehen von links nach rechts.
+   Was beim Laden schon im Bild ist, steht. Ruhige Fassung: site.js startet nichts, alles steht sofort. ---- */
+:is(.ob-liste, .ob-reihe, .ob-stapel, .ob-fuellen, .ob-lp-strecke) > :nth-child(2) { --ob-nr: 1; }
+:is(.ob-liste, .ob-reihe, .ob-stapel, .ob-fuellen, .ob-lp-strecke) > :nth-child(3) { --ob-nr: 2; }
+:is(.ob-liste, .ob-reihe, .ob-stapel, .ob-fuellen, .ob-lp-strecke) > :nth-child(4) { --ob-nr: 3; }
+:is(.ob-liste, .ob-reihe, .ob-stapel, .ob-fuellen, .ob-lp-strecke) > :nth-child(5) { --ob-nr: 4; }
+:is(.ob-liste, .ob-reihe, .ob-stapel, .ob-fuellen, .ob-lp-strecke) > :nth-child(n + 6) { --ob-nr: 5; }
+.moment-warten[data-moment~="punkt"] :is(.ob-punkt, .ob-haken) { transform: scale(0); }
+.moment-los[data-moment~="punkt"] :is(.ob-punkt, .ob-haken) { transition: transform var(--dauer-mittel) var(--verlauf-aus); transition-delay: calc(var(--dauer-mittel) + var(--ob-nr, 0) * var(--staffel) * 3); }
+.ob-zeilen > i:nth-child(2) { --ob-z: 1; }
+.ob-zeilen > i:nth-child(3) { --ob-z: 2; }
+.ob-zeilen > i:nth-child(n + 4) { --ob-z: 3; }
+.ob-fuellen :is(.ob-titel, .ob-zeile, .ob-zeilen > i) { transform-origin: left; }
+.moment-warten[data-moment~="linie"] .ob-fuellen :is(.ob-titel, .ob-zeile, .ob-zeilen > i) { transform: scaleX(0); }
+.moment-los[data-moment~="linie"] .ob-fuellen :is(.ob-titel, .ob-zeile, .ob-zeilen > i) { transition: transform var(--dauer-lang) var(--verlauf-beide); transition-delay: calc((var(--ob-nr, 0) * 3 + var(--ob-z, 0)) * var(--staffel) * 1.5); }
+.moment-warten[data-moment~="linie"] .ob-verlauf { clip-path: inset(0 100% 0 0); }
+.moment-los[data-moment~="linie"] .ob-verlauf { transition: clip-path var(--dauer-moment) var(--verlauf-beide); }
+@media print {
+  .moment-warten :is(.ob-punkt, .ob-haken), .moment-warten .ob-fuellen * { transform: none; }
+  .moment-warten .ob-verlauf { clip-path: none; }
+}

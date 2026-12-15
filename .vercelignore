@@ -37,3 +37,16 @@ stilprobe/
 # Quellen und Hilfsskript der Seiten (ausgeliefert wird das fertige HTML)
 quelle/
 werkzeug/
+
+# Tonwert kommt nie auf die Seite (Plan, Abschnitt 10)
+referenzen/tonwert/
+
+# Arbeitsdateien der Referenzseiten (Bauskript, Notizen, alter GitHub-Pages-Stand von MAT)
+referenzen/ladehof/README.md
+referenzen/ladehof/_werkzeug/
+referenzen/mat-elektrotechnik/robots.txt
+referenzen/mat-elektrotechnik/sitemap.xml
+referenzen/mat-elektrotechnik/_redirects
+
+# Bildauswahl (nur für /stilprobe/bilder, die selbst nicht ausgeliefert wird)
+assets/bild/foto/auswahl/

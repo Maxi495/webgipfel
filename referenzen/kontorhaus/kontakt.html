@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/service.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="kontakt">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 
 <main>
@@ -54,7 +65,7 @@
           <svg class="arrow" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"/></svg>
         </a>
       </div>
-      <p class="live fade-up"><img src="assets/img/team-leon.webp" alt="" width="32" height="32"><i class="live__dot" data-live-dot></i><span data-live-text>Leon ist gerade am Telefon für dich da.</span></p>
+      <p class="live fade-up"><img loading="lazy" src="assets/img/team-leon-klein.webp" alt="" width="32" height="32"><i class="live__dot" data-live-dot></i><span data-live-text>Leon ist gerade am Telefon für dich da.</span></p>
     </div>
   </section>
 
@@ -73,7 +84,7 @@
           <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check-circle"/></svg><span>Erstgespräch inklusive<small>30 Minuten mit deinem künftigen Steuerberater.</small></span></li>
         </ul>
         <div class="trial__quote fade-up">
-          <img src="assets/img/kunde-goldammer.webp" alt="" width="44" height="44">
+          <img loading="lazy" src="assets/img/kunde-goldammer.webp" alt="" width="44" height="44">
           <div><q>Nach drei Tagen wollte ich den Schuhkarton nicht mehr sehen.</q>Selin Aydın, Café Goldammer</div>
         </div>
       </div>
@@ -128,7 +139,7 @@
           <svg class="success__mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" pathLength="1"/><path d="M27 43l10 10 20-21" pathLength="1"/></svg>
           <h3>Passt! Leon meldet sich bis morgen.</h3>
           <p data-trial-text>Dein Testzugang für Kontor Werkstatt ist vorgemerkt. Leon ruft kurz an, verbindet dein Konto und zeigt dir die ersten zehn Minuten.</p>
-          <div class="who"><img src="assets/img/team-leon.webp" alt="" width="36" height="36"><span><b>Leon Bauer</b><small>Customer Success · 089 99998 300</small></span></div>
+          <div class="who"><img loading="lazy" src="assets/img/team-leon-klein.webp" alt="" width="36" height="36"><span><b>Leon Bauer</b><small>Customer Success · 089 99998 300</small></span></div>
           <div><button class="btn btn--secondary" type="button" data-trial-reset>Noch einmal ausfüllen</button></div>
         </div>
         <div class="confetti" aria-hidden="true" data-confetti></div>
@@ -157,7 +168,7 @@
               </div>
             </div>
             <div class="advisor">
-              <div class="advisor__img" data-adv-img><img src="assets/img/team-murat.webp" alt="" width="64" height="64"><i class="online"></i></div>
+              <div class="advisor__img" data-adv-img><img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="64" height="64"><i class="online"></i></div>
               <div class="advisor__txt" data-adv-txt>
                 <small>Dein Gegenüber</small>
                 <b data-adv-name>Murat Kaya</b>
@@ -423,12 +434,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/kontakt.js?v=5"></script>
 </body>
 </html>

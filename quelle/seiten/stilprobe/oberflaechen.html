@@ -1,0 +1,345 @@
+---
+titel: Symbole und Oberflächen | Stilprobe webgipfel
+beschreibung: Übersicht der Linien-Symbole und der nachgebauten Oberflächen für die Leistungsseiten.
+art: stilprobe
+pfad: Stilprobe=/stilprobe/grundlagen > Symbole und Oberflächen
+css-spaet: /assets/css/oberflaechen.css
+---
+<style>
+  /* Nur für diese Übersicht */
+  .probe-symbole { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--abstand-2) var(--abstand-4); margin: 0; padding: 0; list-style: none; }
+  .probe-symbole > li { display: flex; align-items: center; gap: var(--abstand-3); max-width: none; padding: var(--abstand-2) 0; border-top: var(--strich) solid var(--linie); }
+  .probe-symbole code { font-size: var(--gr-label); color: var(--nebentext); }
+  .probe-groessen { display: grid; gap: var(--abstand-4); }
+  .probe-groessen > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-3); padding: var(--abstand-4); border-radius: var(--ecke); }
+  .probe-groessen .label { flex: 0 0 100%; max-width: none; }
+  .probe-16 .symbol { width: 16px; height: 16px; }
+  .probe-20 .symbol { width: 20px; height: 20px; }
+  .probe-24 .symbol { width: 24px; height: 24px; }
+  .probe-48 .symbol { width: 48px; height: 48px; }
+  .probe-teile { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--luecke); }
+  .probe-teil { display: grid; align-content: start; gap: var(--abstand-2); }
+  .probe-teil > .ob { min-height: 6rem; }
+  .probe-teil > code, .probe-ob > code { font-size: var(--gr-label); color: var(--nebentext); }
+  .probe-liste { display: grid; gap: var(--abstand-9); }
+  .probe-ob { display: grid; gap: var(--abstand-4); }
+  .probe-ob > header { display: grid; gap: var(--abstand-1); }
+  @media (min-width: 900px) { .probe-ob-schmal > :is(figure, .ob-paar) { max-width: 36rem; } }
+</style>
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Symbole und Oberflächen<span class="punkt">.</span></span>
+  </h1>
+  <p class="vorspann einstieg-satz">Stilprobe, nur lokal. Alle Linien-Symbole und der Baukasten für nachgebaute Oberflächen der Leistungsseiten. Anleitung: quelle/OBERFLAECHEN.md.</p>
+  <!-- teil:knoepfe ohne-leistung -->
+</section>
+
+<section class="abschnitt weiss" id="symbole" data-leiste="Symbole">
+  <div class="breite stapel">
+    <header class="abschnittskopf"><h2>Linien-Symbole</h2></header>
+    <ul class="probe-symbole">
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><code>pfeil</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><code>pfeil-schraeg</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><code>haken</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><code>hinweis</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><code>kalender</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><code>schloss</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><code>pause</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><code>abspielen</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><code>bereich-web</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><code>bereich-sichtbarkeit</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><code>bereich-ki-3d</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><code>bereich-marke</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><code>bereich-betreuung</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><code>leistung-webdesign</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><code>leistung-landing-pages</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><code>leistung-onlineshops</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><code>leistung-seo</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><code>leistung-werbeanzeigen</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><code>leistung-ki-loesungen</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><code>leistung-3d</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><code>leistung-logo</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><code>leistung-inhalte</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><code>leistung-betreuung</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><code>telefon</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><code>brief</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><code>uhr</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><code>ort</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><code>pruefliste</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><code>kreuz</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><code>video</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><code>mauszeiger</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><code>ordner</code></li>
+      <li><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg><code>sicherung</code></li>
+    </ul>
+    <div class="probe-groessen">
+      <div class="probe-16 flaeche"><p class="label nebentext">16 px</p><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg></div>
+      <div class="probe-20 flaeche"><p class="label nebentext">20 px</p><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg></div>
+      <div class="probe-24"><p class="label nebentext">24 px</p><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg></div>
+      <div class="probe-20 dunkel"><p class="label nebentext">20 px auf Dunkelblau</p><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg></div>
+      <div class="probe-48 flaeche"><p class="label nebentext">48 px</p><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kalender"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#schloss"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#abspielen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-web"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-sichtbarkeit"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-ki-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-marke"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#bereich-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-webdesign"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-landing-pages"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-onlineshops"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-seo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-werbeanzeigen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-ki-loesungen"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-3d"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-logo"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-inhalte"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#leistung-betreuung"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#telefon"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#brief"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#uhr"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ort"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pruefliste"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#kreuz"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#video"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#mauszeiger"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#ordner"/></svg><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#sicherung"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="grundteile" data-leiste="Grundteile">
+  <div class="breite stapel">
+    <header class="abschnittskopf"><h2>Grundteile</h2></header>
+    <div class="probe-teile">
+      <div class="probe-teil"><div class="ob ob-karte"><i class="ob-titel"></i><span class="ob-zeilen"><i></i><i></i><i></i></span></div><code>ob-titel, ob-zeilen</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><span class="ob-bild"><svg class="ob-bild-kreuz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l100 100M100 0L0 100"/></svg></span></div><code>ob-bild, ob-bild-kreuz</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-reihe"><span class="ob-knopf">Anfrage</span><span class="ob-knopf ob-knopf-ruhig">Mehr erfahren</span></div><div class="ob-kasten"><i class="ob-zeile ob-l"></i><i class="ob-zeile ob-m"></i></div></div><code>ob-knopf, ob-knopf-ruhig, ob-kasten</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><ul class="ob-liste"><li><span>Lädt schnell</span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></li><li><span>Erreichbar</span><span class="ob-punkt"></span></li><li><span>Offen</span><span class="ob-punkt ob-punkt-hohl"></span></li></ul></div><code>ob-liste, ob-haken, ob-punkt</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-treffer"><p class="ob-pfad">ihre-domain.de › leistungen</p><p class="ob-treffer-titel">Ihre Leistung in München</p><span class="ob-zeilen"><i></i><i></i></span></div></div><code>ob-treffer</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-chat"><p class="ob-blase ob-blase-dunkel">Haben Sie samstags geöffnet?</p><div class="ob-blase ob-blase-lang"><span class="ob-zeilen"><i></i><i></i></span></div></div></div><code>ob-chat, ob-blase</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-anzeige"><p class="ob-reihe"><span class="ob-etikett">Anzeige</span><i class="ob-zeile ob-k"></i></p><p class="ob-treffer-titel">Ihr Angebot in einem Satz</p><span class="ob-zeilen"><i></i><i></i></span></div></div><code>ob-anzeige, ob-etikett</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><svg class="ob-verlauf" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 30 69 60 70 90 63 120 60 150 52 180 54 210 43 240 37 270 30 300 21"/></svg></div><code>ob-verlauf</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-farben"><span class="ob-farbe ob-farbe-grau"><i></i><span>Grau</span></span><span class="ob-farbe ob-farbe-hellweiss"><i></i><span>Hellweiß</span></span><span class="ob-farbe ob-farbe-alpenblau"><i></i><span>Alpenblau</span></span><span class="ob-farbe ob-farbe-dunkelblau"><i></i><span>Dunkelblau</span></span></div></div><code>ob-farben, ob-farbe</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-reihe"><span class="ob-schrift"><b>Aa</b><span class="ob-neben">Host Grotesk</span></span><span class="ob-schrift ob-schrift-mono"><b>Aa</b><span class="ob-neben">Geist Mono</span></span></div></div><code>ob-schrift</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><span class="ob-feld"><span>E-Mail</span><span class="ob-eingabe"></span><span class="ob-hinweis"><svg class="symbol" aria-hidden="true"><use href="/assets/symbol/symbole.svg#hinweis"/></svg>Bitte prüfen Sie die Adresse.</span></span></div><code>ob-feld, ob-eingabe, ob-hinweis</code></div>
+      <div class="probe-teil"><div class="ob ob-karte"><div class="ob-tabelle"><span class="ob-tabelle-kopf">Kampagne</span><span class="ob-tabelle-kopf">Kosten</span><span class="ob-tabelle-kopf">Anfragen</span><span>Kampagne A</span><span><i class="ob-zeile ob-anteil ob-a80"></i></span><span><i class="ob-zeile ob-anteil ob-a60"></i></span><span>Kampagne B</span><span><i class="ob-zeile ob-anteil ob-a40"></i></span><span><i class="ob-zeile ob-anteil ob-a25"></i></span></div></div><code>ob-tabelle, ob-anteil</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="oberflaechen" data-leiste="Oberflächen">
+  <div class="breite stapel">
+    <header class="abschnittskopf"><h2>Fertige Oberflächen</h2></header>
+    <div class="probe-liste">
+      <article class="probe-ob " id="ob-01-webdesign-seitenplan">
+        <header><p class="label nebentext">Websites</p><h3>Seitenplan als Baum</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Seitenplan als Baum: oben die Startseite, darunter Leistungen, Über uns und Kontakt, unter Leistungen drei Unterseiten. Hervorgehoben ist der Weg von der Startseite über eine Leistung bis zum Kontakt.">
+          <p class="ob-kopf"><span>Seitenplan</span></p>
+          <div class="ob-baum">
+            <span class="ob-knoten ob-weg ob-baum-wurzel">Startseite</span>
+            <span class="ob-knoten ob-weg">Leistungen</span>
+            <span class="ob-knoten">Über uns</span>
+            <span class="ob-knoten ob-weg ob-ziel">Kontakt</span>
+            <span class="ob-baum-unter">
+              <span class="ob-knoten"><i class="ob-zeile"></i></span>
+              <span class="ob-knoten ob-weg"><i class="ob-zeile ob-akzent"></i></span>
+              <span class="ob-knoten"><i class="ob-zeile"></i></span>
+            </span>
+            <span class="ob-baum-rueckweg"></span>
+          </div>
+        </figure>
+        <code>01-webdesign-seitenplan</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-02-landing-pages-seite">
+        <header><p class="label nebentext">Landing Pages</p><h3>Schmale Seite mit drei Knöpfen</h3></header>
+        <figure class="rahmen-handy" role="img" aria-label="Schmale Landing Page ohne Menü: oben ein Platz für das Logo, eine Überschrift, zwei Textzeilen und der Knopf „Termin anfragen“. Derselbe Knopf steht in der Mitte und am Ende noch einmal, eine Linie am Rand verbindet die drei Knöpfe." data-moment="punkt">
+          <div class="ob ob-lp">
+            <i class="ob-zeile ob-zeile-hoch ob-k"></i>
+            <i class="ob-titel ob-l"></i>
+            <span class="ob-zeilen"><i></i><i></i></span>
+            <div class="ob-lp-strecke">
+              <p class="ob-lp-ziel"><span class="ob-punkt"></span><span class="ob-knopf">Termin anfragen</span></p>
+              <span class="ob-bild ob-bild-breit"></span>
+              <span class="ob-zeilen"><i></i><i></i><i></i></span>
+              <p class="ob-lp-ziel"><span class="ob-punkt"></span><span class="ob-knopf">Termin anfragen</span></p>
+              <span class="ob-zeilen"><i></i><i></i></span>
+              <p class="ob-lp-ziel"><span class="ob-punkt"></span><span class="ob-knopf">Termin anfragen</span></p>
+            </div>
+          </div>
+        </figure>
+        <code>02-landing-pages-seite</code>
+      </article>
+      <article class="probe-ob " id="ob-03-onlineshops-produktseite">
+        <header><p class="label nebentext">Onlineshops</p><h3>Produktseite</h3></header>
+        <figure class="rahmen-browser" role="img" aria-label="Produktseite eines Shops ohne Marke: links das Bild einer Tasse mit drei kleinen Vorschaubildern, rechts Produktname, zwei Farbvarianten, der Preis als Balken, der Hinweis inkl. MwSt., zzgl. Versand, die Lieferzeit und der Knopf „In den Warenkorb“.">
+          <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+          <div class="ob">
+            <p class="ob-pfad">Shop › Kategorie › Produkt</p>
+            <div class="ob-spalten">
+              <div class="ob-stapel">
+                <span class="ob-bild">
+                  <svg class="ob-ding" viewBox="0 0 120 90" aria-hidden="true"><path class="f4" d="M42 24h32v28a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10z"/><path d="M74 30h5a8 8 0 0 1 0 16h-5M30 68h56"/></svg>
+                </span>
+                <span class="ob-ansichten">
+                  <span class="ob-aktiv"><span class="ob-bild ob-bild-quadrat"></span></span>
+                  <span><span class="ob-bild ob-bild-quadrat"></span></span>
+                  <span><span class="ob-bild ob-bild-quadrat"></span></span>
+                </span>
+              </div>
+              <div class="ob-stapel">
+                <i class="ob-titel"></i>
+                <span class="ob-zeilen"><i></i><i></i></span>
+                <span class="ob-varianten"><span class="ob-variante ob-variante-dunkel ob-aktiv"></span><span class="ob-variante"></span></span>
+                <p class="ob-gross ob-mono ob-stark"><span class="ob-betrag"></span> €</p>
+                <p class="ob-neben">inkl. MwSt., zzgl. Versand</p>
+                <p class="ob-reihe"><span>Lieferzeit</span><i class="ob-zeile ob-wert"></i></p>
+                <span class="ob-knopf">In den Warenkorb</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <code>03-onlineshops-produktseite</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-04-seo-pruefbericht">
+        <header><p class="label nebentext">SEO</p><h3>Prüfbericht</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Prüfbericht für ihre-domain.de mit fünf Punkten: Ladezeit, Ansicht am Handy, Titel je Seite, Seiten bei Google, Eintrag bei Google Maps. Drei sind erledigt, zwei offen. Statt Messwerten stehen graue Balken da." data-moment="punkt">
+          <p class="ob-kopf"><span>Prüfung · ihre-domain.de</span></p>
+          <ul class="ob-liste">
+            <li><span>Ladezeit</span><i class="ob-zeile ob-wert"></i><span class="ob-punkt"></span></li>
+            <li><span>Ansicht am Handy</span><i class="ob-zeile ob-wert-k"></i><span class="ob-punkt"></span></li>
+            <li><span>Titel je Seite</span><i class="ob-zeile ob-wert"></i><span class="ob-punkt"></span></li>
+            <li><span>Seiten bei Google</span><i class="ob-zeile ob-wert-k"></i><span class="ob-punkt ob-punkt-hohl"></span></li>
+            <li><span>Eintrag bei Google Maps</span><i class="ob-zeile ob-wert"></i><span class="ob-punkt ob-punkt-hohl"></span></li>
+          </ul>
+        </figure>
+        <code>04-seo-pruefbericht</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-05-werbeanzeigen-werbekonten">
+        <header><p class="label nebentext">Werbeanzeigen</p><h3>Werbekonten</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Liste der Werbekonten: Google Ads, Meta (Facebook, Instagram) und TikTok. Bei jedem steht: Inhaber Ihr Unternehmen, Zugang webgipfel.">
+          <p class="ob-kopf"><span>Werbekonten</span></p>
+          <ul class="ob-liste ob-liste-stapeln">
+            <li><span class="ob-reihe ob-stark"><span class="ob-punkt"></span>Google Ads</span><span class="ob-stapel ob-stapel-eng ob-mono ob-neben"><span>Inhaber: Ihr Unternehmen</span><span>Zugang: webgipfel</span></span></li>
+            <li><span class="ob-reihe ob-stark"><span class="ob-punkt"></span>Meta (Facebook, Instagram)</span><span class="ob-stapel ob-stapel-eng ob-mono ob-neben"><span>Inhaber: Ihr Unternehmen</span><span>Zugang: webgipfel</span></span></li>
+            <li><span class="ob-reihe ob-stark"><span class="ob-punkt"></span>TikTok</span><span class="ob-stapel ob-stapel-eng ob-mono ob-neben"><span>Inhaber: Ihr Unternehmen</span><span>Zugang: webgipfel</span></span></li>
+          </ul>
+        </figure>
+        <code>05-werbeanzeigen-werbekonten</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-06-ki-loesungen-chat">
+        <header><p class="label nebentext">KI-Lösungen</p><h3>Assistent im Gespräch (Ersatz, bis das Video da ist)</h3></header>
+        <figure class="rahmen-browser" role="img" aria-label="Gespräch mit dem Assistenten von webgipfel: die Frage „Wie läuft ein Projekt ab?“, darunter eine Antwort aus grauen Zeilen und der Knopf „Kostenloses Erstgespräch“.">
+          <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">webgipfel.com/assistent</span></div>
+          <div class="ob">
+            <div class="ob-chat" data-herein="gruppe">
+              <p class="ob-blase ob-blase-dunkel">Wie läuft ein Projekt ab?</p>
+              <div class="ob-blase ob-blase-lang"><span class="ob-zeilen"><i></i><i></i></span></div>
+              <span class="ob-knopf ob-knopf-ruhig">Kostenloses Erstgespräch</span>
+            </div>
+            <span class="ob-eingabe"><i class="ob-zeile ob-m"></i><svg class="symbol" aria-hidden="true"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></span>
+          </div>
+        </figure>
+        <code>06-ki-loesungen-chat</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-07-3d-produktansicht">
+        <header><p class="label nebentext">3D</p><h3>Produktansicht</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Produktansicht einer Tischleuchte ohne Marke als schlichte 3D-Form. Darunter ein Bogen mit Griff zum Drehen, rechts ein Regler zum Heranholen, unten drei kleine Ansichten: vorn, Seite, oben.">
+          <svg class="ob-ding" viewBox="0 0 160 152" aria-hidden="true">
+            <path class="f2" d="M52 24h48l12 40H40z"/><path class="f3" d="M100 24l16-7 14 39-18 8z"/><path class="f1" d="M52 24l16-7h48l-16 7z"/>
+            <path d="M76 64v50"/>
+            <path class="f2" d="M50 114h52v10H50z"/><path class="f1" d="M50 114l12-6h52l-12 6z"/><path class="f3" d="M102 114l12-6v10l-12 6z"/>
+            <path class="spur" d="M24 136q56 16 112 0M148 30v80"/>
+            <circle class="griff" cx="80" cy="144" r="4"/><circle class="griff" cx="148" cy="52" r="4"/>
+          </svg>
+          <div class="ob-ansichten">
+            <span class="ob-aktiv"><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f2" d="M14 9h12l4 10H10z"/><path d="M20 19v11M13 31h14"/></svg></span>vorn</span>
+            <span><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f3" d="M16 9h8l3 10H13z"/><path d="M20 19v11M15 31h10"/></svg></span>Seite</span>
+            <span><span class="ob-bild ob-bild-quadrat"><svg class="ob-ding" viewBox="0 0 40 40" aria-hidden="true"><path class="f2" d="M9 9h22v22H9z"/><path class="f1" d="M15 15h10v10H15z"/></svg></span>oben</span>
+          </div>
+        </figure>
+        <code>07-3d-produktansicht</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-08-logo-vier-fassungen">
+        <header><p class="label nebentext">Logo und Erscheinungsbild</p><h3>Logo in vier Fassungen</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Ein Logo in vier Fassungen, als Platzhalter „Ihr Name“ mit einem Kreis als Zeichen: auf hellem Grund, auf dunklem Grund, einfarbig in Schwarz und klein als Reiter im Browser und als rundes Profilbild.">
+          <div class="ob-logos">
+            <span class="ob-logo"><span class="ob-feld-logo"><span class="ob-zeichen">Ihr Name</span></span>heller Grund</span>
+            <span class="ob-logo"><span class="ob-feld-logo dunkel"><span class="ob-zeichen">Ihr Name</span></span>dunkler Grund</span>
+            <span class="ob-logo"><span class="ob-feld-logo"><span class="ob-zeichen ob-zeichen-einfarbig">Ihr Name</span></span>einfarbig</span>
+            <span class="ob-logo"><span class="ob-feld-logo"><span class="ob-reihe"><span class="ob-reiter">Ihr Name</span><span class="ob-profil"></span></span></span>klein</span>
+          </div>
+        </figure>
+        <code>08-logo-vier-fassungen</code>
+      </article>
+      <article class="probe-ob " id="ob-09-inhalte-gespraech-zu-seite">
+        <header><p class="label nebentext">Texte, Fotos, Videos</p><h3>Notizen und Seitenabschnitt</h3></header>
+        <figure class="ob-paar" role="img" aria-label="Links ein Notizblatt „Aus dem Gespräch“ mit drei Fragen: Was machen Sie? Für wen? Was wird oft gefragt? Rechts ein Seitenabschnitt im Browser mit der Überschrift „Ihre Leistung in Ihrer Stadt“, zwei Sätzen, weiteren Zeilen und einem Knopf. Die Zeilen füllen sich nacheinander." data-moment="linie">
+          <div class="ob ob-karte">
+            <p class="ob-kopf"><span>Aus dem Gespräch</span></p>
+            <div class="ob-stapel"><p class="ob-stark">Was machen Sie?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-stapel"><p class="ob-stark">Für wen?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+            <div class="ob-stapel"><p class="ob-stark">Was wird oft gefragt?</p><span class="ob-zeilen"><i></i><i></i></span></div>
+          </div>
+          <div class="rahmen-browser">
+            <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">ihre-domain.de</span></div>
+            <div class="ob">
+              <div class="ob-stapel ob-fuellen">
+                <p class="ob-gross ob-stark">Ihre Leistung in Ihrer Stadt</p>
+                <p>Was Ihr Betrieb macht und für wen, in zwei Sätzen.</p>
+                <p class="ob-neben">Darunter die Antwort auf die Frage, die Ihre Kundschaft am häufigsten stellt.</p>
+                <span class="ob-zeilen"><i></i><i></i></span>
+                <span class="ob-knopf">Anfrage</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <code>09-inhalte-gespraech-zu-seite</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-10-betreuung-status">
+        <header><p class="label nebentext">Betreuung und Hosting</p><h3>Statuskarte</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Statuskarte für ihre-domain.de: Erreichbar, Verbindung verschlüsselt, Domain auf Ihren Namen, Kontaktformular, jeweils mit gefülltem Punkt. Darunter die Zeile „Zuletzt geprüft“ ohne Datum." data-moment="punkt">
+          <p class="ob-kopf"><span>ihre-domain.de</span></p>
+          <ul class="ob-liste">
+            <li><span>Erreichbar</span><span class="ob-punkt"></span></li>
+            <li><span>Verbindung verschlüsselt</span><span class="ob-punkt"></span></li>
+            <li><span>Domain auf: Ihr Name</span><span class="ob-punkt"></span></li>
+            <li><span>Kontaktformular</span><span class="ob-punkt"></span></li>
+          </ul>
+          <p class="ob-reihe ob-zwischen ob-neben"><span>Zuletzt geprüft</span><i class="ob-zeile ob-wert-l"></i></p>
+        </figure>
+        <code>10-betreuung-status</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-11-seo-suchergebnis">
+        <header><p class="label nebentext">SEO (oft gebraucht)</p><h3>Suchergebnis mit Beschriftung</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Nachgebautes Suchergebnis ohne Logo einer Suchmaschine: der Pfad ihre-domain.de › leistungen, der Titel „Ihre Leistung in München | Ihr Betrieb“ und zwei Zeilen Beschreibung. Daneben sind die drei Teile beschriftet: Pfad, Titel, Beschreibung.">
+          <div class="ob-erklaert">
+            <p class="ob-pfad">ihre-domain.de › leistungen › …</p><span class="ob-vermerk">Pfad</span>
+            <p class="ob-treffer-titel">Ihre Leistung in München | Ihr Betrieb</p><span class="ob-vermerk">Titel</span>
+            <span class="ob-zeilen"><i></i><i></i></span><span class="ob-vermerk">Beschreibung</span>
+          </div>
+        </figure>
+        <code>11-seo-suchergebnis</code>
+      </article>
+      <article class="probe-ob " id="ob-12-landing-pages-formular">
+        <header><p class="label nebentext">Landing Pages (oft gebraucht)</p><h3>Anfrage-Formular und Danke</h3></header>
+        <figure class="ob-paar" role="img" aria-label="Zwei Handy-Ansichten. Links ein Formular mit den Feldern Name, E-Mail und „Worum geht es?“ und dem Knopf „Anfrage senden“. Rechts die Ansicht danach: ein Haken und der Satz „Danke. Ihre Anfrage ist angekommen.“">
+          <div class="rahmen-handy">
+            <div class="ob">
+              <i class="ob-titel ob-l"></i>
+              <span class="ob-feld"><span>Name</span><span class="ob-eingabe"></span></span>
+              <span class="ob-feld"><span>E-Mail</span><span class="ob-eingabe"></span></span>
+              <span class="ob-feld"><span>Worum geht es?</span><span class="ob-eingabe ob-eingabe-hoch"></span></span>
+              <span class="ob-knopf ob-knopf-breit">Anfrage senden</span>
+            </div>
+          </div>
+          <div class="rahmen-handy">
+            <div class="ob ob-mitte">
+              <svg class="symbol ob-haken ob-haken-gross" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg>
+              <p class="ob-gross ob-stark">Danke. Ihre Anfrage ist angekommen.</p>
+            </div>
+          </div>
+        </figure>
+        <code>12-landing-pages-formular</code>
+      </article>
+      <article class="probe-ob probe-ob-schmal" id="ob-13-seo-auswertung">
+        <header><p class="label nebentext">SEO (oft gebraucht)</p><h3>Auswertung ohne Zahlen</h3></header>
+        <figure class="ob ob-karte" role="img" aria-label="Auswertung ohne Zahlen: Eine Linie steigt langsam über die Breite. Darunter eine Tabelle mit den Spalten Suche und Besuche für „Ihre Leistung München“, „Ihre Leistung in der Nähe“ und „Ihr Betrieb“, die Werte als graue Balken. Ganz unten die Zeile „Nächster Schritt“." data-moment="linie">
+          <p class="ob-kopf"><span>Auswertung · ihre-domain.de</span></p>
+          <svg class="ob-verlauf" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 30 69 60 70 90 63 120 60 150 52 180 54 210 43 240 37 270 30 300 21"/></svg>
+          <div class="ob-tabelle ob-tabelle-1">
+            <span class="ob-tabelle-kopf">Suche</span><span class="ob-tabelle-kopf">Besuche</span>
+            <span>Ihre Leistung München</span><span><i class="ob-zeile ob-anteil ob-a80"></i></span>
+            <span>Ihre Leistung in der Nähe</span><span><i class="ob-zeile ob-anteil ob-a60"></i></span>
+            <span>Ihr Betrieb</span><span><i class="ob-zeile ob-anteil ob-a40"></i></span>
+          </div>
+          <p class="ob-reihe ob-zwischen"><span class="ob-stark">Nächster Schritt</span><i class="ob-zeile ob-wert-l"></i></p>
+        </figure>
+        <code>13-seo-auswertung</code>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Ende der Stilprobe</h2>
+      <!-- teil:knoepfe ohne-leistung -->
+    </div>
+  </div>
+</section>

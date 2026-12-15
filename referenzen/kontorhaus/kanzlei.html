@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/kanzlei.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="kanzlei">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 
 <main>
@@ -41,12 +52,12 @@
       </div>
       <div class="kz-faces fade-up">
         <div class="kz-faces__stack" aria-hidden="true">
-          <img src="assets/img/team-lena.webp" alt="" width="44" height="44"><img src="assets/img/team-murat.webp" alt="" width="44" height="44"><img src="assets/img/team-johanna.webp" alt="" width="44" height="44"><img src="assets/img/team-jonas.webp" alt="" width="44" height="44"><img src="assets/img/team-maximilian.webp" alt="" width="44" height="44"><img src="assets/img/team-theresa.webp" alt="" width="44" height="44"><img src="assets/img/team-benedikt.webp" alt="" width="44" height="44"><img src="assets/img/team-anna.webp" alt="" width="44" height="44"><img src="assets/img/team-leon.webp" alt="" width="44" height="44">
+          <img loading="lazy" src="assets/img/team-lena-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-johanna-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-jonas-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-maximilian-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-theresa-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-benedikt-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-anna-klein.webp" alt="" width="44" height="44"><img loading="lazy" src="assets/img/team-leon-klein.webp" alt="" width="44" height="44">
         </div>
         <p><b>26 Menschen</b>, fast die Hälfte Steuerprofis.<br>Im Werksviertel und in der Salzstadelgasse in Rosenheim.</p>
       </div>
       <div class="kz-hero__visual" aria-hidden="true">
-        <div class="kz-hero__portrait fade-up"><img src="assets/img/team-murat.webp" alt="" width="600" height="720"><span class="kz-hero__name"><b>Murat Kaya</b>Partner, Steuerberater</span></div>
+        <div class="kz-hero__portrait fade-up"><img loading="lazy" src="assets/img/team-murat.webp" alt="" width="600" height="720"><span class="kz-hero__name"><b>Murat Kaya</b>Partner, Steuerberater</span></div>
         <div class="kz-hero__chat" data-par="-24">
           <div class="kz-hero__chat-top"><svg><use href="assets/img/icons.svg#chat"/></svg>Berater-Chat<i></i></div>
           <p>Servus Andreas! Die Umsatzsteuer fürs dritte Quartal ist raus – 6.418 €, genau wie in der Rücklage eingeplant.</p>
@@ -78,12 +89,12 @@
         </div>
         <div class="kz-story__aside">
           <figure class="kz-figure">
-            <div class="kz-photo" data-scale-in="0.8"><img src="assets/img/werkstatt.webp" alt="Hobelbank und Werkzeug in der Werkstatt der Schreinerei Brandl in Giesing" width="1400" height="1000" loading="lazy"></div>
+            <div class="kz-photo" data-scale-in="0.8"><img src="assets/img/werkstatt-800.webp" alt="Hobelbank und Werkzeug in der Werkstatt der Schreinerei Brandl in Giesing" width="1400" height="1000" loading="lazy"></div>
             <figcaption>Die Werkstatt der Schreinerei Brandl in Giesing – unser erster Kunde, seit 2020.</figcaption>
           </figure>
           <blockquote class="card-peach kz-quote fade-up">
             <p>„Die beste Steuerberatung ist die, bei der im März keiner Angst hat.“</p>
-            <footer><img src="assets/img/team-lena.webp" alt="" width="40" height="40"><span><b>Lena Hofbauer</b>Gründerin und Steuerberaterin</span></footer>
+            <footer><img loading="lazy" src="assets/img/team-lena-klein.webp" alt="" width="40" height="40"><span><b>Lena Hofbauer</b>Gründerin und Steuerberaterin</span></footer>
           </blockquote>
         </div>
       </div>
@@ -291,7 +302,7 @@
             <div><span class="tag">Hauptsitz · App-Team und Kanzlei</span><h3>München, Werksviertel</h3><p>Kühlhausgasse 4, 4. OG, 81671 München. Ein Loft mit Blick aufs Riesenrad, fünf Minuten vom Ostbahnhof. Besprechung im „Hauptbuch“ oder „Kassenbuch“.</p><a class="text-link" href="tel:+498999998300">089 99998 300 <svg aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"/></svg></a></div>
           </article>
           <article class="loc__card" data-loc="ros" tabindex="0">
-            <div class="loc__ic loc__ic--img"><img src="assets/img/team-johanna.webp" alt="" width="48" height="48"></div>
+            <div class="loc__ic loc__ic--img"><img loading="lazy" src="assets/img/team-johanna-klein.webp" alt="" width="48" height="48"></div>
             <div><span class="tag">Beratung seit März 2024</span><h3>Rosenheim, Salzstadelgasse</h3><p>Salzstadelgasse 7, 83022 Rosenheim. Hier berät Johanna Reiter mit ihrem Team die Betriebe im Chiemgau – vom Hofladen bis zur Zimmerei.</p><a class="text-link" href="tel:+498999998380">089 99998 380 <svg aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"/></svg></a></div>
           </article>
           <article class="loc__card loc__card--plan" data-loc="aug" tabindex="0">
@@ -347,12 +358,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/kanzlei.js?v=5"></script>
 </body>
 </html>

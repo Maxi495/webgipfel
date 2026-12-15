@@ -53,7 +53,16 @@ Statt des blauen 3D-Bands läuft ein gestreifter blauer **Strohhalm** durch die 
 
 ## Offen vor einer Veröffentlichung
 
-- [ ] Lizenz der Schriften: Lateral und Aeonik Pro sind ersetzt durch Anton und Inter (beide OFL)
+- [x] Lizenz der Schriften: Lateral und Aeonik Pro sind ersetzt durch Anton und Inter (beide OFL), lokal
 - [ ] QR-Codes sind dekorativ und nicht scanbar
-- [ ] Erfundene Inhalte prüfen (Team, Partner, Zitate, Zahlen), Hinweis „fiktiv“ steht im Footer, `noindex` ist gesetzt
-- [ ] Design-Herkunft (Refero/Slush) in der Referenz transparent nennen
+- [ ] Erfundene Inhalte prüfen (Team, Partner, Zitate, Zahlen), Hinweis „fiktiv“ steht im Footer, `noindex` ist gesetzt. Offen: Partnernamen auf der Karte („Biergarten Zum Schwan“ …) gegen echte Münchner Betriebe prüfen (15.12.2026). „Café Kranich“ heißt seit 15.12.2026 „Café Kranichflug“, weil es ein echtes Café Kranich in München gibt.
+- [x] Design-Herkunft (Refero/Slush) in der Referenz transparent nennen (15.12.2026, Zeile in den Credits)
+- [x] Impressum-Platzhalter ersetzt (15.12.2026): erfundene Anschrift Schlotzgasse 7, 81539 München, Geschäftsführung Tarik Demir, HRB 998762, mit Hinweis „Alle Angaben sind erfunden“
+
+## Geändert am 15.12.2026 (Neubau webgipfel.com, Agent A1)
+
+- Leiste „Gebaut von webgipfel“ oben (`/assets/css/referenzleiste.css`); Navigation und Handy-Menü rücken darunter, solange die Leiste zu sehen ist
+- Platzhalter `[Straße]`, `[PLZ]`, `[Amtsgericht]`, `[Registernummer]`, `[Name]` im Footer und im Impressum-Dialog durch erfundene, stimmige Angaben ersetzt
+- Credits: Herkunft (slush.app über Refero, Animationen aus deren Code nachgebaut) und Hinweis, dass Menschen auf den Fotos nicht zu SCHLOTZ gehören; Name „webgipfel“ statt „Webgipfel Medienagentur“
+- Bilder: Sorten als `sorte-*-400.webp`, Standl, Isar, Manufaktur, Bruno als `*-600.webp`, jeweils mit `srcset` auf das 800er-Original. Gewicht nach vollem Durchscrollen 2,3 → 1,3 MB
+- Geprüft bei 390 und 1440 px: keine Konsolenfehler, keine fremden Abrufe, kein seitliches Überlaufen

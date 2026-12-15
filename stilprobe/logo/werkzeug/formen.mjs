@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 
-export const FARBE = { grau: '#F0EFEC', hellweiss: '#FAFAF8', alpenblau: '#2F5B95', dunkelblau: '#1A2333' };
+export const FARBE = { grau: '#F4F3F0', hellweiss: '#FAFAF8', alpenblau: '#2F5B95', dunkelblau: '#1A2333' };
 
 // ---------- kleine Geometrie-Helfer ----------
 const norm = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; };

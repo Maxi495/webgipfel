@@ -8,10 +8,21 @@
 <meta name="description" content="Ad-hoc-Laden, Eichrecht, Roaming, Blockiergebühr, AC und DC erklärt.">
 <link rel="preload" href="/referenzen/ladehof/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/referenzen/ladehof/stil.css">
+<link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a>
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".blende, .abdunklung">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <header class="kopf">
   <div class="kopf__reihe">
     <a class="marke" href="/referenzen/ladehof/">Ladehof</a>
@@ -36,8 +47,8 @@
   </div>
 </header>
 <div class="abdunklung" data-abdunklung data-auf="nein"></div>
-<div class="blende" data-auf="nein"><nav aria-label="Menü"><a href="/referenzen/ladehof/">Privat</a><a href="/referenzen/ladehof/fuer-flotten/">Flotte</a><a href="/referenzen/ladehof/fuer-immobilien/">Immobilien</a><a href="/referenzen/ladehof/preise/">Preise</a><a href="/referenzen/ladehof/ueber-uns/">Über uns</a>
-  <a href="/referenzen/ladehof/ueber-uns/">Über uns</a><a href="/referenzen/ladehof/kontakt/">Kontakt</a></nav></div>
+<div class="blende" data-auf="nein"><nav aria-label="Menü"><a href="/referenzen/ladehof/">Privat</a><a href="/referenzen/ladehof/fuer-flotten/">Flotte</a><a href="/referenzen/ladehof/fuer-immobilien/">Immobilien</a><a href="/referenzen/ladehof/so-gehts/">So geht&#x27;s</a><a href="/referenzen/ladehof/anbieter/">Anbieter</a><a href="/referenzen/ladehof/wissen/">Wissen</a><a href="/referenzen/ladehof/preise/">Preise</a><a href="/referenzen/ladehof/ueber-uns/">Über uns</a>
+  <a href="/referenzen/ladehof/kontakt/">Kontakt</a></nav></div>
 <main id="inhalt">
 <section class="abschnitt">
   <div class="huelle stapeln">
@@ -80,6 +91,11 @@
     <div class="fuss__unten">
       <a class="marke" style="color:var(--lime)" href="/referenzen/ladehof/">Ladehof</a>
       <p>© 2026 Ladehof GmbH, München</p>
+      <p style="flex-basis:100%;max-width:72ch;line-height:1.55">Ladehof ist eine Designreferenz von
+        <a href="/projekte" style="color:inherit;text-decoration:underline">webgipfel</a> mit erfundener Marke.
+        Anbieter, Preise, Personen und Stimmen sind ausgedacht, die Porträtfotos zeigen nicht die
+        genannten Personen. Gestaltung nach dem Designsystem von Wise (wise.com), die Bewegungen
+        dort gemessen und mit eigenem Code umgesetzt.</p>
     </div>
   </div>
 </footer>

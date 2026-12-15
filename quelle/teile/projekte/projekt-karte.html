@@ -1,0 +1,9 @@
+<!-- Teil: Projekt-Karte mit Showreel (Baustein Nr. 8 in quelle/BAUSTEINE.md). Marker in der Seite: teil:projekt-karte name=schlotz (als HTML-Kommentar). Texte in daten.json. Mehrere Karten in <div class="aufteilung aufteilung-versetzt">. Der Name ist eine h3 (Karten stehen unter einer h2), damit Bildschirmleser die Karten über Überschriften finden. -->
+<a class="projektkarte" href="{{ziel}}" data-zeiger="karte" data-showreel>
+  <span class="projektkarte-bild">
+    <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-{{kennung}}-480.avif 480w, /assets/bild/projekte/projekt-{{kennung}}-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-{{kennung}}-960.webp" srcset="/assets/bild/projekte/projekt-{{kennung}}-480.webp 480w, /assets/bild/projekte/projekt-{{kennung}}-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
+    <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-{{kennung}}.mp4"></video>
+  </span>
+  <div class="projektkarte-text"><h3 class="projektkarte-name h3">{{name}}</h3><span class="etikett">{{etikett}}</span></div>
+  <span class="klein nebentext">{{satz}}</span>
+</a>

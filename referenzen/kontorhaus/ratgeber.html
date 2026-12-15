@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/ratgeber.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="ratgeber">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 
 <main>
@@ -76,7 +87,7 @@
             <h2 class="feature__title" data-title>Wie viel Steuer-Rücklage brauche ich wirklich?</h2>
             <p class="feature__teaser" data-teaser>Umsatzsteuer, Einkommensteuer, Gewerbesteuer: Maxi erklärt, wie viel du jeden Monat zur Seite legen solltest – mit Faustformel, Rechner und einem Elfmeter.</p>
             <div class="feature__by">
-              <img class="av" src="assets/img/team-maximilian.webp" alt="" width="40" height="40">
+              <img loading="lazy" class="av" src="assets/img/team-maximilian-klein.webp" alt="" width="40" height="40">
               <div><b data-author>Maximilian Huber</b><span class="meta">8. Oktober 2026<span class="dot">·</span>9 Min. Lesezeit</span></div>
             </div>
             <span class="btn btn--primary">Artikel lesen <span class="arrow"><svg><use href="assets/img/icons.svg#arrow-right"/></svg></span></span>
@@ -106,20 +117,20 @@
             <div class="post__meta"><span>Gründung</span><span>·</span><span>7 Min.</span></div>
             <h3 class="post__title" data-title>Kleinunternehmer: Was die neuen Grenzen für dich bedeuten</h3>
             <p class="post__teaser" data-teaser>Seit 2025 gilt: höchstens 25.000 € Umsatz im Vorjahr und 100.000 € im laufenden Jahr. Was das heißt – und wann sich der Wechsel zur Umsatzsteuer trotzdem lohnt.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-lena.webp" alt="" width="28" height="28"><b data-author>Lena Hofbauer</b><span>30. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-lena-klein.webp" alt="" width="28" height="28"><b data-author>Lena Hofbauer</b><span>30. Sep 2026</span></div>
           </a>
         </article>
 
         <article class="post" data-post data-cat="gastro">
           <a href="#" data-soon>
             <div class="cover cv-photo" aria-hidden="true">
-              <img class="cover__photo" src="assets/img/cafe.webp" alt="" loading="lazy" width="1400" height="1000">
+              <img class="cover__photo" src="assets/img/cafe-800.webp" alt="" loading="lazy" width="1400" height="1000">
               <span class="cover__chip">Speisen: 7 % statt 19 %</span>
             </div>
             <div class="post__meta"><span>Gastro</span><span>·</span><span>5 Min.</span></div>
             <h3 class="post__title" data-title>7 % auf Speisen: Was sich 2026 für Wirte ändert</h3>
             <p class="post__teaser" data-teaser>Seit 1. Januar 2026 gilt für Speisen im Restaurant dauerhaft der ermäßigte Satz. Getränke bleiben bei 19 %. Murat zeigt, wie du Kasse und Kalkulation richtig einstellst.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-murat.webp" alt="" width="28" height="28"><b data-author>Murat Kaya</b><span>24. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-murat-klein.webp" alt="" width="28" height="28"><b data-author>Murat Kaya</b><span>24. Sep 2026</span></div>
           </a>
         </article>
 
@@ -133,7 +144,7 @@
             <div class="post__meta"><span>Belege &amp; Buchhaltung</span><span>·</span><span>8 Min.</span></div>
             <h3 class="post__title" data-title>E-Rechnung: Empfangen musst du schon, schreiben bald</h3>
             <p class="post__teaser" data-teaser>Seit 1. Januar 2025 musst du E-Rechnungen von anderen Betrieben annehmen können. Ab 2027 bzw. 2028 musst du sie selbst ausstellen – je nach Umsatz. Ein PDF reicht dann nicht mehr.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-johanna.webp" alt="" width="28" height="28"><b data-author>Johanna Reiter</b><span>16. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-johanna-klein.webp" alt="" width="28" height="28"><b data-author>Johanna Reiter</b><span>16. Sep 2026</span></div>
           </a>
         </article>
 
@@ -148,20 +159,20 @@
             <div class="post__meta"><span>Umsatzsteuer</span><span>·</span><span>6 Min.</span></div>
             <h3 class="post__title" data-title>Umsatzsteuer, erklärt wie ein Bundesligaspiel</h3>
             <p class="post__teaser" data-teaser>Vorsteuer, Zahllast, Voranmeldung: Maxi übersetzt die Umsatzsteuer in Pässe, Tore und Nachspielzeit. Danach verstehst du sie besser als manche Kommentatoren.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-maximilian.webp" alt="" width="28" height="28"><b data-author>Maximilian Huber</b><span>3. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-maximilian-klein.webp" alt="" width="28" height="28"><b data-author>Maximilian Huber</b><span>3. Sep 2026</span></div>
           </a>
         </article>
 
         <article class="post" data-post data-cat="handwerk">
           <a href="#" data-soon>
             <div class="cover cv-photo" aria-hidden="true">
-              <img class="cover__photo" src="assets/img/werkstatt.webp" alt="" loading="lazy" width="1400" height="1000">
+              <img class="cover__photo" src="assets/img/werkstatt-800.webp" alt="" loading="lazy" width="1400" height="1000">
               <span class="cover__chip"><svg aria-hidden="true"><use href="assets/img/icons.svg#hammer"/></svg>Abschreibung</span>
             </div>
             <div class="post__meta"><span>Handwerk</span><span>·</span><span>7 Min.</span></div>
             <h3 class="post__title" data-title>Werkbank, Sprinter, Akkuschrauber: Was du absetzen kannst</h3>
             <p class="post__teaser" data-teaser>Sofort abziehen oder über Jahre abschreiben? Murat sortiert, was in der Werkstatt wie zählt – und warum die Rechnung für den Sprinter nicht in den Schuhkarton gehört.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-murat.webp" alt="" width="28" height="28"><b data-author>Murat Kaya</b><span>27. Aug 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-murat-klein.webp" alt="" width="28" height="28"><b data-author>Murat Kaya</b><span>27. Aug 2026</span></div>
           </a>
         </article>
 
@@ -176,20 +187,20 @@
             <div class="post__meta"><span>Steuer-Rücklage</span><span>·</span><span>6 Min.</span></div>
             <h3 class="post__title" data-title>Die Falle im zweiten Jahr: Nachzahlung plus Vorauszahlung</h3>
             <p class="post__teaser" data-teaser>Im ersten Jahr ist alles ruhig, dann kommt der erste Bescheid – und mit ihm gleich zwei Rechnungen. Lena erklärt, warum das so ist und wie du entspannt bleibst.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-lena.webp" alt="" width="28" height="28"><b data-author>Lena Hofbauer</b><span>12. Aug 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-lena-klein.webp" alt="" width="28" height="28"><b data-author>Lena Hofbauer</b><span>12. Aug 2026</span></div>
           </a>
         </article>
 
         <article class="post" data-post data-cat="kontorhaus">
           <a href="#" data-soon>
             <div class="cover cv-photo" aria-hidden="true">
-              <img class="cover__photo" src="assets/img/brezn.webp" alt="" loading="lazy" width="1200" height="900">
+              <img class="cover__photo" src="assets/img/brezn-800.webp" alt="" loading="lazy" width="1200" height="900">
               <span class="cover__chip"><svg aria-hidden="true"><use href="assets/img/icons.svg#cup"/></svg>Brezn-Montag</span>
             </div>
             <div class="post__meta"><span>Aus dem Kontorhaus</span><span>·</span><span>4 Min.</span></div>
             <h3 class="post__title" data-title>Brezn, Kuhglocke, Werkstatttag: So arbeitet unsere Kanzlei</h3>
             <p class="post__teaser" data-teaser>Warum Murat am Fristtag eine alte Kuhglocke läutet und wir einmal im Quartal in der Werkstatt unserer Kunden stehen. Ein Blick hinter die Kulissen im Werksviertel.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-mia.webp" alt="" width="28" height="28"><b data-author>Mia Gruber</b><span>29. Jul 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-mia-klein.webp" alt="" width="28" height="28"><b data-author>Mia Gruber</b><span>29. Jul 2026</span></div>
           </a>
         </article>
 
@@ -209,20 +220,20 @@
             <div class="post__meta"><span>Belege &amp; Buchhaltung</span><span>·</span><span>5 Min.</span></div>
             <h3 class="post__title" data-title>Der Schuhkarton hat Feierabend: Belege richtig aufbewahren</h3>
             <p class="post__teaser" data-teaser>Was muss ein Beleg enthalten, reicht ein Foto, und wie lange musst du ihn aufheben? Für Buchungsbelege gelten seit 2025 acht statt zehn Jahre. Der Rest bleibt bei zehn.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-maximilian.webp" alt="" width="28" height="28"><b data-author>Maximilian Huber</b><span>15. Jul 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-maximilian-klein.webp" alt="" width="28" height="28"><b data-author>Maximilian Huber</b><span>15. Jul 2026</span></div>
           </a>
         </article>
 
         <article class="post" data-post data-cat="ust">
           <a href="#" data-soon>
             <div class="cover cv-photo" aria-hidden="true">
-              <img class="cover__photo" src="assets/img/hofladen.webp" alt="" loading="lazy" width="1200" height="900">
+              <img class="cover__photo" src="assets/img/hofladen-800.webp" alt="" loading="lazy" width="1200" height="900">
               <span class="cover__chip"><svg aria-hidden="true"><use href="assets/img/icons.svg#leaf"/></svg>Hofladen &amp; Direktvermarktung</span>
             </div>
             <div class="post__meta"><span>Umsatzsteuer</span><span>·</span><span>6 Min.</span></div>
             <h3 class="post__title" data-title>Hofladen im Chiemgau: Pauschal oder regulär versteuern?</h3>
             <p class="post__teaser" data-teaser>Kürbisse, Eier, Hofcafé – und dann die Frage nach der Umsatzsteuer. Johanna erklärt, worauf Landwirte mit Direktvermarktung achten sollten, bevor das Finanzamt fragt.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-johanna.webp" alt="" width="28" height="28"><b data-author>Johanna Reiter</b><span>1. Jul 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-johanna-klein.webp" alt="" width="28" height="28"><b data-author>Johanna Reiter</b><span>1. Jul 2026</span></div>
           </a>
         </article>
       </div>
@@ -243,7 +254,7 @@
           <h2 class="h2" data-split>Zahlen in 30 Sekunden</h2>
           <p class="lead reveal-desc">Keine Zeit zum Lesen? Mia erklärt Steuerthemen im Hochformat – kürzer als die Schlange beim Bäcker.</p>
         </div>
-        <div class="who fade-up"><img class="av" src="assets/img/team-mia.webp" alt="" width="40" height="40"><div><b>Mia Gruber</b>Content &amp; Social · neue Folge jeden Dienstag</div></div>
+        <div class="who fade-up"><img loading="lazy" class="av" src="assets/img/team-mia-klein.webp" alt="" width="40" height="40"><div><b>Mia Gruber</b>Content &amp; Social · neue Folge jeden Dienstag</div></div>
       </div>
       <div class="reels" data-stagger>
         <a class="reel" href="#" data-soon aria-label="Reel ansehen: Was ist eigentlich Vorsteuer?">
@@ -311,7 +322,7 @@
   <section class="sec sec--fog closer">
     <div class="container">
       <div class="closer__faces fade-up">
-        <img src="assets/img/team-murat.webp" alt="" width="52" height="52"><img src="assets/img/team-johanna.webp" alt="" width="52" height="52"><img src="assets/img/team-lena.webp" alt="" width="52" height="52"><img src="assets/img/team-maximilian.webp" alt="" width="52" height="52">
+        <img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="52" height="52"><img loading="lazy" src="assets/img/team-johanna-klein.webp" alt="" width="52" height="52"><img loading="lazy" src="assets/img/team-lena-klein.webp" alt="" width="52" height="52"><img loading="lazy" src="assets/img/team-maximilian-klein.webp" alt="" width="52" height="52">
       </div>
       <div class="reveal reveal--center" data-reveal>
         <h2 class="h2" data-split>Deine Frage war nicht dabei?</h2>
@@ -325,12 +336,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/ratgeber.js?v=5"></script>
 </body>
 </html>

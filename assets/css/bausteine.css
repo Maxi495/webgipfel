@@ -66,7 +66,7 @@
 .einstieg > * { grid-column: 1 / -1; }
 .einstieg-titel { display: grid; gap: var(--abstand-4); font-size: var(--gr-titel); }
 .einstieg-gross { display: block; font-size: var(--gr-titel); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); text-wrap: wrap; }
-.einstieg-klein { display: block; hyphens: manual; max-width: 24em; font-size: var(--gr-vorspann); font-weight: var(--gewicht-text); line-height: var(--zh-vorspann); letter-spacing: var(--lw-h4); }
+.einstieg-klein { display: block; hyphens: manual; text-wrap: pretty; max-width: 24em; font-size: var(--gr-vorspann); font-weight: var(--gewicht-text); line-height: var(--zh-vorspann); letter-spacing: var(--lw-h4); }
 .einstieg-satz { max-width: 30em; }
 .einstieg-unterseite .einstieg-gross { font-size: var(--gr-h1); }
 .einstieg-buehne { position: relative; aspect-ratio: 4 / 3; border-radius: var(--ecke); overflow: hidden; }
@@ -388,6 +388,8 @@ a.karte { transition: color var(--dauer-kurz); }
 .medium-4-5 { aspect-ratio: 4 / 5; }
 .medium-16-9 { aspect-ratio: 16 / 9; }
 .medium-1-1 { aspect-ratio: 1; }
+/* Anderes Format am Handy (z. B. großes Bergfoto 16 : 9, am Handy 4 : 5); das passende Bild kommt über <source media> */
+@media (max-width: 599px) { .medium.medium-handy-4-5 { aspect-ratio: 4 / 5; } }
 .medium-oben :is(img, video) { object-position: top; }
 /* Video im Medium: das Standbild (img, lädt verzögert) liegt darunter, das Video darüber. Knopf zum Anhalten
    legt site.js an (bewegte Inhalte über 5 Sekunden brauchen eine Pause, WCAG 2.2.2). */

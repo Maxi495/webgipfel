@@ -1,0 +1,36 @@
+<!--
+  Leiste „Gebaut von webgipfel“ für die Referenzseiten unter /referenzen/<name>/
+  ==========================================================================
+  Muster zum Kopieren. Die Referenzseiten sind fertiges HTML ohne Quelle in quelle/seiten/, deshalb wird
+  der Block von Hand (oder per Skript) eingesetzt und nicht über <!-- teil:… -->. Gestaltung:
+  assets/css/referenzleiste.css.
+
+  Was sie ist: eine schmale dunkelblaue Zeile ganz oben auf jeder Unterseite einer Referenz, die mit der
+  Seite wegscrollt. Links: „Gebaut von webgipfel“ → /projekte, „Projekt anfragen“ → /kontakt?weg=anfrage,
+  „Kostenloses Erstgespräch“ → /kontakt?weg=termin (Adress-Regel der Knöpfe).
+
+  Einbau in eine Referenzseite
+  1. Im <head> nach dem CSS der Referenz:
+       <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
+  2. Direkt nach <body> (nach einem Sprunglink der Referenz, falls es einen gibt, damit der beim
+     Tabben zuerst kommt) den Block unten zwischen den Markierungen einfügen.
+  3. data-wg-schieben: CSS-Selektoren der FESTEN Kopfzeilen der Referenz (position: fixed oben), mit
+     Komma getrennt. Das Skript rückt sie per margin-top so weit nach unten, wie die Leiste noch zu sehen
+     ist, und beim Scrollen wieder nach oben. Nur Leisten nennen, die oben kleben, keine Vollbild-Ebenen.
+     Bisher: Kontorhaus ".nav, .mobile-menu", SCHLOTZ ".nav, .nav-list", Isarwave ".nav, .read-progress".
+  4. ?v=1 erhöhen, wenn referenzleiste.css geändert wird.
+  5. Prüfen bei 390 und 1440 px: Leiste sichtbar, Kopfzeile der Referenz darunter, nichts überlappt,
+     Tab erreicht die drei Links mit sichtbarem Rahmen.
+
+  Text nicht ändern, ohne die Tonalitäts-Regeln zu prüfen (Neuaufbau/08-Tonalitaet.md).
+-->
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->

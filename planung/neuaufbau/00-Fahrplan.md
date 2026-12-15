@@ -51,6 +51,8 @@ Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
 
 - 15.12.2026: **Phase 1 (Fundament) abgeschlossen**, lokal gesichert auf `neuaufbau`: `PRODUCT.md` und `DESIGN.md` neu, Design-Werte, Gerüst, Bausteine, Hilfsskript `werkzeug/bauen.mjs`, Stilprobe (`/stilprobe/`), 3D-Test (Empfehlung CSS-3D), drei Logo-Entwürfe (vorläufig C „Punkt mit Grat“), Schrift Host Grotesk und Geist Mono. Drei Prüfer, 45 Befunde, 39 behoben. Dazu fertig: Texte und Stichpunkte der zehn Leistungen (`Texte/leistungen/`, `Stichpunkte-Leistungen.md`). Das Nutzungs-Limit bestimmt das Tempo; Arbeitsweise und Stand in `STAND-Bau.md`. Als Nächstes Phase 2: Startseite, Bilder und Videos, Symbole, Referenzseiten.
 
+- 15.12.2026: **Phase 2 (Startseite und Material) abgeschlossen**, lokal gesichert auf `neuaufbau`: neue Startseite mit 3D-Szene, Projekt-Karten und Fallstudie MAT (Platzhalter), 33 Symbole, 13 nachgebaute Oberflächen, Bildwelt mit zehn Foto-Plätzen und drei Videos (Auswahl unter `/stilprobe/bilder`), alle fünf Referenzseiten repariert, mit Leiste „Gebaut von webgipfel“ und Hinweis im Fuß. Zwei Prüfer, 30 Befunde, 28 behoben. Zwei Platzhalter in `Platzhalter.md`. Offene Punkte für Maxi in `Entscheidungen-Bau.md` (Abschnitt Phase 2b).
+
 ## Grundlagen, die es schon gibt
 
 - `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).

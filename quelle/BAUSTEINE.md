@@ -1,6 +1,6 @@
 # Bausteine der neuen Website
 
-Stand 15.12.2026 (Phase 1, Agent F3; überarbeitet nach den Prüfungen R1 bis R3). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`.
+Stand 15.12.2026 (Phase 1, Agent F3; überarbeitet nach den Prüfungen R1 bis R3; ergänzt nach den Prüfungen von Phase 2). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`.
 
 Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), diese Datei (Bausteine mit HTML) und `werkzeug/LIESMICH.md` (Seitenquelle, Marker, Bauen).
 
@@ -112,6 +112,8 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 - Andere Unterseiten (Über uns, Ablauf, FAQ, Projekte, Kontakt, Rechtliches): Klasse `einstieg-unterseite` an der `section`, dann steht die große Zeile in `--gr-h1`.
 - Auf Unterseiten steht die Pfad-Anzeige automatisch darüber.
 
+**3D-Szene (Startseite, Phase 2):** Die Bühne der Startseite nicht von Hand schreiben, sondern `<!-- teil:einstieg-szene -->` als letztes Kind der `section.einstieg` nach `<!-- teil:knoepfe -->` setzen. Der Teil bringt die Bühne (`div.einstieg-buehne.szene`, ohne Fläche), das CSS (`assets/css/szene.css`) und das kleine Skript (`assets/js/szene.js`) eingebettet mit. Fünf Geräte als ansteigende Linie, MAT oben und am größten; Maus und Scrollen neigen die Gruppe, am Handy nur Scrollen und halb so viel, bei „Bewegung reduzieren“ und ohne JavaScript Standbild. Die Geräte verlinken nicht (Bild für Bildschirmleser mit Beschreibung); die Projekt-Karten weiter unten führen zu den Projekten. Lage der Geräte nur in `szene.css` ändern. Probe: `stilprobe/szene`.
+
 **Regeln:** Die große Zeile ist ein Satz ohne eigene Zeilen-Spans; der Browser bricht um. Endet sie mit einem Punkt, steht er als `<span class="punkt">.</span>` und die `h1` bekommt `data-moment="punkt"`. Fragen enden mit „?“ ohne Klasse und ohne `data-moment`. Kein `data-herein` im Einstieg. Bilder in der Bühne nie `loading="lazy"` und nie größer als die Überschrift (Faustwert: jedes Bild unter 60 % der Fläche der `h1`). Keine Unterzeile unter den Knöpfen außer der Sicherheiten-Zeile.
 
 ## 3. Nummer-Label und Abschnittskopf
@@ -194,9 +196,11 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
     <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif 480w, /assets/bild/projekte/projekt-isarwave-960.avif 960w" sizes="(min-width: 900px) 45vw, 100vw"><img src="/assets/bild/projekte/projekt-isarwave-960.webp" srcset="/assets/bild/projekte/projekt-isarwave-480.webp 480w, /assets/bild/projekte/projekt-isarwave-960.webp 960w" sizes="(min-width: 900px) 45vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
     <video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/bild/projekte/projekt-isarwave.mp4"></video>
   </span>
-  <span class="projektkarte-text"><span class="projektkarte-name h3">Isarwave</span><span class="etikett">Website</span></span>
+  <div class="projektkarte-text"><h3 class="projektkarte-name h3">Isarwave</h3><span class="etikett">Website</span></div>
 </a>
 ```
+
+**Als Teil (Phase 2, so verwenden):** `<!-- teil:projekt-karte name=schlotz -->` (Namen: `kontorhaus`, `schlotz`, `isarwave`, `ladehof`, `mat-elektrotechnik`). Name, Etikett, ein Satz darüber, was gebaut wurde, und Ziel stehen in `quelle/teile/projekte/daten.json` (Deutsch und Englisch). Unter Name und Etikett steht der Satz als `<span class="klein nebentext">`. Der Name ist eine `h3` (seit 15.12.2026), Karten stehen also unter einer `h2`. Die Designreferenzen führen zu `/referenzen/<name>/`, MAT zur Fallstudie. Bilder und Showreels erneuert `node werkzeug/projekte-aufnehmen.mjs --port <port>`.
 
 **Vorhandene Dateien** (`assets/bild/projekte/`): `projekt-<name>-480|960.avif|webp` und `projekt-<name>.mp4` für `isarwave`, `kontorhaus`, `ladehof`, `schlotz`, `mat-elektrotechnik`. Ziele: Designreferenzen `/referenzen/<name>/`, MAT `{{seite:mat-elektrotechnik}}`.
 **Varianten:** mehrere Karten in `<div class="aufteilung aufteilung-versetzt">` (zwei je Reihe, die zweite tiefer, Nr. 26), ein bis zwei Karten auf Leistungsseiten.
@@ -221,8 +225,10 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </article>
 ```
 
+**Als Teil (Phase 2, so verwenden):** `<!-- teil:fallstudie name=mat-elektrotechnik -->`, Texte in `quelle/teile/projekte/daten.json`. Die Ausgangslage ist ein Platzhalter (`data-platzhalter`), bis der Kunde Text liefert; dann nur `ausgangslage` in `daten.json` ändern und `data-platzhalter` in `fallstudie.html` entfernen.
+
 **Varianten:** `dunkel` (Standard, hebt sich auf Grau ab) oder `flaeche`.
-**Regeln:** nur echte Kundenprojekte (heute nur MAT Elektrotechnik). Ausgangslage und Ziel nur vom Kunden, bis dahin `data-platzhalter`.
+**Regeln:** nur echte Kundenprojekte (heute nur MAT Elektrotechnik). Ausgangslage und Ziel nur vom Kunden, bis dahin `data-platzhalter`. Liefert der Kunde bis zum Live-Gang nichts, steht dort der Kartensatz aus `daten.json` (`satz`), ohne `data-platzhalter` (so in `Neuaufbau/Platzhalter.md` festgehalten).
 
 ## 10. Aufklapper
 
@@ -282,7 +288,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </dl>
 ```
 
-**Regeln:** nur echte Belege (gemessene Ladezeit, Antwort in 24 Stunden, seit 2024, Projekte zum Ansehen). Zahlen in `mono`. Keine Kennzahlen-Kacheln, keine großen Zahlen als Blickfang. Ein Messwert, der noch nicht gemessen ist, bekommt `data-platzhalter`.
+**Regeln:** nur echte Belege (gemessene Ladezeit, Antwort in 24 Stunden, seit 2024, Fallstudie MAT). Die Designreferenzen nie als Beleg für eigene Gestaltung anführen: Ihre Fußtexte nennen fremde Vorbilder. Zahlen in `mono`. Keine Kennzahlen-Kacheln, keine großen Zahlen als Blickfang. Ein Messwert, der noch nicht gemessen ist, bekommt `data-platzhalter`.
 
 ## 13. Aufzählung
 
@@ -347,6 +353,19 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </div>
 ```
 
+**Anderes Format am Handy** (z. B. F1 Bergfoto: 16 : 9, am Handy der 4 : 5-Ausschnitt `ueber-uns-berg-hoch-*`): Klasse `medium-handy-4-5` dazu und die Handy-Bilder als erste `<source>` mit `media`:
+
+```html
+<div class="medium medium-16-9 medium-handy-4-5">
+  <picture>
+    <source media="(max-width: 599px)" type="image/avif" srcset="/assets/bild/foto/ueber-uns-berg-hoch-640.avif 640w, /assets/bild/foto/ueber-uns-berg-hoch-960.avif 960w" sizes="100vw">
+    <source media="(max-width: 599px)" type="image/webp" srcset="/assets/bild/foto/ueber-uns-berg-hoch-640.webp 640w, /assets/bild/foto/ueber-uns-berg-hoch-960.webp 960w" sizes="100vw">
+    <source type="image/avif" srcset="… 960w, … 1440w, … 1920w" sizes="100vw">
+    <img src="….webp" srcset="…" sizes="100vw" width="1920" height="1080" alt="Was zu sehen ist" loading="lazy" decoding="async">
+  </picture>
+</div>
+```
+
 **Regeln:** Video stumm, `preload="none"`, kein `poster`-Attribut, das Standbild steht als `img` mit `loading="lazy"` davor im Medium. Es spielt nur im Bild (`data-video`); `site.js` setzt in die Ecke einen Knopf „Video anhalten“ / „Video abspielen“ (44 px, Pflicht für bewegte Inhalte über 5 Sekunden, WCAG 2.2.2). Bei „Bewegung reduzieren“ und Datensparen nur das Standbild, ohne Knopf. Videos mit Ton nur mit Untertiteln und nie von selbst. Kein Text auf Fotos, keine Filter, keine Etiketten über dem Bild. Alternativtext beschreibt, was zu sehen ist; reiner Schmuck `alt=""`.
 
 ## 17. Rahmen für nachgebaute Oberflächen
@@ -363,6 +382,8 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
   <div class="medium">…Bild 390 × 844…</div>
 </figure>
 ```
+
+**Nachgebaute Oberflächen:** Baukasten mit der Vorsilbe `ob-` in `assets/css/oberflaechen.css`, alle fertigen Oberflächen samt HTML in `quelle/OBERFLAECHEN.md` (Abschnitt 5), zu sehen unter `/stilprobe/oberflaechen`. Einbinden mit `css-spaet: /assets/css/oberflaechen.css` im Kopfblock (lädt, ohne die erste Anzeige aufzuhalten).
 
 **Regeln:** Inhalt ist ein echtes Bildschirmfoto (Alternativtext sagt, was es zeigt) oder eine nachgebaute Oberfläche aus HTML; die bekommt `role="img"` und `aria-label` und enthält nur erkennbare Beispiele („Ihr Betrieb“), keine erfundenen Kunden, Bewertungen oder Zahlen. Adresse: echte Adresse des Projekts oder „ihr-betrieb.de“.
 
@@ -494,7 +515,7 @@ In der lokalen Vorschau gestrichelt rot umrandet, live unsichtbar. `node werkzeu
 <svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg>
 ```
 
-Vorhanden: `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`. Größe 1,25 em, Farbe aus der Schriftfarbe. Neue Symbole (das Set für die Leistungsseiten) als weiteres `<symbol>` in `assets/symbol/symbole.svg` nach den Regeln in `DESIGN.md` (24 × 24, Strich 1,5, runde Enden). Ein Symbol mit Bedeutung ohne Text daneben bekommt `role="img"` und `aria-label` statt `aria-hidden`.
+Vorhanden (33, Stand 15.12.2026; Bedeutung und Verwendung in `quelle/OBERFLAECHEN.md`, Abschnitt 7): `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`, `pause`, `abspielen`; Bereiche `bereich-web`, `bereich-sichtbarkeit`, `bereich-ki-3d`, `bereich-marke`, `bereich-betreuung`; Leistungen `leistung-<kennung>` für alle zehn Kennungen; dazu `telefon`, `brief`, `uhr`, `ort`, `pruefliste`, `kreuz`, `video`, `mauszeiger`, `ordner`, `sicherung`. Größe 1,25 em, Farbe aus der Schriftfarbe. Neue Symbole (das Set für die Leistungsseiten) als weiteres `<symbol>` in `assets/symbol/symbole.svg` nach den Regeln in `DESIGN.md` (24 × 24, Strich 1,5, runde Enden). Ein Symbol mit Bedeutung ohne Text daneben bekommt `role="img"` und `aria-label` statt `aria-hidden`.
 
 ## 25. Kreative Momente und Hereingleiten
 

@@ -49,7 +49,19 @@ Dann http://localhost:4331 öffnen.
 
 ## Offen vor einer Veröffentlichung
 
-- [ ] Schriften: Signifier und Söhne sind durch Source Serif 4 und Inter (beide OFL) ersetzt
-- [ ] Erfundene Inhalte prüfen (Team, Kunden, Zitate, Zahlen); Hinweis „fiktiv“ steht im Footer, `noindex` ist gesetzt
-- [ ] Porträts sind Unsplash-Fotos echter Menschen mit erfundenen Namen – für eine echte Veröffentlichung eigene Fotos verwenden
-- [ ] Design-Herkunft (Refero/Steep) in der Referenz transparent nennen
+- [x] Schriften: Signifier und Söhne sind durch Source Serif 4 und Inter (beide OFL) ersetzt, lokal
+- [ ] Erfundene Inhalte prüfen (Team, Kunden, Zitate, Zahlen); Hinweis „fiktiv“ steht im Footer, `noindex` ist gesetzt. Offen: Kundennamen wie „Physio am Gärtnerplatz“, „Yogaloft Haidhausen“, „Café Goldammer“ gegen echte Münchner Betriebe prüfen (15.12.2026)
+- [ ] Porträts sind Unsplash-Fotos echter Menschen mit erfundenen Namen – der Footer sagt, dass die Fotos nicht die genannten Personen zeigen; für eine echte Veröffentlichung eigene Fotos verwenden
+- [x] Design-Herkunft (Refero/Steep) in der Referenz transparent nennen (15.12.2026, zweite Zeile im Footer)
+- [ ] Login-Attrappe zeigt „Mit Apple/Google anmelden“ mit deren Zeichen (echte Marken): entscheiden, ob das bleibt
+
+## Geändert am 15.12.2026 (Neubau webgipfel.com, Agent A1)
+
+- Leiste „Gebaut von webgipfel“ oben auf allen 13 Seiten (`/assets/css/referenzleiste.css`, Muster `quelle/teile/referenzleiste.html`); feste Navigation und Mobilmenü rücken darunter, solange die Leiste zu sehen ist
+- `.hero` mit `overflow-x: clip`: Die Karten der Startseite machten die Seite vor dem Anheften 74 px breiter (`site.css?v=10`)
+- Footer-Hinweis besser lesbar (13 px, dunkleres Grau, etwa 6 : 1 statt 2,9 : 1) und zweite Zeile zur Herkunft (steep.app); Name „webgipfel“ statt „Webgipfel Medienagentur“, Link auf `/projekte` (`chrome.js?v=6`)
+- Social-Links im Footer (`href="#"`) springen nicht mehr nach oben, sondern zeigen den Konzept-Hinweis
+- Kleine Porträts laden `team-*-klein.webp` (240 × 288) statt 600 × 720, alle Bilder ohne Angabe laden `lazy` (`components.js?v=12`)
+- Ratgeber, Karriere, Kanzlei: Fotos in Karten als `*-800.webp` (cafe, werkstatt, brezn, hofladen, isar, riesenrad)
+- Gewicht nach vollem Durchscrollen (lokal, ungepackt): Ratgeber 2,4 → 1,5 MB, Karriere 2,0 → 1,0 MB, Kanzlei 1,7 → 1,5 MB, Produkt 640 → 500 kB
+- Geprüft bei 390 und 1440 px: keine Konsolenfehler, keine fremden Abrufe, kein seitliches Überlaufen, keine kaputten Links (außer `/projekte`, das die neue Seite noch bekommt)

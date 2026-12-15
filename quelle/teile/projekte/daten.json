@@ -1,0 +1,43 @@
+{
+  "_hinweis": "Texte und Daten der Projekt-Teile (projekt-karte.html, fallstudie.html). Ein Eintrag je Projekt, der Schlüssel ist der Name im Marker (<!-- teil:projekt-karte name=schlotz -->) und zugleich der Dateiname der Bilder in assets/bild/projekte/. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen ohne Auftraggeber: Der Satz beschreibt nur, was gebaut wurde. Etikett nur die Leistung. Nur MAT Elektrotechnik ist ein Kundenprojekt.",
+  "gemeinsam": {
+    "fallstudie-label": { "de": "Fallstudie", "en": "Case study" },
+    "fallstudie-link": { "de": "Fallstudie ansehen", "en": "View case study" },
+    "leistungen-name": { "de": "Leistungen", "en": "Services" }
+  },
+  "eintraege": {
+    "kontorhaus": {
+      "name": "Kontorhaus",
+      "etikett": { "de": "Website", "en": "Website" },
+      "satz": { "de": "Mehrere Seiten mit animierten Produktansichten und einem Ratgeber.", "en": "Several pages with animated product views and a guides section." },
+      "ziel": "/referenzen/kontorhaus/"
+    },
+    "schlotz": {
+      "name": "SCHLOTZ",
+      "etikett": { "de": "Landing Page", "en": "Landing page" },
+      "satz": { "de": "Eine lange Seite mit Sortenübersicht und den Standorten auf einer Karte.", "en": "One long page with a flavour overview and the locations on a map." },
+      "ziel": "/referenzen/schlotz/"
+    },
+    "isarwave": {
+      "name": "Isarwave",
+      "etikett": { "de": "Website", "en": "Website" },
+      "satz": { "de": "Zweisprachig, mit einer bewegten Partikel-Bühne auf der Startseite.", "en": "Bilingual, with a moving particle stage on the home page." },
+      "ziel": "/referenzen/isarwave/"
+    },
+    "ladehof": {
+      "name": "Ladehof",
+      "etikett": { "de": "Website", "en": "Website" },
+      "satz": { "de": "Mit Preisübersicht und eigenen Seiten für Flotten und Immobilien.", "en": "With a pricing overview and separate pages for fleets and property owners." },
+      "ziel": "/referenzen/ladehof/"
+    },
+    "mat-elektrotechnik": {
+      "_fallstudie": true,
+      "name": "MAT Elektrotechnik",
+      "etikett": { "de": "Website", "en": "Website" },
+      "satz": { "de": "Für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung.", "en": "For an electrical contractor in Germering, with a page for each service." },
+      "ziel": "{{seite:mat-elektrotechnik}}",
+      "bild-alt": { "de": "Startseite der Website von MAT Elektrotechnik", "en": "Home page of the MAT Elektrotechnik website" },
+      "ausgangslage": { "de": "Hier steht die Ausgangslage in ein bis zwei Sätzen, sobald der Kunde sie freigegeben hat.", "en": "The starting point will appear here in one or two sentences once the client has approved it." }
+    }
+  }
+}

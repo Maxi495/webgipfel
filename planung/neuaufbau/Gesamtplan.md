@@ -92,7 +92,7 @@ Orientierung an linksderisar.com (alles: System, Bewegung, Schrift, Hover), dept
 ### Farben (vier, dazu Schwarz nur für Text)
 | Rolle | Wert | Wofür |
 |---|---|---|
-| Grau | `#F0EFEC` | Grund der Seite (eher neutral) |
+| Grau | `#F4F3F0` | Grund der Seite (eher neutral). Am 15.12.2026 auf Maxis Wunsch etwas weißer, vorher `#F0EFEC` |
 | Hellweiß | `#FAFAF8` | Karten, helle Flächen, Text auf Dunkelblau |
 | Alpenblau gedämpft | `#2F5B95` | betonte Wörter, Links, Fokus auf hellem Grund, Punkt im Logo |
 | Dunkelblau | `#1A2333` | Akzent: Hauptknöpfe, dunkle Abschnitte und Karten im Wechsel, Fußbereich |

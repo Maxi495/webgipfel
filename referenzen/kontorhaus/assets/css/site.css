@@ -213,7 +213,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .banner .arrow svg { width: 16px; height: 16px; }
 
 /* ---------- Hero (Desktop, gepinnt) ---------- */
-.hero { position: relative; background: linear-gradient(to bottom, #f7f7f8, #fff); }
+.hero { position: relative; background: linear-gradient(to bottom, #f7f7f8, #fff); overflow-x: clip; }   /* clip: Karten, die links und rechts aus dem Bild ragen, machen die Seite nicht breiter (auch bevor die Szene angeheftet ist) */
 .hero__bg { position: absolute; inset: 0; max-height: 1440px; overflow: hidden; will-change: transform; }
 .hero__bg .blob { position: absolute; border-radius: 50%; filter: blur(80px); }
 .hero__bg .blob--a { width: 900px; height: 760px; left: 50%; top: 120px; transform: translateX(-20%); background: radial-gradient(closest-side, rgba(247, 196, 168, .85), rgba(251, 225, 209, .55) 55%, rgba(251, 225, 209, 0)); }
@@ -594,7 +594,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .footer__bottom { display: grid; grid-template-columns: 1fr repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--slate); font-size: 13px; }
 .footer__social { display: flex; gap: 14px; }
 .footer__social svg { width: 16px; height: 16px; color: var(--ink); opacity: .7; }
-.footer__note { color: var(--ash); font-size: 12px; margin-top: 24px; line-height: 1.5; }
+.footer__note { color: color-mix(in srgb, var(--slate) 70%, var(--ink)); font-size: 13px; margin-top: 24px; line-height: 1.5; max-width: 72em; }   /* Hinweis „Konzeptprojekt“ gut lesbar (vorher --ash, 2,9 : 1; jetzt etwa 6 : 1) */
+.footer__note + .footer__note { margin-top: 8px; }
 .footer__note a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 1023px) {
   .footer__grid { grid-template-columns: repeat(2, 1fr); }

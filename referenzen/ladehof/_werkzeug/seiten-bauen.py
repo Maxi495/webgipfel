@@ -28,14 +28,17 @@ def u(pfad: str) -> str:
 SEGMENTE = [("/", "Privat"), ("/fuer-flotten/", "Flotte"), ("/fuer-immobilien/", "Immobilien")]
 HAUPT    = [("/preise/", "Preise"), ("/ueber-uns/", "Über uns")]
 # "So geht's", "Anbieter" und "Wissen" liegen im Aufklappmenue "Produkt".
+PRODUKT  = [("/so-gehts/", "So geht's"), ("/anbieter/", "Anbieter"), ("/wissen/", "Wissen")]
 
 # Anbieter im Vergleich. ALLE ERFUNDEN — siehe BRIEF.md, Grundregel.
 # Echte Betreiber mit erfundenen Preisen zu nennen kommt nicht in Frage.
+# 15.12.2026 (webgipfel, A2): „Voltaris“ heisst eine echte Firma, „Ampera“ ein
+# Automodell; beide umbenannt (Kuerzel V und A bleiben gleich).
 ANBIETER = [
-    ("Voltaris",       "#0b4c72"), ("Ladebund",       "#163300"),
+    ("Volthafen",      "#0b4c72"), ("Ladebund",       "#163300"),
     ("Kilowatt Süd",   "#cb272f"), ("Blauwerk",       "#1d4ed8"),
     ("Nordpol",        "#0f766e"), ("Stromkreis",     "#7c2d12"),
-    ("Ampera",         "#4338ca"), ("Flussnetz",      "#065f46"),
+    ("Amperwald",      "#4338ca"), ("Flussnetz",      "#065f46"),
     ("Taktstrom",      "#9a3412"), ("Weidezaun",      "#365314"),
     ("Hochspannung",   "#1e3a5f"), ("Ladewerk Ost",   "#581c87"),
     ("Pfeilstrom",     "#991b1b"), ("Kontaktpunkt",   "#115e59"),
@@ -120,7 +123,9 @@ def kopfzeile(aktiv: str = "") -> str:
         f'<li><a class="kopf__verweis" href="{u(p)}"'
         + (' aria-current="page"' if p == aktiv else '')
         + f'>{e(t)}</a></li>' for p, t in HAUPT)
-    menue = "".join(f'<a href="{u(p)}">{e(t)}</a>' for p, t in SEGMENTE + HAUPT)
+    # Handymenue: alle Seiten genau einmal (vorher fehlten So geht's, Anbieter, Wissen,
+    # und „Über uns“ stand doppelt drin)
+    menue = "".join(f'<a href="{u(p)}">{e(t)}</a>' for p, t in SEGMENTE + PRODUKT + HAUPT)
     return f'''<header class="kopf">
   <div class="kopf__reihe">
     <a class="marke" href="{u("/")}">Ladehof</a>
@@ -146,7 +151,7 @@ def kopfzeile(aktiv: str = "") -> str:
 </header>
 <div class="abdunklung" data-abdunklung data-auf="nein"></div>
 <div class="blende" data-auf="nein"><nav aria-label="Menü">{menue}
-  <a href="{u("/ueber-uns/")}">Über uns</a><a href="{u("/kontakt/")}">Kontakt</a></nav></div>'''
+  <a href="{u("/kontakt/")}">Kontakt</a></nav></div>'''
 
 def fusszeile() -> str:
     spalten = [
@@ -165,9 +170,25 @@ def fusszeile() -> str:
     <div class="fuss__unten">
       <a class="marke" style="color:var(--lime)" href="{u("/")}">Ladehof</a>
       <p>© 2026 Ladehof GmbH, München</p>
+      <p style="flex-basis:100%;max-width:72ch;line-height:1.55">Ladehof ist eine Designreferenz von
+        <a href="/projekte" style="color:inherit;text-decoration:underline">webgipfel</a> mit erfundener Marke.
+        Anbieter, Preise, Personen und Stimmen sind ausgedacht, die Porträtfotos zeigen nicht die
+        genannten Personen. Gestaltung nach dem Designsystem von Wise (wise.com), die Bewegungen
+        dort gemessen und mit eigenem Code umgesetzt.</p>
     </div>
   </div>
 </footer>'''
+
+# Leiste „Gebaut von webgipfel“: Block aus dem gemeinsamen Muster der Website
+# (quelle/teile/referenzleiste.html). Der Kopf ist sticky und rueckt von selbst
+# nach; verschoben werden nur die festen Ebenen des Handymenues (inset 64px).
+def leiste() -> str:
+    quelle = HIER.parent.parent / "quelle" / "teile" / "referenzleiste.html"
+    text = quelle.read_text(encoding="utf-8")
+    a = text.index("<!-- webgipfel-leiste:anfang -->")
+    b = text.index("<!-- webgipfel-leiste:ende -->") + len("<!-- webgipfel-leiste:ende -->")
+    block = text[a:b]
+    return block.replace('data-wg-schieben=".nav"', 'data-wg-schieben=".blende, .abdunklung"')
 
 def seite(titel: str, beschreibung: str, inhalt: str, aktiv: str = "") -> str:
     return f'''<!doctype html>
@@ -180,10 +201,12 @@ def seite(titel: str, beschreibung: str, inhalt: str, aktiv: str = "") -> str:
 <meta name="description" content="{e(beschreibung)}">
 <link rel="preload" href="{u("/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u("/stil.css")}">
+<link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a>
+{leiste()}
 {kopfzeile(aktiv)}
 <main id="inhalt">
 {inhalt}
@@ -208,7 +231,7 @@ def schreibe(pfad: str, text: str) -> None:
 # ===========================================================================
 
 VERGLEICH = [
-    ("Voltaris",     "Ad-hoc ohne Vertrag", "0,89", "40,05", 100, "teuer"),
+    ("Volthafen",    "Ad-hoc ohne Vertrag", "0,89", "40,05", 100, "teuer"),
     ("Kilowatt Süd", "mit Ladekarte",       "0,69", "31,05",  78, ""),
     ("Ladebund",     "über Roaming",        "0,59", "26,55",  66, ""),
     ("Nordpol",      "direkt in der App",   "0,49", "22,05",  55, "guenstig"),
@@ -404,7 +427,7 @@ def start() -> str:
         </div>
       </div>
       <div class="karte karte--paper stapeln stapeln--eng">
-        <p class="t-caption gedaempft">Beispielrechnung · 45 kWh · München-Schwabing</p>
+        <p class="t-caption gedaempft">Beispielrechnung mit erfundenen Anbietern · 45 kWh · München-Schwabing</p>
         <p class="t-heading-sm" style="color:var(--obsidian)">18,00 €</p>
         <p class="t-body-sm gedaempft">Unterschied zwischen teuerstem und günstigstem
           Zugangsweg — bei einem einzigen Ladevorgang.</p>
@@ -522,17 +545,17 @@ def fuer_flotten() -> str:
 </section>
 <section class="abschnitt">
   <div class="huelle stapeln stapeln--weit">
-    <h2 class="t-heading" style="color:var(--obsidian)" data-ein>Aus der Praxis.</h2>
+    <h2 class="t-heading" style="color:var(--obsidian)" data-ein>Erfundene Beispielstimmen.</h2>
     {karussell([
       ("Wir haben vierzehn Transporter und sechs Ladekarten. Die Sammelabrechnung "
        "hat uns den Monatsabschluss von zwei Tagen auf eine Stunde gebracht.",
-       "Betriebsleitung", "Elektro Hartinger, Dachau"),
+       "Betriebsleitung", "Elektrobetrieb, erfundenes Beispiel"),
       ("Unsere Fahrer sind den ganzen Tag unterwegs und laden, wo sie gerade stehen. "
        "Seit sie den Preis vorher sehen, sind es im Schnitt neunzehn Prozent weniger.",
-       "Fuhrparkleitung", "Pflegedienst Isarbogen, München"),
+       "Fuhrparkleitung", "Pflegedienst, erfundenes Beispiel"),
       ("Mich hat überzeugt, dass Ladehof keine eigene Karte verkauft. Dann hat die "
        "Empfehlung auch einen Wert.",
-       "Geschäftsführung", "Kühlwerk Logistik, Garching"),
+       "Geschäftsführung", "Lieferdienst, erfundenes Beispiel"),
     ])}
   </div>
 </section>
@@ -577,7 +600,8 @@ def fuer_immobilien() -> str:
 def anbieter_seite() -> str:
     return kopfblock("Anbieter", "Zwanzig Netze<br>im Vergleich.",
         "Ladehof führt die Preisblätter dieser Betreiber zusammen. Wo ein Betreiber seine "
-        "Preise nicht herausgibt, steht das am Ladepunkt dabei."
+        "Preise nicht herausgibt, steht das am Ladepunkt dabei. Alle Betreiber auf dieser "
+        "Seite sind erfunden."
     ) + f'''
 <section class="abschnitt abschnitt--linen">
   <div class="huelle">{anbieterraster()}</div>
@@ -719,7 +743,7 @@ def kontakt_seite() -> str:
     ) + f'''
 <section class="abschnitt">
   <div class="huelle gitter gitter--seite">
-    <form class="stapeln" method="post" action="#" novalidate data-ein>
+    <form class="stapeln" method="post" action="#" novalidate data-ein data-attrappe>
       <div class="gitter gitter--2" style="gap:var(--s16)">
         <p class="feld"><label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required></p>
@@ -741,47 +765,48 @@ def kontakt_seite() -> str:
       <div class="knopfreihe"><button class="knopf knopf--voll" type="submit">Absenden</button></div>
       <p class="t-caption gedaempft">Wir verwenden deine Angaben nur für die Antwort.
         Näheres in der <a class="textverweis" href="{u("/datenschutz/")}">Datenschutzerklärung</a>.</p>
+      <p class="t-caption" role="status" data-attrappe-meldung style="color:var(--obsidian)"></p>
     </form>
     <div class="stapeln stapeln--weit" data-ein style="--verzug:100ms">
       <div class="karte karte--linen">
         <h2 class="t-subheading" style="color:var(--obsidian)">Direkt</h2>
-        <p class="t-body">hallo@ladehof.de</p>
-        <p class="t-body">+49 89 904 221 80</p>
+        <p class="t-body">hallo@ladehof.example</p>
         <p class="t-caption gedaempft">Montag bis Freitag, 9 bis 18 Uhr</p>
       </div>
       <div class="karte karte--linen">
         <h2 class="t-subheading" style="color:var(--obsidian)">Anschrift</h2>
-        <p class="t-body">Ladehof GmbH<br>Atelierstraße 12<br>81671 München</p>
+        <p class="t-body">Ladehof GmbH<br>Ladehofgasse 4<br>81671 München</p>
       </div>
     </div>
   </div>
 </section>'''
 
 def impressum_seite() -> str:
-    return kopfblock("Impressum", "Impressum", "Angaben nach § 5 DDG.") + f'''
+    return kopfblock("Impressum", "Impressum", "Ladehof ist eine erfundene Marke aus einem "
+        "Designprojekt von webgipfel. Alle Angaben auf dieser Seite sind erfunden.") + f'''
 <section class="abschnitt abschnitt--fog">
   <div class="huelle stapeln schmal" data-ein>
     <h2 class="t-subheading" style="color:var(--obsidian)">Anbieter</h2>
-    <p class="t-body">Ladehof GmbH<br>Atelierstraße 12, 81671 München</p>
+    <p class="t-body">Ladehof GmbH<br>Ladehofgasse 4, 81671 München</p>
     <p class="t-body">Geschäftsführung: Milena Sarp, Konstantin Reuss<br>
-      Amtsgericht München, HRB 291447<br>Umsatzsteuer-ID: DE352118604</p>
+      Amtsgericht München, HRB 998347 (erfunden)</p>
     <h2 class="t-subheading" style="color:var(--obsidian)">Kontakt</h2>
-    <p class="t-body">hallo@ladehof.de · +49 89 904 221 80</p>
+    <p class="t-body">hallo@ladehof.example</p>
     <h2 class="t-subheading" style="color:var(--obsidian)">Verantwortlich für den Inhalt</h2>
     <p class="t-body">Milena Sarp, Anschrift wie oben.</p>
     <h2 class="t-subheading" style="color:var(--obsidian)">Streitbeilegung</h2>
     <p class="t-body gedaempft">Wir sind nicht verpflichtet und nicht bereit, an einem
       Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h2 class="t-subheading" style="color:var(--obsidian)">Bildnachweis</h2>
-    <p class="t-body gedaempft">Porträtfotografie über Unsplash, verwendet nach der
+    <p class="t-body gedaempft">Porträts und Fotos über Unsplash, verwendet nach der
       Unsplash-Lizenz. Das Steckermotiv ist eine eigene Darstellung aus CSS und SVG.</p>
   </div>
 </section>'''
 
 def datenschutz_seite() -> str:
     abschnitte = [
-        ("Verantwortlicher", "Ladehof GmbH, Atelierstraße 12, 81671 München, "
-         "hallo@ladehof.de, +49 89 904 221 80."),
+        ("Verantwortlicher", "Ladehof GmbH, Ladehofgasse 4, 81671 München, "
+         "hallo@ladehof.example."),
         ("Aufruf dieser Seite", "Beim Aufruf werden die technisch notwendigen Daten "
          "verarbeitet, die dein Browser übermittelt: gekürzte IP-Adresse, Zeitpunkt, "
          "aufgerufene Adresse, Datenmenge und Browserkennung. Rechtsgrundlage ist Artikel 6 "
@@ -849,10 +874,18 @@ SEITEN = [
     ("404.html", "Seite nicht gefunden — Ladehof", "Diese Seite gibt es nicht.", fehlerseite, ""),
 ]
 
+SCHRAEGSTRICH = ("<script>/* Startseite ohne „/“ am Ende (…/projekt statt …/projekt/): dann fänden Design, "
+    "Schriften und Skripte nichts – sofort korrigieren */if(!/\\/$/.test(location.pathname)&&!/\\.html$/.test("
+    "location.pathname)&&location.protocol!=='file:')location.replace(location.pathname+'/'+location.search+"
+    "location.hash)</script>")
+
 def main() -> None:
     print("Ladehof — Seiten bauen\n")
     for pfad, titel, beschr, bauer, aktiv in SEITEN:
-        schreibe(pfad, seite(titel, beschr, bauer(), aktiv))
+        text = seite(titel, beschr, bauer(), aktiv)
+        if pfad == "index.html":
+            text = text.replace('<meta name="viewport"', SCHRAEGSTRICH + '\n  <meta name="viewport"', 1)
+        schreibe(pfad, text)
     (ZIEL / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     print("  robots.txt")
     print(f"\n  {len(SEITEN)} Seiten gebaut.")

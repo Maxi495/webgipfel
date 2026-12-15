@@ -15,8 +15,19 @@
   <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body>
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .nav-list">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 
 <!-- Sticker-Sprite: flache Illustrationen mit schwarzer Outline (Slush-Stickerstil) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -199,56 +210,56 @@
       <div class="sorten-grid" data-card-reveal>
         <article class="sorte is-blue" data-card>
           <span class="tag sorte-badge">Signature</span>
-          <div class="round-photo"><img src="assets/img/sorte-eisbachblau.webp" alt="Blauer Slush im Glas mit Limette" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-eisbachblau-400.webp" srcset="assets/img/sorte-eisbachblau-400.webp 400w, assets/img/sorte-eisbachblau.webp 800w" sizes="170px" alt="Blauer Slush im Glas mit Limette" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Eisbachblau</h3>
           <p class="sorte-zutaten">Apfel, Limette, Spirulina. Natürlich blau, ganz ohne Farbstoff.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l · Pouch</span></div>
         </article>
         <article class="sorte is-yellow" data-card>
           <span class="tag sorte-badge">Seit 2019</span>
-          <div class="round-photo"><img src="assets/img/sorte-zitrone.webp" alt="Zitronen-Slush mit Eis und orangem Strohhalm" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-zitrone-400.webp" srcset="assets/img/sorte-zitrone-400.webp 400w, assets/img/sorte-zitrone.webp 800w" sizes="170px" alt="Zitronen-Slush mit Eis und orangem Strohhalm" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Isar-Zitrone</h3>
           <p class="sorte-zutaten">Zitrone aus Sizilien, Ingwer. Unsere allererste Sorte vom Flaucher.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l · Pouch</span></div>
         </article>
         <article class="sorte is-mint" data-card>
           <span class="tag sorte-badge">Biergarten-Hit</span>
-          <div class="round-photo"><img src="assets/img/sorte-holler.webp" alt="Heller Slush mit Minze und Limette" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-holler-400.webp" srcset="assets/img/sorte-holler-400.webp 400w, assets/img/sorte-holler.webp 800w" sizes="170px" alt="Heller Slush mit Minze und Limette" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Holler-Minz</h3>
           <p class="sorte-zutaten">Holunderblüte, Minze, Gurke. Meistverkauft im Biergarten.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l · Gastro</span></div>
         </article>
         <article class="sorte is-orange" data-card>
           <span class="tag sorte-badge">Fan-Favorit</span>
-          <div class="round-photo"><img src="assets/img/sorte-kirsch.webp" alt="Kirsch-Slush mit Kirsche obendrauf" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-kirsch-400.webp" srcset="assets/img/sorte-kirsch-400.webp 400w, assets/img/sorte-kirsch.webp 800w" sizes="170px" alt="Kirsch-Slush mit Kirsche obendrauf" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Kirsch Royal</h3>
           <p class="sorte-zutaten">Sauerkirsche, Rote Bete. Etwas herb, und genau deshalb so beliebt.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l · Pouch</span></div>
         </article>
         <article class="sorte is-violet" data-card>
           <span class="tag sorte-badge">Seit 2022</span>
-          <div class="round-photo"><img src="assets/img/sorte-blaubeer.webp" alt="Blaubeer-Slush mit frischen Blaubeeren" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-blaubeer-400.webp" srcset="assets/img/sorte-blaubeer-400.webp 400w, assets/img/sorte-blaubeer.webp 800w" sizes="170px" alt="Blaubeer-Slush mit frischen Blaubeeren" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Blaubeer-Basilikum</h3>
           <p class="sorte-zutaten">Blaubeere, Basilikum. Klingt komisch, schmeckt nach mehr.</p>
           <div class="sorte-foot"><span class="tag">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l · Pouch</span></div>
         </article>
         <article class="sorte is-lav" data-card>
           <span class="tag sorte-badge">Mit Koffein</span>
-          <div class="round-photo"><img src="assets/img/sorte-pfirsich.webp" alt="Pfirsich-Eistee mit Eis im Glas" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-pfirsich-400.webp" srcset="assets/img/sorte-pfirsich-400.webp 400w, assets/img/sorte-pfirsich.webp 800w" sizes="170px" alt="Pfirsich-Eistee mit Eis im Glas" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Pfirsich-Eistee</h3>
           <p class="sorte-zutaten">Pfirsich, Schwarztee. Leicht koffeinhaltig, für den zweiten Wind am Nachmittag.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">0,3 l · 0,5 l</span></div>
         </article>
         <article class="sorte is-orange" data-card>
           <span class="tag sorte-badge">Juni – Aug.</span>
-          <div class="round-photo"><img src="assets/img/sorte-wassermelone.webp" alt="Wassermelonen-Slush mit Minze und Strohhalm" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-wassermelone-400.webp" srcset="assets/img/sorte-wassermelone-400.webp 400w, assets/img/sorte-wassermelone.webp 800w" sizes="170px" alt="Wassermelonen-Slush mit Minze und Strohhalm" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Wassermelone</h3>
           <p class="sorte-zutaten">Wassermelone, Limette. Nur im Hochsommer, solang's heiß ist.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">Saisonsorte</span></div>
         </article>
         <article class="sorte is-yellow" data-card>
           <span class="tag sorte-badge">Nov. – Jan.</span>
-          <div class="round-photo"><img src="assets/img/sorte-gluehschlotz.webp" alt="Heißer Fruchtpunsch mit Orange und Zimtstange" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/sorte-gluehschlotz-400.webp" srcset="assets/img/sorte-gluehschlotz-400.webp 400w, assets/img/sorte-gluehschlotz.webp 800w" sizes="170px" alt="Heißer Fruchtpunsch mit Orange und Zimtstange" width="800" height="800" loading="lazy"></div>
           <h3 class="sorte-name">Glühschlotz</h3>
           <p class="sorte-zutaten">Apfel, Orange, Zimt. Heiß statt gefroren, für die Christkindlmärkte.</p>
           <div class="sorte-foot"><span class="tag is-dark">ab 3,90 €</span><span class="cap">Saisonsorte</span></div>
@@ -277,7 +288,7 @@
         </div>
         <div class="story-photos">
           <div class="round-photo ph-1" data-parallax data-parallax-start="8" data-parallax-end="-8"><img src="assets/img/lastenrad.webp" alt="Radfahrer mit Lastenrad auf einer Münchner Straße" width="800" height="800" loading="lazy"></div>
-          <div class="round-photo ph-2" data-parallax data-parallax-start="20" data-parallax-end="-20"><img src="assets/img/standl-flaucher.webp" alt="Sommer an der Isar mit Menschen am Kiesufer" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo ph-2" data-parallax data-parallax-start="20" data-parallax-end="-20"><img src="assets/img/standl-flaucher-600.webp" srcset="assets/img/standl-flaucher-600.webp 600w, assets/img/standl-flaucher.webp 800w" sizes="290px" alt="Sommer an der Isar mit Menschen am Kiesufer" width="800" height="800" loading="lazy"></div>
           <div class="ph-badge"><span class="stamp"><span><b>37</b>Rezepte bis zur Isar-Zitrone</span></span></div>
         </div>
       </div>
@@ -377,7 +388,7 @@
               <g class="pin" data-pin="eisbach" data-types="becher" data-name="Standl Eisbach" transform="translate(358 236)"><g class="pin-body"><path d="M0 0 C -14 -16, -16 -26, -16 -32 A 16 16 0 1 1 16 -32 C 16 -26, 14 -16, 0 0 Z" fill="#4da2ff" stroke="#000" stroke-width="3"/><text y="-25" text-anchor="middle" font-family="Lateral, Impact, sans-serif" font-size="18" fill="#fff">S</text></g></g>
               <g class="pin" data-pin="westpark" data-types="becher" data-name="Standl Westpark" transform="translate(190 356)"><g class="pin-body"><path d="M0 0 C -14 -16, -16 -26, -16 -32 A 16 16 0 1 1 16 -32 C 16 -26, 14 -16, 0 0 Z" fill="#5c4ade" stroke="#000" stroke-width="3"/><text y="-25" text-anchor="middle" font-family="Lateral, Impact, sans-serif" font-size="18" fill="#fff">S</text></g></g>
               <g class="pin" data-pin="manufaktur" data-types="becher pouch" data-name="Manufaktur-Fenster" transform="translate(398 418)"><g class="pin-body"><path d="M0 0 C -14 -16, -16 -26, -16 -32 A 16 16 0 1 1 16 -32 C 16 -26, 14 -16, 0 0 Z" fill="#000" stroke="#000" stroke-width="3"/><text y="-25" text-anchor="middle" font-family="Lateral, Impact, sans-serif" font-size="18" fill="#ffd731">S</text></g></g>
-              <g class="pin" data-pin="kranich" data-types="becher" data-name="Café Kranich" transform="translate(262 206)"><g class="pin-body"><path d="M0 0 C -11 -12, -12 -20, -12 -24 A 12 12 0 1 1 12 -24 C 12 -20, 11 -12, 0 0 Z" fill="#ffd731" stroke="#000" stroke-width="3"/><circle cy="-24" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/></g></g>
+              <g class="pin" data-pin="kranich" data-types="becher" data-name="Café Kranichflug" transform="translate(262 206)"><g class="pin-body"><path d="M0 0 C -11 -12, -12 -20, -12 -24 A 12 12 0 1 1 12 -24 C 12 -20, 11 -12, 0 0 Z" fill="#ffd731" stroke="#000" stroke-width="3"/><circle cy="-24" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/></g></g>
               <g class="pin" data-pin="sechzig" data-types="pouch" data-name="Späti Sechzig" transform="translate(376 376)"><g class="pin-body"><path d="M0 0 C -11 -12, -12 -20, -12 -24 A 12 12 0 1 1 12 -24 C 12 -20, 11 -12, 0 0 Z" fill="#e9ccff" stroke="#000" stroke-width="3"/><circle cy="-24" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/></g></g>
               <g class="pin" data-pin="weiher" data-types="becher gastro" data-name="Kiosk am Weiher" transform="translate(176 222)"><g class="pin-body"><path d="M0 0 C -11 -12, -12 -20, -12 -24 A 12 12 0 1 1 12 -24 C 12 -20, 11 -12, 0 0 Z" fill="#4da2ff" stroke="#000" stroke-width="3"/><circle cy="-24" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/></g></g>
               <g class="pin" data-pin="schwan" data-types="gastro" data-name="Biergarten Zum Schwan" transform="translate(70 296)"><g class="pin-body"><path d="M0 0 C -11 -12, -12 -20, -12 -24 A 12 12 0 1 1 12 -24 C 12 -20, 11 -12, 0 0 Z" fill="#fb4903" stroke="#000" stroke-width="3"/><circle cy="-24" r="4.5" fill="#fff" stroke="#000" stroke-width="2"/></g></g>
@@ -390,7 +401,7 @@
 
         <div class="partner-list">
           <h3 class="h-s">Partner in der Stadt</h3>
-          <div class="partner" data-partner="kranich" data-types="becher"><i class="pdot" style="background:#ffd731"></i><div><div class="pname">Café Kranich</div><div class="pmeta">Maxvorstadt</div></div><div class="ptags"><span class="tag">Becher</span></div></div>
+          <div class="partner" data-partner="kranich" data-types="becher"><i class="pdot" style="background:#ffd731"></i><div><div class="pname">Café Kranichflug</div><div class="pmeta">Maxvorstadt</div></div><div class="ptags"><span class="tag">Becher</span></div></div>
           <div class="partner" data-partner="sechzig" data-types="pouch"><i class="pdot" style="background:#e9ccff"></i><div><div class="pname">Späti Sechzig</div><div class="pmeta">Giesing</div></div><div class="ptags"><span class="tag">Pouch</span></div></div>
           <div class="partner" data-partner="weiher" data-types="becher gastro"><i class="pdot" style="background:#4da2ff"></i><div><div class="pname">Kiosk am Weiher</div><div class="pmeta">Freibad-Kiosk, Neuhausen</div></div><div class="ptags"><span class="tag">Becher</span><span class="tag">Gastro</span></div></div>
           <div class="partner" data-partner="schwan" data-types="gastro"><i class="pdot" style="background:#fb4903"></i><div><div class="pname">Biergarten Zum Schwan</div><div class="pmeta">Pasing</div></div><div class="ptags"><span class="tag">Gastro</span></div></div>
@@ -402,28 +413,28 @@
 
       <div class="standl-grid" data-card-reveal>
         <article class="standl" data-card data-standl="flaucher" data-season="4-9" data-hours="0:11-20,1:11-20,2:11-20,3:11-20,4:11-20,5:11-20,6:11-20">
-          <div class="round-photo"><img src="assets/img/isar.webp" alt="Die Isar mit Kiesufer und Heizkraftwerk im Hintergrund" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/isar-600.webp" srcset="assets/img/isar-600.webp 600w, assets/img/isar.webp 800w" sizes="290px" alt="Die Isar mit Kiesufer und Heizkraftwerk im Hintergrund" width="800" height="800" loading="lazy"></div>
           <span class="status" data-status><i></i><span>Status</span></span>
           <h3>Standl Flaucher</h3>
           <p class="ort">Isarauen, Höhe Flaucher</p>
           <p class="zeit">April – Sept.: täglich 11 – 20 Uhr. Bei Regen zu.</p>
         </article>
         <article class="standl" data-card data-standl="eisbach" data-season="4-9" data-hours="0:11-21,1:11-21,2:11-21,3:11-21,4:11-21,5:11-21,6:11-21">
-          <div class="round-photo"><img src="assets/img/standl-eisbach.webp" alt="Surfer auf der Eisbachwelle" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/standl-eisbach-600.webp" srcset="assets/img/standl-eisbach-600.webp 600w, assets/img/standl-eisbach.webp 800w" sizes="290px" alt="Surfer auf der Eisbachwelle" width="800" height="800" loading="lazy"></div>
           <span class="status" data-status><i></i><span>Status</span></span>
           <h3>Standl Eisbach</h3>
           <p class="ort">Südende Englischer Garten</p>
           <p class="zeit">April – Sept.: täglich 11 – 21 Uhr.</p>
         </article>
         <article class="standl" data-card data-standl="westpark" data-season="4-9" data-hours="3:12-20,4:12-20,5:12-20,6:12-20,0:12-20">
-          <div class="round-photo"><img src="assets/img/standl-westpark.webp" alt="Thai-Sala im Westpark, gespiegelt im See" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/standl-westpark-600.webp" srcset="assets/img/standl-westpark-600.webp 600w, assets/img/standl-westpark.webp 800w" sizes="290px" alt="Thai-Sala im Westpark, gespiegelt im See" width="800" height="800" loading="lazy"></div>
           <span class="status" data-status><i></i><span>Status</span></span>
           <h3>Standl Westpark</h3>
           <p class="ort">Westpark, nahe Seebühne</p>
           <p class="zeit">April – Sept.: Mi – So 12 – 20 Uhr.</p>
         </article>
         <article class="standl" data-card data-standl="manufaktur" data-season="1-12" data-hours="1:10-18,2:10-18,3:10-18,4:10-18,5:10-18,6:10-18">
-          <div class="round-photo"><img src="assets/img/manufaktur.webp" alt="Frisches Obst auf einem Teller: Orangen, Apfel, Trauben, Blaubeeren" width="800" height="800" loading="lazy"></div>
+          <div class="round-photo"><img src="assets/img/manufaktur-600.webp" srcset="assets/img/manufaktur-600.webp 600w, assets/img/manufaktur.webp 800w" sizes="290px" alt="Frisches Obst auf einem Teller: Orangen, Apfel, Trauben, Blaubeeren" width="800" height="800" loading="lazy"></div>
           <span class="status" data-status><i></i><span>Status</span></span>
           <h3>Manufaktur-Fenster</h3>
           <p class="ort">Obergiesing, direkt an der Manufaktur</p>
@@ -449,7 +460,7 @@
         <article class="member" data-card><span class="tag fav is-violet">♥ Blaubeer-Basilikum</span><div class="avatar" data-avatar="mira"></div><h3>Mira Okafor</h3><p class="rolle">Marke und Social Media</p><p class="bio">Designerin, verantwortlich für Sticker, Becher und den Instagram-Kanal.</p></article>
         <article class="member" data-card><span class="tag fav is-orange">♥ Wassermelone</span><div class="avatar" data-avatar="felix"></div><h3>Felix Wagner</h3><p class="rolle">Logistik</p><p class="bio">Fährt die Kühltransporter und plant die Touren durch die Stadt.</p></article>
         <article class="member" data-card><span class="tag fav is-lav">♥ Pfirsich-Eistee</span><div class="avatar" data-avatar="aylin"></div><h3>Aylin Kaya</h3><p class="rolle">Standl-Leitung</p><p class="bio">Koordiniert die vier Standl und die Sommer-Aushilfen.</p></article>
-        <article class="member" data-card><span class="tag fav is-blue">♥ Leckerli</span><div class="avatar"><img src="assets/img/bruno.webp" alt="Französische Bulldogge Bruno schaut in die Kamera" width="800" height="800" loading="lazy"></div><h3>Bruno</h3><p class="rolle">Büromaskottchen</p><p class="bio">Französische Bulldogge von Vroni, offiziell zuständig für gute Laune.</p></article>
+        <article class="member" data-card><span class="tag fav is-blue">♥ Leckerli</span><div class="avatar"><img src="assets/img/bruno-600.webp" srcset="assets/img/bruno-600.webp 600w, assets/img/bruno.webp 800w" sizes="290px" alt="Französische Bulldogge Bruno schaut in die Kamera" width="800" height="800" loading="lazy"></div><h3>Bruno</h3><p class="rolle">Büromaskottchen</p><p class="bio">Französische Bulldogge von Vroni, offiziell zuständig für gute Laune.</p></article>
       </div>
     </div>
   </section>
@@ -566,7 +577,7 @@
       </div>
       <div>
         <p class="label" style="margin-bottom:.8em">Manufaktur</p>
-        <p class="p">SCHLOTZ Slush GmbH<br>[Straße]<br>[PLZ] München-Obergiesing</p>
+        <p class="p">SCHLOTZ Slush GmbH<br>Schlotzgasse 7<br>81539 München-Obergiesing</p>
       </div>
     </div>
   </div>
@@ -574,7 +585,8 @@
     <span>© 2026 SCHLOTZ Slush GmbH</span>
     <nav aria-label="Rechtliches"><button class="link" data-dialog="impressum">Impressum</button><button class="link" data-dialog="impressum">Datenschutz</button><button class="link" data-cookie>Cookie-Einstellungen</button></nav>
   </div>
-  <p class="credits"><b>SCHLOTZ ist ein fiktives Designprojekt. Fotos: Unsplash.</b> Konzept und Umsetzung: Webgipfel Medienagentur. Design-Grundlage: Refero-Designsystem „Slush“ (slush.app).<br>
+  <p class="credits"><b>SCHLOTZ ist eine Designreferenz von webgipfel mit erfundener Marke. Fotos: Unsplash.</b> Design-Grundlage: Refero-Designsystem „Slush“ (slush.app).<br>
+    Gestaltung und Bewegung folgen eng der Website slush.app, gefunden über das Designsystem „Slush“ bei Refero. Die Animationen sind mit denselben Kurven, Dauern und Auslösern aus deren Code nachgebaut, übernommen wurden keine Dateien. Strohhalm, Sticker, Team-Avatare und Inhalte hat webgipfel selbst gestaltet. Das Team ist gezeichnet; Menschen auf den Fotos gehören nicht zu SCHLOTZ.<br>
     Fotos von Raelle Cameron, Clovis Wood, Myko Makh, kimia kazemi, Collab Media, Pichara, Oscar Ramirez, rohollah saberi, Corinna, Bernhard, Julian Ostarek, Khyati Trehan, Markus Spiske, Emanuel Haas, hana hana, Samuel Charron und Sarah Donovan auf <a href="https://unsplash.com" rel="noopener">Unsplash</a>.</p>
 </footer>
 
@@ -611,8 +623,9 @@
     <button class="nav-btn-circle dialog-close" value="close" aria-label="Schließen"><span class="ln h" style="transform:rotate(45deg)"></span><span class="ln v" style="transform:rotate(-45deg)"></span></button>
     <div data-info="impressum">
       <h2 class="d-s" id="dlg-info-title">Impressum</h2>
-      <p class="p" style="margin-top:1em">SCHLOTZ Slush GmbH<br>[Straße]<br>[PLZ] München<br>Registergericht: [Amtsgericht]<br>Registernummer: [Registernummer]<br>Geschäftsführung: [Name]</p>
-      <p class="cap" style="margin-top:1em">SCHLOTZ ist ein fiktives Designprojekt der Webgipfel Medienagentur. Es gibt kein echtes Unternehmen hinter dieser Seite. Datenschutz: Diese Seite setzt keine Cookies und lädt keine externen Dienste.</p>
+      <p class="p" style="margin-top:1em">SCHLOTZ Slush GmbH<br>Schlotzgasse 7<br>81539 München<br>Geschäftsführung: Tarik Demir<br>Registergericht: Amtsgericht München<br>Registernummer: HRB 998762</p>
+      <p class="cap" style="margin-top:1em">Alle Angaben sind erfunden. Firma, Anschrift und Registernummer gibt es nicht.</p>
+      <p class="cap" style="margin-top:1em">SCHLOTZ ist eine Designreferenz von webgipfel mit erfundener Marke. Es gibt kein echtes Unternehmen hinter dieser Seite. Datenschutz: Diese Seite setzt keine Cookies und lädt keine externen Dienste.</p>
     </div>
     <div data-info="faq" hidden>
       <h2 class="d-s">FAQ</h2>

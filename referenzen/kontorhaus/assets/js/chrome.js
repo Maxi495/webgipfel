@@ -56,9 +56,10 @@
       col('Unternehmen', [['Kanzlei &amp; Team', 'kanzlei.html'], ['Kundengeschichten', './#kunden'], ['Ratgeber', 'ratgeber.html'], ['Karriere', 'karriere.html'], ['Impressum', 'impressum.html'], ['Datenschutz', 'datenschutz.html']]) +
       col('Kontakt', [['hallo@kontorhaus-app.de', 'mailto:hallo@kontorhaus-app.de'], ['089 99998 300', 'tel:+498999998300'], ['Erstgespräch buchen', 'kontakt.html'], ['Kühlhausgasse 4, 81671 München', 'kontakt.html#anfahrt'], ['Standort Rosenheim', 'kontakt.html#rosenheim']]) +
     '</div>' +
-    '<div class="footer__bottom"><div class="footer__social"><a href="#" aria-label="LinkedIn">' + ico('linkedin') + '</a><a href="#" aria-label="Instagram">' + ico('instagram') + '</a><a href="#" aria-label="YouTube">' + ico('youtube') + '</a></div>' +
+    '<div class="footer__bottom"><div class="footer__social"><a href="#" data-konzept aria-label="LinkedIn">' + ico('linkedin') + '</a><a href="#" data-konzept aria-label="Instagram">' + ico('instagram') + '</a><a href="#" data-konzept aria-label="YouTube">' + ico('youtube') + '</a></div>' +
       '<div>© 2026 Kontorhaus GmbH</div><div>München · Rosenheim</div><div>Kontorhaus Steuerberatungs&shy;gesellschaft mbH</div><div><a href="datenschutz.html">Cookie-Einstellungen</a></div></div>' +
-    '<p class="footer__note">Konzeptprojekt von <a href="../../">Webgipfel Medienagentur</a>. Kontorhaus ist eine fiktive Marke – alle Personen, Firmen, Adressen, Zahlen und Zitate sind erfunden; Ähnlichkeiten mit realen Unternehmen sind zufällig. Telefonnummern stammen aus dem Nummernbereich der Bundesnetzagentur für Film und Medien, Mail-Adressen sind nicht erreichbar. Die Fotos zeigen Models von Unsplash, nicht die genannten Personen (Bailey Alexander, Vitaly Gariev, Jimmy Nilsson Masth, Kinga Howard, PodMatch, Samuel Raita, lucas Favre, Christina @ wocintechchat.com, Laura Chouette, Daniel Cosmo, Joseph Gonzalez, M. Brauer, Danny Ocean, Phạm Duy Quang, Lawrence Chismorie, Sven Mieke, Manoa Angelo, karl muscat, Toolmash Expo, Khyati Trehan, Michael Walter). Design-Grundlage: Refero-Stil „Steep“.</p>' +
+    '<p class="footer__note">Kontorhaus ist eine Designreferenz von <a href="/projekte">webgipfel</a> mit erfundener Marke. Alle Personen, Firmen, Adressen, Zahlen und Zitate sind erfunden; Ähnlichkeiten mit realen Unternehmen sind zufällig. Telefonnummern stammen aus dem Nummernbereich der Bundesnetzagentur für Film und Medien, Mail-Adressen sind nicht erreichbar. Die Fotos zeigen Models von Unsplash, nicht die genannten Personen (Bailey Alexander, Vitaly Gariev, Jimmy Nilsson Masth, Kinga Howard, PodMatch, Samuel Raita, lucas Favre, Christina @ wocintechchat.com, Laura Chouette, Daniel Cosmo, Joseph Gonzalez, M. Brauer, Danny Ocean, Phạm Duy Quang, Lawrence Chismorie, Sven Mieke, Manoa Angelo, karl muscat, Toolmash Expo, Khyati Trehan, Michael Walter). Design-Grundlage: Refero-Stil „Steep“.</p>' +
+    '<p class="footer__note">Aufbau der Startseite, Gestaltung und Bewegung folgen eng der Website steep.app. Die Animationen sind mit den Werten aus deren Code nachgebaut, übernommen wurden keine Dateien. Inhalte, App-Ansichten und Unterseiten hat webgipfel selbst entworfen.</p>' +
     '</div></footer>';
 
   var navSlot = document.querySelector('[data-nav]');
@@ -69,7 +70,7 @@
   /* Konzeptprojekt: Mail- und Telefon-Links öffnen nichts, sondern zeigen einen Hinweis */
   var toast;
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"], a[data-konzept]');
     if (!a) return;
     e.preventDefault();
     if (!toast) {
@@ -78,7 +79,7 @@
       toast.style.cssText = 'position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,12px);max-width:calc(100% - 32px);background:#17191c;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;line-height:1.4;box-shadow:0 8px 40px rgba(0,0,0,.18);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none';
       document.body.appendChild(toast);
     }
-    toast.textContent = 'Konzeptprojekt: Kontorhaus ist fiktiv – diese ' + (a.href.indexOf('tel:') === 0 ? 'Nummer' : 'Adresse') + ' ist nicht erreichbar.';
+    toast.textContent = a.hasAttribute('data-konzept') ? 'Konzeptprojekt: Kontorhaus ist fiktiv und hat keine Profile in sozialen Netzwerken.' : 'Konzeptprojekt: Kontorhaus ist fiktiv – diese ' + (a.href.indexOf('tel:') === 0 ? 'Nummer' : 'Adresse') + ' ist nicht erreichbar.';
     requestAnimationFrame(function () { toast.style.opacity = 1; toast.style.transform = 'translate(-50%,0)'; });
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { toast.style.opacity = 0; toast.style.transform = 'translate(-50%,12px)'; }, 3200);

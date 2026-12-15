@@ -2,7 +2,7 @@
 name: webgipfel
 description: Webagentur aus München. Websites, die Anfragen bringen, mit SEO, KI und 3D.
 colors:
-  grau: "#F0EFEC"
+  grau: "#F4F3F0"
   hellweiss: "#FAFAF8"
   alpenblau: "#2F5B95"
   dunkelblau: "#1A2333"
@@ -122,7 +122,7 @@ Vier Farben, dazu Schwarz nur für Text. Mehr gibt es auf webgipfels eigenen Fl�
 - **Alpenblau, gedämpft** (#2F5B95): das betonte Wort in Überschriften, Links im Text, Fokusrahmen auf hellem Grund, der Punkt im Logo, Aufzählungspunkte, die Füllung beim Knopf-Hover. Nie auf Dunkelblau. Variable `--alpenblau`.
 
 ### Neutral
-- **Grau** (#F0EFEC): Grund der Seite, der Normalfall. Variable `--grau`.
+- **Grau** (#F4F3F0): Grund der Seite, der Normalfall. Variable `--grau`.
 - **Hellweiß** (#FAFAF8): Karten und Flächen auf Grau, helle Abschnitte, Text und Betonung auf Dunkelblau. Variable `--hellweiss`.
 - **Schwarz** (#111318): nur Schrift. Variable `--schwarz`.
 
@@ -131,9 +131,9 @@ Es gibt keine weiteren Farbtöne, nur diese Deckkraft-Stufen. Der Mischwert in K
 
 | Variable | Wert | Wofür | Ergebnis |
 |---|---|---|---|
-| `--schwarz-66` | Schwarz 66 % | Nebentext auf hellem Grund | auf Grau #5D5E60, auf Hellweiß #606264 |
-| `--schwarz-50` | Schwarz 50 % | Rahmen von Eingabefeldern, starke Linien. Nie Text | auf Grau #818182 |
-| `--schwarz-14` | Schwarz 14 % | Trennlinien | auf Grau #D1D0CE |
+| `--schwarz-66` | Schwarz 66 % | Nebentext auf hellem Grund | auf Grau #5E5F61, auf Hellweiß #606264 |
+| `--schwarz-50` | Schwarz 50 % | Rahmen von Eingabefeldern, starke Linien. Nie Text | auf Grau #828384 |
+| `--schwarz-14` | Schwarz 14 % | Trennlinien | auf Grau #D4D4D2 |
 | `--hellweiss-66` | Hellweiß 66 % | Nebentext auf Dunkelblau, ruhiger Teil einer Überschrift | auf Dunkelblau #AEB1B5 |
 | `--hellweiss-50` | Hellweiß 50 % | starke Linien und Rahmen auf Dunkelblau. Nie Text | auf Dunkelblau #8A8F96 |
 | `--hellweiss-18` | Hellweiß 18 % | Trennlinien auf Dunkelblau | auf Dunkelblau #424A56 |
@@ -147,15 +147,15 @@ AA verlangt 4,5 : 1 für Text, 3 : 1 für große Schrift (ab 24 px oder 18,7 px 
 
 | Vordergrund | Grund | Kontrast | Erlaubt für |
 |---|---|---|---|
-| Schwarz | Grau | 16,2 : 1 | jeder Text |
+| Schwarz | Grau | 16,8 : 1 | jeder Text |
 | Schwarz | Hellweiß | 17,8 : 1 | jeder Text |
-| Schwarz 66 % | Grau | 5,7 : 1 | Nebentext |
+| Schwarz 66 % | Grau | 5,8 : 1 | Nebentext |
 | Schwarz 66 % | Hellweiß | 5,9 : 1 | Nebentext |
 | Schwarz 50 % | Grau | 3,4 : 1 | nur Rahmen, Symbole, keine Schrift |
 | Schwarz 14 % | Grau | 1,3 : 1 | nur Trennlinien (Schmuck) |
-| Alpenblau | Grau | 6,0 : 1 | Links, betonte Wörter, Fokus |
+| Alpenblau | Grau | 6,2 : 1 | Links, betonte Wörter, Fokus |
 | Alpenblau | Hellweiß | 6,6 : 1 | Links, betonte Wörter, Fokus |
-| Dunkelblau | Grau | 13,7 : 1 | Text, Knopf-Grund |
+| Dunkelblau | Grau | 14,2 : 1 | Text, Knopf-Grund |
 | Dunkelblau | Hellweiß | 15,1 : 1 | Text, Knopf auf dunklem Abschnitt |
 | Hellweiß | Dunkelblau | 15,1 : 1 | jeder Text, Fokus |
 | Hellweiß 66 % | Dunkelblau | 7,3 : 1 | Nebentext |
@@ -166,7 +166,7 @@ AA verlangt 4,5 : 1 für Text, 3 : 1 für große Schrift (ab 24 px oder 18,7 px 
 | Hellweiß 50 % | dunkle Fläche | 4,3 : 1 | nur Rahmen |
 | Hellweiß | Alpenblau | 6,6 : 1 | Text auf der Hover-Füllung |
 | Hellweiß (Fokus) | Dunkelblau (gewählter Weg, gefüllter Knopf) | 15,1 : 1 | Fokus auf gefüllten Flächen |
-| Signalrot | Grau | 6,1 : 1 | Fehlermeldung |
+| Signalrot | Grau | 6,3 : 1 | Fehlermeldung |
 | Signalrot | Hellweiß | 6,7 : 1 | Fehlermeldung |
 | Hellweiß | Grau | 1,1 : 1 | Karte auf Grund: Fläche, kein Text, Karte braucht keinen Rahmen |
 | **Alpenblau** | **Dunkelblau** | **2,3 : 1** | **verboten** |
@@ -374,7 +374,7 @@ Nach Art von DEPT, eigene Umsetzung. Höchstens zwei verschiedene Momente je Bil
 4. **„Linie zieht“.** Eine 1-px-Linie zieht von links nach rechts über die Breite (`scaleX` 0 auf 1, `--dauer-lang`, `--verlauf-beide`), danach gleiten Nummer und Label des Abschnitts herein. Wo: Beginn wichtiger Abschnitte, Schritte im Ablauf, Trennlinien in Listen. Ruhige Fassung: Linie steht sofort.
 5. **„Ziffern-Walze“.** Zweistellige Nummern in Geist Mono rollen wie ein Zählwerk von unten in ihre Position (jede Ziffer in einem Ausschnitt, `--dauer-lang`, zweite Ziffer 70 ms später). Wo: Ablauf-Schritte 01 bis 04, Nummern in der Leiste beim Abschnittswechsel, echte gemessene Werte (z. B. Ladezeit). Nie für erfundene Zahlen und nie als Kennzahlen-Kachel. Ruhige Fassung: Ziffer steht sofort.
 
-Der 3D-Einstieg der Startseite (Geräte mit den fünf Projektseiten, reagiert auf Maus und Scrollen, Standbild zuerst, lädt nach der Überschrift, ruhigere Fassung am Handy und bei „Bewegung reduzieren“) ist ein eigener Baustein aus dem 3D-Test und zählt nicht zu den Momenten oben. **Tempo-Regel für den 3D-Einstieg:** Kein Gerätebild darf am Bildschirm größer sein als die Hauptüberschrift (Faustwert unter 60 % ihrer Fläche), am Handy höchstens die 640- bzw. 240-px-Bilder, Bilder im ersten Bildschirm nie `loading="lazy"`, das Szenen-Skript erst nach der Überschrift und bei „Bewegung reduzieren“ gar nicht. Gemessen im 3D-Test: Wird ein Gerätebild größer, steigt die Ladezeit am Handy von 0,72 auf 1,94 s. Einzelheiten: `stilprobe/3d-test/bericht.md`.
+Der 3D-Einstieg der Startseite (Geräte mit den fünf Projektseiten, reagiert auf Maus und Scrollen, Standbild zuerst, lädt nach der Überschrift, ruhigere Fassung am Handy und bei „Bewegung reduzieren“) ist ein eigener Baustein aus dem 3D-Test und zählt nicht zu den Momenten oben. **Tempo-Regel für den 3D-Einstieg:** Kein Gerätebild darf am Bildschirm größer sein als die Hauptüberschrift (Faustwert unter 60 % ihrer Fläche), am Handy höchstens die 640- bzw. 240-px-Bilder, Bilder im ersten Bildschirm nie `loading="lazy"`, das Szenen-Skript erst nach der Überschrift und bei „Bewegung reduzieren“ gar nicht. Gemessen im 3D-Test: Wird ein Gerätebild größer, steigt die Ladezeit am Handy von 0,72 auf 1,94 s. Einzelheiten: `stilprobe/3d-test/bericht.md`. **Umsetzung (Phase 2):** Teil `<!-- teil:einstieg-szene -->` mit `assets/css/szene.css` und `assets/js/szene.js` (beide eingebettet, keine eigene Anfrage). Fünf flache Geräte als ansteigende Linie von links unten nach rechts oben, wie Stufen zum Gipfel, MAT Elektrotechnik oben, vorn und am größten; am Handy nur MAT und die zwei Handys. Bewegung nur als Antwort auf Maus (bis etwa 7 Grad Neigung) und Scrollen (Kippen und Auseinanderrücken in der Tiefe), weich nachgeführt, danach Stillstand; nie Schweben im Leerlauf. Das Skript startet nach der ersten Anzeige, `--dgx`, `--dgy` und `--spreizung` sind mit `@property` (`inherits: false`) angemeldet und gelten nur an der Gruppe.
 
 ### Verboten
 Stehende Scroll-Strecken (Abschnitt bleibt stehen, Inhalt wechselt), Text, der sich Wort für Wort einfärbt, Lade-Intro, Parallaxe-Ebenen, federnde oder überschwingende Bewegung, Wackeln, endlose Schleifen außer Showreel und Ladesymbol, Bewegung, die Lesen verhindert, automatisch laufende Karussells.
@@ -395,7 +395,7 @@ Stehende Scroll-Strecken (Abschnitt bleibt stehen, Inhalt wechselt), Text, der s
 Kurz, stumm, mit Standbild (als verzögert geladenes Bild unter dem Video, nicht als `poster`), Laden erst bei Bedarf (`preload="none"`), Start erst im Bild, Stopp außerhalb. Was von selbst startet und länger als 5 Sekunden läuft, hat einen Knopf zum Anhalten (WCAG 2.2.2). Videos mit Ton bekommen Untertitel und starten nie von selbst.
 
 ### Linien-Symbole
-Eigenes Set (etwa 20 Symbole) in `assets/symbol/` als SVG. **Entscheidung (F3):** alle Symbole stehen in einer Sammeldatei `assets/symbol/symbole.svg` und werden mit `<svg class="symbol"><use href="/assets/symbol/symbole.svg#name"/></svg>` eingebunden, damit sie die Schriftfarbe übernehmen (`currentColor`) und nur eine Datei laden. Heute vorhanden: `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`.
+Eigenes Set (etwa 20 Symbole) in `assets/symbol/` als SVG. **Entscheidung (F3):** alle Symbole stehen in einer Sammeldatei `assets/symbol/symbole.svg` und werden mit `<svg class="symbol"><use href="/assets/symbol/symbole.svg#name"/></svg>` eingebunden, damit sie die Schriftfarbe übernehmen (`currentColor`) und nur eine Datei laden. Vorhanden (Stand 15.12.2026, Phase 2): 30 Symbole, je eines für die fünf Bereiche (`bereich-…`) und die zehn Leistungen (`leistung-<kennung>`), dazu Kontakt (`telefon`, `brief`, `uhr`, `ort`), `pruefliste`, `kreuz`, `video` und die Grundsymbole `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`, `pause`, `abspielen`. Liste mit Zweck: `quelle/OBERFLAECHEN.md`, Abschnitt 7; Übersicht: `stilprobe/oberflaechen`.
 - Raster 24 × 24 px, 2 px Innenabstand (Zeichenfläche 20 × 20).
 - Strich 1,5 px bei 24 px Größe, skaliert mit; keine Füllung außer dem Punkt.
 - Enden und Ecken rund (`stroke-linecap: round`, `stroke-linejoin: round`).
@@ -409,6 +409,9 @@ Für Leistungsseiten werden Oberflächen in HTML und CSS nachgebaut (z. B. Suche
 - Inhalte sind erkennbar Beispiele („Ihr Betrieb“, „Beispiel-Anfrage“), keine erfundenen Kundennamen, Bewertungen oder Zahlen, die echt wirken.
 - Leicht reduziert: graue Platzhalter-Balken statt Fließtext, wo der Inhalt nichts beiträgt.
 - Für Bildschirmleser als ein Bild mit Beschreibung ausgezeichnet (`role="img"` und `aria-label`), nicht als echte Bedienelemente.
+- **Der runde Punkt als Detail (Entscheidung Phase 2):** In Symbolen ist der gefüllte Punkt das wiederkehrende Zeichen der Marke (Pupille, Federloch, Ziel einer Seite). In Oberflächen steht er nur für einen Zustand (erledigt, aktiv, offen als Ring, Griff), nie als Schmuck vor jeder Zeile.
+- **Balken eckig (Entscheidung Phase 2):** Platzhalter-Balken haben keine Rundung. Gerundete Balken sind der Standard jeder Wireframe-Vorlage; eckige wirken präziser und passen zu den Monospace-Details. Kästen 4 px, Karten 8 px.
+- **Baukasten:** Grundteile und fertige Oberflächen in `assets/css/oberflaechen.css` (je Seite über `css:` im Kopfblock), Anleitung mit HTML zum Kopieren in `quelle/OBERFLAECHEN.md`. Bewegung nur über `data-moment="punkt"` (Punkte und Haken setzen sich nacheinander), `data-moment="linie"` (Verlaufslinie und Zeilen ziehen) und Hereingleiten; ruhige Fassung: alles steht sofort.
 
 ## Do's and Don'ts
 

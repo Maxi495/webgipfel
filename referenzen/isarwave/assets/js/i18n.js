@@ -102,6 +102,10 @@
     'foot.disclaimer': 'Isarwave Band and Isarwave Cortex are under development and are not currently approved as medical devices.',
     'foot.fictional': '(fictional)',
     'foot.placeholder': '[PLACEHOLDER: address, management, register court, company number]',
+    'foot.address': 'Isarwave Neurotechnologies GmbH, Am Signalpark 2, 85748 Garching bei München · Management: Dr. Lena Hofstätter, Jonas Brenner · Munich Local Court, HRB 998519. All details are made up.',
+    'foot.privacytext': 'This concept site sets no cookies, loads nothing from third-party servers and sends no form data.',
+    'foot.concept': '<b>Isarwave is a design reference by <a href="/projekte">webgipfel</a> with a made-up brand.</b> People, studies, supporters and figures are invented. The photos are Unsplash stock photos: the people shown are not the people named, and the devices shown are not the Isarwave Band.',
+    'foot.origin': 'Design based on the \"Dala\" design system on Refero. Animations and the team section are rebuilt after the Dala website (dala.craftedbygc.com). Brand and copy are by webgipfel.',
     'foot.credits': 'Photos via <a href="https://unsplash.com" rel="noopener">Unsplash</a> (city view: Daniel Seßler).',
 
     /* Technologie & Forschung */

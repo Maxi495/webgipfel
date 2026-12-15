@@ -1,0 +1,5 @@
+GSAP 3.13.0 mit den Plugins in diesem Ordner (ScrollTrigger, SplitText, CustomEase und je nach Seite Draggable, InertiaPlugin).
+Copyright 2025, GreenSock. All rights reserved.
+Lizenz: GSAP Standard License, https://gsap.com/standard-license
+Seit 2025 ist GSAP samt aller Plugins für alle kostenlos nutzbar, auch geschäftlich (Standard-Lizenz von Webflow/GreenSock).
+Der Lizenzhinweis steht auch im Kopf jeder Datei.

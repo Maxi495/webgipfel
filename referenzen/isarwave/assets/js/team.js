@@ -40,7 +40,7 @@
       li.dataset.member = i;
       const base = info.dataset.img.replace(/-t\d+\.webp$/, '');
       const sizes = [320, 480, 640].map(w => `${base}-t${w}.webp ${w}w`).join(', ');
-      li.innerHTML = `<img src="${info.dataset.img}" srcset="${sizes}" sizes="(max-width: 900px) 64vw, 300px" alt="" decoding="async" draggable="false">`;
+      li.innerHTML = `<img src="${info.dataset.img}" srcset="${sizes}" sizes="(max-width: 900px) 64vw, 300px" alt="" loading="lazy" decoding="async" draggable="false">`;
       li.addEventListener('click', () => goTo(c * M + i));
       track.appendChild(li);
     });

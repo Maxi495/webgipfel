@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/produkt.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="produkt">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 
 <main>
@@ -182,13 +193,13 @@
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg><span><b>Unterlagen direkt im Chat.</b> Bescheide, Freigaben und Unterschriften – alles an einem Ort statt im Mail-Postfach.</span></li>
           </ul>
           <div class="advisors fade-up">
-            <div class="advisors__faces"><img src="assets/img/team-murat.webp" alt="" width="40" height="40"><img src="assets/img/team-johanna.webp" alt="" width="40" height="40"><img src="assets/img/team-lena.webp" alt="" width="40" height="40"><img src="assets/img/team-maximilian.webp" alt="" width="40" height="40"></div>
+            <div class="advisors__faces"><img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="40" height="40"><img loading="lazy" src="assets/img/team-johanna-klein.webp" alt="" width="40" height="40"><img loading="lazy" src="assets/img/team-lena-klein.webp" alt="" width="40" height="40"><img loading="lazy" src="assets/img/team-maximilian-klein.webp" alt="" width="40" height="40"></div>
             <p>Murat, Johanna, Lena, Maximilian und neun weitere Steuerprofis in München und Rosenheim. <a class="text-link" href="kanzlei.html">Das Team kennenlernen →</a></p>
           </div>
         </div>
         <div class="mod__shot">
           <div class="mod__frame" data-scale-in="0.8"><div class="appwin" data-scene="5"></div></div>
-          <div class="mod__chip" data-par="24"><img src="assets/img/team-murat.webp" alt="" width="36" height="36"><span><small>Murat Kaya · online</small><b>Antwort meist in 2 Stunden</b></span></div>
+          <div class="mod__chip" data-par="24"><img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="36" height="36"><span><small>Murat Kaya · online</small><b>Antwort meist in 2 Stunden</b></span></div>
         </div>
       </div>
     </section>
@@ -275,12 +286,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/produkt.js?v=5"></script>
 </body>
 </html>

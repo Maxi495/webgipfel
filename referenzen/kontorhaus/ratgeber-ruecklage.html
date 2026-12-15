@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <link rel="stylesheet" href="assets/css/pages/ratgeber.css">
   <script>
     /* Neu laden immer von oben: Browser (v. a. Safari) springen sonst an die alte Stelle,
@@ -24,8 +24,19 @@
     window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
     window.addEventListener('pagehide', function () { window.scrollTo(0, 0); });
   </script>
+  <link rel="stylesheet" href="/assets/css/referenzleiste.css?v=2">
 </head>
 <body data-page="ratgeber">
+<!-- webgipfel-leiste:anfang -->
+<div class="wg-leiste" role="navigation" aria-label="Gebaut von webgipfel" data-wg-schieben=".nav, .mobile-menu">
+  <a class="wg-leiste-marke" href="/projekte"><span class="wg-leiste-klein"><span class="wg-leiste-gebaut">Gebaut </span>von</span><span class="wg-leiste-name">webgipfel<span class="wg-leiste-punkt">.</span></span></a>
+  <span class="wg-leiste-wege">
+    <a class="wg-leiste-link wg-leiste-haupt" href="/kontakt?weg=anfrage">Projekt anfragen</a>
+    <a class="wg-leiste-link wg-leiste-ruhig" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a>
+  </span>
+</div>
+<script>/* webgipfel-Leiste: feste Kopfzeilen der Referenz unter die Leiste rücken, solange sie zu sehen ist */(function(){var l=document.currentScript.previousElementSibling,s=l.getAttribute('data-wg-schieben'),e=[],h=0,w=0;function u(){w=0;var r=Math.max(0,h-Math.max(0,window.scrollY||0));for(var i=0;i<e.length;i++)e[i].style.marginTop=r?r+'px':''}function m(){h=l.offsetHeight;e=s?document.querySelectorAll(s):[];u()}addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',m);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',m);else m();addEventListener('load',m)})();</script>
+<!-- webgipfel-leiste:ende -->
 <div data-nav></div>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
 
@@ -39,8 +50,8 @@
         <h1 class="h-display" data-split>Wie viel Steuer-Rücklage brauche ich <em>wirklich?</em></h1>
         <p class="lead reveal-desc">Umsatzsteuer, Einkommensteuer, Gewerbesteuer: Wie viel du jeden Monat zur Seite legen solltest – mit Faustformel, Rechner und einem Elfmeter. Ganz ohne Fachchinesisch.</p>
         <div class="reveal-cta byline">
-          <div class="byline__p"><img class="av" src="assets/img/team-maximilian.webp" alt="" width="40" height="40"><div><small>Geschrieben von</small><b>Maximilian Huber</b>, Steuerfachwirt</div></div>
-          <div class="byline__p"><img class="av" src="assets/img/team-murat.webp" alt="" width="40" height="40"><div><small>Fachlich geprüft von</small><b>Murat Kaya</b>, Steuerberater</div></div>
+          <div class="byline__p"><img loading="lazy" class="av" src="assets/img/team-maximilian-klein.webp" alt="" width="40" height="40"><div><small>Geschrieben von</small><b>Maximilian Huber</b>, Steuerfachwirt</div></div>
+          <div class="byline__p"><img loading="lazy" class="av" src="assets/img/team-murat-klein.webp" alt="" width="40" height="40"><div><small>Fachlich geprüft von</small><b>Murat Kaya</b>, Steuerberater</div></div>
           <div class="byline__facts"><span><svg aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg><time datetime="2026-10-08">8. Oktober 2026</time></span><span><svg aria-hidden="true"><use href="assets/img/icons.svg#clock"/></svg>9 Min. Lesezeit</span></div>
         </div>
       </div>
@@ -218,7 +229,7 @@
         <p class="note"><svg aria-hidden="true"><use href="assets/img/icons.svg#shield"/></svg><span>Kein Ersatz für Steuerberatung im Einzelfall. Dieser Artikel erklärt allgemeine Regeln, Stand Oktober 2026. Deine persönliche Situation – Familienstand, Kirchensteuer, andere Einkünfte, Rechtsform – kann die Zahlen deutlich verändern.</span></p>
 
         <div class="author">
-          <img class="av av--lg" src="assets/img/team-maximilian.webp" alt="Maximilian Huber" width="72" height="72">
+          <img loading="lazy" class="av av--lg" src="assets/img/team-maximilian-klein.webp" alt="Maximilian Huber" width="72" height="72">
           <div>
             <small>Über den Autor</small>
             <b>Maximilian Huber</b>
@@ -249,7 +260,7 @@
             <div class="post__meta"><span>Steuer-Rücklage</span><span>·</span><span>6 Min.</span></div>
             <h3 class="post__title">Die Falle im zweiten Jahr: Nachzahlung plus Vorauszahlung</h3>
             <p class="post__teaser">Im ersten Jahr ist alles ruhig, dann kommt der erste Bescheid – und mit ihm gleich zwei Rechnungen.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-lena.webp" alt="" width="28" height="28"><b>Lena Hofbauer</b><span>12. Aug 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-lena-klein.webp" alt="" width="28" height="28"><b>Lena Hofbauer</b><span>12. Aug 2026</span></div>
           </a>
         </article>
         <article class="post">
@@ -263,7 +274,7 @@
             <div class="post__meta"><span>Gründung</span><span>·</span><span>7 Min.</span></div>
             <h3 class="post__title">Kleinunternehmer: Was die neuen Grenzen für dich bedeuten</h3>
             <p class="post__teaser">25.000 € im Vorjahr, 100.000 € im laufenden Jahr – und wann sich der Wechsel zur Umsatzsteuer lohnt.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-lena.webp" alt="" width="28" height="28"><b>Lena Hofbauer</b><span>30. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-lena-klein.webp" alt="" width="28" height="28"><b>Lena Hofbauer</b><span>30. Sep 2026</span></div>
           </a>
         </article>
         <article class="post">
@@ -277,7 +288,7 @@
             <div class="post__meta"><span>Umsatzsteuer</span><span>·</span><span>6 Min.</span></div>
             <h3 class="post__title">Umsatzsteuer, erklärt wie ein Bundesligaspiel</h3>
             <p class="post__teaser">Vorsteuer, Zahllast, Voranmeldung – übersetzt in Pässe, Tore und Nachspielzeit.</p>
-            <div class="post__by"><img class="av" src="assets/img/team-maximilian.webp" alt="" width="28" height="28"><b>Maximilian Huber</b><span>3. Sep 2026</span></div>
+            <div class="post__by"><img loading="lazy" class="av" src="assets/img/team-maximilian-klein.webp" alt="" width="28" height="28"><b>Maximilian Huber</b><span>3. Sep 2026</span></div>
           </a>
         </article>
       </div>
@@ -288,7 +299,7 @@
   <section class="sec closer">
     <div class="container">
       <div class="closer__faces fade-up">
-        <img src="assets/img/team-murat.webp" alt="" width="52" height="52" style="border-color:#fff"><img src="assets/img/team-johanna.webp" alt="" width="52" height="52" style="border-color:#fff"><img src="assets/img/team-lena.webp" alt="" width="52" height="52" style="border-color:#fff"><img src="assets/img/team-maximilian.webp" alt="" width="52" height="52" style="border-color:#fff">
+        <img loading="lazy" src="assets/img/team-murat-klein.webp" alt="" width="52" height="52" style="border-color:#fff"><img loading="lazy" src="assets/img/team-johanna-klein.webp" alt="" width="52" height="52" style="border-color:#fff"><img loading="lazy" src="assets/img/team-lena-klein.webp" alt="" width="52" height="52" style="border-color:#fff"><img loading="lazy" src="assets/img/team-maximilian-klein.webp" alt="" width="52" height="52" style="border-color:#fff">
       </div>
       <div class="reveal reveal--center" data-reveal>
         <h2 class="h2" data-split>Deine Rücklage, <br>ausgerechnet statt geschätzt</h2>
@@ -301,12 +312,12 @@
 
 <div data-footer></div>
 
-<script src="assets/js/chrome.js?v=5"></script>
+<script src="assets/js/chrome.js?v=7"></script>
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/SplitText.min.js"></script>
 <script src="assets/js/site.js?v=6"></script>
-<script src="assets/js/components.js?v=11"></script>
+<script src="assets/js/components.js?v=12"></script>
 <script src="assets/js/pages/ratgeber.js?v=5"></script>
 </body>
 </html>

@@ -373,7 +373,7 @@
       } },
     { label: 'Berater-Chat', duration: 10, description: 'Direkter Draht zu deinem Steuerberater. Er kennt deinen Betrieb und antwortet innerhalb eines Werktags – meist viel schneller.',
       html: function () {
-        return side(5) + '<div class="sc-main" style="display:flex;flex-direction:column"><div class="sc-top" style="justify-content:flex-start;gap:1cqw"><img src="assets/img/team-murat.webp" alt="" style="width:3cqw;height:3cqw;border-radius:50%;object-fit:cover"><span>Murat Kaya<br><small>Steuerberater · antwortet meist in 2 Std.</small></span></div>' +
+        return side(5) + '<div class="sc-main" style="display:flex;flex-direction:column"><div class="sc-top" style="justify-content:flex-start;gap:1cqw"><img src="assets/img/team-murat-klein.webp" alt="" style="width:3cqw;height:3cqw;border-radius:50%;object-fit:cover"><span>Murat Kaya<br><small>Steuerberater · antwortet meist in 2 Std.</small></span></div>' +
           '<div style="flex:1;display:flex;flex-direction:column;gap:1.2cqw;justify-content:flex-end;padding-bottom:1.4cqw">' +
           '<div class="sc-bubble sc-bubble--me" data-m1>Servus Murat, kann ich den neuen Sprinter noch dieses Jahr abschreiben? Lieferung wär im November.</div>' +
           '<div class="sc-typing" data-dots style="opacity:0"><i></i><i></i><i></i></div>' +

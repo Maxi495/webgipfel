@@ -1,0 +1,86 @@
+/* webgipfel: 3D-Szene im Einstieg der Startseite (Fassung CSS-3D, übernommen aus stilprobe/3d-test).
+   Wird von werkzeug/bauen.mjs über den Teil „einstieg-szene“ verkleinert in die Seite gesetzt (erster Bildschirm,
+   ohne eigene Anfrage). Nur Werte aus werte.css. Die Lage der Geräte steht hier als Variablen; ohne JavaScript und
+   bei „Bewegung reduzieren“ ist genau das das Standbild. szene.js setzt nur --dgx, --dgy und --spreizung.
+   Regel (Tempo): Kein Gerät darf größer wirken als die Hauptüberschrift, sonst wird es zum größten Element. */
+
+/* Nur an der Gruppe gesetzt und nicht vererbt: Beim Bewegen rechnet der Browser nur die Gruppe neu. */
+@property --dgx { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --dgy { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --spreizung { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+/* Die Bühne aus dem Baustein „Einstieg“ ohne Fläche: Die Geräte stehen frei auf dem Grund der Seite. */
+.einstieg-buehne.szene {
+  /* Blickwinkel der Gruppe (Grad) und Abstand des Betrachters (Anteil der Bühnenbreite) */
+  --gx0: 7;
+  --gy0: -17;
+  --p: 150;
+  --massstab: 1;
+  overflow: visible;
+  border-radius: 0;
+  container-type: size;
+  pointer-events: none;
+  user-select: none;
+}
+.szene-raum { position: absolute; inset: 0; perspective: calc(var(--p) * 1cqw); }
+/* Spreizung als Streckung in der Tiefe: wirkt wie z · (1 + Spreizung) bei jedem Gerät */
+.szene-gruppe {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc((var(--gx0) + var(--dgx)) * 1deg)) rotateY(calc((var(--gy0) + var(--dgy)) * 1deg)) scale3d(1, 1, calc(1 + var(--spreizung)));
+}
+/* Ein Gerät: dunkelblauer Rahmen, darin die Projektansicht. Flach, keine Schatten, keine Spiegelung.
+   x und z in Prozent der Bühnenbreite, y in Prozent der Bühnenhöhe (von der Mitte), b = Breite, Winkel in Grad. */
+.geraet {
+  --breite: calc(var(--b) * var(--massstab) * 1cqw);
+  position: absolute;
+  left: calc(50% - var(--breite) / 2);
+  top: calc(50% - var(--breite) / var(--seite) / 2);
+  width: var(--breite);
+  padding: calc(var(--breite) * var(--rahmen));
+  border-radius: var(--ecke);
+  background: var(--dunkelblau);
+  backface-visibility: hidden;
+  transform: translate3d(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh), calc(var(--z) * 1cqw)) rotateY(calc(var(--ry) * 1deg));
+}
+.geraet :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--bild);
+  border-radius: var(--ecke-klein);
+  background: var(--hellweiss);
+}
+/* Rechner: Bild 16 : 10. Handy: Bild 390 : 844. --seite ist das Seitenverhältnis des ganzen Geräts mit Rahmen. */
+.geraet-rechner { --rahmen: .018; --bild: 16 / 10; --seite: 1.5662; }
+.geraet-handy { --rahmen: .045; --bild: 390 / 844; --seite: .4856; }
+
+/* Anordnung: Stufen von links unten nach rechts oben, wie der Weg zum Gipfel. Kein Gerät verdeckt ein anderes
+   (geprüft bei 1024, 1440 und 1920 px, Abstand mindestens etwa 10 px). Oben, vorn und am größten
+   MAT Elektrotechnik (das Kundenprojekt) über Kontorhaus. Je höher, desto näher. */
+.geraet-ladehof    { --x: -62; --y: 37;  --z: -30; --b: 11; --ry: 6; }
+.geraet-isarwave   { --x: -35; --y: 24;  --z: -22; --b: 28; --ry: 5; }
+.geraet-schlotz    { --x: -8;  --y: 8;   --z: -12; --b: 12; --ry: 3; }
+.geraet-kontorhaus { --x: 21;  --y: -3;  --z: -2;  --b: 34; --ry: 2; }
+.geraet-mat-elektrotechnik { --x: 26; --y: -27; --z: 10; --b: 46; --ry: 0; }
+
+/* Handy: Bühne unter den Knöpfen (4 : 3), nur drei Geräte, alle ganz im Bild und kleiner als die Überschrift.
+   Die zwei Rechner Kontorhaus und Isarwave sind ausgeblendet und laden dort kein Bild (picture/source). */
+@media (max-width: 599px) {
+  .einstieg-buehne.szene { --gx0: 6; --gy0: -14; }
+  .geraet-kontorhaus, .geraet-isarwave { display: none; }
+  .geraet-ladehof { --x: -36; --y: 20; --z: -12; --b: 14; }
+  .geraet-schlotz { --x: -14; --y: 3; --z: -2; --b: 15; }
+  .geraet-mat-elektrotechnik { --x: 21; --y: -15; --z: 8; --b: 50; }
+}
+/* Mittlere Breite: Bühne unter den Knöpfen (16 : 10), flach und breit. Die Stufen stehen deshalb nebeneinander,
+   jede etwas höher als die vorige (ohne Überdeckung geprüft bei 640 und 768 px). */
+@media (min-width: 600px) and (max-width: 899px) {
+  .einstieg-buehne.szene { --massstab: .66; }
+  .geraet-ladehof { --x: -70; --y: 33; }
+  .geraet-isarwave { --x: -48; --y: 21; }
+  .geraet-schlotz { --x: -27; --y: 10; }
+  .geraet-kontorhaus { --x: -3; --y: 0; }
+  .geraet-mat-elektrotechnik { --x: 30; --y: -17; }
+}

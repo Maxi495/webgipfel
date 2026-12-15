@@ -3,7 +3,7 @@
   var form = document.querySelector('[data-login]');
   if (!form) return;
   var note = form.querySelector('[data-note]'), noteText = form.querySelector('[data-note-text]');
-  var CONCEPT = '<b>Hier geht\'s nur zur Probe rein.</b>Kontorhaus ist ein Konzeptprojekt der Webgipfel Medienagentur – es gibt keinen echten Login, und deine Eingaben bleiben in deinem Browser. Lust auf mehr? <a href="kontakt.html#testen">Schau dir den Test an</a>.';
+  var CONCEPT = '<b>Hier geht\'s nur zur Probe rein.</b>Kontorhaus ist ein Konzeptprojekt von webgipfel – es gibt keinen echten Login, und deine Eingaben bleiben in deinem Browser. Lust auf mehr? <a href="kontakt.html#testen">Schau dir den Test an</a>.';
 
   function show(html) {
     note.classList.remove('is-on');

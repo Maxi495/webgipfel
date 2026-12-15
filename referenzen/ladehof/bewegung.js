@@ -217,7 +217,20 @@
     addEventListener("keydown", (ev) => { if (ev.key === "Escape") schliesseAlle(null); });
   };
 
-  const los = () => { einblenden(); menue(); reiter(); klappen(); karussell(); laufband(); auswahl(); };
+  /* -- Formular-Attrappe (webgipfel, 15.12.2026) -------------------------
+     Ladehof ist ein Designprojekt: Das Kontaktformular verschickt nichts.
+     Vorher lief es per POST ins Leere. */
+  const attrappe = () => {
+    for (const f of document.querySelectorAll("form[data-attrappe]")) {
+      const meldung = f.querySelector("[data-attrappe-meldung]");
+      f.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        if (meldung) meldung.textContent = "Dieses Formular gehört zu einem Designprojekt von webgipfel und verschickt nichts.";
+      });
+    }
+  };
+
+  const los = () => { einblenden(); menue(); reiter(); klappen(); karussell(); laufband(); auswahl(); attrappe(); };
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", los);
   else los();
 })();

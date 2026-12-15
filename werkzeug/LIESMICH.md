@@ -11,6 +11,7 @@ Alle Befehle laufen im Ordner `website`. Nötig ist nur Node 22, keine weiteren 
 | `node werkzeug/bauen.mjs` | baut alle Seiten aus `quelle/seiten/` und schreibt `assets/css/seite.css` |
 | `node werkzeug/bauen.mjs --pruefen` | schreibt nichts, meldet nur, ob das fertige HTML zu den Quellen passt (Ende mit Fehlercode 1, wenn nicht) |
 | `node werkzeug/bauen.mjs --platzhalter` | listet alle Stellen mit `data-platzhalter` (Datei, Zeile, Auszug) |
+| `node werkzeug/bauen.mjs --verweise` | listet die internen Links der echten Seiten (ohne Stilproben): `neu` (Seite aus `quelle/seiten/`), `ref` (Referenzseite), `alt` (Seite der alten Website), `fehlt` (gibt es nicht). Vor dem Live-Gang darf nichts `alt` oder `fehlt` sein |
 | `node werkzeug/bauen.mjs --ersetzen seo.html` | erlaubt, eine Seite der alten Website zu überschreiben (nur wenn sie bewusst ersetzt wird). Nur der Name direkt nach `--ersetzen` zählt; jede andere Angabe ohne Bindestrich bricht mit „unbekannte Angabe“ ab |
 | `node werkzeug/bauen.mjs --hilfe` | kurze Hilfe |
 | `node werkzeug/panorama.mjs` | zeichnet das München-Panorama im Fuß neu (`assets/bild/panorama-muenchen.svg`) |
@@ -92,10 +93,13 @@ leistung: seo
 | `handyknopf` | nein | `ja`, `nein` | fester Knopf unten am Handy (Standard `ja`, bei `art: kontakt` `nein`) |
 | `index` | nein | `ja`, `nein` | `nein` setzt `<meta name="robots" content="noindex">` (Standard `nein` für Stilproben und die Fehlerseite) |
 | `kopf` | nein | `hell`, `dunkel` | `dunkel`, wenn der erste Abschnitt der Seite dunkelblau ist |
-| `bild` | nein | Adresse ab `/` | Vorschaubild für soziale Netze |
-| `css` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei nur für diese Seite (z. B. 3D-Einstieg) |
+| `bild` | nein | Adresse ab `/` | Vorschaubild für soziale Netze (1200 × 630). Auf der Startseite auch `image` in den Unternehmensangaben |
+| `css` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei nur für diese Seite, lädt **blockierend** (nur wenn der erste Bildschirm sie braucht) |
+| `css-spaet` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei, die wie `seite.css` lädt, ohne die erste Anzeige aufzuhalten. Für alles unterhalb des ersten Bildschirms, z. B. `css-spaet: /assets/css/oberflaechen.css` |
 
 Unbekannte Schlüssel, falsche Werte und unbekannte Marker brechen den Bau mit einer deutschen Fehlermeldung samt Zeilennummer ab.
+
+**Strukturdaten:** Unterseiten mit `pfad:` bekommen eine BreadcrumbList. Die Startseite (`art: start`) bekommt die Angaben zu webgipfel als `ProfessionalService` (Name, Adresse, E-Mail, Gründer, seit 2024, die zehn Leistungen), alles aus `texte.json`. Keine Bewertungen, Preise oder Öffnungszeiten eintragen.
 
 ### Marker im Inhalt
 
@@ -108,6 +112,9 @@ Unbekannte Schlüssel, falsche Werte und unbekannte Marker brechen den Bau mit e
 | `<!-- teil:knopf-termin -->` | nur „Kostenloses Erstgespräch“ |
 | `<!-- teil:sicherheiten -->` | nur die Sicherheiten-Zeile |
 | `<!-- teil:pfad -->` | Pfad-Anzeige an genau dieser Stelle. Ohne Marker steht sie automatisch ganz oben in `<main>` |
+| `<!-- teil:einstieg-szene -->` | 3D-Szene der Startseite als Bühne des Einstiegs (siehe „Einsetzbare Teile“) |
+| `<!-- teil:projekt-karte name=schlotz -->` | Projekt-Karte mit Showreel eines Projekts (`kontorhaus`, `schlotz`, `isarwave`, `ladehof`, `mat-elektrotechnik`) |
+| `<!-- teil:fallstudie name=mat-elektrotechnik -->` | Fallstudien-Karte (nur Einträge mit `"_fallstudie": true` in `projekte/daten.json`, heute nur MAT; Designreferenzen brechen den Bau ab) |
 | `{{seite:faq}}` | Adresse einer Seite in der Sprache der Seite (`/faq` bzw. `/en/faq`). Schlüssel stehen in `quelle/teile/texte.json` unter `seiten` |
 | `{{link:anfrage}}`, `{{link:termin}}`, `{{link:rueckruf}}` | Adresse der Kontaktseite mit dem richtigen Weg (siehe Adress-Regel) |
 
@@ -157,6 +164,23 @@ Alles Ausgedachte (z. B. Kundenzitat in der Fallstudie) bekommt `data-platzhalte
 
 In den Vorlagen steht `{{name}}` für Text und `{{{name}}}` für fertiges HTML. Neue Menüpunkte, Fuß-Links oder Seiten trägt man in `texte.json` ein, nicht in die Vorlagen. Seiten, die es noch nicht gibt (Wissen, Branchen, Karriere), nicht eintragen.
 
+### Einsetzbare Teile (`<!-- teil:name -->`)
+
+Jede Datei `<name>.html` in `quelle/teile/` oder einem Unterordner (z. B. `quelle/teile/projekte/`) lässt sich mit `<!-- teil:name -->` in eine Seite setzen. Ausgenommen sind die Rahmen-Vorlagen der Tabelle oben (`seite`, `kopf`, `kopfzeile`, `pfad`, `knoepfe`, `knopf`, `handyknopf`, `fuss`). Namen müssen eindeutig sein. Heute:
+
+| Marker | Datei | Texte |
+|---|---|---|
+| `<!-- teil:einstieg-szene -->` | `quelle/teile/einstieg-szene.html` | `einstieg-szene.json` |
+| `<!-- teil:projekt-karte name=<projekt> -->` | `quelle/teile/projekte/projekt-karte.html` | `projekte/daten.json` |
+| `<!-- teil:fallstudie name=mat-elektrotechnik -->` | `quelle/teile/projekte/fallstudie.html` | `projekte/daten.json` |
+
+- **Texte je Sprache an einer Stelle:** `<name>.json` neben dem Teil, sonst `daten.json` im selben Ordner. Aufbau: `{ "gemeinsam": { … }, "eintraege": { "<name>": { … } } }`. Jeder Wert ist Text (gilt für beide Sprachen) oder `{ "de": "…", "en": "…" }`; die Seite nimmt ihre Sprache. Gibt es `eintraege`, braucht der Marker `name=…` (der Name steht im Teil als `{{kennung}}`).
+- **Im Teil erlaubt:** `{{feld}}` (Text, maskiert), `{{{feld}}}` (HTML), `{{seite:…}}` und `{{link:…}}` (Adresse in der Sprache der Seite), `{{{einbetten:/assets/css/datei.css}}}` bzw. `.js` (die Datei wird verkleinert in die Seite gesetzt; so lädt die 3D-Szene ohne eigene Anfrage). Kommentare im Teil fallen weg. Andere Marker im Teil gehen nicht.
+- **Fehler** brechen mit Zeile und Hinweis ab: unbekannter Teil (mit Liste), unbekannter Name (mit Liste), fehlendes `name=`, Feld fehlt in der JSON-Datei, Fallstudie für ein Projekt ohne `_fallstudie`. Felder, die mit `_` beginnen, sind Steuerangaben und keine Texte.
+- **Einbetten:** Pfade mit `..` sind verboten. Eingebettete Skripte werden zeilenweise gekürzt: Vorlagen-Texte mit `` ` `` nur innerhalb einer Zeile, Kommentare nur als eigene `//`-Zeile (Blockkommentare bleiben stehen).
+- `--platzhalter` listet auch die Platzhalter in den Teilen (z. B. die Ausgangslage der Fallstudie).
+- **Projekt-Karten in der Seite:** mehrere in `<div class="aufteilung aufteilung-versetzt">…</div>`. Neues Projekt: Eintrag in `projekte/daten.json`, Bilder mit `werkzeug/projekte-aufnehmen.mjs` (unten), Zeile in `Bildquellen.md`.
+
 ## CSS und Skript
 
 - `assets/css/werte.css` und `grund.css` (F1) sowie der Teil von `geruest.css` vor der Zeile `/* @kritisch-ende */` werden verkleinert in jede Seite eingebettet. Das ist alles, was der erste Bildschirm braucht.
@@ -187,6 +211,29 @@ node werkzeug/aufnahme.mjs http://localhost:8772/stilprobe/geruest --breiten 144
 - Breiten unter 600 gelten als Handy (Touch, kein Mauszeiger). `--ruhig` schaltet „Bewegung reduzieren“ ein. `--dichte 1` ist Standard und hält die Bilder klein.
 - Schritte: `taste` (`Tab`, `Shift+Tab`, `Enter`, `Escape`, `" "`, `ArrowDown`, `ArrowUp`), `maus` (`[x, y]`), `js` (Ergebnis steht in der Ausgabe), `warte` (ms), `bild` (Name), `voll: true` (ganze Seite in einem Bild).
 - Am Ende stehen Konsolenfehler, fehlgeschlagene Abrufe und Abrufe von fremden Servern. Diese Liste muss leer sein.
+
+## Projektbilder aufnehmen (ein Befehl für alles)
+
+```sh
+node werkzeug/projekte-aufnehmen.mjs --port 8783                      # alle fünf Projekte, alle Bilder
+node werkzeug/projekte-aufnehmen.mjs --port 8783 --nur ladehof --teile showreel,standbild
+node werkzeug/projekte-aufnehmen.mjs --port 8783 --probe              # nur in den Arbeitsordner, assets/ bleibt
+```
+
+Nimmt die lokalen Referenzseiten `referenzen/<name>/` mit Chrome ohne Fenster auf und schreibt nach `assets/bild/projekte/` (gleichnamige Dateien werden ersetzt):
+
+| Teil | Dateien | Woher |
+|---|---|---|
+| `standbild` | `projekt-<name>-480` und `-960`, je `.avif` und `.webp` (3 : 2) | Rechner 1440 × 960, oberer Bereich |
+| `showreel` | `projekt-<name>.mp4` (960 × 640, 7 s, stumm, höchstens 700 KB) | Rechner, die Seite scrollt Bild für Bild ruhig 2200 px nach unten |
+| `szene` | `szene-<name>-rechner-640.webp`, `-1120.webp`, `szene-<name>-handy-240.webp`, `-360.webp` | Rechner 1440 × 900, Handy 390 × 844 |
+| `handy` | `projekt-<name>-handy-390` und `-780`, je `.avif` und `.webp` | Handy 390 × 844 (für den Rahmen „Handy“) |
+
+- `--port` ist der eigene Vorschau-Port. Läuft dort keine Vorschau, startet das Skript `.scratch/dev.mjs` selbst und beendet sie am Ende.
+- Vor jeder Aufnahme: Cookie-Hinweise und die Leiste „Gebaut von webgipfel“ ausgeblendet, 4,5 s für Intro und Einblendungen, die ganze Seite einmal durchgescrollt (keine halb fertigen Animationen), dann zurück nach oben. SCHLOTZ scrollt mit Lenis, das Skript springt dort ohne Nachlauf.
+- Das Video wird so stark gepackt wie nötig, um unter 700 KB zu bleiben. Dauer etwa 6 Minuten für alle fünf.
+- Zwischendateien liegen in `<tmp>/webgipfel-projekte/` (ganze Aufnahmen als PNG, Einzelbilder des Showreels).
+- **Danach:** Standbilder und Showreels ansehen (keine Porträts fremder Menschen, kein Cookie-Fenster, nichts halb geladen), `node werkzeug/bauen.mjs`, `Bildquellen.md` prüfen.
 
 ## Tempo messen
 

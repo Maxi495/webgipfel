@@ -20,7 +20,7 @@
     <article class="j-item${big ? ' j-featured' : ''}" data-cat="${a.cat}">
       <a href="${url(a)}" class="j-link">
         <figure class="photo${big ? ' fade-r' : ''}">
-          <div class="frame"><img src="${img(a.image, big ? 1600 : 900)}" srcset="${srcset(a.image)}" sizes="${big ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px'}" alt="${esc(pick(a.alt))}" loading="lazy"></div>
+          <div class="frame"><img loading="lazy" src="${img(a.image, big ? 1600 : 900)}" srcset="${srcset(a.image)}" sizes="${big ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px'}" alt="${esc(pick(a.alt))}" loading="lazy"></div>
         </figure>
         <div class="j-text">
           <p class="j-meta">${meta(a)}</p>
