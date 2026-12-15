@@ -2,16 +2,13 @@
 
 Verbindliche Kurzfassung von `Gesamtplan.md` (Stand 14.12.2026) für Agenten, damit nicht jeder alle Planungsdateien lesen muss. Bei Zweifeln und für Details gilt der Gesamtplan (Abschnitt in Klammern), danach die Einzeldateien `01` bis `18`.
 
-## Nachträge der Leitung zu Phase 3 (15.12.2026; sie gehen deinem Auftrag vor, wenn er etwas anderes sagt)
-- **Alte Fassungen von Seiten** (about, leistungen, webdesign, landing-pages, seo, index): Die Dateien im Wurzelordner sind zum Teil schon neu gebaut. Alte Texte und Angaben liest du nur mit `git show origin/main:<datei>` (nur lesen), nie aus der Datei im Wurzelordner.
-- **Annahme-Stellen der Leistungsseiten:** Stützt sich ein Satz, ein Listenpunkt oder eine Beschriftung in einer nachgebauten Oberfläche auf einen Stichpunkt mit dem Vermerk „(Annahme, bitte prüfen)“, bleibt der Text stehen und bekommt `data-platzhalter="Annahme: Maxi bestätigt"` (bei einer Oberfläche am äußersten Element). Er wird nicht durch eine Beschreibung ersetzt. Die Regel „ein Platzhalter beschreibt nur, was später dort steht“ gilt für alles andere.
-- **Bau-Hinweise zu MAT** in den Textdateien („Link nur setzen, wenn die Fallstudie live ist“) setzt du nicht um: MAT steht über den Marker `teil:fallstudie` mit Link auf die Fallstudie. Was ohne echtes Material passiert, entscheidet der Live-Gang (Gesamtplan 14).
-- **`/ki-loesungen`:** Der eigene KI-Assistent ist kein Projekt und bekommt keine Projekt-Karte. Er steht bei den Verweisen (Zeile zum Assistenten, zum Ausprobieren unter `/assistent`); bei den Projekten steht nur „Alle Projekte ansehen“.
-- **Leistungsübersicht `/leistungen`:** Grundlage sind Gesamtplan Abschnitt 7, Abschnitt 4 „Leistungen“ und in Abschnitt 9 „Wer verlinkt wohin“ (alle zehn Leistungsseiten, nach Bereichen).
-- **Ablauf `/ablauf`:** Die Website-Bausteine Strategie und Konzept gehören in die Schritte 1 und 2 (`09-Seitenstruktur.md`).
-- **FAQ:** Was in den „Offenen Fragen an Maxi“ der Leistungstexte offen ist oder dort als Annahme steht (z. B. Standort des Hostings von Kundenseiten, Postfächer, Sicherungen, Stundenkontingent, Kündigungsfrist), beantwortet die FAQ nicht als Tatsache, höchstens als markierter Platzhalter. Gesamtplan 13 (Vercel, Supabase) beschreibt nur webgipfels eigene Seite, nicht die Seiten von Kunden.
-- **Für die Prüfer:** „Suchbegriff in Titel und h1“ gilt nur für Seiten, für die Gesamtplan 12 oder `Texte/leistungen/UEBERSICHT.md` einen Suchbegriff nennt (Startseite und Leistungsseiten), nicht für Über uns, Ablauf, FAQ, Projekte und Fallstudie. Weiterleitungen alter Adressen nur prüfen und auflisten.
-- **Für die Korrektur:** Weiterleitungen werden erst in Phase 5 eingetragen; `vercel.json` in Phase 3 nur ändern, wenn eine neue Adresse sonst nicht erreichbar wäre. Fragen an Maxi und Platzhalter aus den Berichten entscheidest du nicht selbst, und du entfernst keine Markierung: Du sammelst sie im Bericht unter „offen“. Fehlt eine der 16 Seiten ganz (ein Bau-Agent ohne Ergebnis), baust du sie nicht nebenbei: Melde es als ersten Punkt unter „offen“, die Leitung holt den Bau nach.
+## Regeln der Leitung aus dem Bau (Stand 15.12.2026; sie gehen deinem Auftrag vor, wenn er etwas anderes sagt)
+- **Alte Fassungen von Seiten:** Viele Dateien im Wurzelordner sind schon neu gebaut. Alte Texte und Angaben liest du nur mit `git show origin/main:<datei>` (nur lesen), nie aus der Datei im Wurzelordner.
+- **Annahme-Stellen:** Stützt sich ein Satz, ein Listenpunkt oder eine Beschriftung in einer nachgebauten Oberfläche auf einen Stichpunkt mit dem Vermerk „(Annahme, bitte prüfen)“ in `Texte/leistungen/`, bleibt der Text stehen und ist mit `data-platzhalter` markiert. Solche Stellen übernimmst du nicht unmarkiert auf andere Seiten, in Mails oder in die Wissensdatei des Assistenten.
+- **Platzhalter:** Der Grund beginnt mit „Nr. X, “; die Nummern stehen in `Platzhalter.md` (vergeben sind Nr. 1 bis 17, neue ab Nr. 18 vergibt die Korrektur). Fragen an Maxi entscheidet kein Agent, und niemand entfernt eine Markierung.
+- **Offene Fragen an Maxi** in den Leistungstexten (z. B. Standort des Hostings von Kundenseiten, Postfächer, Sicherungen, Stundenkontingent, Kündigungsfrist) beantwortet keine Seite und kein Assistent als Tatsache. Gesamtplan 13 (Vercel, Supabase) beschreibt nur webgipfels eigene Seite.
+- **Bau-Hinweise zu MAT** in den Textdateien setzt du nicht um: MAT steht über den Marker `teil:fallstudie`. Was ohne echtes Material passiert, entscheidet der Live-Gang (Gesamtplan 14).
+- **Weiterleitungen** alter Adressen kommen erst in Phase 5 in `vercel.json`.
 
 ## Worum es geht
 - Neubau von **webgipfel.com**, Webagentur aus München (Gründer Maximilian Pfeiffer und Aleksandar Djukic). Die alte Seite bleibt bis zum Umschalten online. Live Ende Januar 2027, nur auf Maxis Ja.
@@ -91,7 +88,7 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 - **Barrierefreiheit WCAG AA:** Kontraste, Tastatur, Bildschirmleser, Alternativtexte, sichtbarer Fokus, ruhige Fassungen.
 - Bleibt technisch: KI-Assistent (`api/frage.js`), Mails über Resend (`api/kontakt.js`), Kundenbereich (`api/anmelden.js`, Supabase).
 
-## Stand nach Phase 2 (15.12.2026): was es schon gibt
+## Stand nach Phase 2 und 3 (15.12.2026): was es schon gibt
 - **Zuerst lesen:** `Neuaufbau/Berichte/phase-2b-uebergaben.md` (Übergaben aller Agenten aus Phase 2: Marker, Dateinamen, Fallstricke). Bei Widersprüchen gilt der letzte Abschnitt (Korrektur).
 - Die Startseite (`website/quelle/seiten/index.html`) ist fertig und das Muster für Aufbau, Nummern, Farbfolge und Momente.
 - Teile: `<!-- teil:knoepfe -->`, `teil:einstieg-szene`, `teil:fallstudie name=mat-elektrotechnik`, `teil:projekt-karte name=kontorhaus|schlotz|isarwave|ladehof`. Projekttexte nur in `quelle/teile/projekte/daten.json` ändern.
@@ -101,6 +98,12 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 - Neue Platzhalter mit Nummer in `Neuaufbau/Platzhalter.md` eintragen und im Grund von `data-platzhalter` auf die Nummer verweisen.
 - Vor dem Abgeben im Ordner `website`: `node werkzeug/bauen.mjs --pruefen`, `--platzhalter`, `--verweise`.
 - Fallstricke: `aufnahme.mjs` mit Abbruch-Schleife starten (kann hängen; „timeout“ gibt es am Mac nicht), `tempo.mjs --port <eigener Port>`, Kommentare in Teilen ohne `<!--`.
+- **Seit Phase 3:** Alle 16 Inhaltsseiten stehen (zehn Leistungsseiten, `/leistungen`, `/projekte`, `/projekte/mat-elektrotechnik`, `/about`, `/ablauf`, `/faq`). **Zuerst lesen:** `Neuaufbau/Berichte/phase-3-uebergaben.md` (die Übergabe der Korrektur steht zuletzt und gilt bei Widersprüchen).
+- Vorlagen: `quelle/vorlagen/leistung.html` nur für Leistungsseiten, `quelle/vorlagen/seite.html` für jede andere Unterseite. Muster einer fertigen Unterseite: `quelle/seiten/webdesign.html`, `quelle/seiten/faq.html`, `quelle/seiten/ablauf.html`.
+- Erster Bildschirm von Unterseiten: nur Bausteine, deren Anordnung im eingebetteten CSS steht (Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte, Kapitel). Alles andere lädt später und lässt die Seite verrutschen (mit `tempo.mjs` den CLS messen).
+- Den runden Punkt der Hauptüberschrift einfach als `span.punkt` schreiben; `bauen.mjs` hält ihn beim letzten Wort. Hauptüberschriften werden nie getrennt.
+- Sitemap und Strukturdaten (Pfad, Unternehmen, FAQ) schreibt `bauen.mjs` selbst. Fragen als `details.aufklapper.aufklapper-klein` ohne `data-platzhalter` landen automatisch als FAQ in den Daten für Google: Diese Form nur für echte, geprüfte Fragen benutzen.
+- Das Sinnbild (Baustein 28) wird nicht mehr benutzt: stattdessen kleine nachgebaute Oberflächen. In Oberflächen nie `ob-blass` für Text.
 
 ## Werkzeuge für Agenten
 - Lokale Vorschau: im Ordner `website` „node .scratch/dev.mjs PORT“ (liefert wie Vercel aus). Jeder Agent hat einen eigenen Port.

@@ -20,6 +20,7 @@
     "ablauf": { "de": "/ablauf", "en": "/en/process" },
     "faq": { "de": "/faq", "en": "/en/faq" },
     "kontakt": { "de": "/kontakt", "en": "/en/contact" },
+    "danke": { "de": "/kontakt/danke", "en": "/en/contact/thanks" },
     "assistent": { "de": "/assistent", "en": "/en/assistant" },
     "ihr-projekt": { "de": "/ihr-projekt", "en": "/en/your-project" },
     "impressum": { "de": "/impressum", "en": "/en/legal-notice" },

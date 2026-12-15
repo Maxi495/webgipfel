@@ -94,6 +94,19 @@ Hier steht jede Entscheidung, die beim Bau gefallen ist und nicht wörtlich im `
 | 15.12.2026 | Phase 3 läuft mit elf Agenten statt „höchstens etwa acht“ (Bauauftrag 8, Regel 5): ein Muster-Agent, fünf für neun Leistungsseiten und die Übersicht, zwei für die übrigen Seiten, zwei Prüfer, eine Korrektur. | Zehn Leistungsseiten mit je zwei Seiten je Agent, dazu das Muster vorab. Die Kosten begrenzt das Wochen-Limit, nicht die Zahl der Agenten. |
 | 15.12.2026 | Vor dem Start einer Phase liest ein unabhängiger Prüfer die Aufträge Satz für Satz gegen Gesamtplan und Bauauftrag. Beim ersten Mal fand er 10 Punkte für Phase 3 und 20 für Phase 4. Für die laufende Phase 3 stehen die Berichtigungen als „Nachträge der Leitung“ oben in der Kurzfassung (die später startenden Agenten lesen sie beim Start), damit der Lauf nicht unterbrochen wird. | In den ersten Aufträgen der Leitung für Phase 3 steckten Abweichungen vom Plan. |
 
+## Phase 3: Ergebnis (15.12.2026, Commit `63681a9`)
+
+| Datum | Entscheidung | Grund |
+|---|---|---|
+| 15.12.2026 | Muster der Leistungsseiten: Jeder Baustein ist ein eigener Abschnitt mit Überschrift; drei Farbzonen (Einstieg grau, Bausteine hellweiß mit genau einem dunklen Baustein über die volle Breite, Projekte und Verweise grau, Abschluss dunkel); vier Anordnungen, nie drei gleiche Teilungen hintereinander. Vorlage `quelle/vorlagen/leistung.html`, neuer Baustein „Kapitel“. | Die Seiten sollen nicht wie ein Baukasten aus „Text links, Bild rechts“ wirken. |
+| 15.12.2026 | Die Regeln für die Anordnung der wichtigsten Bausteine stehen jetzt im CSS, das jede Seite gleich mitbringt. | Drei Seiten verrutschten beim Laden am Rechner sichtbar (Messwert CLS bis 0,139, jetzt höchstens 0,019). |
+| 15.12.2026 | `/leistungen`: ein heller Abschnitt mit den fünf Bereichen und allen zehn Leistungen, ohne Symbole. Die drei Sätze, die auf Annahmen beruhten, sind dort neu geschrieben statt markiert. | Die Übersicht soll ohne offene Annahmen live gehen können; fünf gleich gebaute Abschnitte wirkten eintönig. |
+| 15.12.2026 | `/projekte`: „Ein Kundenprojekt im Detail“ (MAT) und darunter „Weitere Projekte zum Durchklicken“ (die vier Designreferenzen, nur was gebaut wurde, ohne eigenen Hinweis). Frage an Maxi bleibt offen, ob sie ausdrücklich als Designprojekte benannt werden. | Gesamtplan 10 und 16. |
+| 15.12.2026 | Platzhalter Nr. 1 bis 17 mit rund 160 markierten Stellen: Ladezeit (1), Muster-Texte der MAT-Fallstudie (2 bis 4), 16 neue FAQ-Fragen (5), Annahmen der zehn Leistungsseiten (6 bis 15), Ablauf (16), Über uns (17). Fragen an Maxi entscheidet kein Agent. | Bauauftrag 7b und Gesamtplan 14: Live erst, wenn die Liste leer ist. |
+| 15.12.2026 | `bauen.mjs` schreibt die Sitemap und die Strukturdaten der FAQ selbst; in die Strukturdaten kommen nur Fragen ohne Platzhalter-Markierung (heute 5 von 21). | Ausgedachtes soll nicht in die Daten für Google. |
+| 15.12.2026 | Die Sinnbilder (ein Symbol auf einer Fläche) sind wieder abgelöst: Statt ihrer stehen kleine nachgebaute Oberflächen. Auf `/3d` steht statt des Bergfotos eine Oberfläche „Logo als Körper“; als Projekt nur noch Isarwave. | Ein Prüfer: Die Sinnbilder wirkten wie fehlende Bilder; das Foto zeigte nicht, was der Text sagt. |
+| 15.12.2026 | Nicht übernommen (Grund im Bericht): feste Mindesthöhe für den Einstieg, kleinere Showreels fürs Handy, gemeinsame Grundform für verbindende Linien, WordPress-Frage der FAQ streichen (Platzhalter, entscheidet Maxi). | Fundament-Fragen oder Entscheidungen von Maxi. |
+
 ## Phase 4: Funktionen und Recht (vorbereitet am 15.12.2026, Start nach Phase 3)
 
 | Datum | Entscheidung | Grund |
@@ -107,4 +120,4 @@ Hier steht jede Entscheidung, die beim Bau gefallen ist und nicht wörtlich im `
 | 15.12.2026 | Das Lade-Symbol des Assistenten bleibt das heutige (der „Orb“), in den neuen Farben. Die Löschung nach 12 Monaten erfasst Protokoll und Zwischenspeicher. Der Kundenbereich kennt die Art des Ablaufs (Website, SEO, Werbeanzeigen, KI, Betreuung). Die Wissensdatei des Assistenten nennt keine Beträge. | Gesamtplan 11, 15 und 9; Funde des Auftrags-Prüfers. |
 | 15.12.2026 | Das Cookie-Fenster gehört in den Rahmen jeder Seite; deshalb ändert in Phase 4 ausnahmsweise ein Bau-Agent gemeinsame Dateien. Er bereitet die Änderung in einer Kopie vor und überträgt sie in einem Zug. | Bauauftrag 8, Regel 2 sieht das sonst nur für Fundament- und Prüf-Agenten vor. |
 
-Alle weiteren Einzel-Entscheidungen stehen in `Berichte/phase-1a-berichte.md`, `Berichte/phase-1b-berichte.md` und `Berichte/phase-2b-berichte.md`; die Fragen an Maxi zur Stilprobe in `website/stilprobe/LIESMICH.md`.
+Alle weiteren Einzel-Entscheidungen stehen in `Berichte/phase-1a-berichte.md`, `Berichte/phase-1b-berichte.md`, `Berichte/phase-2b-berichte.md` und `Berichte/phase-3-berichte.md`; die Fragen an Maxi zur Stilprobe in `website/stilprobe/LIESMICH.md`.
