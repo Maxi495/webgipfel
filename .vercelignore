@@ -38,8 +38,8 @@ stilprobe/
 quelle/
 werkzeug/
 
-# Tonwert kommt nie auf die Seite (Plan, Abschnitt 10)
-referenzen/tonwert/
+# referenzen/tonwert/ bleibt erreichbar wie bisher und wird hier NICHT ausgeschlossen
+# (Entscheidung Maxi, 15.12.2026). Auf den Seiten wird Tonwert weiter nirgends gezeigt oder verlinkt.
 
 # Arbeitsdateien der Referenzseiten (Bauskript, Notizen, alter GitHub-Pages-Stand von MAT)
 referenzen/ladehof/README.md
