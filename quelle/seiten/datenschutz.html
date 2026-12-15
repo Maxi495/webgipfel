@@ -1,0 +1,327 @@
+---
+titel: Datenschutzerklärung | webgipfel
+beschreibung: Datenschutzerklärung von webgipfel: welche Daten beim Besuch, bei Anfragen, im KI-Assistenten und im Kundenbereich anfallen, wofür und wie lange.
+art: recht
+pfad: Datenschutz
+css-spaet: /assets/css/seiten/recht.css
+---
+<!-- Datenschutzerklärung (Phase 4, Aufgabe RE). ENTWURF, keine Rechtsberatung: Maxi und Aleks prüfen, ein Anwalt prüft
+     vor dem Live-Gang (Gesamtplan 16, Neuaufbau/14-Recht.md, Prüfliste in Neuaufbau/Recht/Pruefliste-Anwalt.md).
+     Grundlage ist, was der Code wirklich tut (Stand 15.12.2026): api/kontakt.js, api/frage.js, api/anmelden.js,
+     assets/js/site.js (Teil cookie), assets/js/seiten/*.js, supabase/*.sql, Neuaufbau/Messung.md und
+     Neuaufbau/Schnittstelle-Kontakt.md. Ändert sich dort etwas (neuer Dienst, neuer Eintrag im Browser, neue Spalte),
+     muss diese Seite mit. Ausgangspunkt für Aufbau und Angaben: git show origin/main:datenschutz.html (Stand 9.12.2026).
+     Platzhalter: alles, was noch geklärt, eingestellt oder bestätigt werden muss (Rechtsform, Verträge zur
+     Auftragsverarbeitung, vorgeschlagene Speicherdauern, Angaben aus Konten, Überwachung aus Phase 5).
+     Sprungmarken (andere Seiten verlinken sie): #ki-assistent (Assistent), #projekt-anfrage, #rueckruf, #calendly
+     (Kontaktseite), #cookies, #google-analytics (Cookie-Fenster), #kundenbereich (Ihr Projekt).
+     Ruhige Textseite: kein Foto, kein kreativer Moment (h1 ohne Punkt). Knöpfe nur am Ende (Entscheidung der Leitung).
+     Farbfolge: Einstieg grau, dann hellweiß und grau im Wechsel, Anfrage dunkel, Fuß dunkel.
+     Aufbau je Abschnitt wie die FAQ: links der Abschnittskopf mit einem Satz, rechts der Text (eingebettete Anordnung).
+     Suchmaschinen: index wie heute. -->
+
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel">
+    <span class="einstieg-gross">Datenschutz&shy;erklärung</span>
+    <span class="einstieg-klein">Welche Daten webgipfel verarbeitet, wofür und wie lange</span>
+  </h1>
+  <div class="fliesstext">
+    <p data-platzhalter="Nr. 18, Entwurf: Anwalt prüft vor dem Live-Gang, dann Zeile weg und Stand anpassen">Entwurf: Die Prüfung durch den Anwalt steht aus.</p>
+    <p class="klein nebentext">Stand: 15. Dezember 2026</p>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="ueberblick" data-leiste="Überblick">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Auf einen Blick</h2>
+    </header>
+    <div class="fliesstext">
+      <h3 id="verantwortlich">Verantwortlich</h3>
+      <p>Verantwortlich für die Verarbeitung Ihrer Daten nach Art.&nbsp;4 Nr.&nbsp;7 DSGVO ist:</p>
+      <p><strong>webgipfel</strong><br>
+        <span data-platzhalter="Nr. 19, Rechtsform offen: Maxi und Aleks klären">Rechtsform: wird vor dem Live-Gang ergänzt</span><br>
+        Maximilian Pfeiffer und Aleksandar Djukic</p>
+      <p>Seitzstraße 23<br>
+        80538 München<br>
+        E-Mail: <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></p>
+      <p>Einen Datenschutzbeauftragten hat webgipfel nicht bestellt, weil die Voraussetzungen dafür (§&nbsp;38 Abs.&nbsp;1 BDSG) nicht vorliegen. Fragen zum Datenschutz schicken Sie an die E-Mail-Adresse oben.</p>
+
+      <h3 id="kurz">Das Wichtigste in Kürze</h3>
+      <ul>
+        <li>Wer die Seite nur liest, lädt nichts von anderen Anbietern als dem Hosting-Dienst. Schriften und Programme liegen auf demselben Server.</li>
+        <li>Google Analytics zählt nur, wenn Sie im Cookie-Fenster zustimmen.</li>
+        <li>Der Kalender von Calendly lädt erst, wenn Sie auf „Kalender laden“ klicken.</li>
+        <li>Anfragen und Rückruf-Bitten kommen als E-Mail bei webgipfel an. Ihre Telefonnummer steht in keiner Datenbank.</li>
+        <li>Fragen an den KI-Assistenten gehen an Anthropic und werden zwölf Monate gespeichert.</li>
+        <li>Sie können jederzeit Auskunft, Berichtigung und Löschung verlangen und eine Einwilligung widerrufen.</li>
+      </ul>
+
+      <h3 id="inhaltsverzeichnis">Inhalt</h3>
+      <nav aria-labelledby="inhaltsverzeichnis">
+        <ul>
+          <li><a href="#besuch">Beim Besuch der Seite</a>
+            <ul>
+              <li><a href="#hosting">Hosting und Server-Protokolle</a></li>
+              <li><a href="#cookies">Cookie-Fenster und Speicher im Browser</a></li>
+              <li><a href="#google-analytics">Google Analytics</a></li>
+            </ul>
+          </li>
+          <li><a href="#kontakt">Wenn Sie Kontakt aufnehmen</a>
+            <ul>
+              <li><a href="#projekt-anfrage">Projekt-Anfrage</a></li>
+              <li><a href="#rueckruf">Rückruf</a></li>
+              <li><a href="#calendly">Erstgespräch über Calendly</a></li>
+            </ul>
+          </li>
+          <li><a href="#ki-assistent">KI-Assistent</a></li>
+          <li><a href="#kundenbereich">Kundenbereich „Ihr Projekt“</a></li>
+          <li><a href="#dienstleister">Dienstleister und Übermittlung in Drittländer</a></li>
+          <li><a href="#speicherdauer">Wie lange Daten bleiben</a></li>
+          <li><a href="#rechte">Ihre Rechte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="besuch" data-leiste="Besuch">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Beim Besuch der Seite</h2>
+      <p>Ohne Ihre Zustimmung lädt die Seite nur von ihrem eigenen Server und setzt keine Cookies.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="hosting">Hosting und Server-Protokolle</h3>
+      <p>Die Seite liegt beim Hosting-Dienst Vercel (Anschrift unter <a href="#dienstleister">Dienstleister</a>). Bei jedem Aufruf übermittelt Ihr Browser Daten, die nötig sind, um die Seite auszuliefern und sicher zu betreiben:</p>
+      <ul>
+        <li>IP-Adresse</li>
+        <li>Datum und Uhrzeit des Aufrufs</li>
+        <li>aufgerufene Adresse und übertragene Datenmenge</li>
+        <li>Statuscode der Antwort</li>
+        <li>die Seite, von der Sie kommen</li>
+        <li>Browser, Betriebssystem und Sprache</li>
+      </ul>
+      <p>Vercel verarbeitet diese Daten im Auftrag von webgipfel und hält sie in Protokollen fest. Dort laufen auch die Funktionen der Seite (Anfrage, Assistent, Kundenbereich); webgipfel schreibt in deren Protokolle keine Inhalte Ihrer Eingaben. webgipfel führt die Protokolle nicht mit anderen Daten zusammen. <span data-platzhalter="Nr. 24, Konto Vercel: Maxi prüft die Dauer der Protokolle">Wie lange Vercel die Protokolle aufbewahrt, wird vor dem Live-Gang ergänzt.</span></p>
+      <p>Rechtsgrundlage ist das berechtigte Interesse von webgipfel an einer sicheren, funktionierenden Seite (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+
+      <h3 id="schriften">Schriften und Programme</h3>
+      <p>Die Schriften Host Grotesk und Geist Mono, alle Bilder, Videos und Programme der Seite liegen auf demselben Server wie die Seite. Ihr Browser verbindet sich dafür mit keinem anderen Anbieter, auch nicht mit Google Fonts. Inhalte anderer Anbieter lädt die Seite nur in zwei Fällen: Google Analytics nach Ihrer Zustimmung und den Kalender von Calendly nach Ihrem Klick.</p>
+
+      <h3 id="cookies">Cookie-Fenster und Speicher im Browser</h3>
+      <p>Beim ersten Besuch fragt ein Fenster, ob webgipfel mit Google Analytics zählen darf. „Ablehnen“ und „Zustimmen“ sind gleich groß und gleichwertig. Ohne Zustimmung setzt die Seite keine Cookies und lädt nichts von Google. Ihre Wahl ändern Sie jederzeit über „Cookie-Einstellungen“ ganz unten auf jeder Seite.</p>
+      <p>In Ihrem Browser legt die Seite höchstens diese Einträge an:</p>
+      <ul>
+        <li><code>wg-consent</code> im lokalen Speicher: Ihre Wahl im Cookie-Fenster mit Datum. Der Eintrag gilt zwölf Monate, danach fragt die Seite neu. Er verlässt Ihr Gerät nicht.</li>
+        <li><code>wg-herkunft</code> im Sitzungsspeicher, nur nach Ihrer Zustimmung: über welchen Link mit Herkunfts-Kennung Sie gekommen sind, etwa aus Instagram. Er verschwindet, wenn Sie den Tab schließen, ablehnen oder die Zustimmung widerrufen. Mit einer Projekt-Anfrage oder Rückruf-Bitte geht er an webgipfel.</li>
+        <li><code>wg-assistent-frage</code> im Sitzungsspeicher: Ihre Frage an den KI-Assistenten, wenn Sie darunter auf „Kostenloses Erstgespräch“ klicken. Die Kontaktseite liest sie und löscht den Eintrag sofort.</li>
+        <li><code>_ga</code> und <code>_ga_…</code> als Cookies, nur nach Ihrer Zustimmung: siehe <a href="#google-analytics">Google Analytics</a>.</li>
+      </ul>
+      <p>wg-consent ist technisch nötig, damit die Seite Ihre Wahl beachtet (§&nbsp;25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG), und weist Ihre Einwilligung nach (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c in Verbindung mit Art.&nbsp;7 Abs.&nbsp;1 DSGVO). wg-assistent-frage ist für die Funktion nötig, die Sie mit dem Klick anfordern (§&nbsp;25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG). wg-herkunft speichert die Seite nur mit Ihrer Einwilligung (§&nbsp;25 Abs.&nbsp;1 TDDDG, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO).</p>
+
+      <h3 id="google-analytics">Google Analytics</h3>
+      <p>Nur wenn Sie zustimmen, nutzt webgipfel Google Analytics 4 der Google Ireland Limited. So sieht webgipfel, wie die Seite genutzt wird, und kann sie verbessern. Ausgewertet werden nur Summen.</p>
+      <p>Google Analytics setzt die Cookies _ga und _ga_… mit einer Laufzeit von bis zu 14 Monaten und erfasst:</p>
+      <ul>
+        <li>aufgerufene Seiten, Verweildauer und Zeitpunkt</li>
+        <li>Gerät, Browser, Betriebssystem und Bildschirmgröße</li>
+        <li>ungefähren Ort (Land, Region, Stadt) und die Seite, von der Sie kommen</li>
+        <li>Herkunfts-Kennungen in Links, etwa <code>utm_source=instagram</code></li>
+        <li>Schritte zur Anfrage: Formular begonnen, Schritt im Formular erreicht, Anfrage gesendet, Kalender geöffnet, Termin gebucht, Wechsel vom Assistenten zum Erstgespräch, Klick auf die E-Mail-Adresse</li>
+      </ul>
+      <p>Diese Ereignisse enthalten keine Namen, Adressen oder Texte aus Formularen. Google Analytics 4 speichert keine vollständigen IP-Adressen; Google nutzt die IP-Adresse nur, um den ungefähren Ort zu bestimmen. Google Signale und die Personalisierung von Werbung sind abgeschaltet. <span data-platzhalter="Nr. 25, Konto Google Analytics: Maxi stellt 2 Monate ein">Einzeldaten löscht Google Analytics nach zwei Monaten.</span></p>
+      <p>Google kann die Daten auch an Server der Google LLC in den USA übertragen. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art.&nbsp;45 DSGVO).</p>
+      <p>Rechtsgrundlage ist Ihre Einwilligung: für Cookies und den Zugriff auf Ihr Gerät §&nbsp;25 Abs.&nbsp;1 TDDDG, für die weitere Verarbeitung Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO. Sie widerrufen sie jederzeit über „Cookie-Einstellungen“. Dann schaltet die Seite Google Analytics ab und löscht die Cookies _ga und _ga_… sowie den Eintrag wg-herkunft. Mehr bei Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+      <h3 id="search-console">Google Search Console</h3>
+      <p data-platzhalter="Nr. 26, Konto Search Console: Maxi prüft, ob eingerichtet">webgipfel nutzt die Google Search Console, um zu sehen, bei welchen Suchbegriffen die Seite in der Google-Suche erscheint und ob Google sie fehlerfrei lesen kann. Dafür setzt die Seite keine Cookies und schickt keine Daten über Sie an Google. Google liefert nur zusammengefasste Zahlen aus der eigenen Suche, etwa wie oft die Seite angezeigt und angeklickt wurde.</p>
+
+      <h3 id="links">Referenzprojekte und Links</h3>
+      <p>Die Referenzseiten unter webgipfel.com/referenzen liegen auf demselben Server wie diese Seite, für sie gilt diese Datenschutzerklärung. Sie laden nichts von anderen Anbietern und setzen keine Cookies. Ihre Formulare sind Beispiele und verschicken keine Nachrichten. Zwei Referenzseiten merken sich etwas in Ihrem Browser, das Ihr Gerät nicht verlässt: Isarwave die gewählte Sprache (Eintrag <code>iw-lang</code>) und die Kopie der Website von MAT Elektrotechnik einen Entwurf des Kontaktformulars (Eintrag <code>mat-anfrage-entwurf</code>), bis Sie ihn verwerfen.</p>
+      <p>Links zu Seiten anderer Anbieter führen erst dorthin, wenn Sie klicken. Was dort mit Ihren Daten geschieht, verantwortet der jeweilige Anbieter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="kontakt" data-leiste="Kontakt">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Wenn Sie Kontakt aufnehmen</h2>
+      <p>Ihre Angaben kommen per E-Mail bei webgipfel an. In der Datenbank steht nur eine Zählung ohne Namen.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="projekt-anfrage">Projekt-Anfrage</h3>
+      <p>Im Formular auf der <a href="{{link:anfrage}}">Kontaktseite</a> geben Sie Name, Unternehmen, E-Mail-Adresse und eine kurze Beschreibung Ihres Vorhabens an, dazu freiwillig die Leistungen, um die es geht. Mit der Anfrage gehen die Sprache der Seite und, wenn Sie im Cookie-Fenster zugestimmt haben, die Herkunfts-Kennung mit (wg-herkunft). Daraus entstehen:</p>
+      <ul>
+        <li>eine E-Mail an webgipfel mit allen Angaben. Sie geht über den Versanddienst Resend in ein Postfach bei Google.</li>
+        <li>eine kurze Bestätigung an Ihre E-Mail-Adresse, ebenfalls über Resend. Sie enthält keinen Text aus dem Formular und geht in der Regel höchstens einmal in 24 Stunden an dieselbe Adresse. Kommen an einem Tag ungewöhnlich viele Anfragen an, entfällt sie.</li>
+        <li>eine Zeile in der <a href="#zaehlung">Zählung der Anfragen</a>, ohne Angaben zu Ihrer Person.</li>
+      </ul>
+      <p>webgipfel nutzt die Angaben nur, um Ihre Anfrage zu beantworten und gegebenenfalls ein Angebot zu erstellen. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, weil Ihre Anfrage auf einen Vertrag zielt, im Übrigen das berechtigte Interesse von webgipfel, Anfragen zu beantworten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Mit dem Häkchen im Formular willigen Sie zusätzlich ein (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO). Ohne die Pflichtangaben kann webgipfel Ihre Anfrage nicht bearbeiten. Wie lange die E-Mail bleibt, steht unter <a href="#speicherdauer">Speicherdauer</a>.</p>
+      <p>Gegen Spam prüft der Server, ob das Formular nicht zu schnell abgeschickt wird, und begrenzt die Zahl der Nachrichten je Absender. Dafür hält er aus Ihrer IP-Adresse (höchstens eine Stunde) und Ihrer E-Mail-Adresse (höchstens 24 Stunden) nur nicht umkehrbare Prüfwerte im Arbeitsspeicher und speichert sie nirgends dauerhaft. Rechtsgrundlage ist das berechtigte Interesse von webgipfel, das Formular vor Missbrauch zu schützen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+
+      <h3 id="zaehlung">Zählung der Anfragen</h3>
+      <p>Für jede Anfrage und jede Rückruf-Bitte legt der Server eine Zeile in einer Datenbank bei Supabase an: Art der Nachricht, gewählte Leistungen, Sprache, Herkunfts-Kennung (falls vorhanden) und die volle Stunde des Eingangs. Name, E-Mail-Adresse, Telefonnummer und Texte stehen dort nicht. So sieht webgipfel, wie viele Anfragen kommen und woher, ohne Daten über Sie zu speichern.</p>
+
+      <h3 id="rueckruf">Rückruf</h3>
+      <p>Wenn Sie um einen <a href="{{link:rueckruf}}">Rückruf</a> bitten, geben Sie Ihren Namen, Ihre Telefonnummer und freiwillig an, wann es Ihnen passt. Diese Angaben gehen nur als E-Mail an webgipfel, über Resend in das Postfach bei Google. Ihre Nummer steht in keiner Datenbank; gezählt wird nur, dass eine Rückruf-Bitte kam. webgipfel nutzt die Nummer nur für den Rückruf. <span data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Die E-Mail löscht webgipfel danach.</span></p>
+      <p>Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, dazu Ihre Einwilligung mit dem Häkchen im Formular (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO). Der Schutz gegen Spam arbeitet wie bei der Projekt-Anfrage, nur ohne E-Mail-Adresse.</p>
+
+      <h3 id="calendly">Erstgespräch über Calendly</h3>
+      <p>Einen Termin für das kostenlose Erstgespräch buchen Sie über Calendly (<span data-platzhalter="Nr. 23, Konto Calendly: Anschrift aus dem Vertrag">Calendly LLC, USA</span>). Auf der <a href="{{link:termin}}">Kontaktseite</a> steht zunächst nur ein Platzhalter. Erst wenn Sie auf „Kalender laden“ klicken, lädt Ihr Browser den Kalender von den Servern von Calendly. Vorher fließen keine Daten an Calendly.</p>
+      <p>Nach dem Laden erhält Calendly die Verbindungsdaten Ihres Browsers, etwa IP-Adresse, Browser und Zeitpunkt, und kann Cookies oder ähnliche Techniken einsetzen. Buchen Sie einen Termin, verarbeitet Calendly im Auftrag von webgipfel, was Sie dort eintragen, etwa Name, E-Mail-Adresse und gewählte Zeit, und schickt webgipfel die Buchung. Calendly verarbeitet die Daten auch in den USA. Meldet Calendly der Seite eine Buchung, zählt Google Analytics das als Ereignis, aber nur, wenn Sie dort zugestimmt haben; Angaben aus der Buchung gehen dabei nicht an Google.</p>
+      <p>Rechtsgrundlage für das Laden des Kalenders ist Ihre Einwilligung durch den Klick (§&nbsp;25 Abs.&nbsp;1 TDDDG, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO), für die Buchung Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO. Statt im Kalender können Sie einen Termin auch per E-Mail vereinbaren. Mehr bei Calendly: <a href="https://calendly.com/privacy">calendly.com/privacy</a>.</p>
+
+      <h3 id="e-mail">E-Mail</h3>
+      <p>Schreiben Sie direkt an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>, verarbeitet webgipfel Ihre Adresse und Ihre Nachricht, um zu antworten. Das Postfach liegt bei Google (Google Ireland Limited). Rechtsgrundlage und Speicherdauer sind dieselben wie bei der Projekt-Anfrage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="ki-assistent" data-leiste="KI-Assistent">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>KI-Assistent</h2>
+      <p>Ihre Fragen gehen an Anthropic und bleiben zwölf Monate im Protokoll.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="assistent-daten">Was verarbeitet wird</h3>
+      <p>Auf der Seite <a href="{{seite:assistent}}">KI-Assistent</a> stellen Sie Fragen, die ein KI-Sprachmodell beantwortet: Claude von Anthropic. Die Nutzung ist freiwillig, alle Inhalte der Seite erreichen Sie auch ohne den Assistenten. Die Antworten entstehen automatisch, können Fehler enthalten und sind unverbindlich.</p>
+      <p>Mit jeder Frage schickt Ihr Browser die Sprache der Seite und das bisherige Gespräch mit, also bis zu sechs frühere Fragen und Antworten, damit der Assistent Folgefragen versteht. Der Server von webgipfel gibt Frage und Gespräch an Anthropic weiter. Ihre IP-Adresse gibt er nicht weiter; er hält sie nur kurz als nicht umkehrbaren Prüfwert im Arbeitsspeicher, um die Zahl der Fragen je Besucher zu begrenzen. Bitte schreiben Sie keine persönlichen Daten in das Feld, weder eigene noch die anderer Menschen.</p>
+
+      <h3 id="anthropic">Anthropic</h3>
+      <p>Vertragspartner ist die Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Irland. Sie verarbeitet die Daten im Auftrag von webgipfel. Die Verarbeitung findet auch bei der Anthropic, PBC in den USA statt (548 Market St, PMB 90375, San Francisco, CA 94104). <span data-platzhalter="Nr. 27, Aus der alten Erklärung: mit Bedingungen von Anthropic abgleichen">Anthropic nutzt die Daten nach eigenen Angaben nicht zum Trainieren seiner Modelle und löscht Ein- und Ausgaben in der Regel innerhalb von 30 Tagen. Stuft Anthropic eine Eingabe als Verstoß gegen seine Nutzungsrichtlinien ein, kann sie dort bis zu zwei Jahre gespeichert bleiben.</span> Mehr bei Anthropic: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</p>
+
+      <h3 id="protokoll">Protokoll und Speicherdauer</h3>
+      <p>Jede Frage speichert webgipfel mit der Antwort, der Sprache, dem Zeitpunkt, einer zufälligen Kennung des Gesprächs und der Nummer der Frage im Gespräch in einer Datenbank bei Supabase. Die erste Frage eines Gesprächs legt webgipfel zusätzlich mit ihrer Antwort in einem Zwischenspeicher ab: Stellt jemand später dieselbe Frage, kommt die Antwort von dort und nicht noch einmal von Anthropic. Ihre IP-Adresse oder andere Angaben zu Ihrer Person speichert webgipfel dabei nicht. Solange Sie keine persönlichen Angaben eintragen, lassen sich die Einträge niemandem zuordnen.</p>
+      <p>webgipfel nutzt das Protokoll, um zu sehen, welche Fragen Besucher beschäftigen, und um Seite und Assistent zu verbessern. Nach zwölf Monaten löscht die Datenbank Fragen und Antworten automatisch: im Protokoll zwölf Monate nach der Frage, im Zwischenspeicher zwölf Monate, nachdem die Frage zuletzt gestellt wurde.</p>
+
+      <h3 id="assistent-erstgespraech">Weiter zum Erstgespräch</h3>
+      <p>Klicken Sie unter einer Antwort auf „Kostenloses Erstgespräch“, vermerkt webgipfel im Protokoll nur den Zeitpunkt des Klicks, ohne Angaben zu Ihrer Person. Ihr Browser legt die Frage im Sitzungsspeicher ab (wg-assistent-frage), damit sie auf der Kontaktseite bereitsteht. Die Kontaktseite löscht den Eintrag sofort, an Calendly geht die Frage nie. Übernehmen Sie sie in eine Projekt-Anfrage, geht sie mit dieser an webgipfel.</p>
+
+      <h3 id="assistent-rechtsgrundlage">Rechtsgrundlage</h3>
+      <p>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, soweit Ihre Frage auf einen Vertrag mit webgipfel zielt, im Übrigen das berechtigte Interesse von webgipfel, Fragen von Interessenten schnell zu beantworten, die Seite zu verbessern und den Assistenten vor Missbrauch zu schützen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="kundenbereich" data-leiste="Kundenbereich">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Kundenbereich „Ihr Projekt“</h2>
+      <p>Gespeichert sind Ihr Zugang und der Stand Ihres Projekts, in Ihrem Browser nichts.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Kunden von webgipfel melden sich unter <a href="{{seite:ihr-projekt}}">Ihr Projekt</a> mit Benutzername und Passwort an. Danach sehen sie, in welchem Schritt ihr Projekt steht, eine kurze Zeile zum Stand mit Datum und den Link zur Vorschau ihrer Website.</p>
+      <p>Bei der Anmeldung verarbeitet webgipfel Benutzername, Passwort und die Verbindungsdaten Ihres Browsers. Zu Ihrem Zugang speichert webgipfel in einer Datenbank bei Supabase:</p>
+      <ul>
+        <li>Benutzername und Namen Ihres Projekts</li>
+        <li>Ihr Passwort, nur als nicht umkehrbaren Hashwert</li>
+        <li>die Adresse Ihrer Projektvorschau</li>
+        <li>Art des Projekts, aktuellen Schritt, die Zeile zum Stand und wann er sich zuletzt geändert hat</li>
+        <li>Zeitpunkt der letzten Anmeldung, Zahl der Fehlversuche und eine mögliche Sperre</li>
+        <li>ob der Zugang aktiv ist, dazu eine interne Notiz von webgipfel</li>
+      </ul>
+      <p>Nach acht Fehlversuchen in Folge sperrt die Datenbank den Zugang für 15 Minuten, damit niemand das Passwort errät. Um die Zahl der Anmeldeversuche zu begrenzen, hält der Server aus Ihrer IP-Adresse nur einen nicht umkehrbaren Prüfwert im Arbeitsspeicher (höchstens 15 Minuten); gespeichert wird nichts davon. Der Kundenbereich setzt keine Cookies und legt nichts in Ihrem Browser ab. Nach dem Neuladen der Seite melden Sie sich neu an.</p>
+      <p>Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, weil der Kundenbereich Ihnen den Fortschritt Ihres Auftrags zeigt, dazu das berechtigte Interesse an einem sicheren Zugang (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wann webgipfel den Zugang löscht, steht unter <a href="#speicherdauer">Speicherdauer</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="dienstleister" data-leiste="Dienstleister">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Dienstleister und Übermittlung in Drittländer</h2>
+      <p>Sechs Anbieter verarbeiten Daten im Auftrag von webgipfel, einige auch außerhalb der EU.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Für den Betrieb der Seite setzt webgipfel diese Dienstleister ein. Sie verarbeiten Daten nur im Auftrag und nach Weisung von webgipfel (Art.&nbsp;28 DSGVO):</p>
+      <ul>
+        <li>Vercel (Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA): Hosting der Seite und ihrer Server-Funktionen</li>
+        <li>Supabase (Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992): Datenbank für Zählung, KI-Assistent und Kundenbereich. <span data-platzhalter="Nr. 28, Konto Supabase: Maxi prüft die Region">Die Daten liegen auf Servern in Frankfurt am Main.</span> Mehr bei Supabase: <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
+        <li>Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA): Versand der E-Mails aus den Formularen</li>
+        <li>Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland): E-Mail-Postfach und, nach Ihrer Einwilligung, Google Analytics</li>
+        <li>Anthropic (Anschrift unter <a href="#anthropic">Anthropic</a>): Antworten des KI-Assistenten</li>
+        <li>Calendly (Calendly LLC, USA): Terminbuchung, erst nach Ihrem Klick</li>
+      </ul>
+      <p data-platzhalter="Nr. 29, Verträge zur Auftragsverarbeitung: Maxi schließt ab (Recht/Auftragsverarbeitung.md)">Mit allen diesen Dienstleistern hat webgipfel einen Vertrag zur Auftragsverarbeitung geschlossen.</p>
+      <p>Die Dienstleister sitzen teils außerhalb der EU (USA, Singapur) oder verarbeiten Daten auch dort. Für die USA stützt sich die Übermittlung auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art.&nbsp;45 DSGVO), soweit der Anbieter danach zertifiziert ist. Im Übrigen stützt sie sich auf Standardvertragsklauseln der EU-Kommission (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO).</p>
+      <p>Darüber hinaus gibt webgipfel Daten nur weiter, wenn ein Gesetz es verlangt (etwa an Behörden, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO), wenn es für einen Auftrag nötig ist (etwa an Steuerberatung oder Bank, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b oder f DSGVO) oder wenn Sie eingewilligt haben.</p>
+
+      <h3 id="ueberwachung">Ausfall-Warnung und Fehler-Meldungen</h3>
+      <p data-platzhalter="Nr. 30, Überwachung entsteht in Phase 5">Ein Prüfdienst ruft die Seite regelmäßig auf und meldet webgipfel per E-Mail, wenn sie nicht erreichbar ist. Scheitern Formular, Anmeldung oder Assistent, bekommt webgipfel eine kurze Fehler-Meldung per E-Mail über Resend, ohne Angaben zu Ihrer Person. Anbieter und Einzelheiten werden ergänzt, sobald die Überwachung eingerichtet ist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="speicherdauer" data-leiste="Speicherdauer">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Wie lange Daten bleiben</h2>
+      <p>Gesetzliche Aufbewahrungspflichten gehen den Fristen hier vor.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="fristen-kontakt">Anfragen, Termine und Kunden</h3>
+      <ul>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Projekt-Anfrage und E-Mails: Kommt kein Auftrag zustande, löscht webgipfel sie spätestens sechs Monate nach der letzten Nachricht. Kommt ein Auftrag zustande, bleibt geschäftliche Post so lange, wie Handels- und Steuerrecht es vorschreiben (sechs oder zehn Jahre, §&nbsp;257 HGB, §&nbsp;147 AO).</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Rückruf-Bitte: webgipfel löscht die E-Mail mit Ihrer Nummer nach dem Rückruf, spätestens nach einem Monat.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Termine über Calendly: Buchungen bleiben bis nach dem Termin, danach gelten die Fristen der Projekt-Anfrage.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Kundenbereich: solange Ihr Projekt oder Ihre Betreuung läuft. Danach löscht webgipfel den Zugang innerhalb von drei Monaten.</li>
+        <li>Zählung der Anfragen: enthält keine Angaben zu Personen und bleibt, solange webgipfel sie für Auswertungen braucht.</li>
+      </ul>
+
+      <h3 id="fristen-seite">Seite, Assistent und Browser</h3>
+      <ul>
+        <li>KI-Assistent: Fragen und Antworten zwölf Monate, danach löscht die Datenbank sie automatisch.</li>
+        <li><span data-platzhalter="Nr. 25, Konto Google Analytics: Maxi stellt 2 Monate ein">Google Analytics: Cookies bis zu 14 Monate, Einzeldaten zwei Monate.</span></li>
+        <li><span data-platzhalter="Nr. 24, Konto Vercel und Resend: Maxi prüft die Dauer">Server-Protokolle bei Vercel und Versanddaten bei Resend: wird vor dem Live-Gang ergänzt.</span></li>
+        <li>Prüfwerte gegen Spam und Missbrauch: nur im Arbeitsspeicher, höchstens 24 Stunden.</li>
+        <li>Im Browser: wg-consent zwölf Monate, Einträge im Sitzungsspeicher bis Sie den Tab schließen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="rechte" data-leiste="Ihre Rechte">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Ihre Rechte</h2>
+      <p>Eine formlose E-Mail an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> genügt.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Sie haben gegenüber webgipfel das Recht auf</p>
+      <ul>
+        <li>Auskunft über Ihre Daten (Art.&nbsp;15 DSGVO)</li>
+        <li>Berichtigung (Art.&nbsp;16 DSGVO) und Löschung (Art.&nbsp;17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art.&nbsp;18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art.&nbsp;20 DSGVO)</li>
+        <li>Widerspruch gegen die Verarbeitung (Art.&nbsp;21 DSGVO, siehe unten)</li>
+        <li>Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art.&nbsp;7 Abs.&nbsp;3 DSGVO)</li>
+      </ul>
+
+      <h3 id="widerruf">Widerruf</h3>
+      <p>Eine Einwilligung können Sie jederzeit widerrufen. Was bis dahin verarbeitet wurde, bleibt rechtmäßig. Die Einwilligung zu Google Analytics widerrufen Sie am einfachsten über „Cookie-Einstellungen“ ganz unten auf jeder Seite, alles andere per E-Mail.</p>
+
+      <h3 id="widerspruch">Widerspruch</h3>
+      <p>Stützt sich eine Verarbeitung auf das berechtigte Interesse von webgipfel (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen. webgipfel stellt die Verarbeitung dann ein, außer es gibt zwingende schutzwürdige Gründe, die überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+
+      <h3 id="beschwerde">Beschwerde</h3>
+      <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für webgipfel zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de">www.lda.bayern.de</a>. Sie können sich auch an die Behörde an Ihrem Wohnort wenden.</p>
+
+      <h3 id="automatisiert">Keine automatisierten Entscheidungen</h3>
+      <p>webgipfel trifft keine Entscheidungen über Sie, die allein auf automatischer Verarbeitung beruhen und Ihnen gegenüber rechtlich wirken (Art.&nbsp;22 DSGVO). Der KI-Assistent beantwortet nur Fragen.</p>
+
+      <h3 id="aenderungen">Änderungen</h3>
+      <p>Ändern sich die Seite oder die Rechtslage, passt webgipfel diese Erklärung an. Es gilt die Fassung mit dem Stand oben auf dieser Seite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Bereit, über Ihr <em>Projekt</em> zu sprechen?</h2>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

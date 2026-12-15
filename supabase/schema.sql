@@ -71,6 +71,9 @@ as $$
 $$;
 
 -- Sicht für das Dashboard ---------------------------------------------------
+-- Vorher löschen (sie enthält keine Daten): Hat supabase/assistent.sql die Sicht schon um Spalten erweitert,
+-- könnte „create or replace“ sie sonst nicht wieder verkleinern. Danach assistent.sql noch einmal ausführen.
+drop view if exists public.fragen_uebersicht;
 create or replace view public.fragen_uebersicht
 with (security_invoker = true) as
 select a.erstellt_am,

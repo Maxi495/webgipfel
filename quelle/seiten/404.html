@@ -1,0 +1,40 @@
+---
+# Fehlerseite: Vercel zeigt 404.html unter jeder Adresse, die es nicht gibt (auch unter /en/…). Darum nur absolute
+# Adressen (bauen.mjs setzt sie so). art: fehler setzt noindex und hält die Seite aus der Sitemap.
+# Entscheidung der Leitung: Knöpfe und Sicherheiten-Zeile nur am Ende, im Einstieg die Wege.
+titel: Seite nicht gefunden | webgipfel
+beschreibung: Diese Adresse gibt es auf webgipfel.com nicht. Von hier geht es zur Startseite, zu den Leistungen oder zum Kontakt.
+art: fehler
+---
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Hier geht es nicht weiter<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Diese Seite gibt es nicht (Fehler 404)</span>
+  </h1>
+</section>
+
+<!-- Wege: Leistungs-Zeilen (Anordnung eingebettet, steht am Rechner im ersten Bildschirm). Die englische Zeile
+     hilft Besuchern, die unter /en/… hier landen. -->
+<section class="abschnitt weiss" id="wege" data-leiste="Wege">
+  <div class="breite">
+    <header class="abschnittskopf">
+      <h2>Wohin möchten Sie?</h2>
+      <p>Vielleicht steckt ein Tippfehler in der Adresse, oder der Link ist veraltet.</p>
+    </header>
+    <ul class="leistungszeilen">
+      <li><a class="leistungszeile" href="{{seite:start}}"><span class="leistungszeile-name">Startseite</span><span class="leistungszeile-text">Was webgipfel macht, mit Leistungen und Projekten im Überblick.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      <li><a class="leistungszeile" href="{{seite:leistungen}}"><span class="leistungszeile-name">Leistungen</span><span class="leistungszeile-text">Alle zehn Leistungen, von Websites bis zur Betreuung.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      <li><a class="leistungszeile" href="{{seite:kontakt}}"><span class="leistungszeile-name">Kontakt</span><span class="leistungszeile-text">Projekt anfragen, Erstgespräch vereinbaren oder um Rückruf bitten.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      <li lang="en"><a class="leistungszeile" href="/en/" hreflang="en"><span class="leistungszeile-name">English</span><span class="leistungszeile-text">This page does not exist. Go to the English homepage.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Lieber gleich über Ihr <em>Projekt</em> sprechen?</h2>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+/* Kontaktseite (/kontakt) und Danke-Seite. Lädt blockierend (css: im Kopfblock), weil das Umschalten der drei
+   Wege und die Anordnung des ersten Bildschirms vor der ersten Anzeige feststehen müssen. Klein halten.
+   Nur Werte aus werte.css, Vorsilbe s-kontakt-. */
+
+/* ---- Drei Wege: Der gewählte Weg zeigt seinen Teil. Nur CSS (geht ohne JavaScript, springt nicht beim Laden).
+   Browser ohne :has zeigen alle drei Teile untereinander. ---- */
+.s-kontakt-satz:not([data-fuer="anfrage"]) { display: none; }
+@supports selector(:has(*)) {
+  .s-kontakt-teil, .s-kontakt-satz { display: none; }
+  main:has(#weg-wahl-anfrage:checked) :is(#weg-anfrage, .s-kontakt-satz[data-fuer="anfrage"]),
+  main:has(#weg-wahl-termin:checked) :is(#weg-termin, .s-kontakt-satz[data-fuer="termin"]),
+  main:has(#weg-wahl-rueckruf:checked) :is(#weg-rueckruf, .s-kontakt-satz[data-fuer="rueckruf"]) { display: block; }
+}
+@supports not selector(:has(*)) { .s-kontakt-teil + .s-kontakt-teil { margin-top: var(--abstand-8); } }
+
+/* Nach einer Wahl oder einem Schritt gleitet der neue Teil herein (Muster Hereingleiten, kurz wie kleine Zustände).
+   Erst nach der ersten Bedienung (Klasse vom Skript), damit beim Laden nichts in Bewegung ist. */
+.s-kontakt-bewegt :is(.s-kontakt-teil, .s-kontakt-schritt, .s-kontakt-erledigt) { animation: s-kontakt-herein var(--dauer-mittel) var(--verlauf-aus) both; }
+@keyframes s-kontakt-herein { from { opacity: 0; transform: translateY(var(--weg)); } }
+@media (prefers-reduced-motion: reduce) { .s-kontakt-bewegt :is(.s-kontakt-teil, .s-kontakt-schritt, .s-kontakt-erledigt) { animation: none; } }
+
+/* ---- Gründer: am Handy knapp über dem Formular (kleine Fotos neben dem Satz), ab 900 px rechts daneben ---- */
+.s-kontakt-gruender { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: var(--abstand-4); }
+.s-kontakt-gesichter { display: grid; grid-template-columns: repeat(2, 3.5rem); gap: var(--abstand-2); margin: 0; }
+.s-kontakt-person { margin: 0; }
+.s-kontakt-person figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.s-kontakt-satz { max-width: 18em; margin: 0; }
+.s-kontakt-zusagen, .s-kontakt-mail { grid-column: 1 / -1; margin: 0; }
+.s-kontakt-mail { font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.s-kontakt-mail a { color: var(--text); }
+.s-kontakt-bild { display: none; }
+@media (min-width: 900px) {
+  .s-kontakt-gruender { grid-template-columns: minmax(0, 1fr); gap: var(--abstand-5); }
+  .s-kontakt-gesichter { grid-template-columns: repeat(2, minmax(0, 8rem)); gap: var(--abstand-4); }
+  .s-kontakt-person figcaption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: var(--abstand-2); font-size: var(--gr-klein); font-weight: var(--gewicht-stark); line-height: var(--zh-klein); }
+  .s-kontakt-bild { display: block; max-width: 16rem; margin-top: var(--abstand-4); }
+}
+
+/* ---- Formular in Schritten ---- */
+.s-kontakt-formular { max-width: none; }
+.s-kontakt-schritt { display: grid; gap: var(--abstand-5); }
+.s-kontakt-schritt[hidden] { display: none; }
+.s-kontakt-schritt-titel { margin: 0; }
+.s-kontakt-schritt-titel:focus { outline: none; }
+.s-kontakt-schritt-titel:focus-visible { outline: var(--strich-fokus) solid var(--fokus); outline-offset: 3px; }
+.s-kontakt-formular .wahlfeld > legend { margin-bottom: var(--abstand-2); }
+.s-kontakt-steuerung { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-3); }
+.s-kontakt-steuerung [hidden] { display: none; }
+.s-kontakt-status { flex-basis: 100%; margin: 0; }
+.s-kontakt-steuerung > .knopf[aria-disabled="true"] { cursor: progress; }
+.s-kontakt-status:empty, .s-kontakt-meldung:empty { display: none; }
+@media (max-width: 599px) {
+  .s-kontakt-steuerung > .knopf { flex: 1 1 auto; }
+}
+
+/* Prüfen: Angaben untereinander, je mit „Ändern“ */
+.s-kontakt-pruefen { display: grid; margin: 0; hyphens: manual; }
+.s-kontakt-pruefen > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--abstand-1) var(--abstand-4); padding-block: var(--abstand-4); border-top: var(--strich) solid var(--linie); }
+.s-kontakt-pruefen > div:last-child { border-bottom: var(--strich) solid var(--linie); }
+.s-kontakt-pruefen dt { grid-column: 1; font-size: var(--gr-klein); font-weight: var(--gewicht-stark); line-height: var(--zh-klein); }
+.s-kontakt-pruefen dd { grid-column: 1; margin: 0; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); white-space: pre-line; overflow-wrap: anywhere; }
+.s-kontakt-pruefen dd:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.s-kontakt-aendern {
+  min-height: var(--ziel);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--gewicht-stark);
+  text-decoration: underline;
+  text-decoration-thickness: var(--strich);
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .s-kontakt-aendern:hover { color: var(--akzent); } }
+
+/* Honigtopf: aus dem Bild geschoben (nicht display:none), für Menschen unsichtbar */
+.s-kontakt-falle { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+
+/* Ohne JavaScript, Notiz mit der Frage an den Assistenten, Link zum Kalender */
+.s-kontakt-ohne { margin-bottom: var(--abstand-6); }
+.s-kontakt-kalender-link, .s-kontakt-notiz { margin-top: var(--abstand-5); }
+.s-kontakt-notiz { display: grid; gap: var(--abstand-2); }
+.s-kontakt-notiz[hidden] { display: none; }
+.s-kontakt-notiz p { margin: 0; hyphens: manual; }
+.s-kontakt-frage { white-space: pre-line; overflow-wrap: anywhere; }
+.s-kontakt-erledigt:focus { outline: none; }

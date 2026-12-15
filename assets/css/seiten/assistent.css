@@ -1,0 +1,101 @@
+/* KI-Assistent (/assistent, /en/assistant). Lädt blockierend (Kopfblock „css:“), weil das Gespräch im ersten
+   Bildschirm steht. Nur Werte aus werte.css, Klassen mit Vorsilbe s-assistent-.
+   Das Lade-Symbol ist der „Orb“ der alten Seite in den neuen Farben, ohne Verlauf: zwei gegenläufige Bögen mit
+   runden Enden (außen Akzent, innen Knopf-Grund) um den runden Punkt in der Mitte. */
+
+/* ---- Kasten ---- */
+.s-assistent { display: grid; gap: var(--abstand-6); padding: var(--abstand-5); border-radius: var(--ecke); }
+@media (min-width: 600px) { .s-assistent { padding: var(--abstand-7); } }
+@media (min-width: 900px) { .einstieg > .s-assistent { grid-column: 1 / 10; } }
+
+.s-assistent-start { display: flex; align-items: center; gap: var(--abstand-5); }
+@media (max-width: 599px) {
+  .s-assistent-start { flex-direction: column; align-items: flex-start; gap: var(--abstand-4); }
+  .s-assistent-orb-gross { width: 3.5rem; height: 3.5rem; }
+}
+.s-assistent-einleitung { margin: 0; max-width: 30em; hyphens: manual; font-size: var(--gr-text); line-height: var(--zh-text); }
+.s-assistent[data-leer="nein"] :is(.s-assistent-start, .s-assistent-ideen) { display: none; }
+.s-assistent[data-leer="ja"] .s-assistent-verlauf { display: none; }
+
+/* ---- Gespräch ---- */
+.s-assistent-verlauf { display: grid; gap: var(--abstand-6); margin: 0; padding: 0; list-style: none; }
+.s-assistent-verlauf > li { display: grid; gap: var(--abstand-3); max-width: none; margin: 0; padding: 0; }
+.s-assistent-wer { margin: 0; font-size: var(--gr-label); font-weight: var(--gewicht-stark); letter-spacing: var(--lw-label); text-transform: uppercase; color: var(--nebentext); }
+.s-assistent-frage { justify-self: end; display: grid; gap: var(--abstand-1); max-width: min(30em, 90%); padding: var(--abstand-3) var(--abstand-4); border-radius: var(--ecke); }
+.s-assistent-frage .s-assistent-wer { color: var(--nebentext); }
+.s-assistent-frage p:last-child { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.s-assistent-antwort { display: grid; gap: var(--abstand-3); justify-items: start; }
+.s-assistent-text { max-width: var(--zeilenbreite); margin: 0; font-size: var(--gr-text); line-height: var(--zh-text); white-space: pre-line; overflow-wrap: anywhere; }
+.s-assistent-text:empty { display: none; }
+.s-assistent-status { display: flex; align-items: center; gap: var(--abstand-3); margin: 0; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.s-assistent-status:empty { display: none; }
+.s-assistent-status[data-art="fehler"] { align-items: flex-start; font-weight: var(--gewicht-stark); color: var(--fehler); }
+.s-assistent-status .symbol { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .05em; }
+.s-assistent-antwort .knopf { margin-top: var(--abstand-2); }
+
+/* ---- Lade-Symbol (Orb) ---- */
+.s-assistent-orb { flex: none; display: block; width: 2.25rem; height: 2.25rem; overflow: visible; }
+.s-assistent-orb-gross { width: 4.5rem; height: 4.5rem; }
+@media (min-width: 900px) { .s-assistent-orb-gross { width: 5.5rem; height: 5.5rem; } }
+.s-assistent-orb circle { transform-box: fill-box; transform-origin: center; }
+.s-assistent-orb-aussen, .s-assistent-orb-innen { fill: none; stroke-width: 2.25; stroke-linecap: round; }
+.s-assistent-orb-aussen { stroke: var(--akzent); stroke-dasharray: 64 36; transform: rotate(-90deg); }
+.s-assistent-orb-innen { stroke: var(--knopf-grund); stroke-dasharray: 38 62; transform: scaleX(-1) rotate(160deg); }
+.s-assistent-orb-kern { fill: var(--akzent); }
+.s-assistent-orb.ist-am-drehen .s-assistent-orb-aussen { animation: s-assistent-dreh 1.3s cubic-bezier(.62, .08, .38, .92) infinite; }
+.s-assistent-orb.ist-am-drehen .s-assistent-orb-innen { animation: s-assistent-gegen 2.3s linear infinite; }
+.s-assistent-orb.ist-am-drehen .s-assistent-orb-kern { animation: s-assistent-kern .65s ease-in-out infinite alternate; }
+.s-assistent-orb.ist-hallo .s-assistent-orb-aussen { animation: s-assistent-dreh 1.6s cubic-bezier(.62, .08, .38, .92) .25s 1; }
+.s-assistent-orb.ist-hallo .s-assistent-orb-innen { animation: s-assistent-gegen 1.9s var(--verlauf-beide) .25s 1; }
+@keyframes s-assistent-dreh { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+@keyframes s-assistent-gegen { from { transform: scaleX(-1) rotate(160deg); } to { transform: scaleX(-1) rotate(520deg); } }
+@keyframes s-assistent-kern { from { transform: scale(.7); } to { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .s-assistent-orb circle { animation: none !important; }
+}
+
+/* ---- Beispielfragen ---- */
+.s-assistent-ideen { display: grid; gap: var(--abstand-3); }
+.s-assistent-ideen .label { margin: 0; color: var(--nebentext); }
+.s-assistent-ideen-liste { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-3); margin: 0; padding: 0; list-style: none; }
+.s-assistent-ideen-liste > li { max-width: none; margin: 0; padding: 0; }
+.s-assistent-idee {
+  min-height: var(--ziel); padding: var(--abstand-2) var(--abstand-4);
+  border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke);
+  background: transparent; color: var(--text); font: inherit; font-size: var(--gr-klein); line-height: var(--zh-klein); text-align: left;
+  cursor: pointer; transition: border-color var(--dauer-kurz), color var(--dauer-kurz);
+}
+@media (hover: hover) and (pointer: fine) { .s-assistent-idee:hover { border-color: var(--akzent); color: var(--akzent); } }
+/* Gesperrt (ohne JavaScript, während der Assistent schreibt): sichtbar blass, nicht wie bedienbar */
+.s-assistent-idee:disabled { cursor: default; color: var(--nebentext); border-color: var(--linie); }
+
+/* ---- Formular (Feld und Bezeichnung kommen aus dem eingebetteten CSS, Baustein 18). Das Eingabefeld ist hier
+   niedriger als textarea.eingabe (10rem), darum die stärkere Regel. ---- */
+.s-assistent-sperre { display: grid; gap: var(--abstand-6); min-width: 0; margin: 0; padding: 0; border: 0; }
+.s-assistent-zeile { display: grid; gap: var(--abstand-3); }
+@media (min-width: 600px) { .s-assistent-zeile { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+.s-assistent textarea.s-assistent-eingabe {
+  display: block; width: 100%; min-height: calc(var(--ziel) * 2); max-height: 16rem;
+  padding: var(--abstand-3) var(--abstand-4);
+  border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke);
+  background-color: var(--flaeche); color: var(--text);
+  font: inherit; font-size: var(--gr-text); line-height: var(--zh-text);
+  resize: none; overflow-y: auto;
+}
+.s-assistent-senden { min-height: calc(var(--ziel) + var(--abstand-1)); }
+.s-assistent-zaehler { margin: 0; font-size: var(--gr-mono); color: var(--nebentext); text-align: right; max-width: none; }
+.s-assistent-formular .feld-fehler[hidden], .s-assistent-zaehler[hidden] { display: none; }
+.s-assistent-hinweis { max-width: 40em; margin: 0; hyphens: manual; }
+.s-assistent-hinweis a, .s-assistent-ohne a { color: var(--akzent); }
+.s-assistent-ohne { margin: 0; max-width: 34em; font-weight: var(--gewicht-stark); }
+
+/* Falle für Programme: für Menschen unsichtbar, nicht erreichbar */
+.s-assistent-falle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Neues Gespräch ---- */
+.s-assistent-neu-zeile { margin: 0; }
+.s-assistent-neu {
+  min-height: var(--ziel); padding: 0; border: 0; background: none; color: var(--akzent);
+  font: inherit; font-size: var(--gr-klein); font-weight: var(--gewicht-stark);
+  text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}

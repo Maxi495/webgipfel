@@ -1,0 +1,108 @@
+---
+titel: KI-Assistent: Fragen an die Webagentur | webgipfel
+beschreibung: Fragen zu Websites, SEO, KI oder 3D? Der KI-Assistent von webgipfel aus München antwortet sofort und versteht auch Folgefragen.
+art: seite
+pfad: KI-Assistent
+css: /assets/css/seiten/assistent.css
+knoepfe: ende
+js: /assets/js/seiten/assistent.js
+---
+<!-- KI-Assistent (Phase 4, Agent AS). Ersetzt die alte assistent.html.
+     Aufbau: Einstieg mit dem Gespräch (grau) · Was der Assistent weiß (hellweiß) · Anfrage (dunkel).
+     Knöpfe nur am Ende (Entscheidung der Leitung für diese Seite); unter jeder Antwort führt der Knopf
+     „Kostenloses Erstgespräch“ zur Kontaktseite und nimmt die Frage mit (sessionStorage wg-assistent-frage).
+     Seiteneigenes CSS lädt blockierend (css:), weil das Gespräch im ersten Bildschirm steht; ohne es
+     würde der Kasten beim Nachladen verrutschen. Verhalten: assets/js/seiten/assistent.js, Server: api/frage.js.
+     Ohne JavaScript ist das Formular gesperrt (kein Abschicken in die Adresse), der Hinweis darunter nennt
+     die anderen Wege. Kreative Momente: Punkt der Hauptüberschrift, Begrüßung des Lade-Symbols. -->
+
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Ihre Frage an webgipfel, sofort beantwortet<span class="punkt">.</span></span>
+    <span class="einstieg-klein">KI-Assistent zu Angebot, Ablauf und Ihrem Webauftritt</span>
+  </h1>
+
+  <div class="s-assistent flaeche" data-assistent data-leer="ja">
+    <div class="s-assistent-start" data-assistent-start>
+      <svg class="s-assistent-orb s-assistent-orb-gross" data-assistent-hallo viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="s-assistent-orb-aussen" cx="24" cy="24" r="21" pathLength="100"/><circle class="s-assistent-orb-innen" cx="24" cy="24" r="13" pathLength="100"/><circle class="s-assistent-orb-kern" cx="24" cy="24" r="4.5"/></svg>
+      <p class="s-assistent-einleitung">Fragen Sie nach Leistungen, Ablauf oder Ihrem eigenen Vorhaben. Auf Nachfragen geht der Assistent ein.</p>
+    </div>
+
+    <noscript><p class="s-assistent-ohne">Der KI-Assistent braucht JavaScript. Ihre Frage können Sie auch im <a href="{{link:termin}}">kostenlosen Erstgespräch</a> stellen oder per E-Mail an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> schicken.</p></noscript>
+
+    <ol class="s-assistent-verlauf" data-assistent-verlauf aria-label="Gespräch"></ol>
+
+    <form class="s-assistent-formular" data-assistent-formular novalidate>
+      <fieldset class="s-assistent-sperre" data-assistent-sperre disabled>
+        <legend class="nur-vorlesen">Frage an den KI-Assistenten</legend>
+        <div class="s-assistent-ideen" data-assistent-ideen>
+          <p class="label">Zum Beispiel</p>
+          <ul class="s-assistent-ideen-liste">
+            <li><button class="s-assistent-idee" type="button">Wie läuft ein Projekt ab?</button></li>
+            <li><button class="s-assistent-idee" type="button">Was kostet eine Website?</button></li>
+            <li><button class="s-assistent-idee" type="button">Lohnt sich SEO für meinen Betrieb?</button></li>
+            <li><button class="s-assistent-idee" type="button">Meine Website ist alt. Was tun?</button></li>
+          </ul>
+        </div>
+        <div class="s-assistent-falle" aria-hidden="true">
+          <label for="assistent-webseite">Webseite</label>
+          <input id="assistent-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="feld">
+          <label class="feld-name" for="assistent-frage" data-assistent-name data-weiter="Ihre nächste Frage">Ihre Frage</label>
+          <div class="s-assistent-zeile">
+            <textarea class="eingabe s-assistent-eingabe" id="assistent-frage" name="frage" rows="2" maxlength="500" enterkeyhint="send" autocomplete="off" aria-describedby="assistent-hinweis"></textarea>
+            <button class="knopf knopf-haupt s-assistent-senden" type="submit"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Senden">Senden</span></span></button>
+          </div>
+          <p class="feld-fehler" id="assistent-fehler" data-assistent-fehler hidden><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><span data-assistent-fehlertext>Bitte geben Sie zuerst eine Frage ein.</span></p>
+          <p class="s-assistent-zaehler mono" data-assistent-zaehler aria-hidden="true" hidden></p>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="feld-hilfe s-assistent-hinweis" id="assistent-hinweis">Hier antwortet ein KI-Assistent. Fragen und Antworten werden zwölf Monate gespeichert, bitte geben Sie deshalb keine persönlichen Daten ein. Mehr dazu in der <a href="{{seite:datenschutz}}#ki-assistent">Datenschutzerklärung</a>.</p>
+    <p class="s-assistent-neu-zeile" data-assistent-neu-zeile hidden><button class="s-assistent-neu" type="button" data-assistent-neu>Neues Gespräch beginnen</button></p>
+    <p class="nur-vorlesen" data-assistent-ansage aria-live="polite"></p>
+  </div>
+
+  <!-- Vorlagen für das Skript: Texte und Knopf in der Sprache der Seite -->
+  <template data-assistent-knopf><!-- teil:knopf-termin --></template>
+  <template data-assistent-texte>
+    <p data-t="ich">KI-Assistent</p>
+    <p data-t="du">Ihre Frage</p>
+    <p data-t="schreibt">Der Assistent schreibt</p>
+    <p data-t="fertig">Antwort des Assistenten:</p>
+    <p data-t="leer">Bitte geben Sie zuerst eine Frage ein.</p>
+    <p data-t="technik">Das hat gerade nicht geklappt. Bitte senden Sie die Frage noch einmal oder schreiben Sie an webgipfel51@gmail.com.</p>
+    <p data-t="offline">Keine Verbindung zum Internet. Bitte prüfen Sie die Verbindung und senden Sie die Frage noch einmal.</p>
+    <p data-t="limit">Für den Moment sind es zu viele Fragen. Bitte versuchen Sie es in ein paar Minuten noch einmal oder wählen Sie das kostenlose Erstgespräch.</p>
+    <p data-t="abgelehnt">Auf diese Frage antwortet der Assistent nicht. Bitte formulieren Sie sie anders oder stellen Sie sie im kostenlosen Erstgespräch.</p>
+    <p data-t="unterbrochen">Die Verbindung ist abgebrochen, die Antwort ist vielleicht unvollständig. Senden Sie die Frage bei Bedarf noch einmal.</p>
+    <p data-t="zulang">Das Gespräch ist zu lang geworden. Bitte beginnen Sie ein neues Gespräch und stellen Sie die Frage dort.</p>
+  </template>
+</section>
+
+<section class="abschnitt weiss" id="hinweise" data-leiste="Was er weiß">
+  <div class="breite">
+    <div class="kapitel" data-herein>
+      <h2>Was der Assistent weiß</h2>
+      <p>Grundlage ist das Angebot von webgipfel: die zehn Leistungen, der Ablauf und die Bedingungen. Allgemeine Fragen zu Websites, SEO oder KI beantwortet er auch. Für Ihr konkretes Vorhaben sind die Gründer da.</p>
+      <ul>
+        <li>Preise und Projektdauer nennt er nicht, beides klärt das Erstgespräch</li>
+        <li>Nachfragen im selben Gespräch versteht er</li>
+        <li>Gespräche werden zwölf Monate gespeichert und dann gelöscht</li>
+        <li>Persönlich antworten die Gründer, innerhalb von 24 Stunden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Lieber direkt mit den <em>Gründern</em> sprechen?</h2>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>
+

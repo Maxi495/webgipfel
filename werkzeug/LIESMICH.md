@@ -10,7 +10,7 @@ Alle Befehle laufen im Ordner `website`. Nötig ist nur Node 22, keine weiteren 
 |---|---|
 | `node werkzeug/bauen.mjs` | baut alle Seiten aus `quelle/seiten/` und schreibt `assets/css/seite.css` und `sitemap.xml` |
 | `node werkzeug/bauen.mjs --pruefen` | schreibt nichts, meldet nur, ob das fertige HTML zu den Quellen passt (Ende mit Fehlercode 1, wenn nicht) |
-| `node werkzeug/bauen.mjs --platzhalter` | listet alle Stellen mit `data-platzhalter` (Datei, Zeile, Auszug) |
+| `node werkzeug/bauen.mjs --platzhalter` | listet alle Stellen mit `data-platzhalter` (Datei, Zeile, Auszug); seit Korrektur Phase 4 jedes markierte Element, auch wenn mehrere dicht beieinander stehen |
 | `node werkzeug/bauen.mjs --verweise` | listet die internen Links der echten Seiten (ohne Stilproben): `neu` (Seite aus `quelle/seiten/`), `ref` (Referenzseite), `alt` (Seite der alten Website), `fehlt` (gibt es nicht). Vor dem Live-Gang darf nichts `alt` oder `fehlt` sein |
 | `node werkzeug/bauen.mjs --ersetzen seo.html` | erlaubt, eine Seite der alten Website zu überschreiben (nur wenn sie bewusst ersetzt wird). Nur der Name direkt nach `--ersetzen` zählt; jede andere Angabe ohne Bindestrich bricht mit „unbekannte Angabe“ ab |
 | `node werkzeug/bauen.mjs --hilfe` | kurze Hilfe |
@@ -96,6 +96,8 @@ leistung: seo
 | `bild` | nein | Adresse ab `/` | Vorschaubild für soziale Netze (1200 × 630). Auf der Startseite auch `image` in den Unternehmensangaben |
 | `css` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei nur für diese Seite, lädt **blockierend** (nur wenn der erste Bildschirm sie braucht) |
 | `css-spaet` | nein | Adressen ab `/`, mit Komma getrennt | zusätzliche CSS-Datei, die wie `seite.css` lädt, ohne die erste Anzeige aufzuhalten. Für alles unterhalb des ersten Bildschirms, z. B. `css-spaet: /assets/css/oberflaechen.css` |
+| `js` | nein | Adressen ab `/`, mit Komma getrennt | seiteneigenes Skript (seit Korrektur Phase 4), z. B. `js: /assets/js/seiten/kontakt.js`. Steht im Kopf mit `defer` nach `site.js` und läuft nach dem Aufbau der Seite. Die Prüfsumme (`?v=…`) setzt das Skript; kein `<script>` mehr von Hand ans Ende der Quelle |
+| `knoepfe` | nein | `beide` (Standard), `ende`, `keine` | wie oft `<!-- teil:knoepfe -->` stehen soll; nur für den Hinweis beim Bauen. `ende` für Seiten mit Knöpfen nur am Ende (Assistent), `keine` für Seiten ohne Knopfgruppe (Ihr Projekt). Entscheidung der Leitung Phase 4 |
 
 Unbekannte Schlüssel, falsche Werte und unbekannte Marker brechen den Bau mit einer deutschen Fehlermeldung samt Zeilennummer ab.
 
@@ -187,7 +189,7 @@ Jede Datei `<name>.html` in `quelle/teile/` oder einem Unterordner (z. B. `quell
 
 - `assets/css/werte.css` und `grund.css` (F1) sowie der Teil von `geruest.css` vor der Zeile `/* @kritisch-ende */` werden verkleinert in jede Seite eingebettet. Das ist alles, was der erste Bildschirm braucht.
 - Der Rest von `geruest.css` und `assets/css/bausteine.css` (F3, falls vorhanden) landet in `assets/css/seite.css`. Diese Datei erzeugt das Skript; nie von Hand ändern. Sie lädt, ohne das erste Bild aufzuhalten.
-- Braucht ein Baustein im ersten Bildschirm CSS (z. B. Knöpfe, Einstieg), gehört es in `bausteine.css` **vor** eine eigene Zeile `/* @kritisch-ende */`. Seit der Korrektur von Phase 3 stehen dort auch Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte und Kapitel: Auf Unterseiten steht am Rechner schon der zweite Abschnitt im ersten Bildschirm, und ohne diese Regeln verrutschte er beim Nachladen (CLS bis 0,14). Eingebettetes CSS so klein wie möglich halten: gemessen am 15.12.2026 nach der Korrektur 25 kB (gzip 6,0 kB); gepackt soll es deutlich unter 14 kB bleiben. `seite.css` 30 kB (Brotli 5,1 kB), `site.js` 27 kB (Brotli 7,7 kB).
+- Braucht ein Baustein im ersten Bildschirm CSS (z. B. Knöpfe, Einstieg), gehört es in `bausteine.css` **vor** eine eigene Zeile `/* @kritisch-ende */`. Seit der Korrektur von Phase 3 stehen dort auch Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte und Kapitel: Auf Unterseiten steht am Rechner schon der zweite Abschnitt im ersten Bildschirm, und ohne diese Regeln verrutschte er beim Nachladen (CLS bis 0,14). Eingebettetes CSS so klein wie möglich halten: gemessen am 15.12.2026 nach der Korrektur von Phase 3 25 kB (gzip 6,0 kB), nach der Korrektur von Phase 4 29 kB (gzip 6,7 kB; dazu kamen die Anordnung der Formular-Teile, Wege und Medien, die Handy-Regel der `h1` für Kontakt- und Rechtsseiten und der Zwei-Klick ohne Adresse); gepackt soll es deutlich unter 14 kB bleiben. `seite.css` 30 kB (Brotli 5,1 kB), `site.js` 27 kB (Brotli 7,7 kB).
 - `assets/js/site.js` lädt mit `defer`. Neue Teile dort mit `teil('name', () => { … })` anhängen (Stelle ist markiert).
 
 ## Vorschau und Aufnahmen
@@ -244,7 +246,7 @@ node werkzeug/tempo.mjs /stilprobe/                    # Handy und Rechner, je 3
 node werkzeug/tempo.mjs /stilprobe/ --laeufe 1 --profile handy
 ```
 
-Das Skript startet selbst einen Messserver (Port 8777 oder `--port <eigener Port>`, Brotli wie bei Vercel) und nimmt Lighthouse 13 aus dem npx-Zwischenspeicher. Die Berichte liegen je Port in `$TMPDIR/wg-tempo-<port>` (mehrere Agenten überschreiben sich nicht). Der Messserver liefert wie Vercel mit cleanUrls `/projekte` aus `projekte.html`, auch wenn es daneben den Ordner `projekte/` gibt. **Achtung:** `.scratch/dev.mjs` (Vorschau) kann das nicht und antwortet auf `/projekte` mit „nicht gefunden“; dort `/projekte.html` aufrufen (gilt später auch für `/en/projects`). Ziel für jede Seite: **Das größte Element ist die `h1`** (genauer `.einstieg-gross`), Handy unter 1 s, Rechner unter 2 s. Die Werte sind lokal und zum Vergleichen gedacht; nach dem Live-Gang zählt PageSpeed Insights.
+Das Skript startet selbst einen Messserver (Port 8777 oder `--port <eigener Port>`, Brotli wie bei Vercel) und nimmt Lighthouse 13 aus dem npx-Zwischenspeicher. Die Berichte liegen je Port in `$TMPDIR/wg-tempo-<port>` (mehrere Agenten überschreiben sich nicht). Der Messserver liefert wie Vercel mit cleanUrls `/projekte` aus `projekte.html`, auch wenn es daneben den Ordner `projekte/` gibt. Seit der Korrektur von Phase 4 kann das auch `.scratch/dev.mjs` (Vorschau): `/projekte` und `/kontakt` liefern die Seite, `/kontakt/danke` die Danke-Seite. Ziel für jede Seite: **Das größte Element ist die `h1`** (genauer `.einstieg-gross`), Handy unter 1 s, Rechner unter 2 s. Die Werte sind lokal und zum Vergleichen gedacht; nach dem Live-Gang zählt PageSpeed Insights.
 
 ## Logo und Symbole tauschen
 

@@ -49,6 +49,7 @@ Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), 
 | 26 | Aufteilung und Stapel | `aufteilung`, `stapel` | überall, wo Bausteine neben- oder untereinander stehen |
 | 27 | Kapitel | `kapitel` | Textblock eines Bausteins auf Leistungsseiten |
 | 28 | Sinnbild | `sinnbild` | einzelnes großes Linien-Symbol als Bild eines Bausteins |
+| 29 | Cookie-Fenster und Messung | `cookie`, `wg:messung` | jede Seite (legt `site.js` selbst an) |
 | – | Seitenmuster Leistungsseite | | Aufbau, Farben, Anordnungen der zehn Leistungsseiten |
 
 ---
@@ -91,7 +92,14 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 ```
 
 **Varianten:** Fassung Einstieg (normal) und Fassung Seitenende: im Baustein `abschluss` werden die Knöpfe von selbst größer. Am Handy stehen beide Knöpfe untereinander über die volle Breite.
-**Regeln:** Beschriftungen nur „Projekt anfragen“ und „Kostenloses Erstgespräch“ (dazu „Kalender laden“ im Zwei-Klick). Keine weiteren Knopf-Farben, keine Pillen, keine Symbole im Knopf. `data-text` muss genau dem sichtbaren Text entsprechen. Der Text-Link ist kein Ersatz für die Knöpfe.
+**Regeln:** Als Link zur Kontaktseite (überall auf den Seiten) nur „Projekt anfragen“ und „Kostenloses Erstgespräch“ (dazu „Kalender laden“ im Zwei-Klick). Keine weiteren Knopf-Farben, keine Pillen, keine Symbole im Knopf. `data-text` muss genau dem sichtbaren Text entsprechen. Der Text-Link ist kein Ersatz für die Knöpfe.
+
+**Knöpfe in Formularen (seit Korrektur Phase 4):** Ein `<button>` mit demselben Innenleben. Beschriftung immer ein kurzes Verb oder die Handlung, `data-text` wie sichtbar.
+- Hauptknopf (`knopf-haupt`) für den Schritt nach vorn: „Weiter“, „Projekt anfragen“ (Absenden der Anfrage), „Um Rückruf bitten“, „Senden“ (Assistent), „Anmelden“ (Ihr Projekt).
+- Ruhiger Knopf (`knopf-ruhig`) für den Schritt zurück oder hinaus: „Zurück“, „Abmelden“.
+- Im Cookie-Fenster sind „Ablehnen“ und „Zustimmen“ gleich (beide `knopf-haupt`), damit nichts zur Zustimmung drängt.
+- Reihenfolge in Schritt-Formularen: der Knopf nach vorn zuerst, „Zurück“ danach. So bleibt „Weiter“ an derselben Stelle, wenn „Zurück“ ab Schritt 2 dazukommt . Der zweite Klick eines Doppelklicks (`event.detail > 1`) zählt bei diesen Knöpfen nicht (Kontaktseite), so trifft er nie „Zurück“ oder gleich „Projekt anfragen“.
+- Ein einzelner Knopf in einem Kapitel (Danke-Seite) behält seine Breite (`.kapitel > .knopf`).
 
 ## 2. Einstieg
 
@@ -111,7 +119,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 
 **Varianten:**
 - Startseite mit `einstieg-buehne`: ab 900 px Überschrift und Knöpfe links (6 Spalten, mittig in der Höhe), die Bühne rechts über die volle Höhe des Einstiegs (wie im 3D-Test, dort kommt die Szene hinein). Am Handy steht die Bühne unter den Knöpfen (4 : 3).
-- Leistungsseite ohne Bühne, mit `einstieg-satz` (Nutzen in einem Satz). Große Zeile in `--gr-titel`. Auf Leistungsseiten (`art: leistung`) laufen unter 600 px große Zeile und Leistungszeile als fortlaufender Text der `h1` (seit Phase 3); das Aussehen ist gleich, aber der Browser misst die `h1` dann als Ganzes als größtes Element und nicht den Nutzen-Satz darunter (gemessen: vorher `p.vorspann`, danach `h1.einstieg-titel`). Deshalb im Einstieg einer Leistungsseite nichts zwischen die beiden Teile der `h1` setzen.
+- Leistungsseite ohne Bühne, mit `einstieg-satz` (Nutzen in einem Satz). Große Zeile in `--gr-titel`. Auf Leistungsseiten (`art: leistung`) laufen unter 600 px große Zeile und Leistungszeile als fortlaufender Text der `h1` (seit Phase 3); das Aussehen ist gleich, aber der Browser misst die `h1` dann als Ganzes als größtes Element und nicht den Nutzen-Satz darunter (gemessen: vorher `p.vorspann`, danach `h1.einstieg-titel`). Deshalb im Einstieg einer Leistungsseite nichts zwischen die beiden Teile der `h1` setzen. Seit der Korrektur von Phase 4 gilt dasselbe für Kontakt- und Rechtsseiten (`art: kontakt`, `art: recht`), weil dort die große Zeile kurz ist.
 - Andere Unterseiten (Über uns, Ablauf, FAQ, Projekte, Kontakt, Rechtliches): Klasse `einstieg-unterseite` an der `section`, dann steht die große Zeile in `--gr-h1`.
 - Auf Unterseiten steht die Pfad-Anzeige automatisch darüber.
 - **Erster Bildschirm von Unterseiten (seit Korrektur Phase 3):** Der Einstieg ist kurz, am Rechner (1350 × 940) steht oft schon der nächste Abschnitt im Bild. Dort nur Bausteine benutzen, deren Anordnung im eingebetteten CSS steht (Abschnittskopf, Aufteilung, Stapel, Leistungs-Zeilen, Aufklapper, Schritte, Kapitel); Anordnungen aus seiteneigenem CSS (`css-spaet`) laden später, und der Inhalt verrutscht (CLS). Am Handy darf kein Absatz im ersten Bildschirm größer sein als die `h1` (sonst ist er das größte Element).
@@ -276,6 +284,8 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
   …
 </ol>
 ```
+
+**Fassung „aktueller Schritt“ (Kundenbereich, seit Phase 4):** `/ihr-projekt` markiert den Stand eines Projekts: erledigte Schritte mit `class="ist-erledigt"` in Schwarz, der aktuelle mit `aria-current="step"` in Alpenblau mit dem runden Punkt auf der Linie, spätere in Nebentext-Farbe. Die kurze Zeile steht als `schritt-text` unter dem aktuellen Schritt. Das CSS dazu steht in `assets/css/seiten/ihr-projekt.css` (`.s-ihr-projekt-schritte`); braucht eine zweite Seite diese Fassung, gehört es nach `bausteine.css`.
 
 **Regeln:** genau vier Schritte (die Treppe ist auf vier gebaut), Namen aus dem Plan (1 Erstgespräch und Analyse · 2 Konzept und Design · 3 Entwicklung · 4 Launch; Varianten für SEO, Werbeanzeigen, KI auf der Seite „Ablauf“). Keine Dauer, keine Wörter wie „Schritt 1“ oder „Phase“. `data-moment="linie"` ist der eine Moment dieses Abschnitts.
 
@@ -451,6 +461,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 ```
 
 **Varianten:** jedes Teil auf hell und dunkel; auf Dunkelblau zeigt sich der Fehler in Hellweiß mit Symbol (Rot wäre zu schwach). `--schritte` am Fortschritt nur, wenn es nicht vier Schritte sind (einzige erlaubte `style`-Angabe).
+**Erster Bildschirm (seit Korrektur Phase 4):** Die Anordnung von Formular, Feld, Eingabe, Auswahl-Kacheln, Fortschritt und Wegen (Nr. 19) steht vor `@kritisch-ende` in `bausteine.css` und ist in jede Seite eingebettet. Seiten mit Formular im Einstieg (Kontakt, Assistent, Ihr Projekt) brauchen dafür keine Abschrift mehr.
 **Regeln:** keine Platzhalter statt Bezeichnung; Pflichtfelder wie heute (Name, E-Mail, Unternehmen, Beschreibung), freiwillige mit `<span class="feld-zusatz">freiwillig</span>`. Fehler immer als Text, nie nur Farbe; `aria-invalid` und `aria-describedby` setzen. Signalrot nur hier. Die Prüf- und Sende-Logik gehört zur Kontaktseite (Phase 4).
 
 ## 19. Wahl zwischen drei Wegen
@@ -469,7 +480,9 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 <div id="weg-rueckruf" hidden>…</div>
 ```
 
-**Regeln:** Werte genau `anfrage`, `termin`, `rueckruf` (Adress-Regel). Der Fokus auf dem gewählten (dunkel gefüllten) Weg ist hellweiß, nie Alpenblau auf Dunkelblau. Ohne Skript zeigt die Seite nur die Teile ohne `hidden`. Ob die Kontaktseite ohne Skript alle drei Teile zeigen soll, entscheidet Phase 4.
+**Regeln:** Werte genau `anfrage`, `termin`, `rueckruf` (Adress-Regel). Der Fokus auf dem gewählten (dunkel gefüllten) Weg ist hellweiß, nie Alpenblau auf Dunkelblau.
+
+**So macht es die Kontaktseite (seit Phase 4, gilt):** Die Radioknöpfe haben die `id` `weg-wahl-anfrage`, `weg-wahl-termin`, `weg-wahl-rueckruf` und `aria-controls` auf ihren Teil; die Teile (`#weg-anfrage`, `#weg-termin`, `#weg-rueckruf`, Klasse `s-kontakt-teil`) tragen kein `hidden` und kein `data-weg-ziel`. Welcher Teil zu sehen ist, entscheidet CSS mit `main:has(#weg-wahl-…:checked)` (in `assets/css/seiten/kontakt.css`). So geht die Wahl auch ohne JavaScript, und beim Laden springt nichts. Ein kleines Skript direkt nach den Wegen setzt `?weg=` schon vor dem ersten Bild; der Teil `wege` in `site.js` setzt weiter `?weg` und `?leistung` und stört nicht. Browser ohne `:has` zeigen alle drei Teile untereinander.
 
 ## 20. Zwei-Klick-Platzhalter
 
@@ -485,7 +498,9 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </div>
 ```
 
-**Regeln:** `data-quelle` nur mit `https://`; ohne Adresse lädt nichts (so in der Stilprobe). `data-titel` (Titel des Rahmens) und `data-text-laden` (Text neben dem Ladesymbol) in der Sprache der Seite setzen; fehlen sie, nimmt das Skript „Kalender“/„Kalender lädt“ bzw. auf Englisch „Calendar“/„Loading calendar“. Das Skript meldet den Klick als Ereignis `webgipfel:zweiklick` an `document` (für die Messung nach Zustimmung, Phase 4). Der Text nennt den Anbieter und verlinkt den Datenschutz.
+**Ohne Adresse (seit Korrektur Phase 4):** Enthält der Kasten ein Element mit `data-zweiklick-ersatz` (z. B. ein Satz mit der E-Mail-Adresse), zeigt CSS bei fehlender oder ungültiger `data-quelle` nur diesen Ersatz und blendet „Kalender laden“ und die Calendly-Texte (`.zweiklick-text` mit `data-zweiklick-hinweis`) aus; es wird nichts gemeldet. So bleibt der Weg „Kostenloses Erstgespräch“ bedienbar, falls die Adresse beim Live-Gang fehlt.
+
+**Regeln:** `data-quelle` nur mit `https://`; ohne Adresse lädt nichts (so in der Stilprobe). `data-titel` (Titel des Rahmens) und `data-text-laden` (Text neben dem Ladesymbol) in der Sprache der Seite setzen; fehlen sie, nimmt das Skript „Kalender“/„Kalender lädt“ bzw. auf Englisch „Calendar“/„Loading calendar“. Das Skript meldet den Klick als Ereignis `webgipfel:zweiklick` an `document` (für die Messung nach Zustimmung), seit der Korrektur von Phase 4 nur, wenn wirklich ein Kalender mit gültiger Adresse lädt. Der Text nennt den Anbieter und verlinkt den Datenschutz.
 
 ## 21. Ladesymbol
 
@@ -622,6 +637,42 @@ Vorhanden (33, Stand 15.12.2026; Bedeutung und Verwendung in `quelle/OBERFLAECHE
 **Seit der Korrektur von Phase 3 auf keiner Seite mehr:** Ein einzelnes Symbol auf großer Fläche wirkte wie ein fehlendes Bild. Stattdessen eine kleine Oberfläche aus den Grundteilen, die zeigt, was der Text sagt (z. B. `ob-liste` mit `ob-haken`, Kreuz und `ob-punkt-hohl`, siehe `/ki-loesungen` `#beratung` und `/inhalte` `#eigenes-material`). Das Sinnbild nur noch, wenn wirklich keine Oberfläche passt.
 
 **Regeln:** höchstens einmal je Seite und immer allein, nie als Reihe oder Raster (keine Symbol-Kacheln). Steht in der schmalen Spalte (Anordnung D). Das Symbol nimmt die Akzentfarbe des Bereichs (auf Dunkelblau Hellweiß). Ohne Bedeutung über den Text hinaus: `aria-hidden="true"` statt `role` und `aria-label`.
+
+## 29. Cookie-Fenster und Messung
+
+**Zweck:** fragt, ob Google Analytics zählen darf, und gibt Ereignisse der Seiten nur nach Zustimmung weiter (Gesamtplan 11, Einzelheiten in `Neuaufbau/Messung.md`). Seit Phase 4 (Aufgabe CM).
+
+**Nichts in die Seite schreiben:** `site.js` (Teil `cookie`) legt das Fenster selbst an, gleich nach dem Sprunglink (so ist es für Tastatur und Bildschirmleser das Erste), Aussehen in `bausteine.css` (Abschnitt „Cookie-Fenster“). Texte Deutsch und Englisch stehen in `site.js` (die Sprache kommt aus `<html lang>`). Der Knopf „Cookie-Einstellungen“ im Fuß (`data-cookie-einstellungen`) öffnet es wieder; jeder andere Knopf mit diesem Attribut auch.
+
+```html
+<!-- So legt site.js es an (zur Orientierung) -->
+<section class="cookie dunkel ist-offen" aria-labelledby="cookie-titel">
+  <p class="cookie-titel h4" id="cookie-titel">Cookies und Statistik</p>
+  <p class="cookie-stand">Ihre Wahl bisher: abgelehnt.</p>            <!-- nur beim Wiederöffnen -->
+  <p class="cookie-text">webgipfel möchte mit Google Analytics zählen, …</p>
+  <p class="cookie-zeile"><button class="cookie-link" aria-expanded="false" aria-controls="cookie-mehr">Einzelheiten</button><a class="cookie-link" href="/datenschutz">Datenschutzerklärung</a></p>
+  <div class="cookie-mehr" id="cookie-mehr" hidden><ul>…Anbieter, Zweck, Cookies, Rechtsgrundlage…</ul></div>
+  <div class="cookie-knoepfe"><button class="knopf knopf-haupt" data-cookie-wahl="nein">…Ablehnen…</button><button class="knopf knopf-haupt" data-cookie-wahl="ja">…Zustimmen…</button></div>
+</section>
+```
+
+**Text in Sätzen (seit Korrektur Phase 4):** `site.js` setzt jeden Satz des Fenstertexts als eigenen Block (`.cookie-text > span`). So misst der Browser beim ersten Besuch keinen großen Textblock des Fensters als größtes Element der Seite (vorher auf Seiten mit kurzer `h1` am Handy gemessen). Bei wenig Höhe (`max-height: 500px`, Handy quer, 200 % Zoom) gilt eine knappe Fassung: Titel nur für Bildschirmleser, kleinere Abstände, am Rechner breiter.
+
+**Verhalten:** nicht modal (sperrt nichts, kein Abdunkeln), dunkle Karte unten, am Handy über die volle Breite, ab 600 px rechts unten (29 rem). Erscheint beim ersten Besuch nach dem Laden der Seite und gleitet von unten herein wie der Handy-Knopf; erscheint der Handy-Knopf, rückt das Fenster über ihn. Ablehnen und Zustimmen sind gleich groß und gleich gestaltet. Escape schließt nur, wenn schon eine Wahl gespeichert ist. Solange es offen ist, halten Fuß und Sprungziele unten Platz frei (`--cookie-hoehe`). Ohne Skript gibt es weder Fenster noch Analytics, dann ist auch „Cookie-Einstellungen“ im Fuß ausgeblendet.
+
+**Ereignisse melden (Seiten):** nie Google Analytics selbst aufrufen, sondern
+
+```js
+document.dispatchEvent(new CustomEvent('wg:messung', { detail: { name: 'anfrage_schritt', schritt: 2 } }));
+```
+
+Erlaubte Namen: `anfrage_begonnen`, `anfrage_schritt` (mit `schritt` 1 bis 4), `anfrage_gesendet`, `kalender_geoeffnet`, `termin_gebucht`, `assistent_zur_anfrage`, `email_klick`. Andere Namen fallen weg, ebenso alles ohne Zustimmung (keine Warteschlange). Keine persönlichen Daten im Ereignis. Selbst erledigt das Mess-Skript: `email_klick` (jeder Klick auf einen `mailto:`-Link) und `kalender_geoeffnet` (aus `webgipfel:zweiklick`, Nr. 20). `termin_gebucht` meldet die Kontaktseite, wenn Calendly die Buchung meldet.
+
+**Für andere Skripte:** `webgipfel.cookie.zugestimmt()` (wahr oder falsch), `webgipfel.cookie.oeffne()`, Ereignis `wg:zustimmung` an `document` (`detail.statistik`). In der Vorschau und in Tests (alle Rechner außer webgipfel.com) lädt Analytics nur mit der Attrappen-Kennung `G-0000000000` und `webgipfel.messProtokoll` listet die weitergegebenen Ereignisse.
+
+**Gespeichert:** die Wahl in `localStorage` „wg-consent“ (`{"v":2,"t":…,"stat":true|false}`, 12 Monate); nach Zustimmung die Herkunft der ersten Seite in `sessionStorage` „wg-herkunft“ (`{"source":"instagram","medium":"social","campaign":"…"}`, nur gültige Werte als Schlüssel, je höchstens 100 Zeichen aus a–z, 0–9, `_`, `-`). Die Kontaktseite schickt „wg-herkunft“ unverändert im Feld `herkunft` mit. Ablehnen löscht die Herkunft und die `_ga`-Cookies.
+
+**Regeln:** keine zweite Einwilligungs-Abfrage, keine Pop-ups. Neue Zwecke oder Anbieter: Texte in `site.js` ändern und `version` erhöhen (dann wird jeder neu gefragt), Datenschutzerklärung anpassen.
 
 ## Seitenmuster Leistungsseite
 

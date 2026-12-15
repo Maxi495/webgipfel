@@ -1,0 +1,14 @@
+/* Rechtstexte: Impressum und Datenschutzerklärung (Phase 4, Aufgabe RE).
+   Die Seiten kommen mit den Bausteinen aus dem Fundament aus (Abschnittskopf, Aufteilung, .fliesstext aus grund.css).
+   Diese Datei lädt spät (css-spaet). Darum steht hier nichts, was den ersten Bildschirm anordnet, sonst verrutscht er.
+   Hier nur: Druckfassung. Rechtstexte werden ausgedruckt oder als PDF gespeichert; dann zählt nur der Text. */
+
+@media print {
+  .sprunglink, .kopf, .menueknopf, .menue, .pfad, .leiste, .handyknopf, .cookie, .abschluss, .fuss { display: none !important; }
+  .abschnitt, .einstieg { padding-block: var(--abstand-5); background: none; color: var(--text); }
+  .abschnittskopf { margin-bottom: var(--abstand-4); }
+  .fliesstext a:not([class])::after { content: " (" attr(href) ")"; font-size: var(--gr-klein); color: var(--nebentext); }
+  .fliesstext a[href^="#"]::after, .fliesstext a[href^="mailto:"]::after { content: none; }
+  .fliesstext :is(h2, h3) { break-after: avoid; }
+  .fliesstext :is(p, li) { break-inside: avoid; }
+}

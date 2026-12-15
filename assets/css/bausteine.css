@@ -68,13 +68,14 @@
 .einstieg-gross { display: block; font-size: var(--gr-titel); font-weight: var(--gewicht-titel); line-height: var(--zh-titel); letter-spacing: var(--lw-titel); text-wrap: wrap; hyphens: manual; }
 .einstieg-klein { display: block; hyphens: manual; text-wrap: pretty; max-width: 24em; font-size: var(--gr-vorspann); font-weight: var(--gewicht-text); line-height: var(--zh-vorspann); letter-spacing: var(--lw-h4); }
 .einstieg-satz { max-width: 30em; }
-/* Leistungsseiten am Handy: Große Zeile und Leistungszeile sind zusammen die Hauptüberschrift. Hier laufen beide als
-   Text der h1 (kein eigener Block je Teil), damit der Browser sie zusammen als größtes Element misst und nicht den
-   Nutzen-Satz darunter. Das Aussehen bleibt gleich: Umbruch und Abstand setzt der leere Block vor der Leistungszeile. */
+/* Leistungs-, Kontakt- und Rechtsseiten am Handy: Große Zeile und Leistungszeile sind zusammen die Hauptüberschrift.
+   Hier laufen beide als Text der h1 (kein eigener Block je Teil), damit der Browser sie zusammen als größtes Element
+   misst und nicht einen Absatz darunter. Das Aussehen bleibt gleich: Umbruch und Abstand setzt der leere Block vor der
+   Leistungszeile. Kontakt und Recht seit Korrektur Phase 4 (dort ist die große Zeile kurz). */
 @media (max-width: 599px) {
-  [data-art="leistung"] .einstieg-titel { display: block; font-size: var(--gr-vorspann); line-height: var(--zh-vorspann); text-wrap: wrap; }
-  [data-art="leistung"] :is(.einstieg-gross, .einstieg-klein) { display: inline; }
-  [data-art="leistung"] .einstieg-klein::before { content: ""; display: block; height: var(--abstand-4); }
+  :is([data-art="leistung"], [data-art="kontakt"], [data-art="recht"]) .einstieg-titel { display: block; font-size: var(--gr-vorspann); line-height: var(--zh-vorspann); text-wrap: wrap; }
+  :is([data-art="leistung"], [data-art="kontakt"], [data-art="recht"]) :is(.einstieg-gross, .einstieg-klein) { display: inline; }
+  :is([data-art="leistung"], [data-art="kontakt"], [data-art="recht"]) .einstieg-klein::before { content: ""; display: block; height: var(--abstand-4); }
 }
 .einstieg-unterseite .einstieg-gross { font-size: var(--gr-h1); }
 .einstieg-buehne { position: relative; aspect-ratio: 4 / 3; border-radius: var(--ecke); overflow: hidden; }
@@ -238,6 +239,8 @@ h1[data-moment~="punkt"] .punkt { animation: punkt-setzt var(--dauer-mittel) var
 .kapitel > p { max-width: var(--zeilenbreite); }
 .kapitel > :is(ul, ol) { margin-top: var(--abstand-2); }
 .kapitel > p:has(> .pfeillink) { margin-top: var(--abstand-3); }
+/* Ein einzelner Knopf im Kapitel (Danke-Seite) behält seine Breite und streckt sich nicht über die Spalte */
+.kapitel > .knopf { justify-self: start; }
 /* Gedreht: im Quelltext steht der Text zuerst (Handy, Vorlesen), ab 900 px steht das Bild links in 7 Spalten */
 @media (min-width: 900px) {
   .aufteilung-gedreht > :nth-child(odd) { grid-column: 8 / -1; grid-row: 1; }
@@ -247,6 +250,53 @@ h1[data-moment~="punkt"] .punkt { animation: punkt-setzt var(--dauer-mittel) var
 .aufteilung > .abschnittskopf { margin-bottom: 0; }
 /* Unten: Teile einer Aufteilung schließen unten bündig ab (Bühne: Kapitel links, kurze Liste rechts) */
 .aufteilung-unten { align-items: end; }
+
+/* ---- Seit Korrektur Phase 4: Anordnung von Medium (Nr. 16), Formular-Teilen (Nr. 18) und Wegen (Nr. 19).
+   Kontakt, Assistent und Ihr Projekt haben sie im ersten Bildschirm; ohne diese Zeilen verrutschte dort der Inhalt,
+   sobald seite.css nachlud. Nur Maße und Zustände; Hover, Fokus und Übergänge stehen weiter unten. ---- */
+.medium { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: var(--ecke); overflow: hidden; background-color: var(--flaeche); }
+.medium :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.medium-4-5 { aspect-ratio: 4 / 5; }
+.formular { display: grid; gap: var(--abstand-6); max-width: var(--breite-schmal); }
+.feld { display: grid; gap: var(--abstand-2); }
+.feld-name { font-size: var(--gr-klein); font-weight: var(--gewicht-stark); line-height: var(--zh-klein); }
+.feld-hilfe { margin: 0; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.eingabe { width: 100%; min-height: calc(var(--ziel) + var(--abstand-1)); padding: var(--abstand-3) var(--abstand-4); border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke); background-color: var(--flaeche); color: var(--text); font-size: var(--gr-text); line-height: 1.4; appearance: none; }
+textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: vertical; }
+.wahlfeld { min-width: 0; margin: 0; padding: 0; border: 0; }
+.wahlfeld > legend { padding: 0; }
+.wahlen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--abstand-2); margin-top: var(--abstand-3); }
+.wahl { position: relative; display: flex; gap: var(--abstand-3); align-items: center; min-height: calc(var(--ziel) + var(--abstand-2)); padding: var(--abstand-3) var(--abstand-4); border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke); background-color: var(--flaeche); font-size: var(--gr-klein); font-weight: var(--gewicht-stark); line-height: 1.3; }
+:is(.wahl, .haken, .weg) > input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.kaestchen { flex: none; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke-klein); color: transparent; }
+.kaestchen .symbol { width: 1rem; height: 1rem; }
+.wahl:has(input:checked) { border-color: var(--knopf-grund); background-color: var(--knopf-grund); color: var(--knopf-text); }
+.wahl:has(input:checked) .kaestchen { border-color: currentColor; color: currentColor; }
+.fortschritt { display: grid; gap: var(--abstand-3); }
+.fortschritt-stand { margin: 0; color: var(--nebentext); }
+.fortschritt-liste { display: grid; grid-template-columns: repeat(var(--schritte, 4), minmax(0, 1fr)); gap: var(--abstand-2); margin: 0; padding: 0; list-style: none; }
+.fortschritt-liste > li { max-width: none; padding-top: var(--abstand-3); border-top: var(--strich-fokus) solid var(--linie); font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.fortschritt-liste > [aria-current] { border-top-color: var(--akzent); color: var(--text); font-weight: var(--gewicht-stark); }
+@media (max-width: 599px) { .fortschritt-liste > li { font-size: 0; padding-top: 0; } }
+.wege { display: grid; min-width: 0; margin: 0; padding: 0; border: var(--strich) solid var(--linie-stark); border-radius: var(--ecke); overflow: hidden; }
+.weg { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--abstand-1) var(--abstand-3); padding: var(--abstand-5); cursor: pointer; }
+.weg + .weg { border-top: var(--strich) solid var(--linie-stark); }
+.weg-ring { grid-row: 1; align-self: center; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: var(--strich) solid currentColor; border-radius: 50%; }
+.weg-ring::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; transform: scale(0); }
+.weg-name { font-size: var(--gr-h4); font-weight: var(--gewicht-kopf); line-height: var(--zh-h4); letter-spacing: var(--lw-h4); }
+.weg-text { grid-column: 2; max-width: none; font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
+.weg:has(input:checked) { background-color: var(--knopf-grund); color: var(--knopf-text); }
+.weg:has(input:checked) .weg-text { color: inherit; }
+.weg:has(input:checked) .weg-ring::after { transform: scale(1); }
+@media (min-width: 900px) {
+  .wege { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weg + .weg { border-top: 0; border-left: var(--strich) solid var(--linie-stark); }
+}
+/* Zwei-Klick (Nr. 20) ohne gültige Adresse: statt „Kalender laden“ nur der Ersatz-Text, falls die Seite einen hat */
+[data-zweiklick-ersatz] { display: none; }
+[data-zweiklick]:not([data-quelle^="https://"]) [data-zweiklick-ersatz] { display: block; }
+[data-zweiklick]:not([data-quelle^="https://"]):has([data-zweiklick-ersatz]) :is(.zweiklick-text, .knopf)[data-zweiklick-hinweis] { display: none; }
+[data-zweiklick]:not([data-quelle^="https://"]):has([data-zweiklick-ersatz]) noscript > * { display: none; }
 
 /* @kritisch-ende */
 
@@ -602,3 +652,69 @@ textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: verti
 .moment-warten .walze-ziffer > span { transform: translateY(105%); }
 .moment-los .walze-ziffer > span { transition: transform var(--dauer-lang) var(--verlauf-aus); }
 .moment-los .walze-ziffer + .walze-ziffer > span { transition-delay: var(--staffel); }
+
+/* ---- Cookie-Fenster (BAUSTEINE.md Nr. 29; site.js legt es an). Unten fest, sperrt nichts und verdeckt keine Knöpfe:
+   am Handy über die ganze Breite und über dem Handy-Knopf, ab 600 px rechts unten. Ablehnen und Zustimmen sind gleich
+   groß und gleich gestaltet. Gleitet von unten herein wie der Handy-Knopf; ruhige Fassung über grund.css. ---- */
+.cookie {
+  position: fixed;
+  right: var(--rand);
+  bottom: calc(var(--abstand-3) + env(safe-area-inset-bottom, 0px));
+  left: var(--rand);
+  z-index: var(--z-fenster);
+  display: grid;
+  gap: var(--abstand-2);
+  max-height: calc(100vh - var(--abstand-6));
+  max-height: calc(100dvh - var(--abstand-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--abstand-4);
+  border: var(--strich) solid var(--linie);
+  border-radius: var(--ecke);
+  background: var(--grund);
+  color: var(--text);
+  visibility: hidden;
+  transform: translateY(calc(100% + var(--abstand-5)));
+  transition: transform var(--dauer-mittel) var(--verlauf-aus), visibility 0s linear var(--dauer-mittel);
+}
+.cookie.ist-offen { visibility: visible; transform: none; transition-delay: 0s; }
+.cookie p { max-width: none; }
+.cookie-stand, .cookie-text, .cookie-zeile, .cookie-mehr { font-size: var(--gr-klein); line-height: var(--zh-klein); hyphens: manual; }
+.cookie-stand, .cookie-mehr { color: var(--nebentext); }
+.cookie-text > span { display: block; }
+.cookie-zeile { display: flex; flex-wrap: wrap; gap: 0 var(--abstand-5); }
+.cookie-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--abstand-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.cookie-mehr li + li { margin-top: var(--abstand-2); }
+.cookie-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: var(--abstand-3); margin-top: var(--abstand-1); }
+.cookie-knoepfe .knopf { width: 100%; padding-inline: var(--abstand-4); }
+@media (min-width: 600px) { .cookie { left: auto; width: min(29rem, calc(100% - 2 * var(--rand))); gap: var(--abstand-3); padding: var(--abstand-5); } }
+/* Wenig Höhe (Handy quer, 200 % Zoom): knappe Fassung, damit das Fenster nicht den halben Bildschirm deckt.
+   Der Titel bleibt für Bildschirmleser (aria-labelledby), die Knöpfe bleiben 44 px hoch. */
+@media (max-height: 500px) {
+  .cookie { gap: var(--abstand-1); padding: var(--abstand-3) var(--abstand-4); }
+  .cookie-titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cookie-knoepfe .knopf { min-height: var(--ziel); }
+}
+@media (max-height: 500px) and (min-width: 600px) { .cookie { width: min(46rem, calc(100% - 2 * var(--rand))); } .cookie-knoepfe { grid-template-columns: repeat(2, minmax(0, 12rem)); } }
+/* Am Handy rückt das Fenster über den Handy-Knopf, sobald der erscheint (beide bleiben bedienbar) */
+@media (max-width: 599px) { html:has(.handyknopf.ist-sichtbar) .cookie.ist-offen { transform: translateY(calc(-3rem - var(--abstand-3))); } }
+.menue-offen .cookie { visibility: hidden; }
+/* Platz unter dem offenen Fenster: Fußzeile und fokussierte Elemente bleiben erreichbar (WCAG 2.4.11) */
+html.cookie-offen { scroll-padding-bottom: calc(var(--cookie-hoehe, 0px) + var(--abstand-5)); }
+@media (max-width: 599px) { html.cookie-offen[data-mit-handyknopf] { scroll-padding-bottom: calc(var(--cookie-hoehe, 0px) + 3rem + var(--abstand-3) + var(--abstand-5)); } }
+.cookie-offen .fuss-unten { padding-bottom: calc(var(--cookie-hoehe, 0px) + var(--abstand-6)); }
+/* Ohne JavaScript gibt es kein Fenster und keine Messung: „Cookie-Einstellungen“ erst zeigen, wenn site.js läuft */
+html:not(.cookie-bereit) .fuss-recht li:has(> [data-cookie-einstellungen]) { display: none; }

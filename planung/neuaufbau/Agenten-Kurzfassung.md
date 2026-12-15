@@ -2,13 +2,16 @@
 
 Verbindliche Kurzfassung von `Gesamtplan.md` (Stand 14.12.2026) für Agenten, damit nicht jeder alle Planungsdateien lesen muss. Bei Zweifeln und für Details gilt der Gesamtplan (Abschnitt in Klammern), danach die Einzeldateien `01` bis `18`.
 
-## Regeln der Leitung aus dem Bau (Stand 15.12.2026; sie gehen deinem Auftrag vor, wenn er etwas anderes sagt)
+## Regeln der Leitung aus dem Bau (Stand 16.12.2026; sie gehen deinem Auftrag vor, wenn er etwas anderes sagt)
 - **Alte Fassungen von Seiten:** Viele Dateien im Wurzelordner sind schon neu gebaut. Alte Texte und Angaben liest du nur mit `git show origin/main:<datei>` (nur lesen), nie aus der Datei im Wurzelordner.
 - **Annahme-Stellen:** Stützt sich ein Satz, ein Listenpunkt oder eine Beschriftung in einer nachgebauten Oberfläche auf einen Stichpunkt mit dem Vermerk „(Annahme, bitte prüfen)“ in `Texte/leistungen/`, bleibt der Text stehen und ist mit `data-platzhalter` markiert. Solche Stellen übernimmst du nicht unmarkiert auf andere Seiten, in Mails oder in die Wissensdatei des Assistenten.
-- **Platzhalter:** Der Grund beginnt mit „Nr. X, “; die Nummern stehen in `Platzhalter.md` (vergeben sind Nr. 1 bis 17, neue ab Nr. 18 vergibt die Korrektur). Fragen an Maxi entscheidet kein Agent, und niemand entfernt eine Markierung.
+- **Platzhalter:** Der Grund beginnt mit „Nr. X, “; die Nummern stehen in `Platzhalter.md` (vergeben sind Nr. 1 bis 31, neue ab Nr. 32 vergibt die Korrektur). Fragen an Maxi entscheidet kein Agent, und niemand entfernt eine Markierung.
 - **Offene Fragen an Maxi** in den Leistungstexten (z. B. Standort des Hostings von Kundenseiten, Postfächer, Sicherungen, Stundenkontingent, Kündigungsfrist) beantwortet keine Seite und kein Assistent als Tatsache. Gesamtplan 13 (Vercel, Supabase) beschreibt nur webgipfels eigene Seite.
 - **Bau-Hinweise zu MAT** in den Textdateien setzt du nicht um: MAT steht über den Marker `teil:fallstudie`. Was ohne echtes Material passiert, entscheidet der Live-Gang (Gesamtplan 14).
-- **Weiterleitungen** alter Adressen kommen erst in Phase 5 in `vercel.json`.
+- **Weiterleitungen** alter Adressen und alles andere in `vercel.json` ändert in Phase 5 nur der Agent für die SEO-Technik (dazuschreiben, nichts ersetzen: die Datei hat schon `functions` und `headers`).
+- **Kein echter Dienst:** Kein Agent ruft Resend, Supabase, Anthropic, Calendly oder Google auf, auch nicht zum Testen, und niemand ruft die Live-Seite webgipfel.com ab. Tests laufen mit leerer Umgebung (`env -i HOME=$HOME PATH=$PATH …`) gegen die lokale Vorschau; im Test-Browser sind fremde Rechner gesperrt.
+- **Aufräumen am Ende:** Jeder Agent beendet seine Vorschau-Server und seine Browser ohne Fenster selbst (nur die eigenen, über die Prozessnummer) und prüft das vor dem Bericht mit `ps`.
+- **Rechtstexte** (`/impressum`, `/datenschutz` und ihre englischen Fassungen) sind Entwürfe mit der markierten Zeile Nr. 18. Niemand entfernt die Markierung; Inhalte ändert nur, wer den Auftrag dazu hat, und gleicht sie mit dem Code ab.
 
 ## Worum es geht
 - Neubau von **webgipfel.com**, Webagentur aus München (Gründer Maximilian Pfeiffer und Aleksandar Djukic). Die alte Seite bleibt bis zum Umschalten online. Live Ende Januar 2027, nur auf Maxis Ja.
@@ -88,7 +91,7 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 - **Barrierefreiheit WCAG AA:** Kontraste, Tastatur, Bildschirmleser, Alternativtexte, sichtbarer Fokus, ruhige Fassungen.
 - Bleibt technisch: KI-Assistent (`api/frage.js`), Mails über Resend (`api/kontakt.js`), Kundenbereich (`api/anmelden.js`, Supabase).
 
-## Stand nach Phase 2 und 3 (15.12.2026): was es schon gibt
+## Stand nach Phase 2 bis 4 (16.12.2026): was es schon gibt
 - **Zuerst lesen:** `Neuaufbau/Berichte/phase-2b-uebergaben.md` (Übergaben aller Agenten aus Phase 2: Marker, Dateinamen, Fallstricke). Bei Widersprüchen gilt der letzte Abschnitt (Korrektur).
 - Die Startseite (`website/quelle/seiten/index.html`) ist fertig und das Muster für Aufbau, Nummern, Farbfolge und Momente.
 - Teile: `<!-- teil:knoepfe -->`, `teil:einstieg-szene`, `teil:fallstudie name=mat-elektrotechnik`, `teil:projekt-karte name=kontorhaus|schlotz|isarwave|ladehof`. Projekttexte nur in `quelle/teile/projekte/daten.json` ändern.
@@ -104,6 +107,14 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 - Den runden Punkt der Hauptüberschrift einfach als `span.punkt` schreiben; `bauen.mjs` hält ihn beim letzten Wort. Hauptüberschriften werden nie getrennt.
 - Sitemap und Strukturdaten (Pfad, Unternehmen, FAQ) schreibt `bauen.mjs` selbst. Fragen als `details.aufklapper.aufklapper-klein` ohne `data-platzhalter` landen automatisch als FAQ in den Daten für Google: Diese Form nur für echte, geprüfte Fragen benutzen.
 - Das Sinnbild (Baustein 28) wird nicht mehr benutzt: stattdessen kleine nachgebaute Oberflächen. In Oberflächen nie `ob-blass` für Text.
+- **Seit Phase 4:** Alle Funktions- und Rechtsseiten stehen auf Deutsch: `/kontakt` (drei Wege, Anfrage in vier Schritten, `art: kontakt`), `/kontakt/danke`, `/assistent` und schon `/en/assistant`, `/ihr-projekt`, `/404` (`art: fehler`), `/impressum` und `/datenschutz` (`art: recht`). **Zuerst lesen:** `Neuaufbau/Berichte/phase-4-uebergaben.md` (Kennzeichen, Anker, Schnittstellen, Tests; die Übergabe der Korrektur steht zuletzt und gilt bei Widersprüchen).
+- Neue Kopfschlüssel in Seitenquellen: `js: /assets/js/seiten/<name>.js` (bindet das Seitenskript mit Prüfsumme ein, kein `<script>` von Hand) und `knoepfe: beide|ende|keine` (wo die Knopfgruppe steht). Kontakt und Danke: keine Knopfgruppe; Assistent, 404, Impressum, Datenschutz: nur am Ende; Ihr Projekt: keine.
+- Texte, die ein Skript zeigt, stehen in der Seite in einem `<template>` (`data-kontakt-texte`, `data-assistent-texte`) und werden dort übersetzt, nicht im Skript. Dieselbe Skriptdatei gilt für beide Sprachen. Weitere englische Texte stehen schon in den Serverfunktionen: `api/kontakt.js` (`BESTAETIGUNG.en`, `OHNE_JS.en`), `api/anmelden.js`, `api/frage.js`.
+- Serverfunktionen: `api/kontakt.js` (Vertrag in `Neuaufbau/Schnittstelle-Kontakt.md`), `api/frage.js`, `api/anmelden.js`. Sie benutzen nur die sechs vorhandenen Umgebungsvariablen. SQL liegt als Datei in `supabase/` (Anleitung `supabase/LIESMICH.md`); ausgeführt wird nichts.
+- Messung: Seiten melden Ereignisse nur über `document.dispatchEvent(new CustomEvent('wg:messung', {detail: {name}}))` (Namen in `Neuaufbau/Messung.md`), nie Google Analytics direkt. Cookie-Fenster: Baustein Nr. 29, Einstellungen über `data-cookie-einstellungen`.
+- Formular-Knöpfe (Bausteine Nr. 1): der Knopf nach vorn zuerst, dann „Zurück“. Die Handy-Regel der Hauptüberschrift gilt für `art` leistung, kontakt und recht.
+- Tempo-Reserve fehlt bei `/datenschutz` und `/kontakt?weg=termin` (Handy 0,95 s): dort nichts verlängern, was im ersten Bildschirm steht.
+- Testwerkzeuge der Korrektur (Kontakt, Assistent, Kundenbereich, SQL in PGlite, Treiber für Chrome ohne Fenster mit gesperrten fremden Rechnern): `/private/tmp/claude-501/s/338528523204/scratchpad/phase4/korrektur` (`tests/`, `ko2/`). In eine eigene Kopie übernehmen und den Port ändern, die Originale nicht verändern.
 
 ## Werkzeuge für Agenten
 - Lokale Vorschau: im Ordner `website` „node .scratch/dev.mjs PORT“ (liefert wie Vercel aus). Jeder Agent hat einen eigenen Port.

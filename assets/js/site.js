@@ -506,7 +506,8 @@
   });
 
   /* ---- Zwei-Klick-Platzhalter ([data-zweiklick]): fremde Inhalte (Kalender) laden erst nach dem Klick.
-     Die Adresse steht in data-quelle. Ohne data-quelle (Stilprobe) wird nichts geladen.
+     Die Adresse steht in data-quelle. Ohne data-quelle (Stilprobe) wird nichts geladen; gibt es dann einen
+     Ersatz-Text ([data-zweiklick-ersatz], Kontaktseite), zeigt CSS nur ihn und blendet „Kalender laden“ aus.
      Meldet „webgipfel:zweiklick“ an document (für die Messung, nur mit Zustimmung auswerten). ---- */
   teil('zweiklick', () => {
     document.addEventListener('click', e => {
@@ -514,6 +515,9 @@
       const box = knopf && knopf.closest('[data-zweiklick]');
       if (!box) return;
       const quelle = box.dataset.quelle || '';
+      const gueltig = /^https:\/\//.test(quelle);
+      // Ohne Adresse, aber mit Ersatz-Text (Kontaktseite): Der Knopf ist per CSS ausgeblendet, es passiert nichts
+      if (!gueltig && box.querySelector('[data-zweiklick-ersatz]')) return;
       const ziel = box.querySelector('[data-zweiklick-ziel]') || box;
       box.querySelectorAll('[data-zweiklick-hinweis]').forEach(n => { n.hidden = true; });
       ziel.hidden = false;
@@ -522,14 +526,15 @@
       ziel.querySelector('.laden > span:last-child').textContent = box.dataset.textLaden || (en ? 'Loading calendar' : 'Kalender lädt');
       ziel.tabIndex = -1;
       ziel.focus({ preventScroll: true });
-      document.dispatchEvent(new CustomEvent('webgipfel:zweiklick', { detail: { quelle } }));
-      if (!/^https:\/\//.test(quelle)) {
+      if (!gueltig) {
         // Ohne Adresse wird nichts geladen. Den Hinweis gibt es nur in der lokalen Vorschau (Stilprobe).
         setTimeout(() => {
           ziel.innerHTML = html.classList.contains('vorschau') ? '<p class="zweiklick-text">In der Vorschau wird kein fremder Inhalt geladen.</p>' : '';
         }, 1600);
         return;
       }
+      // Gemeldet wird nur, wenn wirklich ein Kalender lädt (Messung: kalender_geoeffnet)
+      document.dispatchEvent(new CustomEvent('webgipfel:zweiklick', { detail: { quelle } }));
       const rahmen = document.createElement('iframe');
       rahmen.className = 'zweiklick-rahmen';
       rahmen.title = box.dataset.titel || (en ? 'Calendar' : 'Kalender');
@@ -537,6 +542,242 @@
       rahmen.addEventListener('load', () => { const l = ziel.querySelector('.laden'); if (l) l.remove(); }, { once: true });
       ziel.append(rahmen);
     });
+  });
+
+  /* ---- Cookie-Fenster und Messung (BAUSTEINE.md Nr. 29, Neuaufbau/Messung.md).
+     Google Analytics lädt erst nach „Zustimmen“; ohne Wahl und nach „Ablehnen“ geht kein Abruf an Google.
+     Gespeichert wird nur die Wahl (localStorage „wg-consent“, 12 Monate). Das Fenster sperrt nichts: Es liegt
+     unten (Rechner rechts unten), am Handy über dem Handy-Knopf, und steht im Quelltext gleich nach dem Sprunglink.
+     Seiten melden Ereignisse mit document.dispatchEvent(new CustomEvent('wg:messung', { detail: { name } })). ---- */
+  const MESSUNG = {
+    id: 'G-YQFL0BZYLS',                               // Google-Analytics-Property von webgipfel (wie bisher)
+    attrappe: 'G-0000000000',                         // auf allen anderen Rechnern (Vorschau, Tests): landet nirgends
+    rechner: ['webgipfel.com', 'www.webgipfel.com'],  // nur hier zählt die echte Property
+    schluessel: 'wg-consent', version: 2, dauer: 365 * 864e5,
+    herkunftOhneZustimmung: false,                    // Herkunft auch ohne Zustimmung merken: nur nach Rücksprache mit dem Anwalt
+    ereignisse: ['anfrage_begonnen', 'anfrage_schritt', 'anfrage_gesendet', 'kalender_geoeffnet', 'termin_gebucht', 'assistent_zur_anfrage', 'email_klick'],
+  };
+  teil('cookie', () => {
+    const en = html.lang === 'en';
+    html.classList.add('cookie-bereit');   // zeigt „Cookie-Einstellungen“ im Fuß (ohne Skript gibt es kein Fenster)
+    const T = en ? {
+      titel: 'Cookies and statistics',
+      text: 'webgipfel would like to use Google Analytics to count how this site is used. Google sets cookies for this and receives data, also in the USA. You can change your choice at any time under “Cookie settings” at the very bottom.',
+      mehr: 'Details', datenschutz: 'Privacy policy', datenschutzAdresse: '/en/privacy#cookies',
+      details: ['Without your consent, nothing loads from Google, and the site works just the same.',
+        'Provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.',
+        'Counted in totals: pages viewed, time on page, device, approximate location and steps towards an enquiry, such as a started form, an opened calendar or a click on the email address.',
+        'With your consent, the site also remembers until you close the tab which link brought you here (for example from Instagram) and sends this along with an enquiry.',
+        'Cookies: _ga and _ga_…, up to 14 months. Transfer to the USA based on the EU-US Data Privacy Framework.',
+        'Legal basis: your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).',
+        'Your browser stores your choice for 12 months (localStorage “wg-consent”). This is technically necessary, and nothing is sent to webgipfel or anyone else.'],
+      nein: 'Decline', ja: 'Accept',
+      standJa: 'Your choice so far: accepted.', standNein: 'Your choice so far: declined.',
+      gespeichertJa: 'Saved. Google Analytics is on.', gespeichertNein: 'Saved. Google Analytics is off.',
+      ansage: 'Cookies and statistics: please choose Decline or Accept.',
+    } : {
+      titel: 'Cookies und Statistik',
+      text: 'webgipfel möchte mit Google Analytics zählen, wie die Seite genutzt wird. Google setzt dafür Cookies und erhält Daten, auch in den USA. Ändern können Sie die Wahl jederzeit unter „Cookie-Einstellungen“ ganz unten.',
+      mehr: 'Einzelheiten', datenschutz: 'Datenschutzerklärung', datenschutzAdresse: '/datenschutz#cookies',
+      details: ['Ohne Zustimmung lädt nichts von Google, und die Seite funktioniert genauso.',
+        'Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.',
+        'Gezählt wird in Summen: aufgerufene Seiten, Verweildauer, Gerät, ungefährer Ort und Schritte zur Anfrage, etwa ein begonnenes Formular, ein geöffneter Kalender oder ein Klick auf die E-Mail-Adresse.',
+        'Mit Zustimmung merkt sich die Seite bis zum Schließen des Tabs, über welchen Link Sie gekommen sind (zum Beispiel aus Instagram), und schickt das mit einer Anfrage mit.',
+        'Cookies: _ga und _ga_…, bis zu 14 Monate. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework.',
+        'Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).',
+        'Ihre Wahl speichert der Browser 12 Monate (localStorage „wg-consent“). Das ist technisch nötig, dabei geht nichts an webgipfel oder Dritte.'],
+      nein: 'Ablehnen', ja: 'Zustimmen',
+      standJa: 'Ihre Wahl bisher: zugestimmt.', standNein: 'Ihre Wahl bisher: abgelehnt.',
+      gespeichertJa: 'Gespeichert. Google Analytics ist an.', gespeichertNein: 'Gespeichert. Google Analytics ist aus.',
+      ansage: 'Cookies und Statistik: Bitte wählen Sie Ablehnen oder Zustimmen.',
+    };
+
+    /* Wahl lesen und schreiben. Eine Wahl der alten Seite (Fassung 1) gilt nicht mehr: Das neue Fenster nennt mehr Zwecke. */
+    const lies = () => {
+      try {
+        const c = JSON.parse(localStorage.getItem(MESSUNG.schluessel));
+        const alter = c ? Date.now() - c.t : NaN;
+        return c && c.v === MESSUNG.version && typeof c.stat === 'boolean' && alter >= -864e5 && alter < MESSUNG.dauer ? c : null;
+      } catch (e) { return null; }
+    };
+    const schreibe = stat => { try { localStorage.setItem(MESSUNG.schluessel, JSON.stringify({ v: MESSUNG.version, t: Date.now(), stat })); } catch (e) { /* Speicher gesperrt: Wahl gilt nur für diese Seite */ } };
+
+    /* Google Analytics 4, Einstellungen wie auf der alten Seite (nichts gelockert) */
+    const echt = MESSUNG.rechner.includes(location.hostname);
+    const gaId = echt ? MESSUNG.id : MESSUNG.attrappe;
+    const gaEinstellungen = { cookie_expires: 60 * 60 * 24 * 425, allow_google_signals: false, allow_ad_personalization_signals: false };
+    let gaGeladen = false, zugestimmt = false;
+    const ladeGA = () => {
+      window['ga-disable-' + gaId] = false;
+      if (gaGeladen) { window.gtag('config', gaId, gaEinstellungen); return; }
+      gaGeladen = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      window.gtag('js', new Date());
+      window.gtag('config', gaId, gaEinstellungen);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.append(s);
+    };
+    // Widerruf: Analytics abschalten, seine Cookies löschen, Herkunft vergessen. War es geladen, lädt die Seite neu (wie bisher).
+    const stoppeGA = () => {
+      window['ga-disable-' + gaId] = true;
+      const host = location.hostname, domains = ['', host, '.' + host, '.' + host.replace(/^www\./, '')];
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n))
+        .forEach(n => domains.forEach(d => { document.cookie = `${n}=; Max-Age=0; path=/${d ? '; domain=' + d : ''}`; }));
+      try { sessionStorage.removeItem('wg-herkunft'); } catch (e) { /* nichts zu tun */ }
+    };
+
+    /* Herkunft (utm_source, utm_medium, utm_campaign) der ersten Seite einer Sitzung, für die Anfrage.
+       Form: {"source":"…","medium":"…","campaign":"…"}; nur gültige Werte (a–z, 0–9, _ und -, höchstens 100 Zeichen). */
+    const herkunft = (() => {
+      const p = new URLSearchParams(location.search), h = {};
+      for (const k of ['source', 'medium', 'campaign']) {
+        const w = (p.get('utm_' + k) || '').trim().toLowerCase();
+        if (/^[a-z0-9_-]{1,100}$/.test(w)) h[k] = w;
+      }
+      return Object.keys(h).length ? h : null;
+    })();
+    const merkeHerkunft = () => {
+      if (!herkunft) return;
+      try { if (!sessionStorage.getItem('wg-herkunft')) sessionStorage.setItem('wg-herkunft', JSON.stringify(herkunft)); } catch (e) { /* Speicher gesperrt */ }
+    };
+
+    /* Ereignisse an Analytics, nur mit Zustimmung. Ohne Zustimmung fallen sie weg (keine Warteschlange). */
+    const protokoll = wg.messProtokoll = [];
+    const melde = (name, schritt) => {
+      if (!zugestimmt || !MESSUNG.ereignisse.includes(name) || typeof window.gtag !== 'function') return;
+      const werte = {};
+      if (name === 'anfrage_schritt') {
+        const n = Number(schritt);
+        if (!Number.isInteger(n) || n < 1 || n > 4) return;
+        werte.schritt = n;
+      }
+      window.gtag('event', name, werte);
+      if (!echt) protokoll.push(name + (werte.schritt ? ' ' + werte.schritt : ''));   // nur Vorschau und Tests
+    };
+    document.addEventListener('wg:messung', e => { const d = e.detail || {}; melde(String(d.name || ''), d.schritt); });
+    document.addEventListener('webgipfel:zweiklick', () => melde('kalender_geoeffnet'));
+    document.addEventListener('click', e => { if (e.target instanceof Element && e.target.closest('a[href^="mailto:"]')) melde('email_klick'); });
+
+    /* Das Fenster: entsteht erst, wenn es gebraucht wird */
+    let fenster, ansage, stand, mehrKnopf, mehr, zuletzt = null, schliessTimer = 0;
+    const knopfHtml = (wert, text) => `<button class="knopf knopf-haupt" type="button" data-cookie-wahl="${wert}"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="${text}">${text}</span></span></button>`;
+    const baue = () => {
+      fenster = document.createElement('section');
+      fenster.className = 'cookie dunkel';
+      fenster.setAttribute('aria-labelledby', 'cookie-titel');
+      fenster.hidden = true;
+      fenster.innerHTML = `<p class="cookie-titel h4" id="cookie-titel"></p>
+        <p class="cookie-stand" hidden></p>
+        <p class="cookie-text"></p>
+        <p class="cookie-zeile"><button class="cookie-link" type="button" aria-expanded="false" aria-controls="cookie-mehr"></button><a class="cookie-link"></a></p>
+        <div class="cookie-mehr" id="cookie-mehr" hidden><ul></ul></div>
+        <div class="cookie-knoepfe">${knopfHtml('nein', T.nein)}${knopfHtml('ja', T.ja)}</div>`;
+      fenster.querySelector('.cookie-titel').textContent = T.titel;
+      // Jeder Satz als eigener Block: So misst der Browser keinen großen Textblock des Fensters als größtes
+      // Element der Seite (die Hauptüberschrift bleibt es, Tempo-Ziel). Aussehen: ein Satz je Zeile.
+      fenster.querySelector('.cookie-text').replaceChildren(...T.text.split(/(?<=\.)\s+/).map(satz => {
+        const s = document.createElement('span');
+        s.textContent = satz;
+        return s;
+      }));
+      stand = fenster.querySelector('.cookie-stand');
+      mehrKnopf = fenster.querySelector('button.cookie-link');
+      mehrKnopf.textContent = T.mehr;
+      const link = fenster.querySelector('a.cookie-link');
+      link.textContent = T.datenschutz;
+      link.href = T.datenschutzAdresse;
+      mehr = fenster.querySelector('.cookie-mehr');
+      const liste = mehr.querySelector('ul');
+      for (const d of T.details) { const li = document.createElement('li'); li.textContent = d; liste.append(li); }
+      ansage = document.createElement('p');
+      ansage.className = 'nur-vorlesen';
+      ansage.setAttribute('aria-live', 'polite');
+      const sprung = document.querySelector('.sprunglink');
+      if (sprung) sprung.after(fenster); else document.body.prepend(fenster);
+      document.body.append(ansage);
+
+      mehrKnopf.addEventListener('click', () => {
+        const auf = mehr.hidden;
+        mehr.hidden = !auf;
+        mehrKnopf.setAttribute('aria-expanded', String(auf));
+        messe();
+      });
+      fenster.addEventListener('click', e => {
+        const k = e.target.closest('[data-cookie-wahl]');
+        if (k) entscheide(k.dataset.cookieWahl === 'ja');
+      });
+      fenster.addEventListener('keydown', e => { if (e.key === 'Escape' && lies()) { e.preventDefault(); schliesse(); } });
+      wg.beimScrollen(messe);
+    };
+    // Höhe als --cookie-hoehe: Fuß und Sprungziele halten so viel Platz frei, damit nichts dauerhaft verdeckt ist
+    const messe = () => { if (fenster && !fenster.hidden) html.style.setProperty('--cookie-hoehe', fenster.offsetHeight + 'px'); };
+    const zeige = mitFokus => {
+      if (!fenster) baue();
+      clearTimeout(schliessTimer);
+      const c = lies();
+      stand.hidden = !c;
+      if (c) stand.textContent = c.stat ? T.standJa : T.standNein;
+      mehr.hidden = true;
+      mehrKnopf.setAttribute('aria-expanded', 'false');
+      fenster.hidden = false;
+      // Erst zeigen, wenn seite.css da ist (sonst stünde das Fenster kurz ungestaltet oben in der Seite)
+      if (getComputedStyle(fenster).position !== 'fixed') {
+        fenster.hidden = true;
+        addEventListener('load', () => zeige(mitFokus), { once: true });
+        return;
+      }
+      html.classList.add('cookie-offen');
+      messe();
+      fenster.getBoundingClientRect();
+      if (mitFokus) zuletzt = document.activeElement;
+      requestAnimationFrame(() => {
+        fenster.classList.add('ist-offen');
+        // Nach dem Klick auf „Cookie-Einstellungen“ steht der Fokus im Fenster (erst jetzt ist es sichtbar und fokussierbar)
+        if (mitFokus) fenster.querySelector('[data-cookie-wahl]').focus({ preventScroll: true });
+      });
+      if (!mitFokus) setTimeout(() => { ansage.textContent = T.ansage; }, 600);
+    };
+    const schliesse = () => {
+      if (!fenster || fenster.hidden) return;
+      const fokusDrin = fenster.contains(document.activeElement);
+      fenster.classList.remove('ist-offen');
+      html.classList.remove('cookie-offen');
+      html.style.removeProperty('--cookie-hoehe');
+      schliessTimer = setTimeout(() => { fenster.hidden = true; }, wg.ruhig() ? 0 : 320);
+      if (fokusDrin) {
+        const ziel = zuletzt && zuletzt.isConnected && zuletzt !== document.body ? zuletzt : document.querySelector('.kopf .wortmarke');
+        if (ziel) ziel.focus({ preventScroll: true });
+      }
+      zuletzt = null;
+    };
+    const entscheide = ja => {
+      const warGeladen = gaGeladen;
+      schreibe(ja);
+      zugestimmt = ja;
+      ansage.textContent = ja ? T.gespeichertJa : T.gespeichertNein;
+      schliesse();
+      document.dispatchEvent(new CustomEvent('wg:zustimmung', { detail: { statistik: ja } }));
+      if (ja) { merkeHerkunft(); ladeGA(); }
+      else { stoppeGA(); if (warGeladen) location.reload(); }
+    };
+    wg.cookie = { oeffne: () => zeige(true), zugestimmt: () => zugestimmt };
+
+    // „Cookie-Einstellungen“ im Fuß (und jeder andere Knopf mit data-cookie-einstellungen) öffnet das Fenster
+    document.addEventListener('click', e => {
+      if (e.target instanceof Element && e.target.closest('[data-cookie-einstellungen]')) { e.preventDefault(); zeige(true); }
+    });
+
+    const c = lies();
+    if (c && c.stat) { zugestimmt = true; merkeHerkunft(); ladeGA(); }
+    else if (!c) {
+      if (MESSUNG.herkunftOhneZustimmung) merkeHerkunft();
+      const ersteFrage = () => { if (!lies() && (!fenster || fenster.hidden)) zeige(false); };
+      if (document.readyState === 'complete') ersteFrage(); else addEventListener('load', ersteFrage, { once: true });
+    }
   });
 
   /* ---- Start ---- */

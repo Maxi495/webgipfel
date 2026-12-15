@@ -25,8 +25,22 @@ Frist für echtes Material: Prüfpunkt am **15.01.2027**.
 | 15 | Betreuung und Hosting `/betreuung` | 7 Stellen mit `data-platzhalter="Nr. 15, Annahme: Maxi bestätigt"` (`quelle/seiten/betreuung.html`), Liste unten | Nichts erfunden: Sätze, Listenpunkte und Oberflächen, die sich auf Stichpunkte 5 bis 8 in `betreuung.md` mit „(Annahme, bitte prüfen)“ stützen | Maxis Ja oder Nein je Stichpunkt. **Ersatz, falls nichts kommt:** Die Stelle fällt weg; eine Oberfläche zeigt dann nur die bestätigten Zeilen. Fällt ein ganzer Baustein weg, sieht jemand die Seite noch einmal an | Maxi | offen, 15.12.2026 |
 | 16 | Ablauf `/ablauf` | 3 Stellen mit `data-platzhalter="Nr. 16, Annahme: Maxi bestätigt"` (`quelle/seiten/ablauf.html`), Liste unten | Nichts erfunden: Sätze, Listenpunkte und Oberflächen, die sich auf dieselben Annahmen wie Nr. 6 (webdesign.md Stichpunkt 15, „auf Handy und Rechner getestet“) und Nr. 15 (Statuskarte, betreuung.md Stichpunkte 7 und 8) mit „(Annahme, bitte prüfen)“ stützen | Maxis Ja oder Nein je Stichpunkt. **Ersatz, falls nichts kommt:** Die Stelle fällt weg; eine Oberfläche zeigt dann nur die bestätigten Zeilen. Fällt ein ganzer Baustein weg, sieht jemand die Seite noch einmal an | Maxi | offen, 15.12.2026 |
 | 17 | Über uns `/about` | 1 Stelle mit `data-platzhalter="Nr. 17, Annahme: Maxi bestätigt"` (`quelle/seiten/about.html`), Liste unten | Nichts erfunden: Sätze, Listenpunkte und Oberflächen, die sich auf dieselbe Annahme wie Nr. 6 (webdesign.md Stichpunkt 15, „auf Handy und Rechner getestet“) mit „(Annahme, bitte prüfen)“ stützen | Maxis Ja oder Nein je Stichpunkt. **Ersatz, falls nichts kommt:** Die Stelle fällt weg; eine Oberfläche zeigt dann nur die bestätigten Zeilen. Fällt ein ganzer Baustein weg, sieht jemand die Seite noch einmal an | Maxi | offen, 15.12.2026 |
+| 18 | Impressum `/impressum`, Datenschutz `/datenschutz` | Einstieg, Zeile „Entwurf: Die Prüfung durch den Anwalt steht aus.“ (je 1 Stelle, `#einstieg`) | Kein erfundener Inhalt: Die Rechtstexte sind Entwürfe von Claude | Prüfung durch den Anwalt (Prüfliste `Recht/Pruefliste-Anwalt.md`), danach Zeile entfernen und „Stand“ auf das Datum des Live-Gangs setzen. **Ohne Prüfung kein Live-Gang** (Gesamtplan 16) | Anwalt, Maxi | offen, 15.12.2026 |
+| 19 | Impressum `/impressum` (`#anbieter`), Datenschutz `/datenschutz` (`#verantwortlich`) | Zeile „Rechtsform: wird vor dem Live-Gang ergänzt“ (2 Stellen) | Nichts erfunden: Die Rechtsform ist offen | Rechtsform von webgipfel (z. B. GbR) eintragen, an beiden Stellen gleich | Maxi und Aleks | offen, 15.12.2026 |
+| 20 | Impressum `/impressum` (`#umsatzsteuer`) | Absatz Umsatzsteuer-Identifikationsnummer | Nichts erfunden: offen | USt-IdNr. oder Wirtschafts-ID eintragen, oder den Absatz streichen, wenn es keine gibt | Maxi und Aleks | offen, 15.12.2026 |
+| 21 | Impressum `/impressum` (`#register`) | Absatz Registereintrag | Nichts erfunden: offen | Registergericht und Nummer eintragen, oder den Absatz streichen (z. B. bei einer GbR) | Maxi und Aleks | offen, 15.12.2026 |
+| 22 | Kontakt `/kontakt` (Weg „Kostenloses Erstgespräch“, `#weg-termin`) | Zwei-Klick-Kasten `[data-zweiklick]`, Attribut `data-quelle` ist leer | Keine Kalender-Adresse. Bis dahin zeigt der Kasten statt „Kalender laden“ den Satz mit der E-Mail-Adresse (seit Korrektur Phase 4), es wird nichts gemeldet | Calendly-Termin-Art „Kostenloses Erstgespräch, 30 Minuten“ anlegen und die Adresse (nur `https://calendly.com/…`) in `data-quelle` eintragen, dann Markierung entfernen und bauen (`Aufgaben-Maxi-Konten.md`). **Bedingung für den Live-Gang** | Maxi | offen, 15.12.2026 |
+| 23 | Datenschutz `/datenschutz` (`#calendly`) | Anschrift von Calendly | Nichts erfunden: Anschrift fehlt | Anschrift aus dem Vertrag bzw. den Bedingungen von Calendly, nach dem Anlegen des Kontos | Maxi | offen, 15.12.2026 |
+| 24 | Datenschutz `/datenschutz` (`#hosting`, `#fristen-seite`) | Dauer der Server-Protokolle bei Vercel und der Versanddaten bei Resend (2 Stellen) | Nichts erfunden: Dauer offen | In den Konten bei Vercel und Resend nachsehen und eintragen | Maxi | offen, 15.12.2026 |
+| 25 | Datenschutz `/datenschutz` (`#google-analytics`, `#fristen-seite`) | „Einzeldaten löscht Google Analytics nach zwei Monaten“ (2 Stellen) | Vorschlag: Aufbewahrung 2 Monate (Messung.md) | In Google Analytics die Aufbewahrung auf 2 Monate stellen, dann Markierung entfernen | Maxi | offen, 15.12.2026 |
+| 26 | Datenschutz `/datenschutz` (`#search-console`) | Absatz zur Google Search Console | Nicht geprüft, ob die Search Console eingerichtet ist | Prüfen (Gesamtplan 18); ist sie nicht eingerichtet, Absatz streichen | Maxi | offen, 15.12.2026 |
+| 27 | Datenschutz `/datenschutz` (`#anthropic`) | Satz zu Training und 30 Tagen Aufbewahrung bei Anthropic | Aus der alten Erklärung übernommen, nicht neu geprüft | Mit den aktuellen Bedingungen von Anthropic abgleichen | Maxi, Anwalt | offen, 15.12.2026 |
+| 28 | Datenschutz `/datenschutz` (`#dienstleister`) | „Die Daten liegen auf Servern in Frankfurt am Main“ (Supabase) | Aus der alten Erklärung übernommen | Region des Supabase-Projekts im Konto nachsehen | Maxi | offen, 15.12.2026 |
+| 29 | Datenschutz `/datenschutz` (`#dienstleister`) | Satz „Mit allen diesen Dienstleistern … Vertrag zur Auftragsverarbeitung“ | Nicht belegt, ob die Verträge abgeschlossen sind | Verträge prüfen und abschließen (`Recht/Auftragsverarbeitung.md`), dann Markierung entfernen | Maxi | offen, 15.12.2026 |
+| 30 | Datenschutz `/datenschutz` (`#ueberwachung`) | Absatz zur Überwachung (Ausfall-Warnung, Fehler-Meldungen) | Der Dienst ist noch nicht gewählt | Kommt in Phase 5; Dienst, Daten und Ort eintragen oder Absatz streichen | Phase 5, Maxi | offen, 15.12.2026 |
+| 31 | Datenschutz `/datenschutz` (`#rueckruf`, `#fristen-kontakt`) | Vorgeschlagene Speicherdauern: Rückruf (2 Stellen), Projekt-Anfrage, Calendly-Termine, Kundenbereich (5 Stellen) | Vorschläge von Claude: Anfrage ohne Auftrag sechs Monate, Rückruf-Mail nach dem Rückruf und spätestens nach einem Monat, Calendly bis nach dem Termin, Kundenzugang drei Monate nach Ende | Maxi bestätigt (beantwortet auch die Frage, wie lange Mails im Postfach bleiben), Anwalt prüft | Maxi, Anwalt | offen, 15.12.2026 |
 
-Stilproben (`quelle/seiten/stilprobe/`) haben eigene Platzhalter als Muster. Sie gehen nicht live und stehen deshalb nicht in dieser Liste. Abgleich am 15.12.2026 (Korrektur Phase 3) mit `node werkzeug/bauen.mjs --platzhalter`: auf den echten Seiten 163 Markierungen mit den Nummern 1 bis 17 (Nr. 1: 1, Nr. 2: 2 Quellstellen, die auf vier Seiten erscheinen, Nr. 3 und 4: je 1, Nr. 5: 16, Nr. 6 bis 17: 142 Annahme-Stellen); dazu die Muster der Stilproben.
+Stilproben (`quelle/seiten/stilprobe/`) haben eigene Platzhalter als Muster. Sie gehen nicht live und stehen deshalb nicht in dieser Liste. Abgleich am 15.12.2026 (Korrektur Phase 4): `node werkzeug/bauen.mjs --platzhalter` zählt seit dieser Korrektur jedes markierte Element (vorher fielen nah beieinander liegende Stellen weg) und stimmt jetzt mit `grep -c data-platzhalter` je Datei überein (Unterschiede nur durch Kommentare). Ergebnis am 16.12.2026: 191 Markierungen, davon 6 in den Stilproben und 185 auf echten Seiten (Nr. 1 bis 17: 163, Nr. 18 bis 31: 22). Zahlen je Nummer stehen unter „Stellen je Nummer“.
 
 ## Stellen je Nummer (Nr. 5 bis 17)
 
@@ -205,6 +219,27 @@ Die Stellen in der Reihenfolge der Seite. „Oberfläche“ heißt: eine nachgeb
 
 **Nr. 17, Über uns `/about`** (1 Stelle):
 - und auf Handy und Rechner getestet
+
+## Stellen je Nummer (Nr. 18 bis 31, Phase 4)
+
+Die Gründe im Code beginnen mit „Nr. X, “. Rechtstexte: `quelle/seiten/impressum.html`, `quelle/seiten/datenschutz.html`; Kontakt: `quelle/seiten/kontakt.html`.
+
+- **Nr. 18** (2): `/impressum` und `/datenschutz`, Einstieg, Entwurf-Zeile
+- **Nr. 19** (2): `/impressum` `#anbieter`, `/datenschutz` `#verantwortlich`, Rechtsform
+- **Nr. 20** (1): `/impressum` `#umsatzsteuer`
+- **Nr. 21** (1): `/impressum` `#register`
+- **Nr. 22** (1): `/kontakt` `#weg-termin`, Zwei-Klick ohne Calendly-Adresse
+- **Nr. 23** (1): `/datenschutz` `#calendly`, Anschrift
+- **Nr. 24** (2): `/datenschutz` `#hosting` (Vercel-Protokolle), `#fristen-seite` (Vercel und Resend)
+- **Nr. 25** (2): `/datenschutz` `#google-analytics` und `#fristen-seite`, 2 Monate
+- **Nr. 26** (1): `/datenschutz` `#search-console`
+- **Nr. 27** (1): `/datenschutz` `#anthropic`, Training und 30 Tage
+- **Nr. 28** (1): `/datenschutz` `#dienstleister`, Supabase-Region
+- **Nr. 29** (1): `/datenschutz` `#dienstleister`, Verträge zur Auftragsverarbeitung
+- **Nr. 30** (1): `/datenschutz` `#ueberwachung`
+- **Nr. 31** (5): `/datenschutz` `#rueckruf` (Satz „Die E-Mail löscht webgipfel danach.“, seit Korrektur Phase 4 markiert), `#fristen-kontakt` (Projekt-Anfrage, Rückruf-Bitte, Termine über Calendly, Kundenbereich)
+
+Kein Platzhalter auf `/kontakt/danke`, `/assistent`, `/en/assistant`, `/ihr-projekt` und `/404`. Die Wissensdatei des Assistenten (`api/_wissen.md`) enthält keine Annahme-Stellen (seit Korrektur Phase 4 auf unmarkierte Aussagen gekürzt); nach jeder Bestätigung einer Nummer 6 bis 17 kann der Satz dort wieder dazu.
 
 ## Kein Platzhalter
 

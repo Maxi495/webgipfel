@@ -34,7 +34,7 @@ const CSS_SPAETER = 'assets/css/seite.css';
 const JS = 'assets/js/site.js';
 const MARKE_KRITISCH = '/* @kritisch-ende */';
 
-const SCHLUESSEL = ['titel', 'beschreibung', 'sprache', 'pfad', 'art', 'andere-sprache', 'leistung', 'handyknopf', 'index', 'kopf', 'bild', 'css', 'css-spaet'];
+const SCHLUESSEL = ['titel', 'beschreibung', 'sprache', 'pfad', 'art', 'andere-sprache', 'leistung', 'handyknopf', 'index', 'kopf', 'bild', 'css', 'css-spaet', 'js', 'knoepfe'];
 const ARTEN = ['start', 'leistung', 'uebersicht', 'projekt', 'seite', 'kontakt', 'recht', 'fehler', 'stilprobe'];
 const TEIL_NAMEN = ['knoepfe', 'knopf-anfrage', 'knopf-termin', 'sicherheiten', 'pfad'];
 // Vorlagen des Seitenrahmens: Sie liegen auch in quelle/teile/, lassen sich aber nicht mit <!-- teil:… --> einsetzen.
@@ -220,6 +220,8 @@ function baueSeite(q) {
   const T = texte.sprachen[sprache];
   const art = pruefeWahl(q, kopf, 'art', ARTEN, 'seite');
   const handyknopf = pruefeWahl(q, kopf, 'handyknopf', ['ja', 'nein'], art === 'kontakt' ? 'nein' : 'ja') === 'ja';
+  // knoepfe: wie oft die Knopfgruppe stehen soll (Entscheidung der Leitung Phase 4: manche Seiten nur am Ende oder gar nicht)
+  const knoepfeSoll = { beide: 2, ende: 1, keine: 0 }[pruefeWahl(q, kopf, 'knoepfe', ['beide', 'ende', 'keine'], 'beide')];
   // noindex als Standard für Stilproben und die Fehlerseite
   const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], art === 'stilprobe' || art === 'fehler' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja') === 'ja';
   if (index) inSitemap.push(q.adresse);
@@ -414,11 +416,13 @@ function baueSeite(q) {
   ].join('\n') + '\n' : '';
   // css: lädt blockierend (für den ersten Bildschirm), css-spaet: wie seite.css, ohne die erste Anzeige aufzuhalten
   const cssDateien = schluessel => (kopf[schluessel] || '').split(',').map(s => s.trim()).filter(Boolean).map(c => {
-    if (!c.startsWith('/') || !existsSync(join(WURZEL, c))) fehler(q.name, `${schluessel}: Datei „${c}“ gibt es nicht (Adresse ab Wurzel, z. B. /assets/css/start.css).`);
+    if (!c.startsWith('/') || !existsSync(join(WURZEL, c))) fehler(q.name, `${schluessel}: Datei „${c}“ gibt es nicht (Adresse ab Wurzel, z. B. /assets/css/start.css oder /assets/js/seiten/kontakt.js).`);
     return `${esc(c)}?v=${hash(readFileSync(join(WURZEL, c), 'utf8'))}`;
   });
   const extraCss = cssDateien('css').map(a => `\n<link rel="stylesheet" href="${a}">`).join('')
     + cssDateien('css-spaet').map(a => `\n<link rel="stylesheet" href="${a}" media="print" onload="this.media='all'">\n<noscript><link rel="stylesheet" href="${a}"></noscript>`).join('');
+  // js: seiteneigenes Skript (seit Korrektur Phase 4), lädt mit defer nach site.js; die Prüfsumme ersetzt ?v= von Hand
+  const extraJs = cssDateien('js').map(a => `\n<script src="${a}" defer></script>`).join('');
 
   const kopfHtml = fuelle(vorlage.kopf, {
     titel: kopf.titel, beschreibung: kopf.beschreibung, locale: T.locale,
@@ -428,7 +432,7 @@ function baueSeite(q) {
     'og-bild': kopf.bild ? `<meta property="og:image" content="${esc(texte.domain + kopf.bild)}">\n` : '',
     'css-kritisch': cssKritisch, 'css-spaeter': CSS_ADRESSE, js: JS_ADRESSE,
     strukturdaten,
-  }, 'kopf.html').trim() + extraCss;
+  }, 'kopf.html').trim() + extraCss + extraJs;
 
   const kopfzeile = fuelle(vorlage.kopfzeile, {
     ...allgemein, sprunglink: T.sprunglink, 'kopf-klasse': kopfFarbe === 'dunkel' ? ' dunkel' : '',
@@ -461,7 +465,7 @@ function baueSeite(q) {
   // Hinweise (brechen nicht ab): fehlende Pfad-Anzeige, fehlende Knöpfe, doppelte id, Bilder ohne alt
   const startseite = q.adresse === texte.seiten.start.de || q.adresse === texte.seiten.start.en;
   if (!startseite && !pfad.length && !['fehler', 'stilprobe'].includes(art)) warne(q.name, 'Unterseite ohne „pfad:“ im Kopfblock (Pfad-Anzeige fehlt).');
-  if (knoepfeZahl < 2 && !['recht', 'fehler', 'stilprobe', 'kontakt'].includes(art)) warne(q.name, `<!-- teil:knoepfe --> steht ${knoepfeZahl}-mal in der Seite; jede Seite braucht die Knöpfe im Einstieg und am Ende.`);
+  if (knoepfeZahl !== knoepfeSoll && !['recht', 'fehler', 'stilprobe', 'kontakt'].includes(art)) warne(q.name, `<!-- teil:knoepfe --> steht ${knoepfeZahl}-mal in der Seite, erwartet ${knoepfeSoll}-mal (Kopfblock „knoepfe:“ beide, ende oder keine).`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   const doppelt = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
   if (doppelt.length) warne(q.name, `doppelte id: ${doppelt.join(', ')}`);
@@ -477,8 +481,10 @@ function platzhalter() {
   const teile = [...einsetzbareTeile().values()].map(t => ({ datei: t.datei, name: rel(t.datei) }));
   for (const q of [...quellen, ...teile]) {
     const text = readFileSync(q.datei, 'utf8');
-    for (const m of text.matchAll(/<([a-z0-9-]+)\b[^>]*\bdata-platzhalter(?:="([^"]*)")?[^>]*>([\s\S]{0,160})/gi)) {
-      const auszug = m[3].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70);
+    // Nur das Element selbst zählt; der Auszug danach wird nicht verbraucht, sonst fielen nahe Treffer weg
+    for (const m of text.matchAll(/<([a-z0-9-]+)\b[^>]*\bdata-platzhalter(?:="([^"]*)")?[^>]*>/gi)) {
+      const nach = text.slice(m.index + m[0].length, m.index + m[0].length + 160);
+      const auszug = nach.replace(/<[^>]*>?/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70);
       console.log(`${q.name}:${zeileVon(text, m.index)}  <${m[1]}>  ${m[2] ? '„' + m[2] + '“  ' : ''}${auszug}`);
       n++;
     }

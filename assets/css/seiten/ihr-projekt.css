@@ -1,0 +1,51 @@
+/* Kundenbereich „Ihr Projekt“ (/ihr-projekt). Lädt blockierend (css: im Kopfblock), weil Anmeldung und Stand im
+   ersten Bildschirm stehen. Klein halten. Nur Werte aus werte.css, Vorsilbe s-ihr-projekt-.
+   Wird auch von der Seite ohne JavaScript aus api/anmelden.js geladen (Klasse s-ihr-projekt-ohne-skript). */
+
+/* ---- Anmeldung im Einstieg: schmal, links unter der Überschrift ---- */
+.s-ihr-projekt-anmeldung, .s-ihr-projekt-stand { display: grid; align-content: start; gap: var(--abstand-5); }
+.s-ihr-projekt-anmeldung[hidden], .s-ihr-projekt-stand[hidden], .s-ihr-projekt-stand [hidden] { display: none; }
+.s-ihr-projekt-anmeldung { max-width: var(--breite-schmal); }
+/* Überschriften bekommen den Fokus nur vom Skript (tabindex -1, nicht bedienbar): ohne Rahmen */
+.s-ihr-projekt-titel:focus { outline: none; }
+/* Formular-Teile (Baustein 18) kommen seit der Korrektur von Phase 4 aus dem eingebetteten CSS; hier nur der engere Abstand */
+.formular.s-ihr-projekt-formular { gap: var(--abstand-5); }
+.s-ihr-projekt-meldung:empty { display: none; }
+.s-ihr-projekt-senden { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-4); }
+.s-ihr-projekt-senden .laden[hidden] { display: none; }
+@media (max-width: 599px) { .s-ihr-projekt-senden > .knopf { width: 100%; } }
+
+/* ---- Projektstand: Baustein Schritte, der aktuelle Schritt trägt den Punkt ---- */
+.s-ihr-projekt-stand > .abschnittskopf { margin-bottom: 0; }
+.s-ihr-projekt-schritte .schritt { color: var(--nebentext); }
+.s-ihr-projekt-schritte .schritt::before { background: var(--linie); }
+.s-ihr-projekt-schritte .schritt-nummer { color: var(--nebentext); }
+.s-ihr-projekt-schritte :is(.ist-erledigt, [aria-current]) { color: var(--text); }
+.s-ihr-projekt-schritte .ist-erledigt::before { background: var(--text); }
+.s-ihr-projekt-schritte [aria-current]::before { height: var(--strich-fokus); background: var(--akzent); }
+.s-ihr-projekt-schritte [aria-current] .schritt-nummer { color: var(--akzent); }
+.s-ihr-projekt-schritte [aria-current] .schritt-text { color: var(--text); }
+.s-ihr-projekt-schritte [aria-current]::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--strich-fokus) / 2 - var(--abstand-3) / 2);
+  left: 0;
+  width: var(--abstand-3);
+  height: var(--abstand-3);
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.s-ihr-projekt-schritte [aria-current] { padding-top: var(--abstand-6); }
+.s-ihr-projekt-satz { max-width: var(--zeilenbreite); margin: 0; }
+.s-ihr-projekt-datum { margin: 0; }
+.s-ihr-projekt-wege { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-4) var(--abstand-6); }
+.s-ihr-projekt-wege > p { max-width: 32em; margin: 0; }
+
+/* Neuer Stand gleitet herein (Muster Hereingleiten, nur nach der Anmeldung, nie beim Laden) */
+.s-ihr-projekt-neu { animation: s-ihr-projekt-herein var(--dauer-mittel) var(--verlauf-aus) both; }
+@keyframes s-ihr-projekt-herein { from { opacity: 0; transform: translateY(var(--weg)); } }
+@media (prefers-reduced-motion: reduce) { .s-ihr-projekt-neu { animation: none; } }
+
+/* ---- Seite ohne JavaScript (api/anmelden.js): kein Kopf, kein Fuß, nur der Abschnitt ---- */
+.s-ihr-projekt-ohne-skript { min-height: 100vh; }
+.s-ihr-projekt-ohne-skript .meldung p { margin: 0; }

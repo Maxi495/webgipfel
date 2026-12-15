@@ -1,282 +1,443 @@
 <!doctype html>
-<html lang="de">
+<!-- Gebaut mit werkzeug/bauen.mjs aus quelle/seiten/datenschutz.html. Nicht hier ändern, sondern in der Quelle. -->
+<html data-mit-handyknopf lang="de" data-art="recht">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datenschutzerklärung – webgipfel</title>
-<meta name="description" content="Datenschutzerklärung von webgipfel: welche Daten beim Besuch dieser Seite und beim Kontaktformular verarbeitet werden.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1f5aa6">
-<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=202612091">
-<link rel="stylesheet" href="assets/menu.css?v=202612091">
-<link rel="stylesheet" href="assets/leistungen.css?v=6">
-<style>
-/* Nur diese Seite braucht einen Lesesatz fuer langen Text. Darum steht das hier
-   und nicht in site.css: so muss die Version der gemeinsamen Datei nicht wandern
-   und die anderen sieben Seiten bleiben unberuehrt. Alles nutzt die Tokens.
-   Die Spalte ist auf 75rem begrenzt — bei 1.8rem Schrift sind das rund 70
-   Zeichen pro Zeile. Der Container der Seite ist 160rem breit, das waere fuer
-   Text unlesbar. */
-.rt-page { padding-top: 16rem; padding-bottom: var(--ds-space-12); }
-@media (min-width: 768px) { .rt-page { padding-top: 22rem; } }
-.rt-head { max-width: 75rem; margin-bottom: var(--ds-space-8); }
-.rt-head .eyebrow { margin-bottom: var(--ds-space-3); }
-.rt-head h1 { font-size: var(--ds-fs-h3); font-weight: 500; line-height: var(--ds-lh-none);
-  letter-spacing: var(--ds-ls-tight); margin-bottom: var(--ds-space-4); }
-.rt-stand { font-size: var(--ds-fs-small); opacity: .6; margin-top: var(--ds-space-4); }
-/* Sprungziel vom KI-Assistenten der Startseite: etwas Luft, damit die Ueberschrift nicht am Rand klebt */
-#ki-assistent, #kundenbereich { scroll-margin-top: var(--ds-space-9); }
-
-.rt { max-width: 75rem; }
-.rt section { margin-top: var(--ds-space-7); }
-.rt h2 { font-size: var(--ds-fs-h4); font-weight: 500; line-height: var(--ds-lh-snug);
-  letter-spacing: var(--ds-ls-tight); margin-bottom: var(--ds-space-3); }
-.rt h3 { font-size: var(--ds-fs-body-lg); font-weight: 500; margin: var(--ds-space-5) 0 var(--ds-space-2); }
-.rt p { line-height: var(--ds-lh-loose); margin-bottom: var(--ds-space-3); }
-.rt ul { list-style: none; margin-bottom: var(--ds-space-3); }
-/* Eigene Aufzaehlungspunkte, weil site.css list-style global abschaltet. */
-.rt li { position: relative; padding-left: var(--ds-space-3); line-height: var(--ds-lh-loose); margin-bottom: var(--ds-space-1); }
-.rt li::before { content: ""; position: absolute; left: 0; top: 1.1em; width: .6rem; height: .6rem;
-  border-radius: 50%; background: var(--ds-contrast); }
-.rt a:not(.link) { color: var(--ds-contrast); text-decoration: underline; text-underline-offset: .3rem; }
-.rt dl { margin-bottom: var(--ds-space-3); }
-.rt dt { font-weight: 500; margin-top: var(--ds-space-3); }
-.rt dd { margin: 0; line-height: var(--ds-lh-loose); opacity: .8; }
-
-</style>
-  <!-- Teilen-Vorschau und Canonical -->
-  <link rel="canonical" href="https://www.webgipfel.com/datenschutz">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="webgipfel">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:url" content="https://www.webgipfel.com/datenschutz">
-  <meta property="og:title" content="Datenschutzerklärung – webgipfel">
-  <meta property="og:description" content="Datenschutzerklärung von webgipfel: welche Daten beim Besuch dieser Seite und beim Kontaktformular verarbeitet werden.">
-  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/datenschutz">
-  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/datenschutz">
-  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/datenschutz">
-  <!-- /Teilen-Vorschau -->
+<title>Datenschutzerklärung | webgipfel</title>
+<meta name="description" content="Datenschutzerklärung von webgipfel: welche Daten beim Besuch, bei Anfragen, im KI-Assistenten und im Kundenbereich anfallen, wofür und wie lange.">
+<link rel="canonical" href="https://www.webgipfel.com/datenschutz">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webgipfel">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Datenschutzerklärung | webgipfel">
+<meta property="og:description" content="Datenschutzerklärung von webgipfel: welche Daten beim Besuch, bei Anfragen, im KI-Assistenten und im Kundenbereich anfallen, wofür und wie lange.">
+<meta property="og:url" content="https://www.webgipfel.com/datenschutz">
+<meta name="theme-color" content="#F4F3F0">
+<link rel="icon" href="/assets/marke/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/marke/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/marke/apple-touch-icon.png">
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--grau:#F4F3F0;--hellweiss:#FAFAF8;--alpenblau:#2F5B95;--dunkelblau:#1A2333;--schwarz:#111318;--schwarz-66:rgb(17 19 24 / .66);--schwarz-50:rgb(17 19 24 / .5);--schwarz-14:rgb(17 19 24 / .14);--hellweiss-66:rgb(250 250 248 / .66);--hellweiss-50:rgb(250 250 248 / .5);--hellweiss-18:rgb(250 250 248 / .18);--hellweiss-7:rgb(250 250 248 / .07);--signalrot:#A8281C;--schrift:"Host Grotesk","Host Grotesk Ersatz",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;--schrift-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--gr-titel:clamp(2.75rem,1.5429rem + 4.9524vw,6rem);--gr-h1:clamp(2.375rem,1.5857rem + 3.2381vw,4.5rem);--gr-h2:clamp(1.875rem,1.3179rem + 2.2857vw,3.375rem);--gr-h3:clamp(1.4375rem,1.2286rem + .8571vw,2rem);--gr-h4:clamp(1.1875rem,1.1179rem + .2857vw,1.375rem);--gr-vorspann:clamp(1.1875rem,1.0714rem + .4762vw,1.5rem);--gr-text:clamp(1.125rem,1.1018rem + .0952vw,1.1875rem);--gr-klein:clamp(.9375rem,.9143rem + .0952vw,1rem);--gr-label:.8125rem;--gr-mono:.875rem;--gewicht-text:400;--gewicht-stark:600;--gewicht-kopf:700;--gewicht-titel:800;--zh-titel:1.04;--zh-h2:1.1;--zh-h3:1.18;--zh-h4:1.3;--zh-vorspann:1.45;--zh-text:1.6;--zh-klein:1.5;--lw-titel:-.03em;--lw-h2:-.024em;--lw-h3:-.016em;--lw-h4:-.008em;--lw-label:.12em;--zeilenbreite:34em;--breite-schmal:40rem;--abstand-1:.25rem;--abstand-2:.5rem;--abstand-3:.75rem;--abstand-4:1rem;--abstand-5:1.5rem;--abstand-6:2rem;--abstand-7:3rem;--abstand-8:4rem;--abstand-9:6rem;--abstand-10:8rem;--breite:82rem;--rand:clamp(1.25rem,.2286rem + 4.1905vw,4rem);--luecke:clamp(1rem,.8143rem + .7619vw,1.5rem);--spalten:4;--abschnitt:clamp(4.5rem,2.8286rem + 6.8571vw,9rem);--abschnitt-klein:clamp(3rem,1.8857rem + 4.5714vw,6rem);--kopf-hoehe:clamp(4rem,3.6286rem + 1.5238vw,5rem);--ziel:2.75rem;--ecke:8px;--ecke-klein:4px;--strich:1px;--strich-fokus:2px;--dauer-kurz:160ms;--dauer-mittel:320ms;--dauer-fuellung:500ms;--dauer-lang:800ms;--dauer-moment:1100ms;--verlauf-aus:cubic-bezier(.16,1,.3,1);--verlauf-beide:cubic-bezier(.65,0,.35,1);--verlauf-fuellung:cubic-bezier(.4,0,0,1);--weg:1.5rem;--staffel:70ms;--versatz-zeile:90ms;--z-leiste:50;--z-handyknopf:90;--z-kopf:100;--z-menue:200;--z-fenster:300;--z-zeiger:900}@media (min-width:600px){:root{--spalten:8}}@media (min-width:900px){:root{--spalten:12}}:root,.hell,.weiss{--grund:var(--grau);--flaeche:var(--hellweiss);--text:var(--schwarz);--nebentext:var(--schwarz-66);--akzent:var(--alpenblau);--kopf-ruhig:var(--schwarz);--linie:var(--schwarz-14);--linie-stark:var(--schwarz-50);--knopf-grund:var(--dunkelblau);--knopf-text:var(--hellweiss);--knopf-fuellung:var(--alpenblau);--knopf-fuellung-text:var(--hellweiss);--knopf-kante:var(--alpenblau);--fokus:var(--alpenblau);--zeiger:var(--dunkelblau);--fehler:var(--signalrot);color-scheme:light}.weiss{--grund:var(--hellweiss);--flaeche:var(--grau)}.dunkel{--grund:var(--dunkelblau);--flaeche:var(--hellweiss-7);--text:var(--hellweiss);--nebentext:var(--hellweiss-66);--akzent:var(--hellweiss);--kopf-ruhig:var(--hellweiss-66);--linie:var(--hellweiss-18);--linie-stark:var(--hellweiss-50);--knopf-grund:var(--hellweiss);--knopf-text:var(--dunkelblau);--knopf-fuellung:var(--dunkelblau);--knopf-fuellung-text:var(--hellweiss);--knopf-kante:var(--hellweiss);--fokus:var(--hellweiss);--zeiger:var(--hellweiss);--fehler:var(--hellweiss);color-scheme:dark}@font-face{font-family:"Host Grotesk";src:url("/assets/schrift/host-grotesk-variabel.woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap}@font-face{font-family:"Geist Mono";src:url("/assets/schrift/geist-mono-variabel.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Host Grotesk Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo");font-weight:300 500;size-adjust:103.4%;ascent-override:98.2%;descent-override:30.5%;line-gap-override:0%}@font-face{font-family:"Host Grotesk Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:96.25%;ascent-override:105.5%;descent-override:32.7%;line-gap-override:0%}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--schwarz-50) var(--grau);accent-color:var(--alpenblau);scroll-padding-top:calc(var(--kopf-hoehe) + var(--abstand-5))}body{margin:0;min-height:100svh;background:var(--grund);color:var(--text);font-family:var(--schrift);font-size:var(--gr-text);font-weight:var(--gewicht-text);line-height:var(--zh-text);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd,ul,ol{margin:0}img,picture,video,canvas,svg{display:block;max-width:100%}img,video{height:auto}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{padding:0;border:0;background:none;cursor:pointer}a{color:inherit}hr{margin:0;border:0;border-top:var(--strich) solid var(--linie)}[hidden]{display:none !important}h1,h2,h3,h4,.titel,.h1,.h2,.h3,.h4{font-weight:var(--gewicht-kopf);text-wrap:balance;hyphens:auto;hyphenate-limit-chars:12 5 5}.titel{font-size:var(--gr-titel);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel)}h1,.h1{font-size:var(--gr-h1);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel)}h2,.h2{font-size:var(--gr-h2);line-height:var(--zh-h2);letter-spacing:var(--lw-h2)}h3,.h3{font-size:var(--gr-h3);line-height:var(--zh-h3);letter-spacing:var(--lw-h3)}h4,.h4{font-size:var(--gr-h4);line-height:var(--zh-h4);letter-spacing:var(--lw-h4)}p,li,dd{max-width:var(--zeilenbreite);text-wrap:pretty;hyphens:auto;hyphenate-limit-chars:8 4 4}a{hyphens:manual}.vorspann{hyphens:manual;font-size:var(--gr-vorspann);line-height:var(--zh-vorspann);letter-spacing:var(--lw-h4)}.klein{font-size:var(--gr-klein);line-height:var(--zh-klein)}.label{font-size:var(--gr-label);font-weight:var(--gewicht-stark);line-height:1.3;letter-spacing:var(--lw-label);text-transform:uppercase}.mono,code,kbd,samp{font-family:var(--schrift-mono);font-size:var(--gr-mono);line-height:1.45;letter-spacing:0;font-variant-numeric:tabular-nums}.ziffern{font-family:var(--schrift-mono);font-variant-numeric:tabular-nums}.nebentext{color:var(--nebentext)}strong,b{font-weight:var(--gewicht-stark)}em,i{font-style:normal;font-weight:var(--gewicht-stark)}:is(h1,h2,h3,.titel,.h1,.h2,.h3) em{font-weight:inherit;color:var(--akzent)}:is(h1,h2,h3,.titel,.h1,.h2,.h3):has(em){color:var(--kopf-ruhig)}.punkt,.wortmarke-punkt{display:inline-block;width:.184em;height:.184em;margin-inline:.02em;border-radius:50%;background:var(--akzent);overflow:hidden;text-indent:1em;white-space:nowrap;vertical-align:-.004em}@media (forced-colors:active){.punkt,.wortmarke-punkt{forced-color-adjust:none;background:CanvasText}}.punkt-wort{white-space:nowrap}ul:not([class]),ol:not([class]){padding:0;list-style:none}:is(ul,ol):not([class]) > li{position:relative;padding-left:1.5em}:is(ul,ol):not([class]) > li + li{margin-top:.5em}ul:not([class]) > li::before{content:"";position:absolute;left:.15em;top:calc(.5lh - .19em);width:.38em;height:.38em;border-radius:50%;background:var(--akzent)}ol:not([class]){counter-reset:nummer}ol:not([class]) > li{counter-increment:nummer;padding-left:2.5em}ol:not([class]) > li::before{content:counter(nummer,decimal-leading-zero);position:absolute;left:0;top:.22em;font-family:var(--schrift-mono);font-size:.78em;font-variant-numeric:tabular-nums;color:var(--nebentext)}.fliesstext > * + *{margin-top:1em}.fliesstext > :is(h2,h3,h4){margin-top:2em}.fliesstext > :is(h2,h3,h4) + *{margin-top:.6em}a:not([class]){color:var(--akzent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}a:not([class]):hover{text-decoration-thickness:2px}:focus-visible{outline:var(--strich-fokus) solid var(--fokus);outline-offset:3px}:focus:not(:focus-visible){outline:none}::selection{background:var(--alpenblau);color:var(--hellweiss)}.dunkel ::selection{background:var(--hellweiss);color:var(--dunkelblau)}.dunkel :is(.hell,.weiss) ::selection{background:var(--alpenblau);color:var(--hellweiss)}input,textarea{caret-color:var(--akzent)}.breite{width:min(100% - 2 * var(--rand),var(--breite));margin-inline:auto}.raster{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));column-gap:var(--luecke)}:where(.raster > *){grid-column:1 / -1}.hell,.weiss,.dunkel{background-color:var(--grund);color:var(--text)}.flaeche{background-color:var(--flaeche)}.abschnitt{padding-block:var(--abschnitt)}.abschnitt-klein{padding-block:var(--abschnitt-klein)}:is(.abschnitt,.abschnitt-klein):not(.weiss,.dunkel) + :is(.abschnitt,.abschnitt-klein):not(.weiss,.dunkel),.weiss:is(.abschnitt,.abschnitt-klein) + .weiss:is(.abschnitt,.abschnitt-klein),.dunkel:is(.abschnitt,.abschnitt-klein) + .dunkel:is(.abschnitt,.abschnitt-klein){padding-top:0}.sprunglink{position:absolute;top:var(--abstand-3);left:var(--rand);z-index:var(--z-zeiger);padding:var(--abstand-3) var(--abstand-5);border-radius:var(--ecke);background:var(--knopf-grund);color:var(--knopf-text);font-weight:var(--gewicht-stark);text-decoration:none;transform:translateY(-300%)}.sprunglink:focus{transform:none}.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-old(root){animation:var(--dauer-kurz) var(--verlauf-beide) both seite-aus}::view-transition-new(root){animation:var(--dauer-mittel) var(--verlauf-aus) both seite-ein}@keyframes seite-aus{to{opacity:0}}@keyframes seite-ein{from{opacity:0;transform:translateY(var(--abstand-4))}}html{scrollbar-gutter:stable}html.menue-offen{overflow:hidden}main:focus{outline:none}.kopf{position:relative}.kopf-zeile{display:flex;align-items:center;min-height:var(--kopf-hoehe)}.wortmarke{display:inline-flex;align-items:center;min-height:var(--ziel);color:var(--text);font-size:var(--gr-h4);font-weight:var(--gewicht-titel);line-height:1;letter-spacing:var(--lw-h3);text-decoration:none}.menueknopf{position:fixed;top:calc((var(--kopf-hoehe) - var(--ziel)) / 2);right:calc((100% - min(100% - 2 * var(--rand),var(--breite))) / 2);z-index:var(--z-kopf);display:inline-flex;align-items:center;gap:var(--abstand-3);height:var(--ziel);color:var(--text);-webkit-tap-highlight-color:transparent;view-transition-name:menueknopf}.menueknopf,.menueknopf.dunkel{background:none}.menueknopf:focus-visible{outline:none}.menueknopf:focus-visible .menueknopf-symbol{outline:var(--strich-fokus) solid var(--fokus);outline-offset:3px}.menueknopf-wort{font-size:var(--gr-label);font-weight:var(--gewicht-stark);line-height:1;letter-spacing:var(--lw-label);text-transform:uppercase;transition:opacity var(--dauer-kurz),transform var(--dauer-mittel) var(--verlauf-aus)}.ist-gescrollt .menueknopf:not(.menueknopf-zu) .menueknopf-wort{opacity:0;transform:translateX(var(--abstand-2))}.menueknopf-symbol{position:relative;flex:none;width:var(--ziel);height:var(--ziel);border-radius:50%;background:var(--knopf-grund);color:var(--knopf-text);transition:background-color var(--dauer-kurz),color var(--dauer-kurz)}.menueknopf-symbol i{position:absolute;top:50%;left:calc(var(--abstand-3) + 1px);right:calc(var(--abstand-3) + 1px);height:1.5px;margin-top:-.75px;background:currentColor;transition:transform var(--dauer-mittel) var(--verlauf-aus)}.menueknopf-symbol i:nth-child(1){transform:translateY(-6px)}.menueknopf-symbol i:nth-child(3){transform:translateY(6px)}.menueknopf-zu .menueknopf-symbol i:nth-child(1){transform:rotate(45deg)}.menueknopf-zu .menueknopf-symbol i:nth-child(2){transform:scaleX(0)}.menueknopf-zu .menueknopf-symbol i:nth-child(3){transform:rotate(-45deg)}@media (hover:hover) and (pointer:fine){.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(1){transform:translateY(-7px)}.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(2){transform:scaleX(.6);transform-origin:right}.menueknopf:not(.menueknopf-zu):hover .menueknopf-symbol i:nth-child(3){transform:translateY(7px)}.menueknopf-zu:hover .menueknopf-symbol{background:var(--knopf-fuellung);color:var(--knopf-fuellung-text)}}.pfad{padding-top:var(--abstand-2)}.pfad-liste{display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;list-style:none;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.pfad-eintrag{max-width:none}.pfad-eintrag + .pfad-eintrag::before{content:"›";content:"›" / "";margin-inline:var(--abstand-2)}.pfad-link{color:inherit;text-decoration:none;transition:color var(--dauer-kurz)}.pfad-link:hover{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.pfad-eintrag[aria-current]{color:var(--text)}.handyknopf{position:fixed;left:var(--rand);right:var(--rand);bottom:calc(var(--abstand-3) + env(safe-area-inset-bottom,0px));z-index:var(--z-handyknopf);visibility:hidden;transform:translateY(calc(100% + var(--abstand-5)));transition:transform var(--dauer-mittel) var(--verlauf-aus),visibility 0s linear var(--dauer-mittel)}.handyknopf,.handyknopf.dunkel{background:none}.handyknopf.ist-sichtbar{visibility:visible;transform:none;transition-delay:0s}.handyknopf .knopf{width:100%;min-height:3rem}@media (min-width:600px){.handyknopf{display:none}}@media (max-width:599px){html[data-mit-handyknopf]{scroll-padding-bottom:calc(3rem + var(--abstand-3) + var(--abstand-5))}}.symbol{flex:none;width:1.25em;height:1.25em}.knopf{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--ziel) + var(--abstand-1));padding:var(--abstand-3) var(--abstand-5);border:var(--strich) solid transparent;border-radius:var(--ecke);overflow:hidden;font-size:var(--gr-klein);font-weight:var(--gewicht-stark);line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--dauer-kurz),border-color var(--dauer-fuellung) var(--verlauf-fuellung)}.knopf-haupt{background-color:var(--knopf-grund);border-color:var(--knopf-grund);color:var(--knopf-text)}.knopf-ruhig{background-color:transparent;border-color:var(--linie-stark);color:var(--text)}.knopf-fuellung{position:absolute;inset:0;z-index:-1;display:block;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:var(--knopf-fuellung);transform:translateY(101%);transition:transform var(--dauer-fuellung) var(--verlauf-fuellung),border-radius var(--dauer-fuellung) var(--verlauf-fuellung)}.knopf-ruhig .knopf-fuellung{background:var(--knopf-grund)}.knopf-beschriftung,.rollen{position:relative;display:block;overflow:hidden}.knopf-beschriftung > span,.rollen > span{position:relative;display:block;transition:transform var(--dauer-lang) var(--verlauf-aus)}.knopf-beschriftung > span::after,.rollen > span::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;top:100%;left:0;white-space:nowrap}@media (hover:hover) and (pointer:fine){.knopf:hover .knopf-fuellung{transform:none;border-radius:0}.knopf:hover .knopf-beschriftung > span,a:hover > .rollen > span,.pfeillink:hover .rollen > span{transform:translateY(-100%)}.knopf-haupt:hover{color:var(--knopf-fuellung-text);border-color:var(--knopf-kante)}.knopf-ruhig:hover{color:var(--knopf-text);border-color:var(--knopf-grund)}}.knopfgruppe-knoepfe{display:flex;flex-wrap:wrap;gap:var(--abstand-3)}.sicherheiten{max-width:none;margin-top:var(--abstand-4);font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}@media (max-width:599px){.knopfgruppe-knoepfe > .knopf{flex:1 1 100%}}.einstieg{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));column-gap:var(--luecke);row-gap:var(--abstand-6);padding-block:var(--abstand-5) var(--abschnitt-klein)}.einstieg > *{grid-column:1 / -1}.einstieg-titel{display:grid;gap:var(--abstand-4);font-size:var(--gr-titel)}.einstieg-gross{display:block;font-size:var(--gr-titel);font-weight:var(--gewicht-titel);line-height:var(--zh-titel);letter-spacing:var(--lw-titel);text-wrap:wrap;hyphens:manual}.einstieg-klein{display:block;hyphens:manual;text-wrap:pretty;max-width:24em;font-size:var(--gr-vorspann);font-weight:var(--gewicht-text);line-height:var(--zh-vorspann);letter-spacing:var(--lw-h4)}.einstieg-satz{max-width:30em}@media (max-width:599px){:is([data-art="leistung"],[data-art="kontakt"],[data-art="recht"]) .einstieg-titel{display:block;font-size:var(--gr-vorspann);line-height:var(--zh-vorspann);text-wrap:wrap}:is([data-art="leistung"],[data-art="kontakt"],[data-art="recht"]) :is(.einstieg-gross,.einstieg-klein){display:inline}:is([data-art="leistung"],[data-art="kontakt"],[data-art="recht"]) .einstieg-klein::before{content:"";display:block;height:var(--abstand-4)}}.einstieg-unterseite .einstieg-gross{font-size:var(--gr-h1)}.einstieg-buehne{position:relative;aspect-ratio:4 / 3;border-radius:var(--ecke);overflow:hidden}@media (min-width:600px) and (max-width:899px){.einstieg-buehne{aspect-ratio:16 / 10}}@media (min-width:900px){.einstieg{row-gap:var(--abstand-7);padding-top:var(--abstand-6)}.einstieg-titel{grid-column:1 / 12}.einstieg-satz{grid-column:1 / 8}.einstieg > .knopfgruppe{grid-column:1 / 8;align-self:start}.einstieg .knopf{min-height:calc(var(--ziel) + var(--abstand-2));font-size:var(--gr-text)}.einstieg:has(> .einstieg-buehne){grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);min-height:clamp(34rem,100svh - var(--kopf-hoehe),52rem);padding-bottom:var(--abstand-7)}.einstieg:has(> .einstieg-buehne) > .einstieg-titel{grid-column:1 / 7;grid-row:2}.einstieg:has(> .einstieg-buehne) > .knopfgruppe{grid-column:1 / 7;grid-row:3}.einstieg-buehne{grid-column:7 / -1;grid-row:1 / -1;aspect-ratio:auto;min-height:24rem}}/* ---- Hauptüberschrift:steht sofort und unbewegt,weil sie das größte Element ist (Ladezeit). Nur der Punkt setzt sich kurz danach (Moment „Der Punkt setzt“,data-moment="punkt"). Ruhige Fassung:steht sofort. ---- */ h1[data-moment~="punkt"] .punkt{animation:punkt-setzt var(--dauer-mittel) var(--verlauf-aus) var(--dauer-mittel) both}@keyframes punkt-setzt{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){h1 .punkt{animation:none}}.abschnittskopf{position:relative;display:grid;gap:var(--abstand-5);margin-bottom:var(--abstand-8)}.abschnittskopf > :is(h2,.h2){max-width:18em}.abschnittskopf > p:not(.nummer){max-width:var(--zeilenbreite)}.abschnittskopf-neben > p:not(.nummer){color:var(--nebentext)}@media (min-width:900px){.abschnittskopf{margin-bottom:var(--abstand-9)}}@media (min-width:900px){.abschnittskopf-zeile{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--luecke)}}.aufteilung{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));column-gap:var(--luecke);row-gap:var(--abstand-7);align-items:start}.aufteilung > *{grid-column:1 / -1;min-width:0}.aufteilung-mitte{align-items:center}@media (min-width:600px){.aufteilung-5-4-3 > *,.aufteilung-versetzt > *{grid-column:span 4}.aufteilung-versetzt > :nth-child(even){margin-top:var(--abstand-9)}}@media (min-width:900px){.aufteilung-7-5 > :nth-child(odd){grid-column:1 / 8}.aufteilung-7-5 > :nth-child(even){grid-column:8 / -1}.aufteilung-5-7 > :nth-child(odd){grid-column:1 / 6}.aufteilung-5-7 > :nth-child(even){grid-column:6 / -1}.aufteilung-6-6 > *{grid-column:span 6}.aufteilung-5-4-3 > :nth-child(3n + 1){grid-column:span 5}.aufteilung-5-4-3 > :nth-child(3n + 2){grid-column:span 4}.aufteilung-5-4-3 > :nth-child(3n){grid-column:span 3}.aufteilung-versetzt{row-gap:var(--abstand-8)}.aufteilung-versetzt > :nth-child(odd){grid-column:1 / 7}.aufteilung-versetzt > :nth-child(even){grid-column:8 / -1}}.stapel > * + *{margin-top:var(--abstand-8)}.aufteilung > .karte{align-self:stretch}.leistungszeilen{margin:0;padding:0;list-style:none}.leistungszeilen > li{max-width:none}.leistungszeile{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--abstand-5);row-gap:var(--abstand-1);align-items:baseline;padding-block:var(--abstand-4);border-top:var(--strich) solid var(--linie);color:var(--text);text-decoration:none}.leistungszeile-name{font-size:var(--gr-h4);font-weight:var(--gewicht-kopf);line-height:var(--zh-h4);letter-spacing:var(--lw-h4);transition:color var(--dauer-kurz)}.leistungszeile-text{grid-column:1;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.leistungszeile .symbol{grid-column:2;grid-row:1;align-self:center;color:var(--akzent)}@media (min-width:600px){.leistungszeile{grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto}.leistungszeile-text{grid-column:2;grid-row:1}.leistungszeile .symbol{grid-column:3}}@media (hover:hover) and (pointer:fine){.leistungszeile:hover .leistungszeile-name{color:var(--akzent)}}.aufklapper{border-top:var(--strich) solid var(--linie)}.aufklapper:last-child{border-bottom:var(--strich) solid var(--linie)}.aufklapper-kopf{display:grid;grid-template-columns:var(--ziel) minmax(0,1fr);column-gap:var(--abstand-3);row-gap:var(--abstand-1);align-items:baseline;padding-block:var(--abstand-5);list-style:none;cursor:pointer}.aufklapper-kopf::-webkit-details-marker{display:none}.aufklapper-kopf:focus-visible{outline-offset:2px}.aufklapper-titel{font-size:var(--gr-h3);line-height:var(--zh-h3);letter-spacing:var(--lw-h3);transition:color var(--dauer-kurz)}.aufklapper-titel{grid-column:2}.aufklapper-vorschau{grid-column:2;max-width:none;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.aufklapper-zeichen{position:relative;grid-column:1;grid-row:1 / span 2;align-self:center;width:var(--ziel);height:var(--ziel);border:var(--strich) solid var(--linie-stark);border-radius:var(--ecke);transition:border-color var(--dauer-kurz),background-color var(--dauer-kurz),color var(--dauer-kurz)}.aufklapper-zeichen::before,.aufklapper-zeichen::after{content:"";position:absolute;top:50%;left:calc(var(--abstand-3) + 1px);right:calc(var(--abstand-3) + 1px);height:1.5px;margin-top:-.75px;background:currentColor;transition:transform var(--dauer-mittel) var(--verlauf-aus)}.aufklapper-zeichen::after{transform:rotate(90deg)}.aufklapper[open] .aufklapper-zeichen{background-color:var(--knopf-grund);border-color:var(--knopf-grund);color:var(--knopf-text)}.aufklapper[open] .aufklapper-zeichen::after{transform:rotate(90deg) scaleX(0)}.aufklapper-inhalt{padding-bottom:var(--abstand-6)}.aufklapper-inhalt > .fliesstext,.aufklapper-inhalt > p{color:var(--text)}@media (hover:hover) and (pointer:fine){.aufklapper-kopf:hover .aufklapper-titel{color:var(--akzent)}.aufklapper:not([open]) .aufklapper-kopf:hover .aufklapper-zeichen{border-color:var(--text)}}@media (min-width:900px){.aufklapper-kopf{grid-template-columns:var(--ziel) minmax(0,2fr) minmax(0,3fr) 1.25em;column-gap:var(--abstand-5);align-items:center}.aufklapper-vorschau{grid-column:3;grid-row:1}.aufklapper-zeichen{grid-row:1}.aufklapper-inhalt{padding-left:calc(var(--ziel) + var(--abstand-5))}}.aufklapper-klein .aufklapper-kopf{grid-template-columns:var(--ziel) minmax(0,1fr);column-gap:var(--abstand-4);padding-block:var(--abstand-4)}.aufklapper-klein .aufklapper-titel{font-size:var(--gr-h4);line-height:var(--zh-h4);letter-spacing:var(--lw-h4)}.aufklapper-klein .aufklapper-zeichen{grid-row:1}.aufklapper-klein .aufklapper-inhalt{padding-left:calc(var(--ziel) + var(--abstand-4))}.schritte{display:grid;gap:var(--abstand-7);margin:0;padding:0;list-style:none}.schritt{position:relative;display:grid;align-content:start;gap:var(--abstand-3);max-width:none;padding-top:var(--abstand-5)}.schritt::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--strich);background:var(--linie-stark);transform-origin:left}.schritt-nummer{font-family:var(--schrift-mono);font-size:var(--gr-h3);line-height:1;font-variant-numeric:tabular-nums;color:var(--akzent)}.schritt-titel{font-size:var(--gr-h4);line-height:var(--zh-h4);letter-spacing:var(--lw-h4)}.schritt-text{color:var(--nebentext)}@media (min-width:600px){.schritte{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--luecke)}}@media (min-width:900px){.schritte{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}.schritt:nth-child(1){margin-top:calc(var(--abstand-8) * 3)}.schritt:nth-child(2){margin-top:calc(var(--abstand-8) * 2)}.schritt:nth-child(3){margin-top:var(--abstand-8)}}.kapitel{display:grid;align-content:start;gap:var(--abstand-5)}.kapitel > :is(h2,.h2){max-width:12em}.kapitel > p{max-width:var(--zeilenbreite)}.kapitel > :is(ul,ol){margin-top:var(--abstand-2)}.kapitel > p:has(> .pfeillink){margin-top:var(--abstand-3)}.kapitel > .knopf{justify-self:start}@media (min-width:900px){.aufteilung-gedreht > :nth-child(odd){grid-column:8 / -1;grid-row:1}.aufteilung-gedreht > :nth-child(even){grid-column:1 / 8;grid-row:1}}.aufteilung > .abschnittskopf{margin-bottom:0}.aufteilung-unten{align-items:end}.medium{position:relative;display:block;aspect-ratio:3 / 2;border-radius:var(--ecke);overflow:hidden;background-color:var(--flaeche)}.medium :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.medium-4-5{aspect-ratio:4 / 5}.formular{display:grid;gap:var(--abstand-6);max-width:var(--breite-schmal)}.feld{display:grid;gap:var(--abstand-2)}.feld-name{font-size:var(--gr-klein);font-weight:var(--gewicht-stark);line-height:var(--zh-klein)}.feld-hilfe{margin:0;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.eingabe{width:100%;min-height:calc(var(--ziel) + var(--abstand-1));padding:var(--abstand-3) var(--abstand-4);border:var(--strich) solid var(--linie-stark);border-radius:var(--ecke);background-color:var(--flaeche);color:var(--text);font-size:var(--gr-text);line-height:1.4;appearance:none}textarea.eingabe{min-height:10rem;line-height:var(--zh-text);resize:vertical}.wahlfeld{min-width:0;margin:0;padding:0;border:0}.wahlfeld > legend{padding:0}.wahlen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:var(--abstand-2);margin-top:var(--abstand-3)}.wahl{position:relative;display:flex;gap:var(--abstand-3);align-items:center;min-height:calc(var(--ziel) + var(--abstand-2));padding:var(--abstand-3) var(--abstand-4);border:var(--strich) solid var(--linie-stark);border-radius:var(--ecke);background-color:var(--flaeche);font-size:var(--gr-klein);font-weight:var(--gewicht-stark);line-height:1.3}:is(.wahl,.haken,.weg) > input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.kaestchen{flex:none;display:grid;place-items:center;width:1.25rem;height:1.25rem;border:var(--strich) solid var(--linie-stark);border-radius:var(--ecke-klein);color:transparent}.kaestchen .symbol{width:1rem;height:1rem}.wahl:has(input:checked){border-color:var(--knopf-grund);background-color:var(--knopf-grund);color:var(--knopf-text)}.wahl:has(input:checked) .kaestchen{border-color:currentColor;color:currentColor}.fortschritt{display:grid;gap:var(--abstand-3)}.fortschritt-stand{margin:0;color:var(--nebentext)}.fortschritt-liste{display:grid;grid-template-columns:repeat(var(--schritte,4),minmax(0,1fr));gap:var(--abstand-2);margin:0;padding:0;list-style:none}.fortschritt-liste > li{max-width:none;padding-top:var(--abstand-3);border-top:var(--strich-fokus) solid var(--linie);font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.fortschritt-liste > [aria-current]{border-top-color:var(--akzent);color:var(--text);font-weight:var(--gewicht-stark)}@media (max-width:599px){.fortschritt-liste > li{font-size:0;padding-top:0}}.wege{display:grid;min-width:0;margin:0;padding:0;border:var(--strich) solid var(--linie-stark);border-radius:var(--ecke);overflow:hidden}.weg{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--abstand-1) var(--abstand-3);padding:var(--abstand-5);cursor:pointer}.weg + .weg{border-top:var(--strich) solid var(--linie-stark)}.weg-ring{grid-row:1;align-self:center;display:grid;place-items:center;width:1.25rem;height:1.25rem;border:var(--strich) solid currentColor;border-radius:50%}.weg-ring::after{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;transform:scale(0)}.weg-name{font-size:var(--gr-h4);font-weight:var(--gewicht-kopf);line-height:var(--zh-h4);letter-spacing:var(--lw-h4)}.weg-text{grid-column:2;max-width:none;font-size:var(--gr-klein);line-height:var(--zh-klein);color:var(--nebentext)}.weg:has(input:checked){background-color:var(--knopf-grund);color:var(--knopf-text)}.weg:has(input:checked) .weg-text{color:inherit}.weg:has(input:checked) .weg-ring::after{transform:scale(1)}@media (min-width:900px){.wege{grid-template-columns:repeat(3,minmax(0,1fr))}.weg + .weg{border-top:0;border-left:var(--strich) solid var(--linie-stark)}}[data-zweiklick-ersatz]{display:none}[data-zweiklick]:not([data-quelle^="https://"]) [data-zweiklick-ersatz]{display:block}[data-zweiklick]:not([data-quelle^="https://"]):has([data-zweiklick-ersatz]) :is(.zweiklick-text,.knopf)[data-zweiklick-hinweis]{display:none}[data-zweiklick]:not([data-quelle^="https://"]):has([data-zweiklick-ersatz]) noscript > *{display:none}</style>
+<link rel="stylesheet" href="/assets/css/seite.css?v=d7e151691b" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/css/seite.css?v=d7e151691b"></noscript>
+<script src="/assets/js/site.js?v=b67f457714" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.webgipfel.com/"},{"@type":"ListItem","position":2,"name":"Datenschutz","item":"https://www.webgipfel.com/datenschutz"}]}</script>
+<link rel="stylesheet" href="/assets/css/seiten/recht.css?v=07d94cf150" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/css/seiten/recht.css?v=07d94cf150"></noscript>
 </head>
-<body class="nav-menu">
-<a class="skip-link" href="#top">Zum Inhalt springen</a>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-
-<!-- ===================== HEADER ===================== -->
-<header class="header" id="header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
-    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
-      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
+<body>
+<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="kopf-zeile breite">
+    <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
   </div>
 </header>
-
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Hauptnavigation">
-    <a href="leistungen.html">Leistungen</a>
-    <a href="index.html#projekte">Projekte</a>
-    <a href="about.html">Über uns</a>
-    <a href="index.html#faq">FAQ</a>
-    <a href="assistent.html">KI-Assistent</a>
-    <a href="kontakt.html">Kontakt</a>
-    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
-    <a class="mobile-menu__lang" href="en/datenschutz.html" hreflang="en" lang="en">English</a>
-  </nav>
-  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
-</div>
-
-<!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
-<dialog class="login" id="login" aria-labelledby="login-title">
-  <div class="login__inner">
-    <button class="login__close" type="button" data-close-login aria-label="Fenster schließen"></button>
-    <div>
-      <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
-      <h2 class="login__title" id="login-title">Kunden-Login</h2>
-      <p class="login__text">Melden Sie sich mit Ihren Zugangsdaten an, um den aktuellen Stand Ihres Projekts zu sehen.</p>
-    </div>
-    <form id="login-form" novalidate>
-      <div class="field"><label for="login-user">Benutzername</label><input id="login-user" name="username" autocomplete="username" required></div>
-      <div class="field"><label for="login-pass">Passwort</label><input id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
-      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
-      <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Anmelden">Anmelden</span></span></button>
-    </form>
-    <p class="login__help">Noch keine Zugangsdaten? <a class="link" href="kontakt.html">Schreiben Sie uns</a></p>
+<a class="menueknopf" href="#fuss" data-menue-auf>
+  <span class="menueknopf-wort">Menü</span>
+  <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+</a>
+<div class="menue weiss" id="menue" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <div class="menue-kopf breite">
+    <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
+    <button class="menueknopf menueknopf-zu" type="button" data-menue-zu>
+      <span class="menueknopf-wort">Schließen</span>
+      <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
-</dialog>
-
-<main id="top" tabindex="-1">
-  <!-- ===================== DATENSCHUTZERKLAERUNG =====================
-       Jede Angabe hier ist nachgemessen, nicht angenommen:
-       - Fremdverbindungen: keine. Die Schrift liegt seit dem 17. Oktober 2026 selbst auf
-         dem Server (vorher Google Fonts).
-       - Seit 22. Oktober 2026: Google Analytics 4 nur nach Einwilligung (assets/consent.js),
-         Auswahl in localStorage "wg-consent". Vorlage des Kunden auf webgipfel umgeschrieben,
-         nicht zutreffende Abschnitte (Facebook, Wistia, AdWords, Remarketing, DoubleClick, TikTok) entfernt.
-       - Das Login "Dein Projekt" sendet derzeit nichts; assets/site.js zeigt nur
-         einen Hinweis an. Darum steht hier keine Verarbeitung dazu.
-       Anschrift seit 18. Oktober 2026 eingetragen, noindex entfernt. OFFEN: Rechtsform. Artikel 13 Absatz 1 Buchstabe a
-       DSGVO verlangt beides. Die Liste der offenen Punkte liegt in
-       06_Dokumentation/datenschutz-offene-punkte.md. -->
-  <section class="wrap rt-page">
-    <div class="rt-head">
-      <p class="eyebrow muted">Rechtliches</p>
-      <h1>Datenschutz&shy;erklärung</h1>
-      <p class="lead">Welche Daten anfallen, wenn Sie unsere Website besuchen, wofür wir sie nutzen und welche Rechte Sie haben.</p>
-      <p class="rt-stand">Stand: 9. Dezember 2026</p>
+  <div class="menue-inhalt breite">
+    <nav class="menue-nav" aria-label="Hauptmenü">
+      <ol class="menue-liste">
+        <li class="menue-eintrag"><a class="menue-link" href="/leistungen"><span class="menue-nummer ziffern" aria-hidden="true">01</span><span class="menue-text">Leistungen</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/projekte"><span class="menue-nummer ziffern" aria-hidden="true">02</span><span class="menue-text">Projekte</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/about"><span class="menue-nummer ziffern" aria-hidden="true">03</span><span class="menue-text">Über uns</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/ablauf"><span class="menue-nummer ziffern" aria-hidden="true">04</span><span class="menue-text">Ablauf</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/assistent"><span class="menue-nummer ziffern" aria-hidden="true">05</span><span class="menue-text">KI-Assistent</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link menue-kundenbereich" href="/ihr-projekt"><span class="menue-nummer ziffern" aria-hidden="true">06</span><span class="menue-text"><svg class="schloss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>Ihr Projekt</span></a></li>
+        <li class="menue-eintrag"><a class="menue-link" href="/faq"><span class="menue-nummer ziffern" aria-hidden="true">07</span><span class="menue-text">FAQ</span></a></li>
+      </ol>
+    </nav>
+    <div class="menue-fuss">
+      <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+      <a class="menue-sprache" href="/en/" hreflang="en" lang="en">English</a>
     </div>
+  </div>
+</div>
+<main id="inhalt" tabindex="-1">
+<nav class="pfad breite" aria-label="Pfad">
+  <ol class="pfad-liste">
+    <li class="pfad-eintrag" aria-current="page">Datenschutz</li>
+  </ol>
+</nav>
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel">
+    <span class="einstieg-gross">Datenschutz&shy;erklärung</span>
+    <span class="einstieg-klein">Welche Daten webgipfel verarbeitet, wofür und wie lange</span>
+  </h1>
+  <div class="fliesstext">
+    <p data-platzhalter="Nr. 18, Entwurf: Anwalt prüft vor dem Live-Gang, dann Zeile weg und Stand anpassen">Entwurf: Die Prüfung durch den Anwalt steht aus.</p>
+    <p class="klein nebentext">Stand: 15. Dezember 2026</p>
+  </div>
+</section>
 
-    <div class="rt">
+<section class="abschnitt weiss" id="ueberblick" data-leiste="Überblick">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Auf einen Blick</h2>
+    </header>
+    <div class="fliesstext">
+      <h3 id="verantwortlich">Verantwortlich</h3>
+      <p>Verantwortlich für die Verarbeitung Ihrer Daten nach Art.&nbsp;4 Nr.&nbsp;7 DSGVO ist:</p>
+      <p><strong>webgipfel</strong><br>
+        <span data-platzhalter="Nr. 19, Rechtsform offen: Maxi und Aleks klären">Rechtsform: wird vor dem Live-Gang ergänzt</span><br>
+        Maximilian Pfeiffer und Aleksandar Djukic</p>
+      <p>Seitzstraße 23<br>
+        80538 München<br>
+        E-Mail: <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></p>
+      <p>Einen Datenschutzbeauftragten hat webgipfel nicht bestellt, weil die Voraussetzungen dafür (§&nbsp;38 Abs.&nbsp;1 BDSG) nicht vorliegen. Fragen zum Datenschutz schicken Sie an die E-Mail-Adresse oben.</p>
 
-      <section>
-        <h2>§ 1 Information über die Erhebung personenbezogener Daten</h2>
-        <p>(1) Im Folgenden informieren wir Sie darüber, welche personenbezogenen Daten wir erheben, wenn Sie unsere Website www.webgipfel.com nutzen. Personenbezogene Daten sind alle Daten, die sich auf Sie persönlich beziehen lassen, zum Beispiel Name, E-Mail-Adresse oder Nutzungsverhalten.</p>
-        <p>(2) Verantwortlicher im Sinne von Art. 4 Nr. 7 der Datenschutz-Grundverordnung (DSGVO) ist:</p>
-        <p>
-          webgipfel<br>
-          Maximilian Pfeiffer und Aleksandar Djukic<br>
-          Seitzstraße 23<br>
-          80538 München<br>
-          E-Mail: <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><br>
-          Internet: <a href="https://www.webgipfel.com">www.webgipfel.com</a>
-        </p>
-        <p>Einen Datenschutzbeauftragten haben wir nicht bestellt, weil die Voraussetzungen dafür (§ 38 Abs. 1 BDSG) bei uns nicht vorliegen.</p>
-        <p>(3) Wenn Sie uns per E-Mail oder über das Formular auf unserer <a href="kontakt.html">Kontaktseite</a> schreiben, verarbeiten wir die Angaben, die Sie uns dabei mitteilen: Name, E-Mail-Adresse und Nachricht (Pflichtangaben) sowie freiwillig Unternehmen und Thema der Anfrage. Wir nutzen diese Daten ausschließlich, um Ihre Anfrage zu beantworten und gegebenenfalls ein Angebot zu erstellen. Eine Datenbank, in der Anfragen gespeichert werden, gibt es nicht; die Angaben werden als E-Mail an uns verschickt.</p>
-        <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag mit uns zielt, im Übrigen unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO) sowie Ihre Einwilligung, die Sie beim Absenden des Formulars erteilen (Art. 6 Abs. 1 lit. a DSGVO).</p>
-        <p>Wir löschen Ihre Anfrage, sobald sie erledigt ist. Kommt kein Auftrag zustande, geschieht das spätestens nach sechs Monaten. Kommt ein Auftrag zustande, bewahren wir geschäftliche Korrespondenz so lange auf, wie es handels- und steuerrechtlich vorgeschrieben ist (sechs bzw. zehn Jahre nach § 257 HGB, § 147 AO).</p>
-        <p>Für den Versand des Formulars nutzen wir den Dienst Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA). Empfangen und gelesen werden Anfragen in einem E-Mail-Postfach bei Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland).</p>
-        <p>(4) Soweit wir für einzelne Funktionen unserer Website Dienstleister einsetzen, informieren wir Sie darüber im Folgenden im Einzelnen, jeweils mit der Speicherdauer.</p>
-      </section>
+      <h3 id="kurz">Das Wichtigste in Kürze</h3>
+      <ul>
+        <li>Wer die Seite nur liest, lädt nichts von anderen Anbietern als dem Hosting-Dienst. Schriften und Programme liegen auf demselben Server.</li>
+        <li>Google Analytics zählt nur, wenn Sie im Cookie-Fenster zustimmen.</li>
+        <li>Der Kalender von Calendly lädt erst, wenn Sie auf „Kalender laden“ klicken.</li>
+        <li>Anfragen und Rückruf-Bitten kommen als E-Mail bei webgipfel an. Ihre Telefonnummer steht in keiner Datenbank.</li>
+        <li>Fragen an den KI-Assistenten gehen an Anthropic und werden zwölf Monate gespeichert.</li>
+        <li>Sie können jederzeit Auskunft, Berichtigung und Löschung verlangen und eine Einwilligung widerrufen.</li>
+      </ul>
 
-      <section>
-        <h2>§ 2 Ihre Rechte</h2>
-        <p>(1) Sie haben uns gegenüber folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
+      <h3 id="inhaltsverzeichnis">Inhalt</h3>
+      <nav aria-labelledby="inhaltsverzeichnis">
         <ul>
-          <li>Recht auf Auskunft (Art. 15 DSGVO),</li>
-          <li>Recht auf Berichtigung (Art. 16 DSGVO) oder Löschung (Art. 17 DSGVO),</li>
-          <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
-          <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO),</li>
-          <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO),</li>
-          <li>Recht, eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen (Art. 7 Abs. 3 DSGVO).</li>
+          <li><a href="#besuch">Beim Besuch der Seite</a>
+            <ul>
+              <li><a href="#hosting">Hosting und Server-Protokolle</a></li>
+              <li><a href="#cookies">Cookie-Fenster und Speicher im Browser</a></li>
+              <li><a href="#google-analytics">Google Analytics</a></li>
+            </ul>
+          </li>
+          <li><a href="#kontakt">Wenn Sie Kontakt aufnehmen</a>
+            <ul>
+              <li><a href="#projekt-anfrage">Projekt-Anfrage</a></li>
+              <li><a href="#rueckruf">Rückruf</a></li>
+              <li><a href="#calendly">Erstgespräch über Calendly</a></li>
+            </ul>
+          </li>
+          <li><a href="#ki-assistent">KI-Assistent</a></li>
+          <li><a href="#kundenbereich">Kundenbereich „Ihr Projekt“</a></li>
+          <li><a href="#dienstleister">Dienstleister und Übermittlung in Drittländer</a></li>
+          <li><a href="#speicherdauer">Wie lange Daten bleiben</a></li>
+          <li><a href="#rechte">Ihre Rechte</a></li>
         </ul>
-        <p>Eine formlose E-Mail an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> genügt.</p>
-        <p>(2) Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de">www.lda.bayern.de</a>. Sie können sich auch an die Aufsichtsbehörde Ihres Wohnorts wenden.</p>
-      </section>
-
-      <section>
-        <h2>§ 3 Erhebung personenbezogener Daten bei Besuch unserer Website</h2>
-        <p>(1) Wenn Sie unsere Website nur ansehen, also sich nicht anmelden oder uns anderweitig Informationen übermitteln, erheben wir nur die Daten, die Ihr Browser an den Server übermittelt. Diese Daten sind technisch erforderlich, um Ihnen die Website anzuzeigen und Stabilität und Sicherheit zu gewährleisten (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO):</p>
-        <ul>
-          <li>IP-Adresse</li>
-          <li>Datum und Uhrzeit der Anfrage</li>
-          <li>Inhalt der Anforderung (aufgerufene Seite)</li>
-          <li>Zugriffsstatus/HTTP-Statuscode</li>
-          <li>jeweils übertragene Datenmenge</li>
-          <li>Website, von der die Anforderung kommt (Referrer)</li>
-          <li>Browser, Betriebssystem, Sprache und Version der Browsersoftware</li>
-        </ul>
-        <p>(2) Unsere Website wird bei Vercel betrieben (Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA). Vercel verarbeitet diese Daten in unserem Auftrag; mit Vercel besteht ein Vertrag zur Auftragsverarbeitung. Die Protokolle werden nicht mit anderen Daten zusammengeführt und nach kurzer Zeit automatisch gelöscht.</p>
-        <p>(3) Die Schrift dieser Website liegt auf unserem eigenen Server. Ihr Browser baut dafür keine Verbindung zu Google Fonts oder anderen Schriftanbietern auf.</p>
-      </section>
-
-      <section>
-        <h2>§ 4 Empfänger und Übermittlung in Drittländer</h2>
-        <p>(1) Zur Verarbeitung Ihrer Daten setzen wir teilweise externe Dienstleister ein. Diese wurden sorgfältig ausgewählt, sind an unsere Weisungen gebunden und werden regelmäßig kontrolliert. Folgende Kategorien von Empfängern erhalten gegebenenfalls Zugriff auf Ihre personenbezogenen Daten:</p>
-        <ul>
-          <li>Dienstleister für den Betrieb unserer Website und die Verarbeitung der dabei anfallenden Daten (Hosting, E-Mail-Versand, E-Mail-Postfach, Webanalyse, KI-Assistent, Kundenbereich – siehe § 1, § 3, § 7, § 8 und § 9). Rechtsgrundlage ist Art. 28 DSGVO in Verbindung mit der jeweils genannten Rechtsgrundlage der Verarbeitung.</li>
-          <li>Staatliche Stellen und Behörden, soweit dies zur Erfüllung einer gesetzlichen Verpflichtung erforderlich ist (Art. 6 Abs. 1 lit. c DSGVO).</li>
-          <li>Personen, die wir für unseren Geschäftsbetrieb einsetzen, zum Beispiel Steuerberater, Banken oder Rechtsberater (Art. 6 Abs. 1 lit. b oder f DSGVO).</li>
-        </ul>
-        <p>(2) Darüber hinaus geben wir Ihre personenbezogenen Daten nur an Dritte weiter, wenn Sie nach Art. 6 Abs. 1 lit. a DSGVO ausdrücklich eingewilligt haben.</p>
-        <p>(3) Vercel, Resend, Google, Anthropic und Supabase verarbeiten Daten auch in den USA. Die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), soweit der Anbieter danach zertifiziert ist, im Übrigen auf Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>
-      </section>
-
-      <section>
-        <h2>§ 5 Widerspruch oder Widerruf gegen die Verarbeitung Ihrer Daten</h2>
-        <p>(1) Haben Sie eine Einwilligung zur Verarbeitung Ihrer Daten erteilt, können Sie diese jederzeit widerrufen. Ein Widerruf wirkt für die Zukunft; die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt. Ihre Einwilligung zu Google Analytics widerrufen Sie am einfachsten über den Link „Cookie-Einstellungen“ unten auf jeder Seite; im Übrigen genügt eine E-Mail an uns.</p>
-        <p>(2) Soweit wir die Verarbeitung Ihrer personenbezogenen Daten auf eine Interessenabwägung stützen (Art. 6 Abs. 1 lit. f DSGVO), können Sie Widerspruch gegen die Verarbeitung einlegen. Bitte nennen Sie uns dabei die Gründe, die sich aus Ihrer besonderen Situation ergeben. Wir prüfen dann die Sachlage und stellen die Verarbeitung ein oder passen sie an, oder wir zeigen Ihnen unsere zwingenden schutzwürdigen Gründe auf, aus denen wir die Verarbeitung fortführen.</p>
-      </section>
-
-      <section>
-        <h2>§ 6 Cookies und Einwilligungsverwaltung</h2>
-        <p>(1) Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie Google Analytics zulassen möchten. Vor Ihrer Einwilligung werden keine Cookies gesetzt und keine Daten an Google übertragen. „Alle ablehnen“ und „Alle akzeptieren“ stehen gleichwertig nebeneinander; über „Einstellungen“ können Sie einzeln entscheiden.</p>
-        <p>(2) Ihre Entscheidung speichern wir im lokalen Speicher Ihres Browsers (Eintrag „wg-consent“) für zwölf Monate, damit Sie nicht bei jedem Seitenaufruf erneut gefragt werden. Diese Speicherung ist unbedingt erforderlich, um den von Ihnen gewünschten Zustand herzustellen (§ 25 Abs. 2 Nr. 2 TDDDG); Rechtsgrundlage für die Verarbeitung ist Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO (Nachweis der Einwilligung). Dabei werden keine Daten an uns oder Dritte übertragen.</p>
-        <p>(3) Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern oder widerrufen.</p>
-      </section>
-
-      <section>
-        <h2>§ 7 Webanalyse mit Google Analytics 4</h2>
-        <p>(1) Nur wenn Sie eingewilligt haben, nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Damit verstehen wir, wie unsere Website genutzt wird, und können sie verbessern.</p>
-        <p>(2) Google Analytics verwendet Cookies (_ga und _ga_&lt;ID&gt;), die eine Analyse Ihrer Nutzung ermöglichen. Erfasst werden insbesondere aufgerufene Seiten und Verweildauer, Herkunft des Besuchs (Referrer), ungefährer Standort (Land, Region, Stadt), Gerätetyp, Bildschirmauflösung, Browser und Betriebssystem sowie Zeitpunkt des Besuchs. Google Analytics 4 speichert und protokolliert keine vollständigen IP-Adressen; die IP-Adresse wird nur zur Bestimmung des ungefähren Standorts verwendet und danach verworfen.</p>
-        <p>(3) Wir haben Google Analytics datensparsam eingestellt: Google Signals, Werbefunktionen und die Personalisierung von Anzeigen sind deaktiviert. Die Cookies laufen nach spätestens 14 Monaten ab; die Analysedaten werden nach 14 Monaten gelöscht. Mit Google haben wir einen Vertrag zur Auftragsverarbeitung geschlossen.</p>
-        <p>(4) Die von Google erhobenen Informationen können auch an Server der Google LLC in den USA übertragen werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission (Art. 45 DSGVO).</p>
-        <p>(5) Rechtsgrundlage für das Speichern von und den Zugriff auf Informationen in Ihrem Endgerät ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG, für die anschließende Verarbeitung Ihrer Daten Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können die Einwilligung jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen; die Google-Analytics-Cookies werden dabei gelöscht.</p>
-        <p>(6) Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> und in den Nutzungsbedingungen von Google Analytics unter <a href="https://marketingplatform.google.com/about/analytics/terms/de/">marketingplatform.google.com/about/analytics/terms/de</a>.</p>
-      </section>
-
-      <section id="ki-assistent">
-        <h2>§ 8 KI-Assistent</h2>
-        <p>(1) Auf der Seite „KI-Assistent“, die Sie über das Menü erreichen, und über das Feld im Bereich „Häufige Fragen“ der Startseite können Sie eine eigene Frage eingeben. Die Antwort erzeugt das KI-Sprachmodell „Claude“ des Anbieters Anthropic. Die Nutzung ist freiwillig; alle Inhalte unserer Website erreichen Sie auch ohne den Assistenten. Die Antworten entstehen automatisch, können Fehler enthalten und sind unverbindlich. Verbindlich ist allein, was wir persönlich mit Ihnen vereinbaren.</p>
-        <p>(2) Wenn Sie eine Frage absenden, verarbeiten wir den Text Ihrer Frage, die Sprachfassung der Seite und die Verbindungsdaten nach § 3. Haben wir dieselbe Frage in derselben Sprache schon einmal beantwortet, erhalten Sie die gespeicherte Antwort aus unserer Datenbank (Absatz 4). Andernfalls übermitteln wir den Text Ihrer Frage an Anthropic, wo daraus die Antwort erzeugt wird. Ihre IP-Adresse geben wir dabei nicht weiter. Wir nutzen sie nur kurzzeitig im Arbeitsspeicher unseres Servers, um die Zahl der Anfragen je Besucher zu begrenzen und Missbrauch zu verhindern. Bitte geben Sie in das Feld keine personenbezogenen Daten ein, weder eigene noch die anderer Personen.</p>
-        <p>(3) Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Frage auf einen Vertrag mit uns zielt, im Übrigen unser berechtigtes Interesse daran, Fragen von Interessenten schnell und passend zu beantworten und unser Angebot vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO).</p>
-        <p>(4) Den Text Ihrer Frage speichern wir zusammen mit der Antwort, der Sprachfassung und dem Zeitpunkt in einer Datenbank. Das dient zwei Zwecken: Wiederkehrende Fragen beantworten wir aus der Datenbank, ohne sie erneut an Anthropic zu übermitteln, und wir erkennen, welche Fragen Besucher beschäftigen, um unsere Website und den Assistenten zu verbessern. Ihre IP-Adresse oder andere Angaben zu Ihrer Person speichern wir dabei nicht; die Einträge lassen sich keinem Besucher zuordnen, solange Sie keine persönlichen Angaben in das Feld schreiben. Wir sehen die Einträge regelmäßig durch und löschen sie, sobald sie für diese Zwecke nicht mehr erforderlich sind. Die Datenbank betreibt für uns die Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992, als Auftragsverarbeiterin; die Daten liegen auf Servern in Frankfurt am Main. Weitere Informationen finden Sie in der Datenschutzerklärung von Supabase unter <a href="https://supabase.com/privacy">supabase.com/privacy</a>. Anthropic löscht Ein- und Ausgaben nach eigenen Angaben in der Regel innerhalb von 30 Tagen und verwendet sie nicht, um seine Modelle zu trainieren. Stuft Anthropic eine Eingabe als Verstoß gegen seine Nutzungsrichtlinien ein, kann sie dort bis zu zwei Jahre gespeichert bleiben.</p>
-        <p>(5) Unser Vertragspartner ist die Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Irland. Sie verarbeitet die Daten in unserem Auftrag; die Vereinbarung zur Auftragsverarbeitung ist Bestandteil der Vertragsbedingungen. Die Verarbeitung findet auch bei der Anthropic, PBC, 548 Market St, PMB 90375, San Francisco, CA 94104, USA, statt; zur Übermittlung in die USA siehe § 4 Abs. 3. Weitere Informationen finden Sie in der Datenschutzerklärung von Anthropic unter <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</p>
-        <p>(6) Klicken Sie nach einer Antwort auf „Erstgespräch anfragen“, legt Ihr Browser Ihre Frage im Sitzungsspeicher ab (Eintrag „wg-frage“), damit sie auf der Kontaktseite bereits im Nachrichtenfeld steht. Senden Sie Ihre Frage über das Feld im Bereich „Häufige Fragen“ ab, legt Ihr Browser sie ebenfalls im Sitzungsspeicher ab (Eintrag „wg-chat-frage“), damit der KI-Assistent sie auf seiner Seite sofort beantworten kann. Beide Einträge verlassen Ihr Gerät nicht und werden beim Öffnen der jeweiligen Seite gelöscht. Diese Speicherung ist unbedingt erforderlich, um die von Ihnen gewünschte Funktion bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
-      </section>
-
-      <section id="kundenbereich">
-        <h2>§ 9 Kundenbereich „Ihr Projekt“</h2>
-        <p>(1) Für unsere Kunden gibt es den Bereich „Ihr Projekt“, den Sie über das Menü und über „Kunden-Login“ unten auf jeder Seite erreichen. Mit den Zugangsdaten, die wir Ihnen für Ihr Projekt geben, sehen Sie dort den aktuellen Stand Ihrer Website, bevor sie veröffentlicht ist. Nach der Anmeldung leitet Ihr Browser Sie zur Vorschau Ihres Projekts weiter, die wir für Sie bereitstellen.</p>
-        <p>(2) Wenn Sie sich anmelden, verarbeiten wir Ihren Benutzernamen, Ihr Passwort und die Verbindungsdaten nach § 3. Zu Ihrem Zugang speichern wir den Benutzernamen, den Namen Ihres Projekts, die Adresse Ihrer Projektvorschau, den Zeitpunkt der letzten erfolgreichen Anmeldung sowie die Zahl fehlgeschlagener Anmeldeversuche. Ihr Passwort speichern wir nicht im Klartext, sondern nur als nicht umkehrbaren Hashwert. Nach acht Fehlversuchen in Folge sperren wir den Zugang für 15 Minuten, um ihn vor dem Erraten des Passworts zu schützen. Ihre IP-Adresse nutzen wir nur kurzzeitig im Arbeitsspeicher unseres Servers, um die Zahl der Anmeldeversuche je Besucher zu begrenzen; gespeichert wird sie nicht. Für die Anmeldung setzen wir keine Cookies.</p>
-        <p>(3) Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da wir Ihnen mit dem Kundenbereich den Fortschritt Ihres Auftrags zeigen, sowie unser berechtigtes Interesse an einem sicheren Zugang (Art. 6 Abs. 1 lit. f DSGVO).</p>
-        <p>(4) Die Zugangsdaten liegen in unserer Datenbank bei der Supabase, Inc., die sie als Auftragsverarbeiterin für uns betreibt (siehe § 8 Abs. 4); die Daten liegen auf Servern in Frankfurt am Main. Wir löschen Ihren Zugang, sobald Ihr Projekt abgeschlossen ist und Sie ihn nicht mehr benötigen.</p>
-      </section>
-
-      <section>
-        <h2>§ 10 Referenzprojekte und externe Links</h2>
-        <p>(1) Die unter „Projekte“ gezeigten Referenzprojekte liegen auf unserem eigenen Server (www.webgipfel.com/referenzen/). Für sie gelten die Angaben dieser Datenschutzerklärung; sie binden keine Inhalte fremder Anbieter ein.</p>
-        <p>(2) Unsere Website enthält Links zu Websites anderer Anbieter. Daten werden an diese erst übertragen, wenn Sie einen Link anklicken. Für die Verarbeitung auf diesen Websites ist der jeweilige Anbieter verantwortlich.</p>
-      </section>
-
-      <section>
-        <h2>§ 11 Änderungen dieser Datenschutzerklärung</h2>
-        <p>Ändern sich die Technik unserer Website oder die Rechtslage, passen wir diese Datenschutzerklärung an. Es gilt jeweils die Fassung mit dem oben genannten Stand.</p>
-      </section>
-
+      </nav>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===================== FOOTER ===================== -->
-  <section class="lp-stage kontakt-foot">
-    <div class="wrap">
-      <footer class="footer">
-        <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
-        <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
-        <div class="footer__grid">
-          <div class="footer__brand">
-            <a class="logo logo--footer" href="index.html" aria-label="webgipfel – Startseite"><span class="logo__web">web</span>gipfel<span class="logo__dot">.</span></a>
-            <p class="footer__claim">Webdesign, Landing Pages und SEO aus München. Zwei Gründer, eigener Code und ein direkter Draht – vom ersten Gespräch bis nach dem Launch.</p>
-            <address class="footer__addr">Seitzstraße 23<br>80538 München</address>
-          </div>
-          <nav class="footer__col" aria-label="Leistungen"><h2 class="footer__head">Leistungen</h2><a class="roll" href="webdesign.html"><span data-text="Webdesign">Webdesign</span></a><a class="roll" href="landing-pages.html"><span data-text="Landing Pages">Landing Pages</span></a><a class="roll" href="seo.html"><span data-text="SEO">SEO</span></a><a class="roll" href="leistungen.html"><span data-text="Alle Leistungen">Alle Leistungen</span></a></nav>
-          <nav class="footer__col" aria-label="Agentur"><h2 class="footer__head">Agentur</h2><a class="roll" href="index.html#projekte"><span data-text="Projekte">Projekte</span></a><a class="roll" href="about.html"><span data-text="Über uns">Über uns</span></a><a class="roll" href="index.html#faq"><span data-text="FAQ">FAQ</span></a><a class="roll" href="kontakt.html"><span data-text="Kontakt">Kontakt</span></a></nav>
-          <div class="footer__col footer__col--contact"><h2 class="footer__head">Kontakt</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Antwort innerhalb von 24&nbsp;Stunden</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a></div>
-        </div>
-        <div class="footer__bottom"><span class="footer__legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button class="footer__login" type="button" data-open-login>Kunden-Login</button><button class="footer__login" type="button" data-cookie-settings>Cookie-Einstellungen</button></span><span class="footer__copy">© 2026 webgipfel, München</span></div>
-      </footer>
+<section class="abschnitt" id="besuch" data-leiste="Besuch">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Beim Besuch der Seite</h2>
+      <p>Ohne Ihre Zustimmung lädt die Seite nur von ihrem eigenen Server und setzt keine Cookies.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="hosting">Hosting und Server-Protokolle</h3>
+      <p>Die Seite liegt beim Hosting-Dienst Vercel (Anschrift unter <a href="#dienstleister">Dienstleister</a>). Bei jedem Aufruf übermittelt Ihr Browser Daten, die nötig sind, um die Seite auszuliefern und sicher zu betreiben:</p>
+      <ul>
+        <li>IP-Adresse</li>
+        <li>Datum und Uhrzeit des Aufrufs</li>
+        <li>aufgerufene Adresse und übertragene Datenmenge</li>
+        <li>Statuscode der Antwort</li>
+        <li>die Seite, von der Sie kommen</li>
+        <li>Browser, Betriebssystem und Sprache</li>
+      </ul>
+      <p>Vercel verarbeitet diese Daten im Auftrag von webgipfel und hält sie in Protokollen fest. Dort laufen auch die Funktionen der Seite (Anfrage, Assistent, Kundenbereich); webgipfel schreibt in deren Protokolle keine Inhalte Ihrer Eingaben. webgipfel führt die Protokolle nicht mit anderen Daten zusammen. <span data-platzhalter="Nr. 24, Konto Vercel: Maxi prüft die Dauer der Protokolle">Wie lange Vercel die Protokolle aufbewahrt, wird vor dem Live-Gang ergänzt.</span></p>
+      <p>Rechtsgrundlage ist das berechtigte Interesse von webgipfel an einer sicheren, funktionierenden Seite (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+
+      <h3 id="schriften">Schriften und Programme</h3>
+      <p>Die Schriften Host Grotesk und Geist Mono, alle Bilder, Videos und Programme der Seite liegen auf demselben Server wie die Seite. Ihr Browser verbindet sich dafür mit keinem anderen Anbieter, auch nicht mit Google Fonts. Inhalte anderer Anbieter lädt die Seite nur in zwei Fällen: Google Analytics nach Ihrer Zustimmung und den Kalender von Calendly nach Ihrem Klick.</p>
+
+      <h3 id="cookies">Cookie-Fenster und Speicher im Browser</h3>
+      <p>Beim ersten Besuch fragt ein Fenster, ob webgipfel mit Google Analytics zählen darf. „Ablehnen“ und „Zustimmen“ sind gleich groß und gleichwertig. Ohne Zustimmung setzt die Seite keine Cookies und lädt nichts von Google. Ihre Wahl ändern Sie jederzeit über „Cookie-Einstellungen“ ganz unten auf jeder Seite.</p>
+      <p>In Ihrem Browser legt die Seite höchstens diese Einträge an:</p>
+      <ul>
+        <li><code>wg-consent</code> im lokalen Speicher: Ihre Wahl im Cookie-Fenster mit Datum. Der Eintrag gilt zwölf Monate, danach fragt die Seite neu. Er verlässt Ihr Gerät nicht.</li>
+        <li><code>wg-herkunft</code> im Sitzungsspeicher, nur nach Ihrer Zustimmung: über welchen Link mit Herkunfts-Kennung Sie gekommen sind, etwa aus Instagram. Er verschwindet, wenn Sie den Tab schließen, ablehnen oder die Zustimmung widerrufen. Mit einer Projekt-Anfrage oder Rückruf-Bitte geht er an webgipfel.</li>
+        <li><code>wg-assistent-frage</code> im Sitzungsspeicher: Ihre Frage an den KI-Assistenten, wenn Sie darunter auf „Kostenloses Erstgespräch“ klicken. Die Kontaktseite liest sie und löscht den Eintrag sofort.</li>
+        <li><code>_ga</code> und <code>_ga_…</code> als Cookies, nur nach Ihrer Zustimmung: siehe <a href="#google-analytics">Google Analytics</a>.</li>
+      </ul>
+      <p>wg-consent ist technisch nötig, damit die Seite Ihre Wahl beachtet (§&nbsp;25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG), und weist Ihre Einwilligung nach (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c in Verbindung mit Art.&nbsp;7 Abs.&nbsp;1 DSGVO). wg-assistent-frage ist für die Funktion nötig, die Sie mit dem Klick anfordern (§&nbsp;25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG). wg-herkunft speichert die Seite nur mit Ihrer Einwilligung (§&nbsp;25 Abs.&nbsp;1 TDDDG, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO).</p>
+
+      <h3 id="google-analytics">Google Analytics</h3>
+      <p>Nur wenn Sie zustimmen, nutzt webgipfel Google Analytics 4 der Google Ireland Limited. So sieht webgipfel, wie die Seite genutzt wird, und kann sie verbessern. Ausgewertet werden nur Summen.</p>
+      <p>Google Analytics setzt die Cookies _ga und _ga_… mit einer Laufzeit von bis zu 14 Monaten und erfasst:</p>
+      <ul>
+        <li>aufgerufene Seiten, Verweildauer und Zeitpunkt</li>
+        <li>Gerät, Browser, Betriebssystem und Bildschirmgröße</li>
+        <li>ungefähren Ort (Land, Region, Stadt) und die Seite, von der Sie kommen</li>
+        <li>Herkunfts-Kennungen in Links, etwa <code>utm_source=instagram</code></li>
+        <li>Schritte zur Anfrage: Formular begonnen, Schritt im Formular erreicht, Anfrage gesendet, Kalender geöffnet, Termin gebucht, Wechsel vom Assistenten zum Erstgespräch, Klick auf die E-Mail-Adresse</li>
+      </ul>
+      <p>Diese Ereignisse enthalten keine Namen, Adressen oder Texte aus Formularen. Google Analytics 4 speichert keine vollständigen IP-Adressen; Google nutzt die IP-Adresse nur, um den ungefähren Ort zu bestimmen. Google Signale und die Personalisierung von Werbung sind abgeschaltet. <span data-platzhalter="Nr. 25, Konto Google Analytics: Maxi stellt 2 Monate ein">Einzeldaten löscht Google Analytics nach zwei Monaten.</span></p>
+      <p>Google kann die Daten auch an Server der Google LLC in den USA übertragen. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art.&nbsp;45 DSGVO).</p>
+      <p>Rechtsgrundlage ist Ihre Einwilligung: für Cookies und den Zugriff auf Ihr Gerät §&nbsp;25 Abs.&nbsp;1 TDDDG, für die weitere Verarbeitung Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO. Sie widerrufen sie jederzeit über „Cookie-Einstellungen“. Dann schaltet die Seite Google Analytics ab und löscht die Cookies _ga und _ga_… sowie den Eintrag wg-herkunft. Mehr bei Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+      <h3 id="search-console">Google Search Console</h3>
+      <p data-platzhalter="Nr. 26, Konto Search Console: Maxi prüft, ob eingerichtet">webgipfel nutzt die Google Search Console, um zu sehen, bei welchen Suchbegriffen die Seite in der Google-Suche erscheint und ob Google sie fehlerfrei lesen kann. Dafür setzt die Seite keine Cookies und schickt keine Daten über Sie an Google. Google liefert nur zusammengefasste Zahlen aus der eigenen Suche, etwa wie oft die Seite angezeigt und angeklickt wurde.</p>
+
+      <h3 id="links">Referenzprojekte und Links</h3>
+      <p>Die Referenzseiten unter webgipfel.com/referenzen liegen auf demselben Server wie diese Seite, für sie gilt diese Datenschutzerklärung. Sie laden nichts von anderen Anbietern und setzen keine Cookies. Ihre Formulare sind Beispiele und verschicken keine Nachrichten. Zwei Referenzseiten merken sich etwas in Ihrem Browser, das Ihr Gerät nicht verlässt: Isarwave die gewählte Sprache (Eintrag <code>iw-lang</code>) und die Kopie der Website von MAT Elektrotechnik einen Entwurf des Kontaktformulars (Eintrag <code>mat-anfrage-entwurf</code>), bis Sie ihn verwerfen.</p>
+      <p>Links zu Seiten anderer Anbieter führen erst dorthin, wenn Sie klicken. Was dort mit Ihren Daten geschieht, verantwortet der jeweilige Anbieter.</p>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="kontakt" data-leiste="Kontakt">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Wenn Sie Kontakt aufnehmen</h2>
+      <p>Ihre Angaben kommen per E-Mail bei webgipfel an. In der Datenbank steht nur eine Zählung ohne Namen.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="projekt-anfrage">Projekt-Anfrage</h3>
+      <p>Im Formular auf der <a href="/kontakt?weg=anfrage">Kontaktseite</a> geben Sie Name, Unternehmen, E-Mail-Adresse und eine kurze Beschreibung Ihres Vorhabens an, dazu freiwillig die Leistungen, um die es geht. Mit der Anfrage gehen die Sprache der Seite und, wenn Sie im Cookie-Fenster zugestimmt haben, die Herkunfts-Kennung mit (wg-herkunft). Daraus entstehen:</p>
+      <ul>
+        <li>eine E-Mail an webgipfel mit allen Angaben. Sie geht über den Versanddienst Resend in ein Postfach bei Google.</li>
+        <li>eine kurze Bestätigung an Ihre E-Mail-Adresse, ebenfalls über Resend. Sie enthält keinen Text aus dem Formular und geht in der Regel höchstens einmal in 24 Stunden an dieselbe Adresse. Kommen an einem Tag ungewöhnlich viele Anfragen an, entfällt sie.</li>
+        <li>eine Zeile in der <a href="#zaehlung">Zählung der Anfragen</a>, ohne Angaben zu Ihrer Person.</li>
+      </ul>
+      <p>webgipfel nutzt die Angaben nur, um Ihre Anfrage zu beantworten und gegebenenfalls ein Angebot zu erstellen. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, weil Ihre Anfrage auf einen Vertrag zielt, im Übrigen das berechtigte Interesse von webgipfel, Anfragen zu beantworten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Mit dem Häkchen im Formular willigen Sie zusätzlich ein (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO). Ohne die Pflichtangaben kann webgipfel Ihre Anfrage nicht bearbeiten. Wie lange die E-Mail bleibt, steht unter <a href="#speicherdauer">Speicherdauer</a>.</p>
+      <p>Gegen Spam prüft der Server, ob das Formular nicht zu schnell abgeschickt wird, und begrenzt die Zahl der Nachrichten je Absender. Dafür hält er aus Ihrer IP-Adresse (höchstens eine Stunde) und Ihrer E-Mail-Adresse (höchstens 24 Stunden) nur nicht umkehrbare Prüfwerte im Arbeitsspeicher und speichert sie nirgends dauerhaft. Rechtsgrundlage ist das berechtigte Interesse von webgipfel, das Formular vor Missbrauch zu schützen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+
+      <h3 id="zaehlung">Zählung der Anfragen</h3>
+      <p>Für jede Anfrage und jede Rückruf-Bitte legt der Server eine Zeile in einer Datenbank bei Supabase an: Art der Nachricht, gewählte Leistungen, Sprache, Herkunfts-Kennung (falls vorhanden) und die volle Stunde des Eingangs. Name, E-Mail-Adresse, Telefonnummer und Texte stehen dort nicht. So sieht webgipfel, wie viele Anfragen kommen und woher, ohne Daten über Sie zu speichern.</p>
+
+      <h3 id="rueckruf">Rückruf</h3>
+      <p>Wenn Sie um einen <a href="/kontakt?weg=rueckruf">Rückruf</a> bitten, geben Sie Ihren Namen, Ihre Telefonnummer und freiwillig an, wann es Ihnen passt. Diese Angaben gehen nur als E-Mail an webgipfel, über Resend in das Postfach bei Google. Ihre Nummer steht in keiner Datenbank; gezählt wird nur, dass eine Rückruf-Bitte kam. webgipfel nutzt die Nummer nur für den Rückruf. <span data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Die E-Mail löscht webgipfel danach.</span></p>
+      <p>Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, dazu Ihre Einwilligung mit dem Häkchen im Formular (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO). Der Schutz gegen Spam arbeitet wie bei der Projekt-Anfrage, nur ohne E-Mail-Adresse.</p>
+
+      <h3 id="calendly">Erstgespräch über Calendly</h3>
+      <p>Einen Termin für das kostenlose Erstgespräch buchen Sie über Calendly (<span data-platzhalter="Nr. 23, Konto Calendly: Anschrift aus dem Vertrag">Calendly LLC, USA</span>). Auf der <a href="/kontakt?weg=termin">Kontaktseite</a> steht zunächst nur ein Platzhalter. Erst wenn Sie auf „Kalender laden“ klicken, lädt Ihr Browser den Kalender von den Servern von Calendly. Vorher fließen keine Daten an Calendly.</p>
+      <p>Nach dem Laden erhält Calendly die Verbindungsdaten Ihres Browsers, etwa IP-Adresse, Browser und Zeitpunkt, und kann Cookies oder ähnliche Techniken einsetzen. Buchen Sie einen Termin, verarbeitet Calendly im Auftrag von webgipfel, was Sie dort eintragen, etwa Name, E-Mail-Adresse und gewählte Zeit, und schickt webgipfel die Buchung. Calendly verarbeitet die Daten auch in den USA. Meldet Calendly der Seite eine Buchung, zählt Google Analytics das als Ereignis, aber nur, wenn Sie dort zugestimmt haben; Angaben aus der Buchung gehen dabei nicht an Google.</p>
+      <p>Rechtsgrundlage für das Laden des Kalenders ist Ihre Einwilligung durch den Klick (§&nbsp;25 Abs.&nbsp;1 TDDDG, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO), für die Buchung Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO. Statt im Kalender können Sie einen Termin auch per E-Mail vereinbaren. Mehr bei Calendly: <a href="https://calendly.com/privacy">calendly.com/privacy</a>.</p>
+
+      <h3 id="e-mail">E-Mail</h3>
+      <p>Schreiben Sie direkt an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>, verarbeitet webgipfel Ihre Adresse und Ihre Nachricht, um zu antworten. Das Postfach liegt bei Google (Google Ireland Limited). Rechtsgrundlage und Speicherdauer sind dieselben wie bei der Projekt-Anfrage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="ki-assistent" data-leiste="KI-Assistent">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>KI-Assistent</h2>
+      <p>Ihre Fragen gehen an Anthropic und bleiben zwölf Monate im Protokoll.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="assistent-daten">Was verarbeitet wird</h3>
+      <p>Auf der Seite <a href="/assistent">KI-Assistent</a> stellen Sie Fragen, die ein KI-Sprachmodell beantwortet: Claude von Anthropic. Die Nutzung ist freiwillig, alle Inhalte der Seite erreichen Sie auch ohne den Assistenten. Die Antworten entstehen automatisch, können Fehler enthalten und sind unverbindlich.</p>
+      <p>Mit jeder Frage schickt Ihr Browser die Sprache der Seite und das bisherige Gespräch mit, also bis zu sechs frühere Fragen und Antworten, damit der Assistent Folgefragen versteht. Der Server von webgipfel gibt Frage und Gespräch an Anthropic weiter. Ihre IP-Adresse gibt er nicht weiter; er hält sie nur kurz als nicht umkehrbaren Prüfwert im Arbeitsspeicher, um die Zahl der Fragen je Besucher zu begrenzen. Bitte schreiben Sie keine persönlichen Daten in das Feld, weder eigene noch die anderer Menschen.</p>
+
+      <h3 id="anthropic">Anthropic</h3>
+      <p>Vertragspartner ist die Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Irland. Sie verarbeitet die Daten im Auftrag von webgipfel. Die Verarbeitung findet auch bei der Anthropic, PBC in den USA statt (548 Market St, PMB 90375, San Francisco, CA 94104). <span data-platzhalter="Nr. 27, Aus der alten Erklärung: mit Bedingungen von Anthropic abgleichen">Anthropic nutzt die Daten nach eigenen Angaben nicht zum Trainieren seiner Modelle und löscht Ein- und Ausgaben in der Regel innerhalb von 30 Tagen. Stuft Anthropic eine Eingabe als Verstoß gegen seine Nutzungsrichtlinien ein, kann sie dort bis zu zwei Jahre gespeichert bleiben.</span> Mehr bei Anthropic: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</p>
+
+      <h3 id="protokoll">Protokoll und Speicherdauer</h3>
+      <p>Jede Frage speichert webgipfel mit der Antwort, der Sprache, dem Zeitpunkt, einer zufälligen Kennung des Gesprächs und der Nummer der Frage im Gespräch in einer Datenbank bei Supabase. Die erste Frage eines Gesprächs legt webgipfel zusätzlich mit ihrer Antwort in einem Zwischenspeicher ab: Stellt jemand später dieselbe Frage, kommt die Antwort von dort und nicht noch einmal von Anthropic. Ihre IP-Adresse oder andere Angaben zu Ihrer Person speichert webgipfel dabei nicht. Solange Sie keine persönlichen Angaben eintragen, lassen sich die Einträge niemandem zuordnen.</p>
+      <p>webgipfel nutzt das Protokoll, um zu sehen, welche Fragen Besucher beschäftigen, und um Seite und Assistent zu verbessern. Nach zwölf Monaten löscht die Datenbank Fragen und Antworten automatisch: im Protokoll zwölf Monate nach der Frage, im Zwischenspeicher zwölf Monate, nachdem die Frage zuletzt gestellt wurde.</p>
+
+      <h3 id="assistent-erstgespraech">Weiter zum Erstgespräch</h3>
+      <p>Klicken Sie unter einer Antwort auf „Kostenloses Erstgespräch“, vermerkt webgipfel im Protokoll nur den Zeitpunkt des Klicks, ohne Angaben zu Ihrer Person. Ihr Browser legt die Frage im Sitzungsspeicher ab (wg-assistent-frage), damit sie auf der Kontaktseite bereitsteht. Die Kontaktseite löscht den Eintrag sofort, an Calendly geht die Frage nie. Übernehmen Sie sie in eine Projekt-Anfrage, geht sie mit dieser an webgipfel.</p>
+
+      <h3 id="assistent-rechtsgrundlage">Rechtsgrundlage</h3>
+      <p>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, soweit Ihre Frage auf einen Vertrag mit webgipfel zielt, im Übrigen das berechtigte Interesse von webgipfel, Fragen von Interessenten schnell zu beantworten, die Seite zu verbessern und den Assistenten vor Missbrauch zu schützen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="kundenbereich" data-leiste="Kundenbereich">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Kundenbereich „Ihr Projekt“</h2>
+      <p>Gespeichert sind Ihr Zugang und der Stand Ihres Projekts, in Ihrem Browser nichts.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Kunden von webgipfel melden sich unter <a href="/ihr-projekt">Ihr Projekt</a> mit Benutzername und Passwort an. Danach sehen sie, in welchem Schritt ihr Projekt steht, eine kurze Zeile zum Stand mit Datum und den Link zur Vorschau ihrer Website.</p>
+      <p>Bei der Anmeldung verarbeitet webgipfel Benutzername, Passwort und die Verbindungsdaten Ihres Browsers. Zu Ihrem Zugang speichert webgipfel in einer Datenbank bei Supabase:</p>
+      <ul>
+        <li>Benutzername und Namen Ihres Projekts</li>
+        <li>Ihr Passwort, nur als nicht umkehrbaren Hashwert</li>
+        <li>die Adresse Ihrer Projektvorschau</li>
+        <li>Art des Projekts, aktuellen Schritt, die Zeile zum Stand und wann er sich zuletzt geändert hat</li>
+        <li>Zeitpunkt der letzten Anmeldung, Zahl der Fehlversuche und eine mögliche Sperre</li>
+        <li>ob der Zugang aktiv ist, dazu eine interne Notiz von webgipfel</li>
+      </ul>
+      <p>Nach acht Fehlversuchen in Folge sperrt die Datenbank den Zugang für 15 Minuten, damit niemand das Passwort errät. Um die Zahl der Anmeldeversuche zu begrenzen, hält der Server aus Ihrer IP-Adresse nur einen nicht umkehrbaren Prüfwert im Arbeitsspeicher (höchstens 15 Minuten); gespeichert wird nichts davon. Der Kundenbereich setzt keine Cookies und legt nichts in Ihrem Browser ab. Nach dem Neuladen der Seite melden Sie sich neu an.</p>
+      <p>Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, weil der Kundenbereich Ihnen den Fortschritt Ihres Auftrags zeigt, dazu das berechtigte Interesse an einem sicheren Zugang (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wann webgipfel den Zugang löscht, steht unter <a href="#speicherdauer">Speicherdauer</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="dienstleister" data-leiste="Dienstleister">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Dienstleister und Übermittlung in Drittländer</h2>
+      <p>Sechs Anbieter verarbeiten Daten im Auftrag von webgipfel, einige auch außerhalb der EU.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Für den Betrieb der Seite setzt webgipfel diese Dienstleister ein. Sie verarbeiten Daten nur im Auftrag und nach Weisung von webgipfel (Art.&nbsp;28 DSGVO):</p>
+      <ul>
+        <li>Vercel (Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA): Hosting der Seite und ihrer Server-Funktionen</li>
+        <li>Supabase (Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992): Datenbank für Zählung, KI-Assistent und Kundenbereich. <span data-platzhalter="Nr. 28, Konto Supabase: Maxi prüft die Region">Die Daten liegen auf Servern in Frankfurt am Main.</span> Mehr bei Supabase: <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
+        <li>Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA): Versand der E-Mails aus den Formularen</li>
+        <li>Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland): E-Mail-Postfach und, nach Ihrer Einwilligung, Google Analytics</li>
+        <li>Anthropic (Anschrift unter <a href="#anthropic">Anthropic</a>): Antworten des KI-Assistenten</li>
+        <li>Calendly (Calendly LLC, USA): Terminbuchung, erst nach Ihrem Klick</li>
+      </ul>
+      <p data-platzhalter="Nr. 29, Verträge zur Auftragsverarbeitung: Maxi schließt ab (Recht/Auftragsverarbeitung.md)">Mit allen diesen Dienstleistern hat webgipfel einen Vertrag zur Auftragsverarbeitung geschlossen.</p>
+      <p>Die Dienstleister sitzen teils außerhalb der EU (USA, Singapur) oder verarbeiten Daten auch dort. Für die USA stützt sich die Übermittlung auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art.&nbsp;45 DSGVO), soweit der Anbieter danach zertifiziert ist. Im Übrigen stützt sie sich auf Standardvertragsklauseln der EU-Kommission (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO).</p>
+      <p>Darüber hinaus gibt webgipfel Daten nur weiter, wenn ein Gesetz es verlangt (etwa an Behörden, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO), wenn es für einen Auftrag nötig ist (etwa an Steuerberatung oder Bank, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b oder f DSGVO) oder wenn Sie eingewilligt haben.</p>
+
+      <h3 id="ueberwachung">Ausfall-Warnung und Fehler-Meldungen</h3>
+      <p data-platzhalter="Nr. 30, Überwachung entsteht in Phase 5">Ein Prüfdienst ruft die Seite regelmäßig auf und meldet webgipfel per E-Mail, wenn sie nicht erreichbar ist. Scheitern Formular, Anmeldung oder Assistent, bekommt webgipfel eine kurze Fehler-Meldung per E-Mail über Resend, ohne Angaben zu Ihrer Person. Anbieter und Einzelheiten werden ergänzt, sobald die Überwachung eingerichtet ist.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="speicherdauer" data-leiste="Speicherdauer">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Wie lange Daten bleiben</h2>
+      <p>Gesetzliche Aufbewahrungspflichten gehen den Fristen hier vor.</p>
+    </header>
+    <div class="fliesstext">
+      <h3 id="fristen-kontakt">Anfragen, Termine und Kunden</h3>
+      <ul>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Projekt-Anfrage und E-Mails: Kommt kein Auftrag zustande, löscht webgipfel sie spätestens sechs Monate nach der letzten Nachricht. Kommt ein Auftrag zustande, bleibt geschäftliche Post so lange, wie Handels- und Steuerrecht es vorschreiben (sechs oder zehn Jahre, §&nbsp;257 HGB, §&nbsp;147 AO).</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Rückruf-Bitte: webgipfel löscht die E-Mail mit Ihrer Nummer nach dem Rückruf, spätestens nach einem Monat.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Termine über Calendly: Buchungen bleiben bis nach dem Termin, danach gelten die Fristen der Projekt-Anfrage.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Kundenbereich: solange Ihr Projekt oder Ihre Betreuung läuft. Danach löscht webgipfel den Zugang innerhalb von drei Monaten.</li>
+        <li>Zählung der Anfragen: enthält keine Angaben zu Personen und bleibt, solange webgipfel sie für Auswertungen braucht.</li>
+      </ul>
+
+      <h3 id="fristen-seite">Seite, Assistent und Browser</h3>
+      <ul>
+        <li>KI-Assistent: Fragen und Antworten zwölf Monate, danach löscht die Datenbank sie automatisch.</li>
+        <li><span data-platzhalter="Nr. 25, Konto Google Analytics: Maxi stellt 2 Monate ein">Google Analytics: Cookies bis zu 14 Monate, Einzeldaten zwei Monate.</span></li>
+        <li><span data-platzhalter="Nr. 24, Konto Vercel und Resend: Maxi prüft die Dauer">Server-Protokolle bei Vercel und Versanddaten bei Resend: wird vor dem Live-Gang ergänzt.</span></li>
+        <li>Prüfwerte gegen Spam und Missbrauch: nur im Arbeitsspeicher, höchstens 24 Stunden.</li>
+        <li>Im Browser: wg-consent zwölf Monate, Einträge im Sitzungsspeicher bis Sie den Tab schließen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="rechte" data-leiste="Ihre Rechte">
+  <div class="breite aufteilung aufteilung-5-7">
+    <header class="abschnittskopf">
+      <h2>Ihre Rechte</h2>
+      <p>Eine formlose E-Mail an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> genügt.</p>
+    </header>
+    <div class="fliesstext">
+      <p>Sie haben gegenüber webgipfel das Recht auf</p>
+      <ul>
+        <li>Auskunft über Ihre Daten (Art.&nbsp;15 DSGVO)</li>
+        <li>Berichtigung (Art.&nbsp;16 DSGVO) und Löschung (Art.&nbsp;17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art.&nbsp;18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art.&nbsp;20 DSGVO)</li>
+        <li>Widerspruch gegen die Verarbeitung (Art.&nbsp;21 DSGVO, siehe unten)</li>
+        <li>Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art.&nbsp;7 Abs.&nbsp;3 DSGVO)</li>
+      </ul>
+
+      <h3 id="widerruf">Widerruf</h3>
+      <p>Eine Einwilligung können Sie jederzeit widerrufen. Was bis dahin verarbeitet wurde, bleibt rechtmäßig. Die Einwilligung zu Google Analytics widerrufen Sie am einfachsten über „Cookie-Einstellungen“ ganz unten auf jeder Seite, alles andere per E-Mail.</p>
+
+      <h3 id="widerspruch">Widerspruch</h3>
+      <p>Stützt sich eine Verarbeitung auf das berechtigte Interesse von webgipfel (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen. webgipfel stellt die Verarbeitung dann ein, außer es gibt zwingende schutzwürdige Gründe, die überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+
+      <h3 id="beschwerde">Beschwerde</h3>
+      <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für webgipfel zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de">www.lda.bayern.de</a>. Sie können sich auch an die Behörde an Ihrem Wohnort wenden.</p>
+
+      <h3 id="automatisiert">Keine automatisierten Entscheidungen</h3>
+      <p>webgipfel trifft keine Entscheidungen über Sie, die allein auf automatischer Verarbeitung beruhen und Ihnen gegenüber rechtlich wirken (Art.&nbsp;22 DSGVO). Der KI-Assistent beantwortet nur Fragen.</p>
+
+      <h3 id="aenderungen">Änderungen</h3>
+      <p>Ändern sich die Seite oder die Rechtslage, passt webgipfel diese Erklärung an. Es gilt die Fassung mit dem Stand oben auf dieser Seite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">Bereit, über Ihr <em>Projekt</em> zu sprechen?</h2>
+      <div class="knopfgruppe">
+  <div class="knopfgruppe-knoepfe">
+    <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    <a class="knopf knopf-ruhig" href="/kontakt?weg=termin" data-ziel="termin"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Kostenloses Erstgespräch">Kostenloses Erstgespräch</span></span></a>
+  </div>
+  <p class="sicherheiten">Korrekturen bis zufrieden · Code, Zugänge und Domain gehören Ihnen</p>
+</div>
+    </div>
+  </div>
+</section>
 </main>
-
-<script src="assets/consent.js?v=2"></script>
-<script src="assets/site.js?v=202612091"></script>
+<div class="handyknopf" data-handyknopf>
+  <a class="knopf knopf-haupt" href="/kontakt?weg=anfrage" data-ziel="anfrage"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+</div>
+<footer class="fuss dunkel" id="fuss">
+  <div class="fuss-oben breite">
+    <p class="fuss-satz">Webagentur aus München: Websites, die Anfragen bringen, mit SEO, KI und 3D.</p>
+  </div>
+  <div class="fuss-panorama">
+    <img src="/assets/bild/panorama-muenchen.svg" width="1600" height="400" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="fuss-spalten breite">
+    <div class="fuss-marke">
+      <a class="wortmarke" href="/" aria-label="webgipfel, zur Startseite">webgipfel<span class="wortmarke-punkt">.</span></a>
+    </div>
+    <nav class="fuss-spalte fuss-spalte-leistungen" aria-labelledby="fuss-leistungen">
+      <h2 class="fuss-titel label" id="fuss-leistungen">Leistungen</h2>
+      <ul class="fuss-liste">
+        <li><a class="fuss-link" href="/webdesign">Websites</a></li>
+        <li><a class="fuss-link" href="/landing-pages">Landing Pages</a></li>
+        <li><a class="fuss-link" href="/onlineshops">Onlineshops</a></li>
+        <li><a class="fuss-link" href="/seo">SEO</a></li>
+        <li><a class="fuss-link" href="/werbeanzeigen">Werbeanzeigen</a></li>
+        <li><a class="fuss-link" href="/ki-loesungen">KI-Lösungen</a></li>
+        <li><a class="fuss-link" href="/3d">3D</a></li>
+        <li><a class="fuss-link" href="/logo">Logo und Erscheinungsbild</a></li>
+        <li><a class="fuss-link" href="/inhalte">Texte, Fotos, Videos</a></li>
+        <li><a class="fuss-link" href="/betreuung">Betreuung und Hosting</a></li>
+      </ul>
+    </nav>
+    <nav class="fuss-spalte" aria-labelledby="fuss-webgipfel">
+      <h2 class="fuss-titel label" id="fuss-webgipfel">webgipfel</h2>
+      <ul class="fuss-liste">
+        <li><a class="fuss-link" href="/projekte">Projekte</a></li>
+        <li><a class="fuss-link" href="/about">Über uns</a></li>
+        <li><a class="fuss-link" href="/ablauf">Ablauf</a></li>
+        <li><a class="fuss-link" href="/faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="fuss-spalte">
+      <h2 class="fuss-titel label" id="fuss-kontakt">Kontakt</h2>
+      <ul class="fuss-liste" aria-labelledby="fuss-kontakt">
+        <li><a class="fuss-link" href="/kontakt?weg=anfrage">Projekt anfragen</a></li>
+        <li><a class="fuss-link" href="/kontakt?weg=termin">Kostenloses Erstgespräch</a></li>
+        <li><a class="fuss-link" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></li>
+      </ul>
+      <address class="fuss-adresse">Seitzstraße 23<br>80538 München</address>
+    </div>
+  </div>
+  <div class="fuss-unten breite">
+    <ul class="fuss-recht" aria-label="Rechtliches">
+      <li><a class="fuss-link" href="/impressum">Impressum</a></li>
+      <li><a class="fuss-link" href="/datenschutz">Datenschutz</a></li>
+      <li><button class="fuss-link" type="button" data-cookie-einstellungen>Cookie-Einstellungen</button></li>
+      <li><a class="fuss-link" href="/ihr-projekt">Ihr Projekt</a></li>
+    </ul>
+    <p class="fuss-copyright">© webgipfel, München</p>
+  </div>
+</footer>
 </body>
 </html>

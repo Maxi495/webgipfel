@@ -1,0 +1,96 @@
+---
+# Kundenbereich (Phase 4, Agent KB). Ersetzt die alte ihr-projekt.html. noindex wie bisher.
+# Entscheidung der Leitung: keine Knopfgruppe (hier sind Kunden angemeldet), darum auch kein Handy-Knopf.
+titel: Ihr Projekt: Kundenbereich | webgipfel
+beschreibung: Kundenbereich von webgipfel: Melden Sie sich an und sehen Sie, in welchem Schritt Ihr Projekt steht, mit Link zur Vorschau Ihrer Seite.
+art: seite
+pfad: Ihr Projekt
+index: nein
+handyknopf: nein
+css: /assets/css/seiten/ihr-projekt.css
+knoepfe: keine
+js: /assets/js/seiten/ihr-projekt.js
+---
+<!-- Aufbau: Einstieg mit Anmeldung, nach der Anmeldung an derselben Stelle der Projektstand (grau) · Fragen zum
+     Zugang (hellweiß). Anmeldung: api/anmelden.js (Zugänge und Stand in Supabase, Anleitung in
+     supabase/LIESMICH-kundenbereich.md). Verhalten: assets/js/seiten/ihr-projekt.js. Keine Sitzung, kein Cookie:
+     Der Stand steht nur im Speicher der Seite, „Abmelden“ leert ihn.
+     Ohne JavaScript geht das Formular direkt an api/anmelden.js, die den Stand als eigene schlichte Seite zeigt
+     (ansicht=stand). Seiteneigenes CSS lädt blockierend (css:), weil Formular und Stand im ersten Bildschirm stehen.
+     Hauptüberschrift als echte Frage (ohne Punkt-Moment): Sie ist am Handy zweizeilig und damit das größte Element;
+     „Ihr Projekt im Blick.“ war einzeilig und kleiner als der Absatz darunter (gemessen). Keine kreativen Momente. -->
+
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Einstieg">
+  <h1 class="einstieg-titel">
+    <span class="einstieg-gross">Wo steht Ihr Projekt gerade?</span>
+    <span class="einstieg-klein">Kundenbereich mit Projektstand und Vorschau</span>
+  </h1>
+
+  <!-- Anmeldung (Baustein 18). Das Feld „Webseite“ ist eine Falle für Spam-Programme (unsichtbar, nicht vorgelesen). Meldungen schreibt das Skript; die Texte ohne JavaScript stehen in api/anmelden.js. -->
+  <div class="s-ihr-projekt-anmeldung" data-anmeldung>
+    <h2 class="h4 s-ihr-projekt-titel" tabindex="-1">Anmelden</h2>
+    <form class="formular s-ihr-projekt-formular" action="/api/anmelden" method="post" novalidate aria-label="Anmeldung im Kundenbereich">
+      <input type="hidden" name="sprache" value="de">
+      <input type="hidden" name="ansicht" value="stand">
+      <div class="nur-vorlesen" aria-hidden="true">
+        <label for="kb-webseite">Webseite</label>
+        <input id="kb-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="feld">
+        <label class="feld-name" for="kb-benutzer">Benutzername</label>
+        <input class="eingabe" id="kb-benutzer" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+      </div>
+      <div class="feld">
+        <label class="feld-name" for="kb-passwort">Passwort</label>
+        <input class="eingabe" id="kb-passwort" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+      </div>
+      <div class="s-ihr-projekt-meldung" role="alert" data-meldung></div>
+      <div class="s-ihr-projekt-senden">
+        <button class="knopf knopf-haupt" type="submit"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Anmelden">Anmelden</span></span></button>
+        <span class="laden" data-laden hidden><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span>Anmeldung läuft</span></span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Projektstand: füllt das Skript nur mit Text (nie HTML). Schritte als Baustein 11, der aktuelle mit
+       aria-current und dem Punkt; die kurze Zeile steht unter dem aktuellen Schritt. -->
+  <div class="s-ihr-projekt-stand" data-stand hidden>
+    <header class="abschnittskopf">
+      <p class="label">Projektstand</p>
+      <h2 class="s-ihr-projekt-titel" tabindex="-1" data-stand-name>Ihr Projekt</h2>
+    </header>
+    <ol class="schritte s-ihr-projekt-schritte" aria-label="Schritte Ihres Projekts" data-stand-schritte hidden></ol>
+    <p class="vorspann s-ihr-projekt-satz" data-stand-satz hidden></p>
+    <p class="klein nebentext s-ihr-projekt-datum" data-stand-datum hidden>Stand vom <time></time></p>
+    <div class="s-ihr-projekt-wege">
+      <a class="pfeillink" href="/" target="_blank" rel="noopener noreferrer" data-stand-vorschau hidden><span class="rollen"><span data-text="Vorschau Ihrer Seite öffnen">Vorschau Ihrer Seite öffnen</span></span><span class="nur-vorlesen"> (öffnet in einem neuen Tab)</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg></a>
+      <p class="klein nebentext" data-stand-ohne-vorschau hidden>Eine Vorschau Ihrer Seite gibt es noch nicht. webgipfel schaltet sie frei, sobald es etwas zu sehen gibt.</p>
+      <button class="knopf knopf-ruhig" type="button" data-abmelden><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Abmelden">Abmelden</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen zum Zugang: Kapitel und eine helle Karte nebeneinander (Anordnung eingebettet, steht am Rechner im ersten Bildschirm) -->
+<section class="abschnitt weiss" id="zugang" data-leiste="Zugang">
+  <div class="breite">
+    <div class="aufteilung aufteilung-7-5">
+      <div class="kapitel">
+        <h2>Was Sie hier sehen</h2>
+        <!-- Kurzer Absatz und Liste: Am Handy darf kein Absatz im ersten Bildschirm größer sein als die h1 (gemessen). -->
+        <p>Nach der Anmeldung zeigt der Kundenbereich den Stand Ihres Projekts.</p>
+        <ul>
+          <li>In welchem Schritt des Ablaufs es steht</li>
+          <li>Eine kurze Zeile von webgipfel dazu</li>
+          <li>Das Datum des Stands</li>
+          <li>Den Link zur Vorschau Ihrer Seite</li>
+        </ul>
+        <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+      </div>
+      <article class="karte flaeche">
+        <h3>Zugangsdaten fehlen?</h3>
+        <p>Benutzername und Passwort bekommen Sie zu Beginn des Projekts von webgipfel. Passwort vergessen oder Zugang gesperrt: Eine kurze Mail an <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> genügt.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
