@@ -55,6 +55,8 @@ Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
 
 - 15.12.2026: **Phase 3 (Inhaltsseiten) abgeschlossen**, lokal gesichert auf `neuaufbau` (Commit `63681a9`): zehn Leistungsseiten nach einem Muster, Leistungsübersicht, Projekte, Fallstudie MAT, Über uns, Ablauf, FAQ. Zwei Prüfer, 34 Befunde, 33 Punkte behoben. Rund 160 Stellen sind als unbestätigt markiert (`Platzhalter.md` Nr. 1 bis 17). Der Ablauf für Phase 4 (Funktionen und Recht) wurde vorab von einem unabhängigen Prüfer gegen den Plan gelesen.
 
+- 16.12.2026: **Phase 4 (Funktionen und Recht) abgeschlossen**, lokal gesichert auf `neuaufbau` (Commit `060d012`): Kontakt mit drei Wegen und Danke-Seite, neue Serverfunktion für Anfragen und Rückruf, KI-Assistent mit Verlauf und englischer Seite, Kundenbereich mit Projektstand, Cookie-Fenster, Messung, 404, Impressum und Datenschutz als Entwürfe für den Anwalt. Zwei Prüfer, 30 Befunde, 23 Punkte behoben. Kein echter Dienst aufgerufen, nichts an Konten geändert. Platzhalter Nr. 18 bis 31. Was nur Maxi in den Konten tun kann, steht in `Aufgaben-Maxi-Konten.md`.
+
 ## Grundlagen, die es schon gibt
 
 - `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).
