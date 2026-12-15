@@ -1,6 +1,6 @@
 # Bausteine der neuen Website
 
-Stand 15.12.2026 (Phase 1, Agent F3). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`.
+Stand 15.12.2026 (Phase 1, Agent F3; überarbeitet nach den Prüfungen R1 bis R3). Alle Bausteine sind in der Stilprobe zu sehen: `stilprobe/index.html` (Quelle `quelle/seiten/stilprobe/index.html`), lokal unter `http://localhost:<port>/stilprobe/`. Aussehen: `assets/css/bausteine.css`, Verhalten: `assets/js/site.js`. Eine leere Startseite zum Kopieren: `quelle/vorlagen/seite.html`.
 
 Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), diese Datei (Bausteine mit HTML) und `werkzeug/LIESMICH.md` (Seitenquelle, Marker, Bauen).
 
@@ -8,13 +8,14 @@ Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), 
 
 1. **Nur diese Bausteine, nur die Werte aus `assets/css/werte.css`, nur die Bewegungsmuster aus `DESIGN.md` (Motion).** Kein eigenes CSS in Seitenquellen, keine `style`-Angaben. Fehlt ein Baustein, wird er gemeldet (Bericht, Abschnitt „offen“), nicht selbst gebaut.
 2. **Farben nur über Bereiche.** Ein Abschnitt ist grau (ohne Klasse), `weiss` oder `dunkel`. Bausteine darin passen sich von selbst an. Eine helle Karte bekommt `flaeche`, eine dunkle Karte `dunkel`, eine helle Insel im dunklen Abschnitt `hell` oder `weiss`. Nie eigene Hintergrundfarben.
-3. **Rhythmus:** Abschnitte wechseln Grau, Hellweiß, Dunkelblau, aber nicht starr. Höchstens zwei dunkle Abschnitte hintereinander, der Fuß zählt mit. Gleiche Aufbauten nicht zweimal auf einer Seite (z. B. nicht zwei Abschnitte mit drei Karten nebeneinander).
-4. **Jede Seite:** genau eine `h1` (im Einstieg), beide Knöpfe im Einstieg und am Ende (`<!-- teil:knoepfe -->`), jeder Abschnitt mit Nummer-Label, Nummern passen zur Nummern-Leiste.
-5. **Texte:** Sie, Absender „webgipfel“, kurz, keine Superlative, Garantien, Ausrufezeichen, Floskeln. Jeder Text gegen die Checkliste in `Neuaufbau/08-Tonalitaet.md` und mit dem Skill `humanizer`. Ausgedachtes bekommt `data-platzhalter="Grund"` und kommt in `Neuaufbau/Platzhalter.md`.
-6. **Pfeile und Häkchen** nie als Schriftzeichen, immer als Symbol (siehe „Symbol“). Gedankenstriche nur sparsam, der Strich im Nummer-Label ist gezeichnet.
-7. **Bilder:** nur mit Eintrag in `Bildquellen.md`, AVIF und WebP in zwei Größen, Breite und Höhe angeben, unterhalb des ersten Bildschirms `loading="lazy"`.
-8. **Bewegung:** höchstens zwei verschiedene kreative Momente je Bildschirm, höchstens einer je Abschnitt (die Hauptüberschrift mit „zeilen punkt“ zählt als einer). Hereingleiten (`data-herein`) nicht an der `h1` und nicht an Teilen mit `data-moment`.
-9. **Nach jeder Änderung** `node werkzeug/bauen.mjs`, vor dem Abgeben `node werkzeug/bauen.mjs --pruefen`, dann bei 390 und 1440 px ansehen (`werkzeug/aufnahme.mjs`), auch mit `--ruhig`.
+3. **Rhythmus:** Abschnitte wechseln Grau, Hellweiß, Dunkelblau, aber nicht starr. Höchstens zwei dunkle Abschnitte hintereinander, der Fuß zählt mit. Gleiche Aufbauten nicht zweimal auf einer Seite. Höchstens zwei gleich breite Karten nebeneinander, drei nur ungleich breit (`aufteilung-5-4-3`). Leistungen immer als Leistungs-Zeilen, nie als Karten-Raster. Nebeneinander nur mit `aufteilung …` (Nr. 26), untereinander mit `stapel`.
+4. **Jede Seite:** genau eine `h1` (im Einstieg), beide Knöpfe im Einstieg und am Ende (`<!-- teil:knoepfe -->`), jeder Abschnitt mit Überschrift hat `id` und `data-leiste` (Nummern-Leiste).
+5. **Nummern sparsam, eine Zählweise je Bildschirm.** Das Nummer-Label („02 — LEISTUNGEN“) steht nur auf der Startseite über jedem Hauptabschnitt. Der Einstieg zählt dort als 01 und hat kein sichtbares Label, das erste Label ist 02. Unterseiten haben kein Nummer-Label, die Leiste zählt dort selbst. Keine Nummern in Aufklappern, Karten oder Listen neben einem Label; eigene Nummern haben nur die Schritte des Ablaufs.
+6. **Texte:** Sie, Absender „webgipfel“, kurz, keine Superlative, Garantien, Ausrufezeichen, Floskeln. Jeder Text gegen die Checkliste in `Neuaufbau/08-Tonalitaet.md` und mit dem Skill `humanizer`. Ausgedachtes bekommt `data-platzhalter="Grund"` und kommt in `Neuaufbau/Platzhalter.md`.
+7. **Pfeile und Häkchen** nie als Schriftzeichen, immer als Symbol (siehe „Symbol“). Gedankenstriche nur sparsam, der Strich im Nummer-Label ist gezeichnet.
+8. **Bilder:** nur mit Eintrag in `Bildquellen.md`, AVIF und WebP in zwei Größen, Breite und Höhe angeben, unterhalb des ersten Bildschirms `loading="lazy"`, im ersten Bildschirm nie `lazy` und kein Bild größer als die Hauptüberschrift (sonst wird es zum größten Element).
+9. **Bewegung:** höchstens zwei verschiedene kreative Momente je Bildschirm, höchstens einer je Abschnitt (der Punkt der Hauptüberschrift zählt als einer). Die `h1` selbst bewegt sich nie. Hereingleiten (`data-herein`) nicht an der `h1` und nicht an Teilen mit `data-moment`.
+10. **Nach jeder Änderung** `node werkzeug/bauen.mjs`, vor dem Abgeben `node werkzeug/bauen.mjs --pruefen` (auch die Hinweise lesen), dann bei 390 und 1440 px ansehen (`werkzeug/aufnahme.mjs`), auch mit `--ruhig`, und das Tempo messen (`node werkzeug/tempo.mjs /adresse/`: größtes Element ist die `h1`, Handy unter 1 s).
 
 ## Inhalt
 
@@ -45,6 +46,7 @@ Wer eine Seite baut, braucht drei Dateien: `DESIGN.md` (Gestaltung und Regeln), 
 | 23 | Abschluss | `abschluss` | Ende jeder Seite |
 | 24 | Symbol | `symbol` | überall |
 | 25 | Kreative Momente | `data-moment` | gezielt |
+| 26 | Aufteilung und Stapel | `aufteilung`, `stapel` | überall, wo Bausteine neben- oder untereinander stehen |
 
 ---
 
@@ -90,12 +92,12 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 
 ## 2. Einstieg
 
-**Zweck:** erster Bildschirm. Die Hauptüberschrift besteht aus zwei Teilen (große Zeile und Leistungszeile) und ist das größte Element, auch am Handy. Beide Knöpfe sind ohne Scrollen sichtbar.
+**Zweck:** erster Bildschirm. Die Hauptüberschrift besteht aus zwei Teilen (große Zeile und Leistungszeile) und ist das größte Element, auch am Handy. Sie steht sofort und bewegt sich nicht (Ladezeit); nur der runde Punkt am Ende setzt sich kurz danach. Beide Knöpfe sind ohne Scrollen sichtbar.
 
 ```html
 <section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
-  <h1 class="einstieg-titel" data-moment="zeilen punkt">
-    <span class="einstieg-gross"><span class="zeile"><span>Vom ersten Schritt</span></span> <span class="zeile"><span>zum Gipfel<span class="punkt">.</span></span></span></span>
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></span>
     <span class="einstieg-klein">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</span>
   </h1>
   <p class="vorspann einstieg-satz">Nutzen der Leistung in einem Satz (nur auf Leistungsseiten).</p>
@@ -104,17 +106,22 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </section>
 ```
 
-**Varianten:** Startseite mit `einstieg-buehne` (rechts neben den Knöpfen ab 900 px, darunter am Handy); Leistungsseite ohne Bühne, mit `einstieg-satz`. Auf Unterseiten steht die Pfad-Anzeige automatisch darüber.
-**Regeln:** jede Zeile der großen Überschrift in `<span class="zeile"><span>…</span></span>`, zwischen zwei Zeilen ein Leerzeichen. Der Punkt am Ende nur, wenn die Zeile mit einem Punkt endet (`<span class="punkt">.</span>`); Fragen enden mit „?“ ohne Klasse, dann `data-moment="zeilen"`. Kein `data-herein` im Einstieg. Kein Bild in der Bühne, das größer ist als die Überschrift (Ladezeit). Keine Unterzeile unter den Knöpfen außer der Sicherheiten-Zeile.
+**Varianten:**
+- Startseite mit `einstieg-buehne`: ab 900 px Überschrift und Knöpfe links (6 Spalten, mittig in der Höhe), die Bühne rechts über die volle Höhe des Einstiegs (wie im 3D-Test, dort kommt die Szene hinein). Am Handy steht die Bühne unter den Knöpfen (4 : 3).
+- Leistungsseite ohne Bühne, mit `einstieg-satz` (Nutzen in einem Satz). Große Zeile in `--gr-titel`.
+- Andere Unterseiten (Über uns, Ablauf, FAQ, Projekte, Kontakt, Rechtliches): Klasse `einstieg-unterseite` an der `section`, dann steht die große Zeile in `--gr-h1`.
+- Auf Unterseiten steht die Pfad-Anzeige automatisch darüber.
+
+**Regeln:** Die große Zeile ist ein Satz ohne eigene Zeilen-Spans; der Browser bricht um. Endet sie mit einem Punkt, steht er als `<span class="punkt">.</span>` und die `h1` bekommt `data-moment="punkt"`. Fragen enden mit „?“ ohne Klasse und ohne `data-moment`. Kein `data-herein` im Einstieg. Bilder in der Bühne nie `loading="lazy"` und nie größer als die Überschrift (Faustwert: jedes Bild unter 60 % der Fläche der `h1`). Keine Unterzeile unter den Knöpfen außer der Sicherheiten-Zeile.
 
 ## 3. Nummer-Label und Abschnittskopf
 
-**Zweck:** „01 — LEISTUNGEN“ über jeder Abschnitts-Überschrift. Die Nummer ist dieselbe wie in der Nummern-Leiste.
+**Zweck:** „02 — LEISTUNGEN“ über den Abschnitts-Überschriften der Startseite. Die Nummer ist dieselbe wie in der Nummern-Leiste. Auf Unterseiten steht der Abschnittskopf ohne Nummer-Label (Grundregel 5).
 
 ```html
 <header class="abschnittskopf">
-  <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
-  <h2>Von der Website bis zur <em>Betreuung</em></h2>
+  <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>   <!-- nur Startseite -->
+  <h2>Was webgipfel für Ihren Betrieb <em>baut</em></h2>
   <p>Einleitung, höchstens drei Zeilen.</p>
 </header>
 ```
@@ -124,13 +131,13 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 
 ## 4. Nummern-Leiste
 
-**Zweck:** zeigt ab 900 px am rechten Rand die Abschnitte der Seite, hebt den aktuellen hervor und füllt eine Linie mit dem Scrollen. Mit der Maus erscheint der Name, ein Klick springt hin. Am Handy aus, über dem Fuß blendet sie aus.
+**Zweck:** zeigt ab 1200 px am linken Rand, wo man auf der Seite ist: oben die Nummer des aktuellen Abschnitts, unten die des letzten, dazwischen eine Spur mit einer Marke je Abschnitt. Der Punkt der Marke wandert beim Scrollen von Marke zu Marke. Mit der Maus erscheint an einer Marke der Name, ein Klick springt hin. Unter 1200 px aus, über dem Fuß blendet sie aus.
 
 ```html
 <section class="abschnitt weiss" id="leistungen" data-leiste="Leistungen"> … </section>
 ```
 
-**Regeln:** Jeder Abschnitt, der in der Leiste stehen soll, braucht `id` und `data-leiste="Name"` (Name kurz, ein bis drei Wörter). Die Nummer liest das Skript aus dem Nummer-Label des Abschnitts, sonst zählt es. Erst ab zwei Abschnitten. Die Leiste ist für Bildschirmleser und Tastatur bewusst unsichtbar (sie wiederholt nur die Reihenfolge der Seite).
+**Regeln:** Jeder Abschnitt mit Überschrift braucht `id` und `data-leiste="Name"` (Name kurz, ein bis drei Wörter); kleine Abschnitte ohne Überschrift (Verweise) nicht. Die Nummer liest das Skript aus dem Nummer-Label des Abschnitts, sonst zählt es (der Einstieg ist 01). Erst ab zwei Abschnitten. Die Leiste ist für Bildschirmleser und Tastatur bewusst unsichtbar (sie wiederholt nur die Reihenfolge der Seite).
 
 ## 5. Karte und Leistungs-Karte
 
@@ -152,7 +159,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 ```
 
 **Varianten:** `flaeche` (hell) oder `dunkel`; als Link (`<a class="karte …">`) oder ohne.
-**Regeln:** keine Symbol-Kacheln (Symbol + Überschrift + Dreizeiler im Raster), nicht drei gleiche Karten als Standard-Abschnitt; lieber unterschiedliche Breiten (z. B. 5 + 4 + 3 Spalten) oder helle und dunkle Karte gemischt. Keine Zahlen-Kacheln.
+**Regeln:** keine Symbol-Kacheln (Symbol + Überschrift + Dreizeiler im Raster), keine Zahlen-Kacheln. Höchstens zwei gleich breite Karten nebeneinander (`aufteilung-6-6`), drei nur ungleich (`aufteilung-5-4-3`), am besten helle und dunkle Karte gemischt. Leistungen nie als Karten-Raster, sondern als Leistungs-Zeilen (Nr. 6). Die Leistungs-Karte nur einzeln (z. B. als Verweis), nicht als Reihe.
 
 ## 6. Leistungs-Zeile
 
@@ -192,8 +199,8 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 ```
 
 **Vorhandene Dateien** (`assets/bild/projekte/`): `projekt-<name>-480|960.avif|webp` und `projekt-<name>.mp4` für `isarwave`, `kontorhaus`, `ladehof`, `schlotz`, `mat-elektrotechnik`. Ziele: Designreferenzen `/referenzen/<name>/`, MAT `{{seite:mat-elektrotechnik}}`.
-**Varianten:** im Raster zwei je Reihe mit versetzter Höhe (siehe Stilprobe, Abschnitt 04), ein bis zwei Karten auf Leistungsseiten.
-**Regeln:** Video nur mit `data-src` (lädt erst beim ersten Abspielen), nie `autoplay`, nie mit Ton. Bei „Bewegung reduzieren“ und Datensparen bleibt das Standbild. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen: kein Auftraggeber, keine Ergebnisse, keine Zitate, kein Hinweis „Kunde“. Tonwert nie.
+**Varianten:** mehrere Karten in `<div class="aufteilung aufteilung-versetzt">` (zwei je Reihe, die zweite tiefer, Nr. 26), ein bis zwei Karten auf Leistungsseiten.
+**Regeln:** Video nur mit `data-src` (lädt erst beim ersten Abspielen), nie `autoplay`, nie mit Ton. Am Handy spielt das Showreel höchstens 5 Sekunden, sobald die Karte gut im Bild ist, dann steht wieder das Standbild (WCAG 2.2.2). Bei „Bewegung reduzieren“ und Datensparen bleibt das Standbild. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen: kein Auftraggeber, keine Ergebnisse, keine Zitate, kein Hinweis „Kunde“. Tonwert nie.
 
 ## 9. Fallstudien-Karte
 
@@ -225,10 +232,9 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 <div class="aufklapper-liste">
   <details class="aufklapper">
     <summary class="aufklapper-kopf">
-      <span class="aufklapper-nummer ziffern" aria-hidden="true">01</span>
+      <span class="aufklapper-zeichen" aria-hidden="true"></span>
       <h3 class="aufklapper-titel">Web</h3>
       <span class="aufklapper-vorschau">Websites, Landing Pages, Onlineshops</span>
-      <span class="aufklapper-zeichen" aria-hidden="true"></span>
     </summary>
     <div class="aufklapper-inhalt">
       <ul class="leistungszeilen">…</ul>
@@ -238,13 +244,13 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 
 <!-- Fragen (FAQ): kleine Fassung -->
 <details class="aufklapper aufklapper-klein">
-  <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Gehört mir die Website danach?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+  <summary class="aufklapper-kopf"><span class="aufklapper-zeichen" aria-hidden="true"></span><h3 class="aufklapper-titel">Gehört mir die Website danach?</h3></summary>
   <div class="aufklapper-inhalt"><p>Ja. Code, Zugänge und Domain gehören Ihnen.</p></div>
 </details>
 ```
 
 **Varianten:** `open` am ersten Bereich, damit man sieht, dass es aufgeht; `aufklapper-klein` für Fragen.
-**Regeln:** im `summary` nur die gezeigten Teile, keine Links. Die Überschrift im `summary` passt zur Gliederung (`h3` unter einer `h2`). Kein `name`-Attribut (mehrere dürfen offen sein).
+**Regeln:** Das Zeichen (Plus, offen Minus) steht links vor dem Titel, nicht in der rechten Außenspalte, wo der feste Menü-Knopf liegt. Keine Nummern (Grundregel 5). Im `summary` nur die gezeigten Teile, keine Links. Die Überschrift im `summary` passt zur Gliederung (`h3` unter einer `h2`). Kein `name`-Attribut (mehrere dürfen offen sein).
 
 ## 11. Schritte
 
@@ -315,7 +321,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </nav>
 
 <aside class="hinweiszeile flaeche">
-  <p class="hinweiszeile-text"><strong>Noch Fragen?</strong> Der Assistent antwortet sofort.</p>
+  <p class="hinweiszeile-text"><strong>Fragen zum Angebot?</strong> Der KI-Assistent antwortet.</p>
   <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
 </aside>
 ```
@@ -334,12 +340,14 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
   <figcaption class="bildunterschrift">Kurz, nur wenn es etwas erklärt.</figcaption>
 </figure>
 
+<!-- Video: Standbild als verzögert geladenes Bild darunter, Video darüber (kein poster: das lädt sonst sofort mit) -->
 <div class="medium medium-16-9">
-  <video muted loop playsinline preload="none" data-video data-src="/assets/bild/….mp4" poster="/assets/bild/….webp" aria-label="Was zu sehen ist"></video>
+  <picture>…<img src="….webp" … width="960" height="540" alt="Was zu sehen ist" loading="lazy" decoding="async"></picture>
+  <video muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/bild/….mp4"></video>
 </div>
 ```
 
-**Regeln:** Video stumm, `preload="none"`, Standbild als `poster`, spielt nur im Bild (`data-video`), bei „Bewegung reduzieren“ nur das Standbild. Videos mit Ton nur mit Untertiteln und nie von selbst. Kein Text auf Fotos, keine Filter, keine Etiketten über dem Bild. Alternativtext beschreibt, was zu sehen ist; reiner Schmuck `alt=""`.
+**Regeln:** Video stumm, `preload="none"`, kein `poster`-Attribut, das Standbild steht als `img` mit `loading="lazy"` davor im Medium. Es spielt nur im Bild (`data-video`); `site.js` setzt in die Ecke einen Knopf „Video anhalten“ / „Video abspielen“ (44 px, Pflicht für bewegte Inhalte über 5 Sekunden, WCAG 2.2.2). Bei „Bewegung reduzieren“ und Datensparen nur das Standbild, ohne Knopf. Videos mit Ton nur mit Untertiteln und nie von selbst. Kein Text auf Fotos, keine Filter, keine Etiketten über dem Bild. Alternativtext beschreibt, was zu sehen ist; reiner Schmuck `alt=""`.
 
 ## 17. Rahmen für nachgebaute Oberflächen
 
@@ -398,7 +406,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </form>
 
 <!-- Fortschritt im Schritt-für-Schritt-Formular -->
-<div class="fortschritt" style="--schritte: 4">
+<div class="fortschritt">
   <p class="fortschritt-stand mono">Schritt 2 von 4 · Beschreibung</p>
   <ol class="fortschritt-liste">
     <li class="ist-erledigt">Leistungen</li><li aria-current="step">Beschreibung</li><li>Kontakt</li><li>Absenden</li>
@@ -425,14 +433,14 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 <div id="weg-rueckruf" hidden>…</div>
 ```
 
-**Regeln:** Werte genau `anfrage`, `termin`, `rueckruf` (Adress-Regel). Ohne Skript zeigt die Seite nur die Teile ohne `hidden`. Ob die Kontaktseite ohne Skript alle drei Teile zeigen soll, entscheidet Phase 4.
+**Regeln:** Werte genau `anfrage`, `termin`, `rueckruf` (Adress-Regel). Der Fokus auf dem gewählten (dunkel gefüllten) Weg ist hellweiß, nie Alpenblau auf Dunkelblau. Ohne Skript zeigt die Seite nur die Teile ohne `hidden`. Ob die Kontaktseite ohne Skript alle drei Teile zeigen soll, entscheidet Phase 4.
 
 ## 20. Zwei-Klick-Platzhalter
 
 **Zweck:** fremde Inhalte (Calendly-Kalender) laden erst nach dem Klick auf „Kalender laden“.
 
 ```html
-<div class="zweiklick flaeche" data-zweiklick data-quelle="https://…" data-titel="Kalender für das Erstgespräch">
+<div class="zweiklick flaeche" data-zweiklick data-quelle="https://…" data-titel="Kalender für das Erstgespräch" data-text-laden="Kalender lädt">
   <svg class="symbol" aria-hidden="true" focusable="false" data-zweiklick-hinweis><use href="/assets/symbol/symbole.svg#kalender"/></svg>
   <p class="h4" data-zweiklick-hinweis>Termin für das Erstgespräch wählen</p>
   <p class="zweiklick-text" data-zweiklick-hinweis>Der Kalender kommt von Calendly. Erst wenn Sie ihn laden, werden Daten an Calendly übertragen. Mehr dazu in der <a href="{{seite:datenschutz}}">Datenschutzerklärung</a>.</p>
@@ -441,7 +449,7 @@ Ein Knopf, der etwas auf der Seite auslöst (kein Link), als `<button>` mit dems
 </div>
 ```
 
-**Regeln:** `data-quelle` nur mit `https://`; ohne Adresse lädt nichts (so in der Stilprobe). Das Skript meldet den Klick als Ereignis `webgipfel:zweiklick` an `document` (für die Messung nach Zustimmung, Phase 4). Der Text nennt den Anbieter und verlinkt den Datenschutz.
+**Regeln:** `data-quelle` nur mit `https://`; ohne Adresse lädt nichts (so in der Stilprobe). `data-titel` (Titel des Rahmens) und `data-text-laden` (Text neben dem Ladesymbol) in der Sprache der Seite setzen; fehlen sie, nimmt das Skript „Kalender“/„Kalender lädt“ bzw. auf Englisch „Calendar“/„Loading calendar“. Das Skript meldet den Klick als Ereignis `webgipfel:zweiklick` an `document` (für die Messung nach Zustimmung, Phase 4). Der Text nennt den Anbieter und verlinkt den Datenschutz.
 
 ## 21. Ladesymbol
 
@@ -469,7 +477,7 @@ In der lokalen Vorschau gestrichelt rot umrandet, live unsichtbar. `node werkzeu
 <section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
   <div class="breite raster">
     <div class="abschluss-inhalt">
-      <p class="nummer"><span class="ziffern label">07</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
+      <p class="nummer"><span class="ziffern label">07</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>   <!-- nur Startseite -->
       <h2 class="h1 abschluss-titel">Ihr Betrieb als nächstes <em>Projekt</em>?</h2>
       <!-- teil:knoepfe -->
     </div>
@@ -493,10 +501,54 @@ Vorhanden: `pfeil`, `pfeil-schraeg`, `haken`, `hinweis`, `kalender`, `schloss`. 
 | Angabe | Moment | Wo | Regel |
 |---|---|---|---|
 | `data-herein`, `data-herein="gruppe"` | Hereingleiten | Blöcke unterhalb des ersten Bildschirms | Grundmuster, kein „Moment“ |
-| `data-moment="zeilen punkt"` an der `h1` | Zeilen aus der Maske, der Punkt setzt | Hauptüberschrift | nur CSS, startet sofort |
-| `data-moment="zeilen"` an einer großen Überschrift | Zeilen aus der Maske | große Abschnitts-Überschriften der Startseite | Zeilen in `<span class="zeile"><span>…</span></span>` |
+| `data-moment="punkt"` an der `h1` | Der Punkt setzt | Hauptüberschrift, wenn sie mit Punkt endet | nur CSS; die `h1` selbst steht sofort (größtes Element) |
+| `data-moment="zeilen"` an einer großen Überschrift | Zeilen aus der Maske | große Abschnitts-Überschriften der Startseite, unterhalb des ersten Bildschirms, nie an der `h1` | Zeilen in `<span class="zeile"><span>…</span></span>` |
 | `data-moment="ausschnitt"` an `.medium` | Ausschnitt öffnet sich | Fallstudie, Projektbilder, Bergfoto | ein Bild je Abschnitt |
 | `data-moment="linie"` an `.abschnittskopf` oder `.schritte` | Linie zieht | Beginn wichtiger Abschnitte, Ablauf | |
 | `data-moment="walze"` an einem Element mit `.ziffern` | Ziffern-Walze | echte Werte, Schritt-Nummern | nie für erfundene Zahlen, nie als Kachel |
 
-**Regeln:** höchstens zwei verschiedene Momente je Bildschirm, einer je Abschnitt. Was beim Laden schon im Bild ist, bewegt sich nicht (außer der `h1`). Bei „Bewegung reduzieren“ steht alles sofort. Keine weiteren Muster erfinden (keine Parallaxe, kein Federn, keine Karussells, keine stehenden Scroll-Strecken).
+**Regeln:** höchstens zwei verschiedene Momente je Bildschirm, einer je Abschnitt. Was beim Laden schon im Bild ist, bewegt sich nicht (außer dem Punkt der `h1`). Bei „Bewegung reduzieren“ steht alles sofort. Keine weiteren Muster erfinden (keine Parallaxe, kein Federn, keine Karussells, keine stehenden Scroll-Strecken).
+
+## 26. Aufteilung und Stapel
+
+**Zweck:** Bausteine nebeneinander im 12er-Raster (Text neben Bild oder Oberfläche, ungleiche Karten, versetzte Projekt-Karten) und untereinander mit festem Abstand. Am Handy steht alles untereinander. Eigenes CSS für Anordnungen ist in Seiten verboten; es gibt nur diese Klassen.
+
+```html
+<!-- Text neben Bild (ab 900 px 7 + 5 Spalten); 5-7 tauscht die Breiten -->
+<div class="aufteilung aufteilung-7-5 aufteilung-mitte">
+  <div class="fliesstext">…</div>
+  <figure>… Medium oder Rahmen …</figure>
+</div>
+
+<!-- Drei ungleiche Karten (5 + 4 + 3), ab 600 px zwei je Reihe -->
+<div class="aufteilung aufteilung-5-4-3">
+  <article class="karte flaeche">…</article>
+  <article class="karte dunkel">…</article>
+  <a class="karte leistungskarte flaeche" href="{{seite:seo}}">…</a>
+</div>
+
+<!-- Projekt-Karten: zwei je Reihe, die zweite tiefer gesetzt -->
+<div class="aufteilung aufteilung-versetzt">
+  <a class="projektkarte" …>…</a>
+  <a class="projektkarte" …>…</a>
+</div>
+
+<!-- Stapel: Teile eines Abschnitts untereinander, 64 px Abstand -->
+<div class="breite stapel">
+  <header class="abschnittskopf">…</header>
+  <article class="fallstudie dunkel">…</article>
+  <p><a class="pfeillink" …>…</a></p>
+</div>
+```
+
+| Klasse | ab 600 px | ab 900 px |
+|---|---|---|
+| `aufteilung-7-5` | untereinander | 7 + 5 Spalten |
+| `aufteilung-5-7` | untereinander | 5 + 7 Spalten |
+| `aufteilung-6-6` | untereinander | zwei gleich breite Hälften |
+| `aufteilung-5-4-3` | zwei je Reihe | 5 + 4 + 3 Spalten |
+| `aufteilung-versetzt` | zwei je Reihe, die zweite 96 px tiefer | Spalten 1–6 und 8–12, die zweite tiefer |
+| `aufteilung-mitte` | Zusatz: Teile senkrecht mittig statt oben | |
+| `stapel` | 64 px zwischen den Kindern | |
+
+**Regeln:** Kinder einer Aufteilung sind ganze Bausteine (Karte, Figur, Textblock), keine losen Absätze. Karten in einer Reihe werden gleich hoch. Mehr als drei nebeneinander gibt es nicht. Wird eine andere Anordnung gebraucht, nicht selbst bauen, sondern melden.

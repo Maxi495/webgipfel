@@ -50,7 +50,9 @@ Nicht im Angebot: Social-Media-Betreuung. Bedingungen, die genannt werden dürfe
 - **Vier Farben plus Schwarz nur für Text:** Grau `#F0EFEC` (Grund), Hellweiß `#FAFAF8` (Karten, helle Flächen, Text auf Dunkelblau), Alpenblau `#2F5B95` (betonte Wörter, Links, Fokus, Punkt im Logo), Dunkelblau `#1A2333` (Hauptknöpfe, dunkle Abschnitte und Karten im Wechsel, Fuß), Schwarz `#111318`. **Kein Alpenblau auf Dunkelblau.** Keine Verläufe, keine Schatten, keine weiteren Farben (einzige Ausnahme: Signalrot für Fehlermeldungen in Formularen). Projektansichten behalten ihre eigenen Farben.
 - **Schrift:** Host Grotesk (Entscheidung im Entwurf statt Inter, weil eigenständiger; selbst gehostet), Monospace Geist Mono für Zahlen und technische Details. Überschriften 700 bis 800, eng, normal geschrieben. Labels klein, Großbuchstaben, gesperrt, nummeriert („01 — LEISTUNGEN“). Fließtext etwa 18 px, Zeilenabstand 1,6.
 - **Formen:** Ecken etwa 8 px, flach. Knöpfe: abgerundete Rechtecke, Hauptknopf Dunkelblau mit Hellweiß; Hover nur bei Maus: Füllung steigt von unten, Text rollt nach oben. Ebenen nur über Farbe.
-- **Bewegung mittel:** Inhalte gleiten herein, Nummern-Leiste am Rand mit Fortschritt, weiches Scrollen, Seitenübergänge (Browser-Funktion), eigener Mauszeiger (Punkt, nur Maus), einzelne kreative Momente. Verboten: stehende Scroll-Strecken, Text, der sich Wort für Wort einfärbt, Lade-Intro. Jede Animation hat eine ruhige Fassung bei „Bewegung reduzieren“.
+- **Bewegung mittel:** Inhalte gleiten herein, Nummern-Leiste links ab 1200 px (ein Punkt wandert als Fortschritt), weiches Scrollen, Seitenübergänge (Browser-Funktion), eigener Mauszeiger (Punkt, nur Maus), fünf benannte kreative Momente (DESIGN.md). **Die Hauptüberschrift steht sofort und bewegt sich nicht** (Tempo); nur der Punkt setzt sich.
+- **Der Punkt ist überall rund.** Nummer-Labels („02 — LEISTUNGEN“) nur auf der Startseite, je Bildschirm nur eine Zählweise. Menü-Knopf rund.
+- **Logo** (vorläufig Entwurf C „Punkt mit Grat“) und Symbole der Seite liegen in `assets/marke/`. Verboten: stehende Scroll-Strecken, Text, der sich Wort für Wort einfärbt, Lade-Intro. Jede Animation hat eine ruhige Fassung bei „Bewegung reduzieren“.
 - **Verboten aus der alten Seite:** Pillen-Knöpfe, Kennzahlen-Kacheln, 80-px-Flächen, Inter Tight, alte Farben, Glas, Bergfoto als Einstieg.
 - **Ab Phase 2 nur das Fundament benutzen:** nur Werte aus `werte.css`, nur Bausteine aus `quelle/BAUSTEINE.md`, nur die benannten Bewegungsmuster. Neuer Baustein nötig: nicht selbst bauen, sondern im Bericht melden.
 
@@ -80,6 +82,6 @@ Deutsch / Englisch: `/` · `/en/` | `/leistungen` · `/en/services` | `/webdesig
 
 ## Werkzeuge für Agenten
 - Lokale Vorschau: im Ordner `website` „node .scratch/dev.mjs PORT“ (liefert wie Vercel aus). Jeder Agent hat einen eigenen Port.
-- Bilder ohne sichtbaren Browser: `.scratch/intro_shots.mjs` im Modus „steps“ (Kopf der Datei lesen), später `werkzeug/aufnahme.mjs`. Den eingebauten Browser der App und Claude in Chrome nicht benutzen.
+- Bilder ohne sichtbaren Browser: `node werkzeug/aufnahme.mjs` (Anleitung in `werkzeug/LIESMICH.md`). Tempo messen: `node werkzeug/tempo.mjs /pfad/` (Ziel: größtes Element ist die Hauptüberschrift, Handy unter 1 s). Bauen: `node werkzeug/bauen.mjs`, prüfen mit `--pruefen`. Den eingebauten Browser der App und Claude in Chrome nicht benutzen.
 - Bilder umwandeln: `~/.local/bin/ffmpeg` (WebP, AVIF) und `sips`.
 - Skills: `impeccable` (Gestaltung, Kritik, Feinschliff), `design-taste-frontend` (Richtung, gegen austauschbares Design), `humanizer` (jeder Text). Anleitungen notfalls unter `~/Claude/Skills/<name>/SKILL.md`.

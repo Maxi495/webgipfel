@@ -27,7 +27,7 @@
 }
 .einstieg__text { position: relative; z-index: 1; }
 .einstieg__text > * + * { margin-top: var(--abstand-5); }
-.einstieg h1 { max-width: 11ch; }
+.einstieg h1 { max-width: 11ch; text-wrap: wrap; }   /* wie der Baustein Einstieg: kein „Schritt“ allein in einer Zeile */
 .einstieg .vorspann { max-width: 26em; color: var(--nebentext); }
 .knoepfe { display: flex; flex-wrap: wrap; gap: var(--abstand-3); padding-top: var(--abstand-3); }
 .sicherheiten { color: var(--nebentext); }
@@ -96,12 +96,15 @@
 .geraet--rechner { --rahmen: .018; --bild: 16 / 10; --seite: 1.5662; }
 .geraet--handy { --rahmen: .045; --bild: 390 / 844; --seite: .4856; }
 
-/* Lage der fünf Geräte (Einheit: Prozent der Bühnenbreite, Winkel in Grad) */
-.geraet--mat        { --x: -3;  --y: 2;   --z: 6;   --b: 50; --ry: 0;  --rx: 0; }
-.geraet--kontorhaus { --x: 21;  --y: -31; --z: -34; --b: 44; --ry: 4;  --rx: -2; }
-.geraet--isarwave   { --x: 25;  --y: 33;  --z: -24; --b: 40; --ry: 3;  --rx: 2; }
-.geraet--schlotz    { --x: -21; --y: 29;  --z: 32;  --b: 15; --ry: -4; --rx: 1; }
-.geraet--ladehof    { --x: -22; --y: -30; --z: -8;  --b: 14; --ry: -2; --rx: -2; }
+/* Lage der fünf Geräte (Einheit: Prozent der Bühnenbreite, Winkel in Grad).
+   Anordnung nach Prüfung R1: eine ansteigende Linie von links unten nach rechts oben, wie Stufen zum Gipfel.
+   Oben und vorn, am größten: MAT (das einzige Kundenprojekt). Die Rechner steigen an, die Handys stehen am Fuß
+   und neben dem Gipfel. Wenig Überdeckung, klare Tiefenfolge (je höher, desto näher). */
+.geraet--ladehof    { --x: -40; --y: 36;  --z: -22; --b: 10; --ry: 4;  --rx: 0; }
+.geraet--isarwave   { --x: -27; --y: 22;  --z: -36; --b: 30; --ry: 5;  --rx: 0; }
+.geraet--kontorhaus { --x: -9;  --y: 6;   --z: -16; --b: 38; --ry: 3;  --rx: 0; }
+.geraet--mat        { --x: 13;  --y: -13; --z: 8;   --b: 50; --ry: 0;  --rx: 0; }
+.geraet--schlotz    { --x: 35;  --y: 14;  --z: 16;  --b: 11; --ry: -4; --rx: 0; }
 
 /* Handy: Text oben, Szene darunter, am rechten Rand angeschnitten.
    Regel: Kein Gerätebild darf größer wirken als die Hauptüberschrift, sonst wird es zum größten Element
@@ -115,11 +118,11 @@
     height: 80vw;
     margin-top: var(--abstand-6);
   }
-  .geraet--mat        { --x: -8;  --y: 6;   --z: 6;   --b: 50; }
-  .geraet--kontorhaus { --x: 30;  --y: -22; --z: -34; --b: 42; }
-  .geraet--isarwave   { --x: 32;  --y: 27;  --z: -22; --b: 40; }
-  .geraet--schlotz    { --x: -31; --y: 22;  --z: 26;  --b: 15; }
-  .geraet--ladehof    { --x: -30; --y: -24; --z: -10; --b: 13; }
+  /* Am Handy nur drei Geräte, alle ganz im Bild: MAT in der Mitte, die zwei Handys links und rechts davor */
+  .geraet--kontorhaus, .geraet--isarwave { display: none; }
+  .geraet--mat        { --x: 0;   --y: -6;  --z: 6;   --b: 50; }
+  .geraet--ladehof    { --x: -33; --y: 12;  --z: -10; --b: 14; }
+  .geraet--schlotz    { --x: 33;  --y: 10;  --z: 26;  --b: 15; }
 }
 /* Ab 900 px: Text links, Szene rechts über die volle Höhe */
 @media (min-width: 900px) {

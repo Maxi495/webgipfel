@@ -4,61 +4,45 @@ beschreibung: Stilprobe der neuen Website: ein Einstieg, drei Beispiel-Abschnitt
 art: stilprobe
 ---
 <style>
-  /* Nur für die Stilprobe: Bühne (bis die 3D-Szene kommt) und Katalog-Rahmen. Nicht in echten Seiten benutzen. */
-  .buehne-bild { position: absolute; width: 34%; aspect-ratio: 3 / 2; border: 1px solid var(--linie); border-radius: var(--ecke-klein); overflow: hidden; }
+  /* Nur für die Stilprobe: Bühne als stilles Treppenbild (bis die 3D-Szene kommt) und Katalog-Rahmen.
+     Nicht in echten Seiten benutzen; Aufteilungen dort mit den Klassen „aufteilung …“ und „stapel“. */
+  .buehne-bild { position: absolute; width: 36%; aspect-ratio: 3 / 2; border: 1px solid var(--linie); border-radius: var(--ecke-klein); overflow: hidden; }
   .buehne-bild img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .buehne-bild:nth-child(1) { left: 3%; top: 62%; }
-  .buehne-bild:nth-child(2) { left: 18%; top: 47%; }
-  .buehne-bild:nth-child(3) { left: 33%; top: 32%; }
-  .buehne-bild:nth-child(4) { left: 48%; top: 17%; }
-  .buehne-bild:nth-child(5) { left: 63%; top: 2%; }
-  @media (min-width: 900px) {
-    .buehne-bild:nth-child(1) { top: 56%; }
-    .buehne-bild:nth-child(2) { top: 42%; }
-    .buehne-bild:nth-child(3) { top: 28%; }
-    .buehne-bild:nth-child(4) { top: 14%; }
-    .buehne-bild:nth-child(5) { top: 2%; }
-  }
-  .buehne-hinweis { position: absolute; left: var(--abstand-4); bottom: var(--abstand-3); color: var(--nebentext); }
-
-  .projekt-raster { row-gap: var(--abstand-8); margin-top: var(--abstand-8); }
-  @media (min-width: 600px) { .projekt-raster > * { grid-column: span 4; } .projekt-raster > :nth-child(even) { margin-top: var(--abstand-9); } }
-  @media (min-width: 900px) { .projekt-raster > :nth-child(odd) { grid-column: 1 / 7; } .projekt-raster > :nth-child(even) { grid-column: 8 / -1; } }
-  .projekte-ende { margin-top: var(--abstand-8); }
-  .ablauf-ende { margin-top: var(--abstand-8); }
+  .buehne-bild:nth-child(1) { left: 4%; top: 64%; }
+  .buehne-bild:nth-child(2) { left: 17%; top: 48%; }
+  .buehne-bild:nth-child(3) { left: 30%; top: 32%; }
+  .buehne-bild:nth-child(4) { left: 43%; top: 16%; }
+  .buehne-bild:nth-child(5) { left: 52%; top: 4%; width: 44%; }
+  .buehne-hinweis { position: absolute; left: var(--abstand-4); top: var(--abstand-3); color: var(--nebentext); }
 
   .probe + .probe { margin-top: var(--abstand-9); }
   .probe-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--abstand-2) var(--abstand-5); margin-bottom: var(--abstand-5); }
   .probe-kopf .mono { color: var(--nebentext); }
-  .probe-flaechen { display: grid; gap: var(--luecke); }
+  .probe-flaechen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--luecke); }
   @media (min-width: 900px) { .probe-flaechen { grid-template-columns: repeat(2, minmax(0, 1fr)); } .probe-flaechen.untereinander { grid-template-columns: minmax(0, 1fr); } }
   .probe-flaeche { display: grid; align-content: start; gap: var(--abstand-6); padding: var(--abstand-6); border: 1px solid var(--linie); border-radius: var(--ecke); }
   .probe-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-5); }
-  .probe-karten { display: grid; gap: var(--luecke); }
-  @media (min-width: 900px) { .probe-karten { grid-template-columns: 5fr 4fr 3fr; } }
   .probe-text { max-width: var(--zeilenbreite); }
   .probe-symbole { display: flex; flex-wrap: wrap; gap: var(--abstand-6); margin: 0; padding: 0; list-style: none; }
   .probe-symbole li { display: grid; justify-items: center; gap: var(--abstand-2); }
   .probe-symbole .symbol { width: 2rem; height: 2rem; }
-  .probe-medien { display: grid; gap: var(--luecke); align-items: start; }
-  @media (min-width: 900px) { .probe-medien { grid-template-columns: 7fr 5fr; } }
   .probe-geraete { display: grid; gap: var(--luecke); align-items: end; }
   @media (min-width: 600px) { .probe-geraete { grid-template-columns: minmax(0, 1fr) auto; } }
 </style>
 
 <!-- 01 Einstieg: so könnte die Startseite beginnen -->
 <section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
-  <h1 class="einstieg-titel" data-moment="zeilen punkt">
-    <span class="einstieg-gross"><span class="zeile"><span>Vom ersten Schritt</span></span> <span class="zeile"><span>zum Gipfel<span class="punkt">.</span></span></span></span>
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Vom ersten Schritt zum Gipfel<span class="punkt">.</span></span>
     <span class="einstieg-klein">Webagentur aus München für Websites, Landing Pages, SEO, KI und 3D.</span>
   </h1>
   <!-- teil:knoepfe -->
   <div class="einstieg-buehne flaeche" data-platzhalter="Bühne: Hier kommt die 3D-Szene aus stilprobe/3d-test hin">
-    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-kontorhaus-480.avif"><img src="/assets/bild/projekte/projekt-kontorhaus-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-480.avif"><img src="/assets/bild/projekte/projekt-ladehof-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-schlotz-480.avif"><img src="/assets/bild/projekte/projekt-schlotz-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif"><img src="/assets/bild/projekte/projekt-isarwave-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.avif"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-kontorhaus-480.avif"><img src="/assets/bild/projekte/projekt-kontorhaus-480.webp" width="480" height="320" alt="" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-ladehof-480.avif"><img src="/assets/bild/projekte/projekt-ladehof-480.webp" width="480" height="320" alt="" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-schlotz-480.avif"><img src="/assets/bild/projekte/projekt-schlotz-480.webp" width="480" height="320" alt="" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif"><img src="/assets/bild/projekte/projekt-isarwave-480.webp" width="480" height="320" alt="" decoding="async" fetchpriority="low"></picture></div>
+    <div class="buehne-bild"><picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.avif"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-480.webp" width="480" height="320" alt="" decoding="async" fetchpriority="low"></picture></div>
     <p class="buehne-hinweis mono">3D-Szene folgt</p>
   </div>
 </section>
@@ -68,16 +52,15 @@ art: stilprobe
   <div class="breite">
     <header class="abschnittskopf" data-moment="linie">
       <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Leistungen</span></p>
-      <h2>Von der Website bis zur <em>Betreuung</em></h2>
-      <p>Zehn Leistungen in fünf Bereichen. webgipfel plant, gestaltet und programmiert alles selbst.</p>
+      <h2>Was webgipfel für Ihren Betrieb <em>baut</em></h2>
+      <p>Zehn Leistungen in fünf Bereichen, jede mit eigener Seite.</p>
     </header>
     <div class="aufklapper-liste">
       <details class="aufklapper" open>
         <summary class="aufklapper-kopf">
-          <span class="aufklapper-nummer ziffern" aria-hidden="true">01</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
           <h3 class="aufklapper-titel">Web</h3>
           <span class="aufklapper-vorschau">Websites, Landing Pages, Onlineshops</span>
-          <span class="aufklapper-zeichen" aria-hidden="true"></span>
         </summary>
         <div class="aufklapper-inhalt">
           <ul class="leistungszeilen">
@@ -89,10 +72,9 @@ art: stilprobe
       </details>
       <details class="aufklapper">
         <summary class="aufklapper-kopf">
-          <span class="aufklapper-nummer ziffern" aria-hidden="true">02</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
           <h3 class="aufklapper-titel">Sichtbarkeit</h3>
           <span class="aufklapper-vorschau">SEO, Werbeanzeigen</span>
-          <span class="aufklapper-zeichen" aria-hidden="true"></span>
         </summary>
         <div class="aufklapper-inhalt">
           <ul class="leistungszeilen">
@@ -103,10 +85,9 @@ art: stilprobe
       </details>
       <details class="aufklapper">
         <summary class="aufklapper-kopf">
-          <span class="aufklapper-nummer ziffern" aria-hidden="true">03</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
           <h3 class="aufklapper-titel">KI und 3D</h3>
           <span class="aufklapper-vorschau">KI-Lösungen, 3D</span>
-          <span class="aufklapper-zeichen" aria-hidden="true"></span>
         </summary>
         <div class="aufklapper-inhalt">
           <ul class="leistungszeilen">
@@ -117,24 +98,22 @@ art: stilprobe
       </details>
       <details class="aufklapper">
         <summary class="aufklapper-kopf">
-          <span class="aufklapper-nummer ziffern" aria-hidden="true">04</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
           <h3 class="aufklapper-titel">Marke und Inhalte</h3>
           <span class="aufklapper-vorschau">Logo und Erscheinungsbild, Texte, Fotos, Videos</span>
-          <span class="aufklapper-zeichen" aria-hidden="true"></span>
         </summary>
         <div class="aufklapper-inhalt">
           <ul class="leistungszeilen">
             <li><a class="leistungszeile" href="{{seite:logo}}"><span class="leistungszeile-name">Logo und Erscheinungsbild</span><span class="leistungszeile-text">Logo, Farben und Schrift, die überall gleich aussehen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
-            <li><a class="leistungszeile" href="{{seite:inhalte}}"><span class="leistungszeile-name">Texte, Fotos, Videos</span><span class="leistungszeile-text">Inhalte für Ihre Seite, ohne dass Sie selbst schreiben.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+            <li><a class="leistungszeile" href="{{seite:inhalte}}"><span class="leistungszeile-name">Texte, Fotos, Videos</span><span class="leistungszeile-text">Für Ihre Website und Ihre Anzeigen.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
           </ul>
         </div>
       </details>
       <details class="aufklapper">
         <summary class="aufklapper-kopf">
-          <span class="aufklapper-nummer ziffern" aria-hidden="true">05</span>
+          <span class="aufklapper-zeichen" aria-hidden="true"></span>
           <h3 class="aufklapper-titel">Betreuung</h3>
           <span class="aufklapper-vorschau">Betreuung und Hosting</span>
-          <span class="aufklapper-zeichen" aria-hidden="true"></span>
         </summary>
         <div class="aufklapper-inhalt">
           <ul class="leistungszeilen">
@@ -153,6 +132,7 @@ art: stilprobe
       <p class="nummer"><span class="ziffern label">03</span><i aria-hidden="true"></i><span class="label">Ablauf</span></p>
       <h2>Vier Schritte bis <em>online</em></h2>
     </header>
+    <div class="stapel">
     <ol class="schritte" data-moment="linie">
       <li class="schritt">
         <span class="schritt-nummer" aria-hidden="true">01</span>
@@ -162,12 +142,12 @@ art: stilprobe
       <li class="schritt">
         <span class="schritt-nummer" aria-hidden="true">02</span>
         <h3 class="schritt-titel">Konzept und Design</h3>
-        <p class="schritt-text">Aufbau, Texte und Gestaltung stimmt webgipfel mit Ihnen ab. Den Zwischenstand sehen Sie jederzeit unter „Ihr Projekt“.</p>
+        <p class="schritt-text">Erst der Aufbau, dann die Gestaltung, beides mit Ihnen abgestimmt. Den Zwischenstand finden Sie unter „Ihr Projekt“.</p>
       </li>
       <li class="schritt">
         <span class="schritt-nummer" aria-hidden="true">03</span>
         <h3 class="schritt-titel">Entwicklung</h3>
-        <p class="schritt-text">webgipfel programmiert die Seite selbst und testet sie auf Handy und Rechner.</p>
+        <p class="schritt-text">Eigener Code, auf Handy und Rechner getestet.</p>
       </li>
       <li class="schritt">
         <span class="schritt-nummer" aria-hidden="true">04</span>
@@ -175,7 +155,8 @@ art: stilprobe
         <p class="schritt-text">Die Seite geht online. Code, Zugänge und Domain gehören Ihnen.</p>
       </li>
     </ol>
-    <p class="ablauf-ende"><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="So läuft ein Projekt ab">So läuft ein Projekt ab</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
   </div>
 </section>
 
@@ -184,8 +165,9 @@ art: stilprobe
   <div class="breite">
     <header class="abschnittskopf">
       <p class="nummer"><span class="ziffern label">04</span><i aria-hidden="true"></i><span class="label">Projekte</span></p>
-      <h2>Arbeiten zum <em>Anklicken</em></h2>
+      <h2>Eine Fallstudie und vier <em>Designreferenzen</em></h2>
     </header>
+    <div class="stapel">
     <article class="fallstudie dunkel">
       <div class="medium medium-oben" data-moment="ausschnitt">
         <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.avif 480w, /assets/bild/projekte/projekt-mat-elektrotechnik-960.avif 960w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/projekte/projekt-mat-elektrotechnik-960.webp" srcset="/assets/bild/projekte/projekt-mat-elektrotechnik-480.webp 480w, /assets/bild/projekte/projekt-mat-elektrotechnik-960.webp 960w" sizes="(min-width: 900px) 55vw, 100vw" width="960" height="640" alt="Startseite der Website von MAT Elektrotechnik" loading="lazy" decoding="async"></picture>
@@ -193,12 +175,12 @@ art: stilprobe
       <div class="fallstudie-text">
         <p class="nummer"><span class="label">Fallstudie</span></p>
         <h3 class="h2">MAT Elektrotechnik</h3>
-        <p data-platzhalter="Ausgangslage MAT: Text kommt vom Kunden">Elektrofachbetrieb aus Germering bei München. Die neue Website zeigt die Leistungen des Betriebs und führt Anfragen direkt zum Team.</p>
+        <p data-platzhalter="Ausgangslage MAT: Text kommt vom Kunden">Hier steht die Ausgangslage in ein bis zwei Sätzen, sobald der Kunde sie freigegeben hat.</p>
         <ul class="etiketten" aria-label="Leistungen"><li class="etikett">Website</li></ul>
         <a class="pfeillink" href="{{seite:mat-elektrotechnik}}"><span class="rollen"><span data-text="Fallstudie ansehen">Fallstudie ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
       </div>
     </article>
-    <div class="raster projekt-raster">
+    <div class="aufteilung aufteilung-versetzt">
       <a class="projektkarte" href="/referenzen/kontorhaus/" data-zeiger="karte" data-showreel>
         <span class="projektkarte-bild">
           <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-kontorhaus-480.avif 480w, /assets/bild/projekte/projekt-kontorhaus-960.avif 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw"><img src="/assets/bild/projekte/projekt-kontorhaus-960.webp" srcset="/assets/bild/projekte/projekt-kontorhaus-480.webp 480w, /assets/bild/projekte/projekt-kontorhaus-960.webp 960w" sizes="(min-width: 900px) 45vw, (min-width: 600px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></picture>
@@ -228,7 +210,8 @@ art: stilprobe
         <span class="projektkarte-text"><span class="projektkarte-name h3">Isarwave</span><span class="etikett">Website</span></span>
       </a>
     </div>
-    <p class="projekte-ende"><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <p><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="Alle Projekte ansehen">Alle Projekte ansehen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
   </div>
 </section>
 
@@ -285,7 +268,7 @@ art: stilprobe
 
     <div class="probe">
       <div class="probe-kopf"><h3 class="h4">Nummern-Leiste</h3><p class="mono">data-leiste · id</p></div>
-      <p class="probe-text">Steht ab 900 px Breite rechts am Rand dieser Seite. Sie zeigt die Abschnitte, hebt den aktuellen hervor und füllt die Linie mit dem Scrollen. Mit der Maus erscheint der Name des Abschnitts, ein Klick springt hin. Am Handy ist sie aus.</p>
+      <p class="probe-text">Steht ab 1200 px Breite links am Rand dieser Seite. Oben die Nummer des aktuellen Abschnitts, unten die des letzten, dazwischen eine Marke je Abschnitt. Der Punkt wandert beim Scrollen von Marke zu Marke. Mit der Maus erscheint der Name, ein Klick springt hin. Unter 1200 px ist sie aus.</p>
     </div>
   </div>
 </section>
@@ -295,16 +278,16 @@ art: stilprobe
   <div class="breite">
     <div class="probe">
       <div class="probe-kopf"><h3 class="h4">Karten</h3><p class="mono">karte flaeche · karte dunkel · leistungskarte</p></div>
-      <div class="probe-karten">
+      <div class="aufteilung aufteilung-5-4-3">
         <article class="karte flaeche">
           <p class="label">Helle Karte</p>
           <h3>Antwort innerhalb von 24 Stunden</h3>
-          <p>Jede Anfrage liest einer der beiden Gründer selbst.</p>
+          <p>Das Erstgespräch danach ist kostenlos.</p>
         </article>
         <article class="karte dunkel">
           <p class="label">Dunkle Karte</p>
-          <h3>Ihnen gehört alles</h3>
-          <p>Code, Zugänge und Domain bleiben bei Ihnen, auch nach dem Projekt.</p>
+          <h3>Code, Zugänge und Domain gehören Ihnen</h3>
+          <p>Das gilt auch nach dem Ende des Projekts.</p>
         </article>
         <a class="karte leistungskarte flaeche" href="{{seite:seo}}">
           <p class="label">Sichtbarkeit</p>
@@ -335,7 +318,7 @@ art: stilprobe
 
     <div class="probe">
       <div class="probe-kopf"><h3 class="h4">Projekt-Karte und Fallstudie</h3><p class="mono">projektkarte · fallstudie · etikett</p></div>
-      <p class="probe-text">Beide stehen oben im Abschnitt 04. Die Projekt-Karte spielt mit der Maus ihr Showreel, am Handy, solange sie gut im Bild ist. Das Etikett nennt nur die Leistung.</p>
+      <p class="probe-text">Beide stehen oben im Abschnitt 04. Die Projekt-Karte spielt mit der Maus ihr Showreel, am Handy kurz (höchstens 5 Sekunden), sobald sie gut im Bild ist. Das Etikett nennt nur die Leistung.</p>
     </div>
   </div>
 </section>
@@ -349,11 +332,11 @@ art: stilprobe
         <div class="probe-flaeche hell">
           <div>
             <details class="aufklapper aufklapper-klein">
-              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Was kostet eine Website?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <summary class="aufklapper-kopf"><span class="aufklapper-zeichen" aria-hidden="true"></span><h3 class="aufklapper-titel">Was kostet eine Website?</h3></summary>
               <div class="aufklapper-inhalt"><p>Das hängt vom Umfang ab. Nach dem kostenlosen Erstgespräch bekommen Sie innerhalb einer Woche ein Angebot.</p></div>
             </details>
             <details class="aufklapper aufklapper-klein">
-              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Gehört mir die Website danach?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <summary class="aufklapper-kopf"><span class="aufklapper-zeichen" aria-hidden="true"></span><h3 class="aufklapper-titel">Gehört mir die Website danach?</h3></summary>
               <div class="aufklapper-inhalt"><p>Ja. Code, Zugänge und Domain gehören Ihnen.</p></div>
             </details>
           </div>
@@ -361,11 +344,11 @@ art: stilprobe
         <div class="probe-flaeche dunkel">
           <div>
             <details class="aufklapper aufklapper-klein" open>
-              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Muss ich die Texte selbst schreiben?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <summary class="aufklapper-kopf"><span class="aufklapper-zeichen" aria-hidden="true"></span><h3 class="aufklapper-titel">Muss ich die Texte selbst schreiben?</h3></summary>
               <div class="aufklapper-inhalt"><p>Nein. Bei Webprojekten schreibt webgipfel die Texte, sie sind im Preis enthalten.</p></div>
             </details>
             <details class="aufklapper aufklapper-klein">
-              <summary class="aufklapper-kopf"><h3 class="aufklapper-titel">Kann ich später selbst etwas ändern?</h3><span class="aufklapper-zeichen" aria-hidden="true"></span></summary>
+              <summary class="aufklapper-kopf"><span class="aufklapper-zeichen" aria-hidden="true"></span><h3 class="aufklapper-titel">Kann ich später selbst etwas ändern?</h3></summary>
               <div class="aufklapper-inhalt"><p>Auf Wunsch ja. webgipfel richtet die Seite dann so ein, dass Sie Inhalte selbst ändern können.</p></div>
             </details>
           </div>
@@ -378,7 +361,7 @@ art: stilprobe
       <div class="probe-flaechen untereinander">
         <div class="probe-flaeche dunkel">
           <dl class="belege">
-            <div class="beleg"><dt class="beleg-aussage">Schnelle Seiten</dt><dd class="beleg-nachweis">Diese Seite lädt am Handy in <span class="mono" data-platzhalter="Messwert nach dem Bau mit PageSpeed Insights">0,0 s</span>, gemessen mit PageSpeed Insights.</dd></div>
+            <div class="beleg"><dt class="beleg-aussage">Gemessene Ladezeit</dt><dd class="beleg-nachweis">Diese Seite lädt am Handy in <span class="mono" data-platzhalter="Messwert nach dem Bau mit PageSpeed Insights">0,0 s</span>, gemessen mit PageSpeed Insights.</dd></div>
             <div class="beleg"><dt class="beleg-aussage">Schnelle Antwort</dt><dd class="beleg-nachweis">Antwort auf Anfragen innerhalb von <span class="mono">24</span> Stunden, ein Angebot innerhalb einer Woche nach dem Erstgespräch.</dd></div>
             <div class="beleg"><dt class="beleg-aussage">Aus München</dt><dd class="beleg-nachweis">webgipfel arbeitet seit <span class="mono">2024</span> von München aus.</dd></div>
           </dl>
@@ -390,9 +373,9 @@ art: stilprobe
       <div class="probe-kopf"><h3 class="h4">Zitat, Aufzählung, Verweise, Hinweis</h3><p class="mono">zitat · ul · verweise · hinweiszeile</p></div>
       <div class="probe-flaechen">
         <div class="probe-flaeche hell">
-          <figure class="zitat" data-platzhalter="Kundenstimme MAT fehlt, Text ausgedacht">
-            <blockquote><p>„Die Seite zeigt endlich, was wir können. Anfragen kommen jetzt über die Website.“</p></blockquote>
-            <figcaption><span class="zitat-name">Inhaber</span><span class="zitat-rolle">MAT Elektrotechnik, Germering</span></figcaption>
+          <figure class="zitat" data-platzhalter="Kundenstimme fehlt, nur Muster">
+            <blockquote><p>„Hier steht ein echtes Zitat, sobald es freigegeben ist.“</p></blockquote>
+            <figcaption><span class="zitat-name">Vorname Name</span><span class="zitat-rolle">Rolle, Betrieb</span></figcaption>
           </figure>
           <ul>
             <li>Erstgespräch kostenlos, 30 Minuten</li>
@@ -409,7 +392,7 @@ art: stilprobe
             </ul>
           </nav>
           <aside class="hinweiszeile flaeche">
-            <p class="hinweiszeile-text"><strong>Noch Fragen?</strong> Der Assistent antwortet sofort.</p>
+            <p class="hinweiszeile-text"><strong>Fragen zum Angebot?</strong> Der KI-Assistent antwortet.</p>
             <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="KI-Assistent fragen">KI-Assistent fragen</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
           </aside>
         </div>
@@ -423,12 +406,13 @@ art: stilprobe
   <div class="breite">
     <div class="probe">
       <div class="probe-kopf"><h3 class="h4">Bild und Video</h3><p class="mono">medium · medium-16-9 · video[data-video] · data-moment="ausschnitt"</p></div>
-      <div class="probe-medien">
+      <div class="aufteilung aufteilung-7-5">
         <figure>
           <div class="medium medium-16-9 medium-oben">
-            <video muted loop playsinline preload="none" data-video data-src="/assets/bild/projekte/projekt-isarwave.mp4" poster="/assets/bild/projekte/projekt-isarwave-960.webp" aria-label="Die Designreferenz Isarwave beim Durchscrollen"></video>
+            <picture><source type="image/avif" srcset="/assets/bild/projekte/projekt-isarwave-480.avif 480w, /assets/bild/projekte/projekt-isarwave-960.avif 960w" sizes="(min-width: 900px) 55vw, 100vw"><img src="/assets/bild/projekte/projekt-isarwave-960.webp" srcset="/assets/bild/projekte/projekt-isarwave-480.webp 480w, /assets/bild/projekte/projekt-isarwave-960.webp 960w" sizes="(min-width: 900px) 55vw, 100vw" width="960" height="640" alt="Die Designreferenz Isarwave beim Durchscrollen" loading="lazy" decoding="async"></picture>
+            <video muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/bild/projekte/projekt-isarwave.mp4"></video>
           </div>
-          <figcaption class="bildunterschrift">Video: stumm, Standbild zuerst, spielt nur im Bild.</figcaption>
+          <figcaption class="bildunterschrift">Video: stumm, Standbild zuerst, spielt nur im Bild, mit Knopf zum Anhalten.</figcaption>
         </figure>
         <figure>
           <div class="medium medium-4-5 medium-oben" data-moment="ausschnitt">

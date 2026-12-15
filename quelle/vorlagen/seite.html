@@ -7,42 +7,47 @@ art: leistung
 pfad: Leistungen=leistungen > SEO
 leistung: seo
 ---
-<!-- Diese Datei wird nicht gebaut (werkzeug/bauen.mjs liest nur quelle/seiten/). Nur Bausteine aus
+<!-- Diese Datei selbst wird nicht gebaut (werkzeug/bauen.mjs liest nur quelle/seiten/). Nur Bausteine aus
      quelle/BAUSTEINE.md, nur Werte aus assets/css/werte.css, kein eigenes CSS in der Seite.
      Texte: Sie, Absender „webgipfel“, Checkliste in Neuaufbau/08-Tonalitaet.md, Skill humanizer.
-     Interne Links immer mit {{seite:schluessel}}. Ausgedachtes bekommt data-platzhalter="Grund". -->
+     Interne Links immer mit seite-Markern (siehe werkzeug/LIESMICH.md, „Marker im Inhalt“).
+     Ausgedachtes bekommt data-platzhalter="Grund". HTML-Kommentare wie dieser fallen beim Bauen weg. -->
 
-<!-- 01 Einstieg: genau eine h1, aus zwei Teilen. Knöpfe sofort sichtbar, auch am Handy. Kein data-herein hier. -->
+<!-- Einstieg (zählt in der Leiste als 01, ohne sichtbares Label): genau eine h1 aus zwei Teilen, Knöpfe sofort
+     sichtbar, auch am Handy. Endet die große Zeile mit einem Punkt: <span class="punkt">.</span> und
+     data-moment="punkt" an der h1. Fragen enden mit „?“, dann ohne data-moment. Kein data-herein hier. -->
 <section class="einstieg breite" id="einstieg" data-leiste="Einstieg">
-  <h1 class="einstieg-titel" data-moment="zeilen">
-    <!-- Jede Zeile in <span class="zeile"><span>…</span></span>. Endet die Zeile mit einem Punkt, steht er in
-         <span class="punkt">.</span>. Fragen enden mit einem normalen Fragezeichen, dann data-moment="zeilen". -->
-    <span class="einstieg-gross"><span class="zeile"><span>Gute Seite, aber</span></span> <span class="zeile"><span>niemand findet sie?</span></span></span>
+  <h1 class="einstieg-titel">
+    <span class="einstieg-gross">Gute Seite, aber niemand findet sie?</span>
     <span class="einstieg-klein">SEO aus München</span>
   </h1>
   <p class="vorspann einstieg-satz">Der Nutzen der Leistung in einem Satz.</p>
   <!-- teil:knoepfe -->
 </section>
 
-<!-- 02 Inhalt: Abschnitte wechseln Grau (ohne Klasse), weiss, dunkel. Höchstens zwei dunkle hintereinander (Fuß zählt mit). -->
+<!-- Inhalt: Abschnitte wechseln Grau (ohne Klasse), weiss, dunkel. Höchstens zwei dunkle hintereinander
+     (Fuß zählt mit). Unterseiten tragen kein Nummer-Label, die Leiste zählt selbst (Label nur auf der Startseite). -->
 <section class="abschnitt weiss" id="was-dazugehoert" data-leiste="Was dazugehört">
   <div class="breite">
     <header class="abschnittskopf" data-moment="linie">
-      <p class="nummer"><span class="ziffern label">02</span><i aria-hidden="true"></i><span class="label">Was dazugehört</span></p>
       <h2>Eine klare Aussage mit <em>einem</em> betonten Wort</h2>
       <p>Einleitung, höchstens drei Zeilen.</p>
     </header>
-    <div data-herein="gruppe">
-      <!-- Bausteine aus quelle/BAUSTEINE.md, z. B. Karten, Medien, Rahmen für Oberflächen -->
+    <!-- Text neben Bild oder Oberfläche: aufteilung-7-5 bzw. aufteilung-5-7 (BAUSTEINE.md Nr. 26) -->
+    <div class="aufteilung aufteilung-7-5 aufteilung-mitte">
+      <div class="fliesstext" data-herein>
+        <h3>Zwischentitel</h3>
+        <p>Zwei bis vier Sätze.</p>
+      </div>
+      <!-- Medium oder Rahmen für Oberflächen aus BAUSTEINE.md -->
     </div>
   </div>
 </section>
 
-<!-- 03 Projekte: ein bis zwei passende Projekt-Karten, sonst nur der Link -->
+<!-- Projekte: ein bis zwei passende Projekt-Karten (aufteilung-versetzt), sonst nur der Link -->
 <section class="abschnitt" id="projekte" data-leiste="Projekte">
-  <div class="breite">
+  <div class="breite stapel">
     <header class="abschnittskopf">
-      <p class="nummer"><span class="ziffern label">03</span><i aria-hidden="true"></i><span class="label">Projekte</span></p>
       <h2>Überschrift</h2>
     </header>
     <!-- Projekt-Karte(n) aus BAUSTEINE.md -->
@@ -50,9 +55,10 @@ leistung: seo
   </div>
 </section>
 
-<!-- 04 Verweise: verwandte Leistungen und die Hinweis-Zeile zum KI-Assistenten -->
+<!-- Verweise: verwandte Leistungen und die Hinweis-Zeile zum KI-Assistenten. Kleiner Abschnitt ohne Überschrift,
+     darum nicht in der Leiste (kein data-leiste). -->
 <section class="abschnitt-klein" id="verweise">
-  <div class="breite">
+  <div class="breite stapel">
     <!-- Verweis-Zeile und Hinweis-Zeile aus BAUSTEINE.md -->
   </div>
 </section>
@@ -61,7 +67,6 @@ leistung: seo
 <section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Anfrage">
   <div class="breite raster">
     <div class="abschluss-inhalt">
-      <p class="nummer"><span class="ziffern label">05</span><i aria-hidden="true"></i><span class="label">Anfrage</span></p>
       <h2 class="h1 abschluss-titel">Eine Frage oder Aussage zum <em>Abschluss</em></h2>
       <!-- teil:knoepfe -->
     </div>

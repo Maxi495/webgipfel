@@ -1,9 +1,11 @@
 // Messserver: liefert den Ordner website aus wie Vercel (Brotli für Text, Ordner mit index.html). Port 8774.
 import { createServer } from 'node:http';
 import { readFileSync, statSync, existsSync } from 'node:fs';
-import { join, extname, normalize } from 'node:path';
+import { join, extname, normalize, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants } from 'node:zlib';
-const WURZEL = '/Users/maximilianpfeiffer/Projekte/Webgipfel/website';
+// Ordner website: drei Ebenen über diesem Werkzeug (stilprobe/3d-test/werkzeug)
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 const TEXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.md', '.txt']);

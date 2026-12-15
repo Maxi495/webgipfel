@@ -9,7 +9,8 @@ export function leseAufbau(buehne) {
   const raum = buehne.querySelector('.szene__raum');
   const W = raum.clientWidth, H = raum.clientHeight, cq = W / 100;
   const s = getComputedStyle(buehne);
-  const geraete = [...buehne.querySelectorAll('.geraet')].map(el => {
+  // Ausgeblendete Geräte (am Handy: die zwei Rechner Kontorhaus und Isarwave) gehören nicht zur Szene
+  const geraete = [...buehne.querySelectorAll('.geraet')].filter(el => getComputedStyle(el).display !== 'none').map(el => {
     const g = getComputedStyle(el);
     const w = zahl(g, '--b') * cq, rahmen = w * zahl(g, '--rahmen');
     return {

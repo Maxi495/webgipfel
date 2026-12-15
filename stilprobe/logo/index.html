@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logo-Entwürfe · Stilprobe webgipfel</title>
+<link rel="preload" href="/assets/schrift/host-grotesk-variabel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/werte.css">
+<link rel="stylesheet" href="/assets/css/grund.css">
+<style>
+/* Nur für diese Übersicht: Anordnung der Proben. Farben, Schrift und Abstände kommen aus werte.css. */
+/* Die alte Schrift wird nur für den Vergleich „Heute“ geladen. */
+@font-face { font-family: "Inter Tight Alt"; src: url("/assets/fonts/inter-tight-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.einstieg { padding-block: var(--abstand-8) var(--abstand-6); }
+.einstieg > * + * { margin-top: var(--abstand-4); }
+.sprung { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-5); padding: 0; list-style: none; }
+.sprung li { max-width: none; }
+
+.entwurf { border-top: var(--strich) solid var(--linie); }
+.entwurf-kopf { display: grid; gap: var(--abstand-3); margin-bottom: var(--abstand-6); }
+.buchstabe { display: inline-block; margin-right: var(--abstand-4); color: var(--nebentext); font-size: .5em; font-weight: 400; letter-spacing: 0; vertical-align: .35em; }
+
+.felder { display: grid; gap: var(--luecke); }
+@media (min-width: 900px) { .felder { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feld { display: grid; gap: var(--abstand-5); padding: var(--abstand-5); border: var(--strich) solid var(--linie); border-radius: var(--ecke); overflow: hidden; }
+.feld.dunkel { border-color: var(--dunkelblau); }
+.probe { display: grid; place-items: center start; min-height: 5rem; }
+.probe.gross { place-items: center; min-height: 13rem; }
+.zeichen-gross { width: min(13rem, 70%); height: auto; }
+.logo-gross { width: auto; height: clamp(2.5rem, 4.2vw, 3.75rem); }
+/* Kopfzeilen-Größe: Schriftgröße der Wortmarke ist --gr-h4, die Datei ist 0,952 Geviert hoch */
+.kopfgroesse { width: auto; height: calc(var(--gr-h4) * .952); }
+.reihe { display: grid; grid-template-columns: 1fr auto; gap: var(--abstand-5); align-items: end; padding-top: var(--abstand-4); border-top: var(--strich) solid var(--linie); }
+.reihe > div { display: grid; gap: var(--abstand-3); align-content: space-between; }
+.reihe dd { max-width: none; }
+.klein-bilder { display: flex; align-items: end; gap: var(--abstand-4); }
+
+.zusatz { display: flex; flex-wrap: wrap; align-items: end; gap: var(--luecke); margin-top: var(--luecke); }
+.zusatz figure { display: grid; gap: var(--abstand-3); padding: var(--abstand-5); border: var(--strich) solid var(--linie); border-radius: var(--ecke); }
+.zusatz figure.dunkel { border-color: var(--dunkelblau); }
+.profil { display: grid; place-items: center; width: 11.25rem; height: 11.25rem; border-radius: 50%; }
+.profil-dunkel { background: var(--dunkelblau); }
+.profil-hell { background: var(--hellweiss); border: var(--strich) solid var(--linie); }
+.profil.mini { width: 2.75rem; height: 2.75rem; }
+/* Entwurf C hell: Der Punkt füllt das runde Bild ganz aus (Zeichen 64 breit, Punkt 56) */
+.profil { overflow: hidden; }
+.profil .randlos { width: 114.3%; max-width: none; height: auto; }
+.profil-reihe { display: flex; gap: var(--abstand-4); align-items: center; height: 11.25rem; }
+
+.wort-felder { display: grid; gap: var(--luecke); margin-top: var(--abstand-6); }
+@media (min-width: 900px) { .wort-felder { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wort-gross { width: 100%; max-width: 22rem; height: auto; }
+.heute-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-6); }
+/* Wortmarke der alten Seite, so gesetzt wie dort (site.css, .logo) */
+.alt-wortmarke { font-family: "Inter Tight Alt", system-ui, sans-serif; font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.alt-wortmarke span:first-child { font-weight: 400; }
+.alt-wortmarke span:last-child { color: #1f5aa6; }
+.heute-bilder { display: flex; align-items: end; gap: var(--abstand-4); }
+
+.vergleich { display: grid; gap: var(--luecke); margin-top: var(--abstand-6); }
+.leiste { display: grid; gap: var(--abstand-4); padding: var(--abstand-5); border: var(--strich) solid var(--linie); border-radius: var(--ecke); }
+.leiste.schwarz { background: var(--schwarz); color: var(--hellweiss); border-color: var(--schwarz); --nebentext: var(--hellweiss-66); }
+.reiter { display: flex; flex-wrap: wrap; gap: var(--abstand-3) var(--abstand-6); padding: 0; list-style: none; }
+.reiter li { display: flex; align-items: center; gap: var(--abstand-2); max-width: none; font-size: var(--gr-label); }
+.alle { display: grid; gap: var(--abstand-5) var(--luecke); margin-top: var(--abstand-6); }
+@media (min-width: 900px) { .alle { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.alle > div { display: grid; gap: var(--abstand-3); justify-items: start; }
+.vorspann { hyphens: manual; }
+</style>
+</head>
+<body>
+<main>
+  <header class="einstieg breite">
+    <p class="label nebentext">Stilprobe · Logo</p>
+    <h1>Drei Entwürfe für das Logo<span class="punkt">.</span></h1>
+    <p class="vorspann">Die Wortmarke bleibt und ist neu in Host Grotesk gesetzt. Dazu kommt ein Zeichen für Favicon und Profilbild. Jeder Entwurf steht auf Grau, Hellweiß und Dunkelblau, groß und in den kleinen Größen.</p>
+    <ul class="sprung">
+      <li><a href="#wortmarke">Wortmarke</a></li>
+      <li><a href="#entwurf-a">A Winkel und Punkt</a></li>
+      <li><a href="#entwurf-b">B Stufen</a></li>
+      <li><a href="#entwurf-c">C Punkt mit Grat</a></li>
+      <li><a href="#vergleich">Vergleich</a></li>
+    </ul>
+  </header>
+
+  <section class="entwurf abschnitt-klein" id="wortmarke" aria-labelledby="titel-wortmarke">
+    <div class="breite">
+      <div class="entwurf-kopf">
+        <h2 id="titel-wortmarke">Wortmarke</h2>
+        <p class="vorspann">Host Grotesk in der Stärke 800, etwas enger gesetzt. Der Punkt ist ein Kreis, so wie der Punkt überall auf der Seite. Auf Dunkelblau steht er in Hellweiß, weil Alpenblau dort zu wenig Kontrast hat.</p>
+      </div>
+      <div class="feld hell">
+        <p class="mono nebentext">Heute</p>
+        <div class="heute-zeile">
+          <p class="alt-wortmarke" aria-label="webgipfel, heutige Wortmarke"><span>web</span>gipfel<span>.</span></p>
+          <div class="heute-bilder"><img src="/favicon.svg" width="180" height="180" alt="Heutiges Favicon in 180 Pixel"><img src="/favicon.svg" width="32" height="32" alt=""><img src="/favicon.svg" width="16" height="16" alt=""></div>
+        </div>
+      </div>
+      <div class="wort-felder">
+        <div class="feld hell">
+          <p class="mono nebentext">Neu auf Grau</p>
+          <div class="probe"><img class="wort-gross" src="svg/wortmarke-hell.svg" width="345.48" height="72" alt="Neue Wortmarke auf Grau"></div>
+          <dl class="reihe"><div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/wortmarke-hell.svg" width="100.76" height="21" alt=""></dd></div></dl>
+        </div>
+        <div class="feld weiss">
+          <p class="mono nebentext">Neu auf Hellweiß</p>
+          <div class="probe"><img class="wort-gross" src="svg/wortmarke-hell.svg" width="345.48" height="72" alt="Neue Wortmarke auf Hellweiß"></div>
+          <dl class="reihe"><div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/wortmarke-hell.svg" width="100.76" height="21" alt=""></dd></div></dl>
+        </div>
+        <div class="feld dunkel">
+          <p class="mono nebentext">Neu auf Dunkelblau</p>
+          <div class="probe"><img class="wort-gross" src="svg/wortmarke-dunkel.svg" width="345.48" height="72" alt="Neue Wortmarke auf Dunkelblau"></div>
+          <dl class="reihe"><div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/wortmarke-dunkel.svg" width="100.76" height="21" alt=""></dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="entwurf abschnitt-klein" id="entwurf-a" aria-labelledby="titel-a">
+    <div class="breite">
+      <div class="entwurf-kopf">
+        <h2 id="titel-a"><span class="buchstabe mono">A</span>Winkel und Punkt</h2>
+        <p class="vorspann">Zwei Striche steigen zum Gipfel, und der Punkt sitzt unten rechts, wo er auch in der Wortmarke steht.</p>
+      </div>
+      <div class="felder">
+      <div class="feld hell">
+        <p class="mono nebentext">Grau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/a-zeichen-hell.svg" width="208" height="208" alt="Entwurf A, Zeichen auf Grau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/a-logo-hell.svg" width="354.05" height="60" alt="Entwurf A, Zeichen mit Wortmarke auf Grau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/a-logo-hell.svg" width="123.92" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/a-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/a-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld weiss">
+        <p class="mono nebentext">Hellweiß</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/a-zeichen-hell.svg" width="208" height="208" alt="Entwurf A, Zeichen auf Hellweiß"></div>
+        <div class="probe"><img class="logo-gross" src="svg/a-logo-hell.svg" width="354.05" height="60" alt="Entwurf A, Zeichen mit Wortmarke auf Hellweiß"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/a-logo-hell.svg" width="123.92" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/a-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/a-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld dunkel">
+        <p class="mono nebentext">Dunkelblau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/a-zeichen-dunkel.svg" width="208" height="208" alt="Entwurf A, Zeichen auf Dunkelblau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/a-logo-dunkel.svg" width="354.05" height="60" alt="Entwurf A, Zeichen mit Wortmarke auf Dunkelblau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/a-logo-dunkel.svg" width="123.92" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/a-favicon-dunkel.svg" width="32" height="32" alt=""><img src="svg/a-favicon-dunkel.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      </div>
+      <div class="zusatz">
+        <figure class="hell">
+          <img src="svg/a-favicon-hell.svg" width="180" height="180" alt="Entwurf A, Favicon für hellen Grund in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, heller Grund</figcaption>
+        </figure>
+        <figure class="dunkel">
+          <img src="svg/a-favicon-dunkel.svg" width="180" height="180" alt="Entwurf A, Favicon für Dunkelblau in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, Dunkelblau</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-dunkel"><img src="svg/a-zeichen-dunkel.svg" width="112" height="112" alt="Entwurf A als rundes Profilbild, dunkel"></div>
+          <figcaption class="mono nebentext">Profilbild, dunkel</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-hell"><img src="svg/a-zeichen-hell.svg" width="112" height="112" alt="Entwurf A als rundes Profilbild, hell"></div>
+          <figcaption class="mono nebentext">Profilbild, hell</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil-reihe"><div class="profil profil-dunkel mini"><img src="svg/a-zeichen-dunkel.svg" width="28" height="28" alt=""></div><div class="profil profil-hell mini"><img src="svg/a-zeichen-hell.svg" width="28" height="28" alt=""></div></div>
+          <figcaption class="mono nebentext">Profilbild in 44 px</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="entwurf abschnitt-klein" id="entwurf-b" aria-labelledby="titel-b">
+    <div class="breite">
+      <div class="entwurf-kopf">
+        <h2 id="titel-b"><span class="buchstabe mono">B</span>Stufen</h2>
+        <p class="vorspann">Drei Stufen führen nach oben, die vierte ist der Punkt.</p>
+      </div>
+      <div class="felder">
+      <div class="feld hell">
+        <p class="mono nebentext">Grau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/b-zeichen-hell.svg" width="208" height="208" alt="Entwurf B, Zeichen auf Grau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/b-logo-hell.svg" width="349.03" height="60" alt="Entwurf B, Zeichen mit Wortmarke auf Grau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/b-logo-hell.svg" width="122.16" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/b-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/b-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld weiss">
+        <p class="mono nebentext">Hellweiß</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/b-zeichen-hell.svg" width="208" height="208" alt="Entwurf B, Zeichen auf Hellweiß"></div>
+        <div class="probe"><img class="logo-gross" src="svg/b-logo-hell.svg" width="349.03" height="60" alt="Entwurf B, Zeichen mit Wortmarke auf Hellweiß"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/b-logo-hell.svg" width="122.16" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/b-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/b-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld dunkel">
+        <p class="mono nebentext">Dunkelblau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/b-zeichen-dunkel.svg" width="208" height="208" alt="Entwurf B, Zeichen auf Dunkelblau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/b-logo-dunkel.svg" width="349.03" height="60" alt="Entwurf B, Zeichen mit Wortmarke auf Dunkelblau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/b-logo-dunkel.svg" width="122.16" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/b-favicon-dunkel.svg" width="32" height="32" alt=""><img src="svg/b-favicon-dunkel.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      </div>
+      <div class="zusatz">
+        <figure class="hell">
+          <img src="svg/b-favicon-hell.svg" width="180" height="180" alt="Entwurf B, Favicon für hellen Grund in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, heller Grund</figcaption>
+        </figure>
+        <figure class="dunkel">
+          <img src="svg/b-favicon-dunkel.svg" width="180" height="180" alt="Entwurf B, Favicon für Dunkelblau in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, Dunkelblau</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-dunkel"><img src="svg/b-zeichen-dunkel.svg" width="112" height="112" alt="Entwurf B als rundes Profilbild, dunkel"></div>
+          <figcaption class="mono nebentext">Profilbild, dunkel</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-hell"><img src="svg/b-zeichen-hell.svg" width="112" height="112" alt="Entwurf B als rundes Profilbild, hell"></div>
+          <figcaption class="mono nebentext">Profilbild, hell</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil-reihe"><div class="profil profil-dunkel mini"><img src="svg/b-zeichen-dunkel.svg" width="28" height="28" alt=""></div><div class="profil profil-hell mini"><img src="svg/b-zeichen-hell.svg" width="28" height="28" alt=""></div></div>
+          <figcaption class="mono nebentext">Profilbild in 44 px</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="entwurf abschnitt-klein" id="entwurf-c" aria-labelledby="titel-c">
+    <div class="breite">
+      <div class="entwurf-kopf">
+        <h2 id="titel-c"><span class="buchstabe mono">C</span>Punkt mit Grat</h2>
+        <p class="vorspann">Das Zeichen ist der Punkt selbst, eine Gratlinie teilt ihn von Rand zu Rand.</p>
+      </div>
+      <div class="felder">
+      <div class="feld hell">
+        <p class="mono nebentext">Grau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/c-zeichen-hell.svg" width="208" height="208" alt="Entwurf C, Zeichen auf Grau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/c-logo-hell.svg" width="349.54" height="60" alt="Entwurf C, Zeichen mit Wortmarke auf Grau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/c-logo-hell.svg" width="122.34" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/c-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/c-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld weiss">
+        <p class="mono nebentext">Hellweiß</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/c-zeichen-hell.svg" width="208" height="208" alt="Entwurf C, Zeichen auf Hellweiß"></div>
+        <div class="probe"><img class="logo-gross" src="svg/c-logo-hell.svg" width="349.54" height="60" alt="Entwurf C, Zeichen mit Wortmarke auf Hellweiß"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/c-logo-hell.svg" width="122.34" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/c-favicon-hell.svg" width="32" height="32" alt=""><img src="svg/c-favicon-hell.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      <div class="feld dunkel">
+        <p class="mono nebentext">Dunkelblau</p>
+        <div class="probe gross"><img class="zeichen-gross" src="svg/c-zeichen-dunkel.svg" width="208" height="208" alt="Entwurf C, Zeichen auf Dunkelblau"></div>
+        <div class="probe"><img class="logo-gross" src="svg/c-logo-dunkel.svg" width="349.54" height="60" alt="Entwurf C, Zeichen mit Wortmarke auf Dunkelblau"></div>
+        <dl class="reihe">
+          <div><dt class="mono nebentext">Kopfzeile</dt><dd><img class="kopfgroesse" src="svg/c-logo-dunkel.svg" width="122.34" height="21" alt=""></dd></div>
+          <div><dt class="mono nebentext">Favicon 32 und 16</dt><dd class="klein-bilder"><img src="svg/c-favicon-dunkel.svg" width="32" height="32" alt=""><img src="svg/c-favicon-dunkel.svg" width="16" height="16" alt=""></dd></div>
+        </dl>
+      </div>
+      </div>
+      <div class="zusatz">
+        <figure class="hell">
+          <img src="svg/c-favicon-hell.svg" width="180" height="180" alt="Entwurf C, Favicon für hellen Grund in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, heller Grund</figcaption>
+        </figure>
+        <figure class="dunkel">
+          <img src="svg/c-favicon-dunkel.svg" width="180" height="180" alt="Entwurf C, Favicon für Dunkelblau in 180 Pixel">
+          <figcaption class="mono nebentext">180 px, Dunkelblau</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-dunkel"><img src="svg/c-zeichen-dunkel.svg" width="112" height="112" alt="Entwurf C als rundes Profilbild, dunkel"></div>
+          <figcaption class="mono nebentext">Profilbild, dunkel</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil profil-hell"><img class="randlos" src="svg/c-zeichen-hell.svg" width="206" height="206" alt="Entwurf C als rundes Profilbild, hell"></div>
+          <figcaption class="mono nebentext">Profilbild, hell</figcaption>
+        </figure>
+        <figure class="hell">
+          <div class="profil-reihe"><div class="profil profil-dunkel mini"><img src="svg/c-zeichen-dunkel.svg" width="28" height="28" alt=""></div><div class="profil profil-hell mini"><img class="randlos" src="svg/c-zeichen-hell.svg" width="50" height="50" alt=""></div></div>
+          <figcaption class="mono nebentext">Profilbild in 44 px</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="entwurf abschnitt-klein" id="vergleich" aria-labelledby="titel-vergleich">
+    <div class="breite">
+      <div class="entwurf-kopf">
+        <h2 id="titel-vergleich">Vergleich</h2>
+        <p class="vorspann">So klein steht das Zeichen im Browser. A und B sitzen auf einer Kachel, die in hellen Leisten dunkel und in dunklen Leisten hell ist. C steht frei. Darunter die drei Logos in gleicher Höhe.</p>
+      </div>
+      <div class="vergleich">
+        <div class="leiste weiss">
+          <p class="mono nebentext">Helle Browser-Leiste, 16 px</p>
+          <ul class="reiter">
+            <li><img src="/favicon.svg" width="16" height="16" alt=""><span>Heute</span></li>
+            <li><img src="svg/a-favicon-hell.svg" width="16" height="16" alt=""><span>Entwurf A</span></li>
+            <li><img src="svg/b-favicon-hell.svg" width="16" height="16" alt=""><span>Entwurf B</span></li>
+            <li><img src="svg/c-favicon-hell.svg" width="16" height="16" alt=""><span>Entwurf C</span></li>
+          </ul>
+        </div>
+        <div class="leiste schwarz">
+          <p class="mono nebentext">Dunkle Browser-Leiste, 16 px</p>
+          <ul class="reiter">
+            <li><img src="/favicon.svg" width="16" height="16" alt=""><span>Heute</span></li>
+            <li><img src="svg/a-favicon-dunkel.svg" width="16" height="16" alt=""><span>Entwurf A</span></li>
+            <li><img src="svg/b-favicon-dunkel.svg" width="16" height="16" alt=""><span>Entwurf B</span></li>
+            <li><img src="svg/c-favicon-dunkel.svg" width="16" height="16" alt=""><span>Entwurf C</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="alle">
+        <div><p class="mono nebentext">Entwurf A</p><img src="svg/a-logo-hell.svg" width="200.63" height="34" alt="Entwurf A, Zeichen mit Wortmarke"></div>
+        <div><p class="mono nebentext">Entwurf B</p><img src="svg/b-logo-hell.svg" width="197.79" height="34" alt="Entwurf B, Zeichen mit Wortmarke"></div>
+        <div><p class="mono nebentext">Entwurf C</p><img src="svg/c-logo-hell.svg" width="198.07" height="34" alt="Entwurf C, Zeichen mit Wortmarke"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

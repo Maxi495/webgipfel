@@ -30,11 +30,12 @@ main:focus { outline: none; }
   letter-spacing: var(--lw-h3);
   text-decoration: none;
 }
-/* Der Punkt nimmt die Akzent-Rolle: Alpenblau auf hellem Grund, Hellweiß auf Dunkelblau (Nachtregel) */
-.wortmarke-punkt { color: var(--akzent); }
+/* Der Punkt (.wortmarke-punkt) ist ein Kreis in der Akzent-Rolle, siehe grund.css:
+   Alpenblau auf hellem Grund, Hellweiß auf Dunkelblau (Nachtregel) */
 
-/* ---- Menü-Knopf: Wort „Menü“ und ein Quadrat mit drei Strichen. Liegt fest oben rechts, bündig mit der
-   Inhaltsbreite. Über dunklen Abschnitten setzt site.js die Klasse „dunkel“, dann kippen die Rollen. ---- */
+/* ---- Menü-Knopf: Wort „Menü“ und ein runder Knopf mit drei Strichen (der Punkt der Marke, rund wie auf der
+   alten Seite). Liegt fest oben rechts, bündig mit der Inhaltsbreite. Über dunklen Abschnitten setzt site.js
+   die Klasse „dunkel“, dann kippen die Rollen. ---- */
 .menueknopf {
   position: fixed;
   top: calc((var(--kopf-hoehe) - var(--ziel)) / 2);
@@ -49,6 +50,9 @@ main:focus { outline: none; }
   view-transition-name: menueknopf;
 }
 .menueknopf, .menueknopf.dunkel { background: none; }
+/* Fokus als Ring um den runden Knopf (das Wort blendet beim Scrollen aus) */
+.menueknopf:focus-visible { outline: none; }
+.menueknopf:focus-visible .menueknopf-symbol { outline: var(--strich-fokus) solid var(--fokus); outline-offset: 3px; }
 .menueknopf-wort {
   font-size: var(--gr-label);
   font-weight: var(--gewicht-stark);
@@ -57,14 +61,14 @@ main:focus { outline: none; }
   text-transform: uppercase;
   transition: opacity var(--dauer-kurz), transform var(--dauer-mittel) var(--verlauf-aus);
 }
-/* Beim Scrollen bleibt nur das Quadrat; der Name „Menü“ bleibt für Bildschirmleser erhalten */
+/* Beim Scrollen bleibt nur der runde Knopf; der Name „Menü“ bleibt für Bildschirmleser erhalten */
 .ist-gescrollt .menueknopf:not(.menueknopf-zu) .menueknopf-wort { opacity: 0; transform: translateX(var(--abstand-2)); }
 .menueknopf-symbol {
   position: relative;
   flex: none;
   width: var(--ziel);
   height: var(--ziel);
-  border-radius: var(--ecke);
+  border-radius: 50%;
   background: var(--knopf-grund);
   color: var(--knopf-text);
   transition: background-color var(--dauer-kurz), color var(--dauer-kurz);
@@ -72,8 +76,8 @@ main:focus { outline: none; }
 .menueknopf-symbol i {
   position: absolute;
   top: 50%;
-  left: 13px;
-  right: 13px;
+  left: calc(var(--abstand-3) + 1px);
+  right: calc(var(--abstand-3) + 1px);
   height: 1.5px;
   margin-top: -.75px;
   background: currentColor;
@@ -100,28 +104,6 @@ main:focus { outline: none; }
 .pfad-link:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .pfad-eintrag[aria-current] { color: var(--text); }
 
-/* ---- Vorläufige Grundform der Knöpfe, bis der Baustein „knopf“ (F3) da ist. a:where(…) wiegt nur so viel
-   wie „a“, jede Klassen-Regel aus bausteine.css geht vor. Knöpfe stehen im ersten Bildschirm, daher hier oben. ---- */
-:where(.knopfgruppe-knoepfe) { display: flex; flex-wrap: wrap; gap: var(--abstand-3); }
-a:where(.knopf), button:where(.knopf) {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ziel);
-  padding: var(--abstand-3) var(--abstand-5);
-  border: var(--strich) solid transparent;
-  border-radius: var(--ecke);
-  font-size: var(--gr-klein);
-  font-weight: var(--gewicht-stark);
-  line-height: 1.2;
-  text-decoration: none;
-}
-a:where(.knopf-haupt), button:where(.knopf-haupt) { background-color: var(--knopf-grund); color: var(--knopf-text); }
-a:where(.knopf-ruhig), button:where(.knopf-ruhig) { border-color: var(--linie-stark); color: var(--text); }
-:where(.knopf-fuellung) { display: none; }
-:where(.sicherheiten) { margin-top: var(--abstand-3); font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
-
 /* ---- Fester Knopf „Projekt anfragen“ am Handy: unten, erscheint beim Scrollen (site.js setzt „ist-sichtbar“) ---- */
 .handyknopf {
   position: fixed;
@@ -137,6 +119,8 @@ a:where(.knopf-ruhig), button:where(.knopf-ruhig) { border-color: var(--linie-st
 .handyknopf.ist-sichtbar { visibility: visible; transform: none; transition-delay: 0s; }
 .handyknopf .knopf { width: 100%; min-height: 3rem; }
 @media (min-width: 600px) { .handyknopf { display: none; } }
+/* Fokus und Sprungziele nicht unter dem Handy-Knopf: der Browser scrollt sie darüber */
+@media (max-width: 599px) { html[data-mit-handyknopf] { scroll-padding-bottom: calc(3rem + var(--abstand-3) + var(--abstand-5)); } }
 
 /* @kritisch-ende */
 
@@ -234,12 +218,15 @@ a:where(.knopf-ruhig), button:where(.knopf-ruhig) { border-color: var(--linie-st
 
 /* ---- Fuß auf Dunkelblau: Satz, Panorama, Spalten, unterste Zeile ---- */
 .fuss { padding-top: var(--abschnitt); overflow: hidden; }
+/* Endet die Seite mit einem dunklen Abschnitt (Abschluss), teilen sich beide den Abstand wie gleichfarbige Nachbarn */
+main:has(> .dunkel:last-child) ~ .fuss { padding-top: 0; }
 .fuss-satz {
-  max-width: 19em;
-  font-size: var(--gr-h2);
-  font-weight: var(--gewicht-kopf);
-  line-height: var(--zh-h2);
-  letter-spacing: var(--lw-h2);
+  max-width: 26em;
+  font-size: var(--gr-vorspann);
+  font-weight: var(--gewicht-text);
+  line-height: var(--zh-vorspann);
+  letter-spacing: var(--lw-h4);
+  color: var(--nebentext);
   text-wrap: balance;
 }
 .fuss-panorama { margin-top: var(--abstand-8); }
@@ -257,6 +244,7 @@ a:where(.knopf-ruhig), button:where(.knopf-ruhig) { border-color: var(--linie-st
 .fuss-liste li { max-width: none; hyphens: manual; }
 .fuss-link {
   display: inline-block;
+  min-width: var(--ziel);
   padding-block: var(--abstand-1);
   color: var(--text);
   text-align: left;

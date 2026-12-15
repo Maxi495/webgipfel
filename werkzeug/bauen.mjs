@@ -4,7 +4,7 @@
 //   node werkzeug/bauen.mjs                 alle Seiten aus quelle/seiten/ bauen
 //   node werkzeug/bauen.mjs --pruefen       nur prüfen, ob das fertige HTML zu den Quellen passt (schreibt nichts)
 //   node werkzeug/bauen.mjs --platzhalter   alle Stellen mit data-platzhalter auflisten
-//   node werkzeug/bauen.mjs --ersetzen seo.html   eine Seite der alten Website bewusst ersetzen
+//   node werkzeug/bauen.mjs --ersetzen seo.html   eine Seite der alten Website bewusst ersetzen (Name direkt danach)
 //
 // Aus quelle/seiten/<pfad>.html wird <pfad>.html im Wurzelordner (dort liefert Vercel aus).
 // Gemeinsame Teile und Texte: quelle/teile/. Anleitung: werkzeug/LIESMICH.md
@@ -78,28 +78,32 @@ function verkleinere(css) {
 }
 
 /* ---------- Texte, Vorlagen, CSS ---------- */
-let texte;
-try { texte = JSON.parse(lies(join(TEILE, 'texte.json'), 'Die Text-Tabelle')); }
-catch (e) { if (e instanceof Fehler) throw e; fehler('quelle/teile/texte.json', `ist kein gültiges JSON (${e.message})`); }
-const KENNUNGEN = texte.leistungen.map(l => l.kennung);
+// Wird erst im Ablauf (im try) geladen, damit kaputte Dateien eine deutsche Meldung statt eines Absturzes ergeben.
+let texte, KENNUNGEN, cssKritisch, cssSpaeterDatei, CSS_ADRESSE, JS_ADRESSE;
 const vorlage = {};
-for (const n of ['seite', 'kopf', 'kopfzeile', 'pfad', 'knoepfe', 'knopf', 'handyknopf', 'fuss']) vorlage[n] = lies(join(TEILE, n + '.html'), `Die Vorlage „${n}.html“`);
+function ladeAlles() {
+  try { texte = JSON.parse(lies(join(TEILE, 'texte.json'), 'Die Text-Tabelle')); }
+  catch (e) { if (e instanceof Fehler) throw e; fehler('quelle/teile/texte.json', `ist kein gültiges JSON (${e.message})`); }
+  if (!Array.isArray(texte.leistungen) || !texte.seiten || !texte.sprachen) fehler('quelle/teile/texte.json', 'braucht die Teile „leistungen“, „seiten“ und „sprachen“.');
+  KENNUNGEN = texte.leistungen.map(l => l.kennung);
+  for (const n of ['seite', 'kopf', 'kopfzeile', 'pfad', 'knoepfe', 'knopf', 'handyknopf', 'fuss']) vorlage[n] = lies(join(TEILE, n + '.html'), `Die Vorlage „${n}.html“`);
 
-let cssKritisch = '', cssSpaeter = '';
-for (const { datei, ohneMarke, pflicht } of CSS_DATEIEN) {
-  const pfad = join(WURZEL, datei);
-  if (!existsSync(pfad)) { if (pflicht) fehler(null, `CSS-Datei fehlt: ${datei}`); continue; }
-  const css = readFileSync(pfad, 'utf8');
-  const stelle = css.indexOf(MARKE_KRITISCH);
-  if (stelle >= 0) { cssKritisch += css.slice(0, stelle) + '\n'; cssSpaeter += css.slice(stelle + MARKE_KRITISCH.length) + '\n'; }
-  else if (ohneMarke === 'kritisch') cssKritisch += css + '\n';
-  else cssSpaeter += css + '\n';
+  let kritisch = '', spaeter = '';
+  for (const { datei, ohneMarke, pflicht } of CSS_DATEIEN) {
+    const pfad = join(WURZEL, datei);
+    if (!existsSync(pfad)) { if (pflicht) fehler(null, `CSS-Datei fehlt: ${datei}`); continue; }
+    const css = readFileSync(pfad, 'utf8');
+    const stelle = css.indexOf(MARKE_KRITISCH);
+    if (stelle >= 0) { kritisch += css.slice(0, stelle) + '\n'; spaeter += css.slice(stelle + MARKE_KRITISCH.length) + '\n'; }
+    else if (ohneMarke === 'kritisch') kritisch += css + '\n';
+    else spaeter += css + '\n';
+  }
+  cssKritisch = verkleinere(kritisch);
+  cssSpaeterDatei = '/* Erzeugt von werkzeug/bauen.mjs aus dem nicht eingebetteten Teil der CSS-Dateien. Nicht von Hand ändern. */\n' + verkleinere(spaeter) + '\n';
+  const jsInhalt = lies(join(WURZEL, JS), 'Das Skript');
+  CSS_ADRESSE = `/${CSS_SPAETER}?v=${hash(cssSpaeterDatei)}`;
+  JS_ADRESSE = `/${JS}?v=${hash(jsInhalt)}`;
 }
-cssKritisch = verkleinere(cssKritisch);
-const cssSpaeterDatei = '/* Erzeugt von werkzeug/bauen.mjs aus dem nicht eingebetteten Teil der CSS-Dateien. Nicht von Hand ändern. */\n' + verkleinere(cssSpaeter) + '\n';
-const jsInhalt = lies(join(WURZEL, JS), 'Das Skript');
-const CSS_ADRESSE = `/${CSS_SPAETER}?v=${hash(cssSpaeterDatei)}`;
-const JS_ADRESSE = `/${JS}?v=${hash(jsInhalt)}`;
 
 /* ---------- Seitenquellen finden ---------- */
 function alleQuellen(ordner) {
@@ -147,7 +151,8 @@ function baueSeite(q) {
   const T = texte.sprachen[sprache];
   const art = pruefeWahl(q, kopf, 'art', ARTEN, 'seite');
   const handyknopf = pruefeWahl(q, kopf, 'handyknopf', ['ja', 'nein'], art === 'kontakt' ? 'nein' : 'ja') === 'ja';
-  const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], art === 'stilprobe' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja') === 'ja';
+  // noindex als Standard für Stilproben und die Fehlerseite
+  const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], art === 'stilprobe' || art === 'fehler' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja') === 'ja';
   const kopfFarbe = pruefeWahl(q, kopf, 'kopf', ['hell', 'dunkel'], 'hell');
   const leistung = kopf.leistung || '';
   if (leistung && !KENNUNGEN.includes(leistung)) fehler(q.name, `„leistung: ${leistung}“ ist keine Kennung. Erlaubt: ${KENNUNGEN.join(', ')}`);
@@ -203,25 +208,35 @@ function baueSeite(q) {
       : `    <li class="pfad-eintrag"><a class="pfad-link" href="${esc(p.adresse)}">${esc(p.name)}</a></li>`).join('\n'),
   }, 'pfad.html') : '';
 
-  // Inhalt: Teile einsetzen ({{seite:…}}, {{link:…}}, <!-- teil:… -->)
+  // Inhalt: Teile einsetzen ({{seite:…}}, {{link:…}}, <!-- teil:… -->).
+  // HTML-Kommentare (außer teil-Markern) sind Notizen: Marker darin zählen nicht, und sie fallen im fertigen HTML weg.
+  // Geprüft wird auf einer Fassung, in der Kommentare durch Leerzeichen gleicher Länge ersetzt sind; so stimmen die Zeilennummern.
+  const KOMMENTAR = /<!--(?!\s*teil:)[\s\S]*?-->/g;
+  const MARKER = /<!--\s*teil:([a-z-]+)((?:\s+[a-z-]+(?:=[a-z0-9-]+)?)*)\s*-->|\{\{(seite|link):([a-z0-9-]+)\}\}/g;
+  const geprueft = rohInhalt.replace(KOMMENTAR, m => m.replace(/[^\n]/g, ' '));
+  const wo = stelle => `Zeile ${versatz + zeileVon(rohInhalt, stelle)}`;
   let pfadEingesetzt = false;
-  let inhalt = rohInhalt.replace(/<!--\s*teil:([a-z-]+)((?:\s+[a-z-]+(?:=[a-z0-9-]+)?)*)\s*-->/g, (ganz, name, optText, stelle) => {
-    const wo = `Zeile ${versatz + zeileVon(rohInhalt, stelle)}`;
-    if (!TEIL_NAMEN.includes(name)) fehler(q.name, `${wo}: unbekannter Teil „${name}“. Erlaubt: ${TEIL_NAMEN.join(', ')}`);
+  const ersetze = (text, pruefen) => text.replace(MARKER, (ganz, name, optText, art, k, stelle) => {
+    if (art) return esc(art === 'seite' ? seite(k, wo(stelle)) : link(k));
+    if (!TEIL_NAMEN.includes(name)) fehler(q.name, `${wo(stelle)}: unbekannter Teil „${name}“. Erlaubt: ${TEIL_NAMEN.join(', ')}`);
     const opt = Object.fromEntries(optText.trim().split(/\s+/).filter(Boolean).map(o => o.split('=')));
-    for (const k of Object.keys(opt)) if (!['leistung', 'ohne-leistung'].includes(k)) fehler(q.name, `${wo}: unbekannte Angabe „${k}“ bei teil:${name}. Erlaubt: leistung=<kennung>, ohne-leistung`);
-    if (opt.leistung && !KENNUNGEN.includes(opt.leistung)) fehler(q.name, `${wo}: „leistung=${opt.leistung}“ ist keine Kennung. Erlaubt: ${KENNUNGEN.join(', ')}`);
+    for (const o of Object.keys(opt)) if (!['leistung', 'ohne-leistung'].includes(o)) fehler(q.name, `${wo(stelle)}: unbekannte Angabe „${o}“ bei teil:${name}. Erlaubt: leistung=<kennung>, ohne-leistung`);
+    if (opt.leistung && !KENNUNGEN.includes(opt.leistung)) fehler(q.name, `${wo(stelle)}: „leistung=${opt.leistung}“ ist keine Kennung. Erlaubt: ${KENNUNGEN.join(', ')}`);
+    if (name === 'pfad' && !pfad.length) fehler(q.name, `${wo(stelle)}: teil:pfad steht in der Seite, aber „pfad:“ fehlt im Kopfblock.`);
+    if (pruefen) return ganz.replace(/[^\n]/g, ' ');
     const l = 'ohne-leistung' in opt ? '' : (opt.leistung || leistung);
-    if (name === 'pfad') { if (!pfad.length) fehler(q.name, `${wo}: teil:pfad steht in der Seite, aber „pfad:“ fehlt im Kopfblock.`); pfadEingesetzt = true; return pfadHtml.trim(); }
+    if (name === 'pfad') { pfadEingesetzt = true; return pfadHtml.trim(); }
     if (name === 'knopf-anfrage') return knopf('anfrage', l);
     if (name === 'knopf-termin') return knopf('termin');
     if (name === 'sicherheiten') return `<p class="sicherheiten">${esc(T.sicherheiten)}</p>`;
     return fuelle(vorlage.knoepfe, { 'knopf-anfrage': knopf('anfrage', l), 'knopf-termin': knopf('termin'), sicherheiten: T.sicherheiten }, 'knoepfe.html').trim();
   });
-  inhalt = inhalt.replace(/\{\{(seite|link):([a-z0-9-]+)\}\}/g, (_, art, k, stelle) =>
-    esc(art === 'seite' ? seite(k, `Zeile ${versatz + zeileVon(inhalt, stelle)}`) : link(k)));
-  const rest = inhalt.match(/\{\{[^}]*\}\}|<!--\s*teil[^>]*-->/);
-  if (rest) fehler(q.name, `Zeile ${versatz + zeileVon(inhalt, rest.index)}: „${rest[0]}“ ist kein bekannter Marker.`);
+  // 1. Prüfen (Zeilennummern aus der Quelle), 2. Reste suchen, 3. Einsetzen ohne Kommentare
+  const nachPruefung = ersetze(geprueft, true);
+  const rest = nachPruefung.match(/\{\{[^}]*\}\}|<!--\s*teil[^>]*-->/);
+  if (rest) fehler(q.name, `${wo(rest.index)}: „${rest[0]}“ ist kein bekannter Marker.`);
+  const knoepfeZahl = (geprueft.match(/<!--\s*teil:knoepfe\b/g) || []).length;
+  let inhalt = ersetze(rohInhalt.replace(KOMMENTAR, ''), false);
   if (/<main[\s>]/.test(inhalt)) fehler(q.name, 'Die Seitenquelle enthält <main>. Das setzt das Skript selbst; in die Quelle gehört nur der Inhalt.');
   if (/<h1[\s>]/.test(inhalt) && (inhalt.match(/<h1[\s>]/g) || []).length > 1) warne(q.name, 'mehr als eine Hauptüberschrift (<h1>).');
 
@@ -297,6 +312,16 @@ function baueSeite(q) {
   }, 'seite.html');
   html = html.replace('<!doctype html>\n', `<!doctype html>\n${KENNZEICHEN} aus ${q.name}. Nicht hier ändern, sondern in der Quelle. -->\n`);
   if (handyknopf) html = html.replace('<html ', '<html data-mit-handyknopf ');
+
+  // Hinweise (brechen nicht ab): fehlende Pfad-Anzeige, fehlende Knöpfe, doppelte id, Bilder ohne alt
+  const startseite = q.adresse === texte.seiten.start.de || q.adresse === texte.seiten.start.en;
+  if (!startseite && !pfad.length && !['fehler', 'stilprobe'].includes(art)) warne(q.name, 'Unterseite ohne „pfad:“ im Kopfblock (Pfad-Anzeige fehlt).');
+  if (knoepfeZahl < 2 && !['recht', 'fehler', 'stilprobe', 'kontakt'].includes(art)) warne(q.name, `<!-- teil:knoepfe --> steht ${knoepfeZahl}-mal in der Seite; jede Seite braucht die Knöpfe im Einstieg und am Ende.`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  const doppelt = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (doppelt.length) warne(q.name, `doppelte id: ${doppelt.join(', ')}`);
+  const ohneAlt = (html.match(/<img\b(?![^>]*\salt=)[^>]*>/g) || []).length;
+  if (ohneAlt) warne(q.name, `${ohneAlt} Bild(er) ohne alt-Angabe (Schmuck: alt="").`);
   return html.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n');
 }
 
@@ -318,16 +343,25 @@ function platzhalter() {
 const args = process.argv.slice(2);
 const bekannt = ['--pruefen', '--platzhalter', '--ersetzen', '--hilfe', '-h'];
 try {
-  for (const a of args) if (a.startsWith('-') && !bekannt.includes(a)) fehler(null, `unbekannte Angabe „${a}“. Möglich: --pruefen, --platzhalter, --ersetzen <datei>, --hilfe`);
+  // Nur das Wort direkt nach --ersetzen darf eine alte Seite freigeben; jede andere Angabe bricht ab.
+  const ersetzen = new Set();
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--ersetzen') {
+      const ziel = args[i + 1];
+      if (!ziel || ziel.startsWith('-')) fehler(null, '--ersetzen braucht direkt danach den Namen der Seite, z. B. --ersetzen seo.html');
+      ersetzen.add(ziel.replace(/^\//, ''));
+      i++;
+    } else if (!bekannt.includes(a)) fehler(null, `unbekannte Angabe „${a}“. Möglich: --pruefen, --platzhalter, --ersetzen <datei>, --hilfe`);
+  }
   if (args.includes('--hilfe') || args.includes('-h')) {
     console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split("\n").slice(1, 10).map(z => z.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(0);
   }
   if (args.includes('--platzhalter')) { platzhalter(); process.exit(0); }
   const pruefen = args.includes('--pruefen');
-  const ersetzen = new Set(args.filter(a => !a.startsWith('-')).map(a => a.replace(/^\//, '')));
-  if (args.includes('--ersetzen') && !ersetzen.size) fehler(null, '--ersetzen braucht den Namen der Seite, z. B. --ersetzen seo.html');
   if (!quellen.length) fehler(null, 'keine Seitenquellen in quelle/seiten/ gefunden.');
+  ladeAlles();
 
   const ergebnis = [{ ziel: CSS_SPAETER, html: cssSpaeterDatei, name: 'CSS' }];
   for (const q of quellen) ergebnis.push({ ziel: q.pfad, html: baueSeite(q), name: q.name });
@@ -348,6 +382,19 @@ try {
     mkdirSync(dirname(pfad), { recursive: true });
     writeFileSync(pfad, html);
     console.log(`geschrieben: ${ziel}`);
+  }
+  // Gebaute Seiten (mit Kennzeile), zu denen es keine Quelle mehr gibt
+  const ziele = new Set(quellen.map(q => q.pfad));
+  const AUSLASSEN = new Set(['node_modules', '.git', 'quelle', 'werkzeug', 'planung', 'referenzen', 'archiv', '.scratch', 'Bilder Webgipfel', 'assets', 'api', 'supabase', 'brag-output', '.impeccable', '.vercel']);
+  const suche = ordner => readdirSync(ordner, { withFileTypes: true }).flatMap(e => {
+    const p = join(ordner, e.name);
+    if (e.isDirectory()) return AUSLASSEN.has(e.name) ? [] : suche(p);
+    return e.name.endsWith('.html') ? [p] : [];
+  });
+  for (const p of suche(WURZEL)) {
+    const r = rel(p);
+    if (ziele.has(r)) continue;
+    if (readFileSync(p, 'utf8').slice(0, 300).includes(KENNZEICHEN)) warne(r, 'gebaute Seite ohne Quelle (Quelle gelöscht oder umbenannt?). Bitte prüfen und von Hand nach ~/Archiv verschieben.');
   }
   for (const w of warnungen) console.log('Hinweis: ' + w);
   if (pruefen) {

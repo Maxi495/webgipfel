@@ -1,14 +1,15 @@
-<!-- Teil: Sprunglink, Kopfzeile (Wortmarke links, Menü-Knopf rechts) und Vollbild-Menü. -->
+<!-- Teil: Sprunglink, Kopfzeile (Wortmarke links, Menü-Knopf rechts) und Vollbild-Menü.
+     Ohne JavaScript ist der Menü-Knopf ein Link zum Fuß (dort stehen alle Ziele); site.js macht daraus den Knopf. -->
 <a class="sprunglink" href="#inhalt">{{sprunglink}}</a>
 <header class="kopf{{kopf-klasse}}">
   <div class="kopf-zeile breite">
     <a class="wortmarke" href="{{start}}" aria-label="{{logo-name}}">webgipfel<span class="wortmarke-punkt">.</span></a>
   </div>
 </header>
-<button class="menueknopf{{kopf-klasse}}" type="button" aria-expanded="false" aria-controls="menue" data-menue-auf>
+<a class="menueknopf{{kopf-klasse}}" href="#fuss" data-menue-auf>
   <span class="menueknopf-wort">{{menue-wort}}</span>
   <span class="menueknopf-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-</button>
+</a>
 <div class="menue weiss" id="menue" role="dialog" aria-modal="true" aria-label="{{menue-name}}" hidden>
   <div class="menue-kopf breite">
     <a class="wortmarke" href="{{start}}" aria-label="{{logo-name}}">webgipfel<span class="wortmarke-punkt">.</span></a>

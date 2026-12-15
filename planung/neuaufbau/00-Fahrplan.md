@@ -49,6 +49,8 @@ Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
 
 - 14.12.2026: **Bau begonnen** (Auftrag von Maxi im Chat: Phase 1 beginnen und danach bis zum Ende weitermachen, ohne auf die Haltepunkte zu warten; Push, Merge, Live-Gang, Kostenpflichtiges und fremde Konten weiter nur auf Maxis Ja). Branch `neuaufbau` angelegt (ab `origin/main`), aufgeräumt (Prompts, „social media“, KI-PNG nach `Material/`; archivierte Kundenstimmen nach `~/Archiv`), Planung als Kopie in `website/planung/neuaufbau/`. Neue Begleitdateien: `Entscheidungen-Bau.md` (jede Bau-Entscheidung mit Grund) und `Platzhalter.md`. Phase 1 (Fundament, Stilprobe, 3D-Test, Logo-Entwürfe) läuft.
 
+- 15.12.2026: **Phase 1 (Fundament) abgeschlossen**, lokal gesichert auf `neuaufbau`: `PRODUCT.md` und `DESIGN.md` neu, Design-Werte, Gerüst, Bausteine, Hilfsskript `werkzeug/bauen.mjs`, Stilprobe (`/stilprobe/`), 3D-Test (Empfehlung CSS-3D), drei Logo-Entwürfe (vorläufig C „Punkt mit Grat“), Schrift Host Grotesk und Geist Mono. Drei Prüfer, 45 Befunde, 39 behoben. Dazu fertig: Texte und Stichpunkte der zehn Leistungen (`Texte/leistungen/`, `Stichpunkte-Leistungen.md`). Das Nutzungs-Limit bestimmt das Tempo; Arbeitsweise und Stand in `STAND-Bau.md`. Als Nächstes Phase 2: Startseite, Bilder und Videos, Symbole, Referenzseiten.
+
 ## Grundlagen, die es schon gibt
 
 - `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).

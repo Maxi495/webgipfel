@@ -60,9 +60,21 @@
   /* ---- Menü: Vollbild, Fokus bleibt drin, Escape schließt, Fokus kehrt zum Menü-Knopf zurück ---- */
   teil('menue', () => {
     const menue = document.getElementById('menue');
-    const auf = document.querySelector('[data-menue-auf]');
+    let auf = document.querySelector('[data-menue-auf]');
     const zu = menue && menue.querySelector('[data-menue-zu]');
     if (!menue || !auf || !zu) return;
+    // Ohne Skript ist der Menü-Knopf ein Link zum Fuß. Mit Skript wird er ein echter Knopf.
+    if (auf.tagName === 'A') {
+      const knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = auf.className;
+      knopf.dataset.menueAuf = '';
+      knopf.setAttribute('aria-expanded', 'false');
+      knopf.setAttribute('aria-controls', 'menue');
+      knopf.append(...auf.childNodes);
+      auf.replaceWith(knopf);
+      auf = knopf;
+    }
     let zuletzt = null, schliessTimer = 0;
     const fokussierbar = () => [...menue.querySelectorAll('a[href], button:not([disabled])')].filter(n => n.offsetParent !== null);
 
@@ -254,51 +266,62 @@
   const ms = name => parseFloat(wert(name)) || 0;
   const sparen = () => !!(navigator.connection && navigator.connection.saveData);
 
-  /* ---- Nummern-Leiste am Rand (ab 900 px): Abschnitte mit data-leiste="Name" und id. Zeigt, wo man ist,
-     und füllt eine Linie mit dem Scrollen. Für Bildschirmleser und Tastatur unsichtbar: Sie ist nur eine
-     Abkürzung zu Abschnitten, die ohnehin der Reihe nach kommen. ---- */
+  /* ---- Nummern-Leiste am linken Rand (ab 1200 px): Abschnitte mit data-leiste="Name" und id. Oben die Nummer
+     des aktuellen Abschnitts, unten die des letzten; dazwischen wandert der Punkt von Marke zu Marke.
+     Für Bildschirmleser und Tastatur unsichtbar: Sie ist nur eine Abkürzung zu Abschnitten, die ohnehin der
+     Reihe nach kommen. ---- */
   teil('nummernleiste', () => {
     const abschnitte = [...document.querySelectorAll('main [data-leiste][id]')];
     if (abschnitte.length < 2) return;
+    const nummer = (a, i) => ((a.querySelector('.nummer > .ziffern') || {}).textContent || String(i + 1).padStart(2, '0')).trim();
     const leiste = document.createElement('nav');
     leiste.className = 'leiste';
     leiste.setAttribute('aria-hidden', 'true');
-    const liste = document.createElement('ol');
-    liste.className = 'leiste-liste';
+    leiste.innerHTML = '<span class="leiste-jetzt"></span><ol class="leiste-spur"></ol><span class="leiste-ende"></span>';
+    const [jetztFeld, spur, endeFeld] = leiste.children;
+    endeFeld.textContent = nummer(abschnitte[abschnitte.length - 1], abschnitte.length - 1);
     const links = abschnitte.map((a, i) => {
-      const nr = (a.querySelector('.nummer > .ziffern') || {}).textContent || String(i + 1).padStart(2, '0');
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.className = 'leiste-link';
       link.href = '#' + a.id;
       link.tabIndex = -1;
-      link.innerHTML = '<span class="leiste-nummer"></span><span class="leiste-name"></span>';
-      link.firstChild.textContent = nr.trim();
-      link.lastChild.textContent = a.dataset.leiste;
+      link.innerHTML = '<span class="leiste-name"></span>';
+      link.firstChild.textContent = `${nummer(a, i)} ${a.dataset.leiste}`;
       link.addEventListener('click', e => { e.preventDefault(); a.scrollIntoView({ behavior: wg.ruhig() ? 'auto' : 'smooth' }); });
       li.append(link);
-      liste.append(li);
+      spur.append(li);
       return link;
     });
-    const spur = document.createElement('span');
-    spur.className = 'leiste-spur';
-    spur.innerHTML = '<span class="leiste-fortschritt"></span>';
-    leiste.append(liste, spur);
+    const punkt = document.createElement('span');
+    punkt.className = 'leiste-punkt';
+    spur.append(punkt);
     document.body.append(leiste);
-    const fuellung = spur.firstChild;
     const fuss = document.querySelector('.fuss');
-    let aktiv = -1;
+    const breit = matchMedia('(min-width: 1200px)');
+    let aktiv = -1, schritt = 0;
     const pruefe = () => {
-      const ganz = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      fuellung.style.transform = `scaleY(${Math.min(1, scrollY / ganz).toFixed(4)})`;
+      if (!breit.matches) return;                                // ausgeblendet: nichts rechnen
+      if (!schritt) schritt = links[0].offsetHeight || 24;
+      const linie = innerHeight * .4;
+      const oben = abschnitte.map(a => a.getBoundingClientRect().top);
       let jetzt = 0;
-      abschnitte.forEach((a, i) => { if (a.getBoundingClientRect().top < innerHeight * .4) jetzt = i; });
-      if (jetzt !== aktiv) { links.forEach((l, i) => l.classList.toggle('ist-aktiv', i === jetzt)); aktiv = jetzt; }
+      oben.forEach((t, i) => { if (t < linie) jetzt = i; });
+      // Anteil des aktuellen Abschnitts, der schon über der Linie liegt: so weit wandert der Punkt zur nächsten Marke
+      const naechste = jetzt + 1 < oben.length ? oben[jetzt + 1] : null;
+      const anteil = naechste === null ? 0 : Math.max(0, Math.min(1, (linie - oben[jetzt]) / Math.max(1, naechste - oben[jetzt])));
+      punkt.style.transform = `translateY(${((jetzt + anteil) * schritt).toFixed(1)}px)`;
+      if (jetzt !== aktiv) {
+        jetztFeld.textContent = nummer(abschnitte[jetzt], jetzt);
+        links.forEach((l, i) => l.classList.toggle('ist-aktiv', i === jetzt));
+        aktiv = jetzt;
+      }
       // Über dem Fuß tritt die Leiste zurück
       leiste.classList.toggle('ist-aus', !!fuss && fuss.getBoundingClientRect().top < innerHeight * .5);
       unterGrund(leiste);
     };
     wg.beimScrollen(pruefe);
+    breit.addEventListener('change', () => { schritt = 0; pruefe(); });
     pruefe();
   });
 
@@ -328,8 +351,9 @@
   });
 
   /* ---- Showreel der Projekt-Karten ([data-showreel]): Maus beim Überfahren (und Tastatur-Fokus),
-     Handy, solange die Karte gut im Bild ist (immer nur eine). Video lädt erst beim ersten Abspielen.
-     „Bewegung reduzieren“ oder Datensparen: nur Standbild. ---- */
+     Handy, sobald die Karte gut im Bild ist (immer nur eine), dort höchstens 5 Sekunden, dann wieder das
+     Standbild (was von selbst startet, darf ohne Pause-Knopf nicht länger laufen, WCAG 2.2.2).
+     Video lädt erst beim ersten Abspielen. „Bewegung reduzieren“ oder Datensparen: nur Standbild. ---- */
   teil('showreel', () => {
     const karten = [...document.querySelectorAll('[data-showreel]')];
     if (!karten.length || wg.ruhig() || sparen()) return;
@@ -356,29 +380,57 @@
       return;
     }
     if (!('IntersectionObserver' in window)) return;
-    let aktiv = null;
+    let aktiv = null, uhr = 0;
     const io = new IntersectionObserver(eintraege => {
       for (const e of eintraege) {
-        if (e.intersectionRatio >= .6 && aktiv !== e.target) { if (aktiv) halt(aktiv); aktiv = e.target; spiele(aktiv); }
-        else if (e.intersectionRatio < .6 && aktiv === e.target) { halt(aktiv); aktiv = null; }
+        if (e.intersectionRatio >= .6 && aktiv !== e.target) {
+          if (aktiv) halt(aktiv);
+          aktiv = e.target;
+          spiele(aktiv);
+          clearTimeout(uhr);
+          const k = aktiv;
+          uhr = setTimeout(() => halt(k), 5000);
+        } else if (e.intersectionRatio < .6 && aktiv === e.target) { clearTimeout(uhr); halt(aktiv); aktiv = null; }
       }
     }, { threshold: [0, .6, 1] });
     karten.forEach(k => io.observe(k));
   });
 
-  /* ---- Videos in Medien-Rahmen (video[data-video]): stumm, laden und spielen erst im Bild, stoppen außerhalb.
-     „Bewegung reduzieren“ oder Datensparen: Standbild (poster). ---- */
+  /* ---- Videos im Medium (video[data-video]): stumm, laden und spielen erst im Bild, stoppen außerhalb.
+     Ein Knopf in der Ecke hält das Video an und spielt es wieder ab (bewegte Inhalte über 5 Sekunden, WCAG 2.2.2).
+     „Bewegung reduzieren“ oder Datensparen: nur das Standbild (img im Medium). ---- */
   teil('videos', () => {
     const videos = [...document.querySelectorAll('video[data-video]')];
     if (!videos.length || wg.ruhig() || sparen() || !('IntersectionObserver' in window)) return;
+    const en = html.lang === 'en';
+    const name = { an: en ? 'Pause video' : 'Video anhalten', aus: en ? 'Play video' : 'Video abspielen' };
+    const spiele = v => {
+      if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+      const p = v.play();
+      if (p) p.catch(() => {});
+    };
+    for (const v of videos) {
+      const knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = 'medium-knopf';
+      knopf.innerHTML = '<svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pause"/></svg>';
+      const zeige = () => {
+        knopf.setAttribute('aria-label', v.angehalten ? name.aus : name.an);
+        knopf.firstChild.firstChild.setAttribute('href', `/assets/symbol/symbole.svg#${v.angehalten ? 'abspielen' : 'pause'}`);
+      };
+      knopf.addEventListener('click', () => {
+        v.angehalten = !v.angehalten;
+        if (v.angehalten) v.pause(); else spiele(v);
+        zeige();
+      });
+      zeige();
+      v.after(knopf);
+    }
     const io = new IntersectionObserver(eintraege => {
       for (const e of eintraege) {
         const v = e.target;
-        if (e.isIntersecting) {
-          if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
-          const p = v.play();
-          if (p) p.catch(() => {});
-        } else v.pause();
+        if (e.isIntersecting && !v.angehalten) spiele(v);
+        else v.pause();
       }
     }, { threshold: .4 });
     videos.forEach(v => io.observe(v));
@@ -462,17 +514,22 @@
       const ziel = box.querySelector('[data-zweiklick-ziel]') || box;
       box.querySelectorAll('[data-zweiklick-hinweis]').forEach(n => { n.hidden = true; });
       ziel.hidden = false;
-      ziel.innerHTML = '<span class="laden" role="status"><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span>Kalender lädt</span></span>';
+      const en = html.lang === 'en';
+      ziel.innerHTML = '<span class="laden" role="status"><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span></span></span>';
+      ziel.querySelector('.laden > span:last-child').textContent = box.dataset.textLaden || (en ? 'Loading calendar' : 'Kalender lädt');
       ziel.tabIndex = -1;
       ziel.focus({ preventScroll: true });
       document.dispatchEvent(new CustomEvent('webgipfel:zweiklick', { detail: { quelle } }));
       if (!/^https:\/\//.test(quelle)) {
-        setTimeout(() => { ziel.innerHTML = '<p class="zweiklick-text">In der Stilprobe wird kein fremder Inhalt geladen.</p>'; }, 1600);
+        // Ohne Adresse wird nichts geladen. Den Hinweis gibt es nur in der lokalen Vorschau (Stilprobe).
+        setTimeout(() => {
+          ziel.innerHTML = html.classList.contains('vorschau') ? '<p class="zweiklick-text">In der Vorschau wird kein fremder Inhalt geladen.</p>' : '';
+        }, 1600);
         return;
       }
       const rahmen = document.createElement('iframe');
       rahmen.className = 'zweiklick-rahmen';
-      rahmen.title = box.dataset.titel || 'Kalender';
+      rahmen.title = box.dataset.titel || (en ? 'Calendar' : 'Kalender');
       rahmen.src = quelle;
       rahmen.addEventListener('load', () => { const l = ziel.querySelector('.laden'); if (l) l.remove(); }, { once: true });
       ziel.append(rahmen);

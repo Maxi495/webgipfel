@@ -53,6 +53,7 @@
   --lw-h4: -.008em;
   --lw-label: .12em;
   --zeilenbreite: 34em;   /* etwa 70 Zeichen je Zeile */
+  --breite-schmal: 40rem; /* schmale Blöcke: Formular, Zwei-Klick, einzelne Karte */
 
   /* Abstände (4er-Schritte): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px */
   --abstand-1: .25rem;
@@ -92,6 +93,7 @@
   --verlauf-fuellung: cubic-bezier(.4, 0, 0, 1);   /* Füllung im Knopf */
   --weg: 1.5rem;            /* Strecke beim Hereingleiten */
   --staffel: 70ms;          /* Versatz von Teil zu Teil */
+  --versatz-zeile: 90ms;    /* Versatz von Zeile zu Zeile beim Moment „Zeilen aus der Maske“ */
 
   /* Reihenfolge übereinander */
   --z-leiste: 50;

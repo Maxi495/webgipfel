@@ -1,4 +1,6 @@
-const N = '/Users/maximilianpfeiffer/Projekte/Kunden/MAT-elektro technik/node_modules/';
+// Ordner node_modules mit Next.js (dort stecken Webpack und Terser). Pfad über die Umgebungsvariable NODE_MODULES angeben,
+// z. B. NODE_MODULES=/pfad/zu/projekt/node_modules node stilprobe/3d-test/werkzeug/three-verkleinern.cjs
+const N = (process.env.NODE_MODULES || require('path').join(__dirname, '..', '..', '..', 'node_modules')).replace(/\/?$/, '/');
 const { minify } = require(N + 'next/dist/compiled/terser/bundle.min.js');
 const fs = require('fs'), zlib = require('zlib');
 (async () => {
