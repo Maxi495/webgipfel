@@ -1,0 +1,85 @@
+# webgipfel
+
+> Webagentur aus München: Websites, die Anfragen bringen, mit SEO, KI und 3D.
+> Web agency from Munich: websites that bring in enquiries, with SEO, AI and 3D.
+
+webgipfel (der Name wird kleingeschrieben) ist eine Webagentur aus München, gegründet 2024 von Maximilian Pfeiffer und Aleksandar Djukic. Wer anfragt, spricht direkt mit den beiden Gründern. Die Seite gibt es auf Deutsch und auf Englisch.
+
+Für kleine Betriebe und Startups aus allen Branchen, in München und Umland und auch bundesweit.
+
+Preise und Projektdauern stehen nicht auf der Seite. Nach dem kostenlosen Erstgespräch kommt innerhalb einer Woche ein Angebot. Social-Media-Betreuung gehört nicht zum Angebot.
+
+Bedingungen:
+
+- Erstgespräch kostenlos, 30 Minuten, per Video, Telefon oder persönlich in München
+- Angebot innerhalb einer Woche nach dem Erstgespräch
+- Antwort auf Anfragen innerhalb von 24 Stunden
+- Texte sind bei Webprojekten im Preis enthalten
+- Korrekturen bis zufrieden, im vereinbarten Umfang
+- Zwischenstand im Kundenbereich „Ihr Projekt“
+- Code, Zugänge und Domain gehören dem Kunden
+- Inhalte selbst ändern auf Wunsch
+
+English: webgipfel is a web agency from Munich, founded in 2024 by Maximilian Pfeiffer and Aleksandar Djukic. If you enquire, you talk directly to the two founders. For small businesses and start-ups in every sector, in Munich and the surrounding area and across Germany. Prices and project durations are not listed; a quote follows within a week of the free initial consultation. Social media management is not part of the services.
+
+Terms:
+
+- Initial consultation free of charge, 30 minutes, by video, by phone or in person in Munich
+- Quote within a week of the initial consultation
+- Reply to enquiries within 24 hours
+- Copy is included in the price for web projects
+- Revisions until you’re satisfied, within the agreed scope
+- Progress in the client area “Your project”
+- Code, logins and domain belong to the client
+- Editing content yourself on request
+
+## Leistungen
+
+- [Websites](https://www.webgipfel.com/webdesign): Bereich Web
+- [Landing Pages](https://www.webgipfel.com/landing-pages): Bereich Web
+- [Onlineshops](https://www.webgipfel.com/onlineshops): Bereich Web
+- [SEO](https://www.webgipfel.com/seo): Bereich Sichtbarkeit
+- [Werbeanzeigen](https://www.webgipfel.com/werbeanzeigen): Bereich Sichtbarkeit; Google, Facebook, Instagram und TikTok, Einrichtung und laufende Betreuung
+- [KI-Lösungen](https://www.webgipfel.com/ki-loesungen): Bereich KI und 3D; Assistent auf der Website, Automatisierungen, KI-Beratung
+- [3D](https://www.webgipfel.com/3d): Bereich KI und 3D; 3D auf Websites, Produktmodelle, 3D für Werbung, Logos und Marke
+- [Logo und Erscheinungsbild](https://www.webgipfel.com/logo): Bereich Marke und Inhalte
+- [Texte, Fotos, Videos](https://www.webgipfel.com/inhalte): Bereich Marke und Inhalte
+- [Betreuung und Hosting](https://www.webgipfel.com/betreuung): Bereich Betreuung; monatlich, ohne Mindestlaufzeit
+- [Alle Leistungen](https://www.webgipfel.com/leistungen): Übersicht in fünf Bereichen
+
+## Projekte
+
+- [Projekte](https://www.webgipfel.com/projekte): MAT Elektrotechnik ist ein Kundenprojekt: eine Website für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen ohne Auftraggeber, also keine Kundenprojekte.
+
+## Ablauf
+
+- [Ablauf](https://www.webgipfel.com/ablauf): vier Schritte: 1 Erstgespräch und Analyse, 2 Konzept und Design, 3 Entwicklung, 4 Launch
+
+## Kontakt
+
+- [Kontakt](https://www.webgipfel.com/kontakt): Projekt anfragen, kostenloses Erstgespräch buchen oder Rückruf erbitten
+- [KI-Assistent](https://www.webgipfel.com/assistent): beantwortet Fragen zu Leistungen und Ablauf
+- [Über uns](https://www.webgipfel.com/about): die Gründer
+- [FAQ](https://www.webgipfel.com/faq): häufige Fragen
+- E-Mail: webgipfel51@gmail.com
+- Anschrift: Seitzstraße 23, 80538 München (kein Telefon)
+
+## English
+
+- [Websites](https://www.webgipfel.com/en/web-design)
+- [Landing pages](https://www.webgipfel.com/en/landing-pages)
+- [Online shops](https://www.webgipfel.com/en/online-shops)
+- [SEO](https://www.webgipfel.com/en/seo)
+- [Advertising](https://www.webgipfel.com/en/advertising)
+- [AI solutions](https://www.webgipfel.com/en/ai-solutions)
+- [3D](https://www.webgipfel.com/en/3d)
+- [Logo and visual identity](https://www.webgipfel.com/en/logo)
+- [Copy, photos, videos](https://www.webgipfel.com/en/content)
+- [Care and hosting](https://www.webgipfel.com/en/care)
+- [Services](https://www.webgipfel.com/en/services): overview in five areas
+- [Projects](https://www.webgipfel.com/en/projects): MAT Elektrotechnik is a client project. Kontorhaus, SCHLOTZ, Isarwave and Ladehof are design references, not client projects.
+- [Process](https://www.webgipfel.com/en/process): 1 Initial consultation and analysis, 2 Concept and design, 3 Development, 4 Launch
+- [Contact](https://www.webgipfel.com/en/contact): start a project, book a free 30-minute initial consultation by video, by phone or in person in Munich, or request a callback
+- [AI assistant](https://www.webgipfel.com/en/assistant)
+- [About](https://www.webgipfel.com/en/about)
+- [FAQ](https://www.webgipfel.com/en/faq)

@@ -350,7 +350,8 @@ textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: verti
   line-height: 1;
   transition: opacity var(--dauer-mittel);
 }
-.leiste, .leiste.dunkel { background: none; }
+.leiste, .leiste.dunkel, .leiste-spur.dunkel { background: none; }
+.leiste-jetzt, .leiste-ende { background-color: var(--grund); }
 @media (min-width: 1200px) { .leiste { display: flex; } }
 .menue-offen .leiste, .leiste.ist-aus { opacity: 0; pointer-events: none; }
 .leiste-jetzt { font-weight: var(--gewicht-stark); }

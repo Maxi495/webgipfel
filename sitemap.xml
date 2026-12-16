@@ -1,26 +1,214 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Gebaut mit werkzeug/bauen.mjs aus allen Quellen in quelle/seiten/. Nicht hier ändern. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.webgipfel.com/</loc></url>
-  <url><loc>https://www.webgipfel.com/3d</loc></url>
-  <url><loc>https://www.webgipfel.com/ablauf</loc></url>
-  <url><loc>https://www.webgipfel.com/about</loc></url>
-  <url><loc>https://www.webgipfel.com/assistent</loc></url>
-  <url><loc>https://www.webgipfel.com/betreuung</loc></url>
-  <url><loc>https://www.webgipfel.com/datenschutz</loc></url>
-  <url><loc>https://www.webgipfel.com/en/assistant</loc></url>
-  <url><loc>https://www.webgipfel.com/faq</loc></url>
-  <url><loc>https://www.webgipfel.com/impressum</loc></url>
-  <url><loc>https://www.webgipfel.com/inhalte</loc></url>
-  <url><loc>https://www.webgipfel.com/ki-loesungen</loc></url>
-  <url><loc>https://www.webgipfel.com/kontakt</loc></url>
-  <url><loc>https://www.webgipfel.com/landing-pages</loc></url>
-  <url><loc>https://www.webgipfel.com/leistungen</loc></url>
-  <url><loc>https://www.webgipfel.com/logo</loc></url>
-  <url><loc>https://www.webgipfel.com/onlineshops</loc></url>
-  <url><loc>https://www.webgipfel.com/projekte</loc></url>
-  <url><loc>https://www.webgipfel.com/projekte/mat-elektrotechnik</loc></url>
-  <url><loc>https://www.webgipfel.com/seo</loc></url>
-  <url><loc>https://www.webgipfel.com/webdesign</loc></url>
-  <url><loc>https://www.webgipfel.com/werbeanzeigen</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.webgipfel.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/3d</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/3d"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/3d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/3d"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/ablauf</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ablauf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/process"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ablauf"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/about"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/assistent</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/assistent"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/assistant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/assistent"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/betreuung</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/betreuung"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/betreuung"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/datenschutz</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/datenschutz"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/3d</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/3d"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/3d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/3d"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/about"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/advertising</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/advertising"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/werbeanzeigen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/werbeanzeigen"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/ai-solutions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ki-loesungen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ki-loesungen"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/assistant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/assistant"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/assistent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/assistent"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/care</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/care"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/betreuung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/betreuung"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/kontakt"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/content</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/content"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/inhalte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/inhalte"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/faq"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/landing-pages</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/landing-pages"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/landing-pages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/landing-pages"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/impressum"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/logo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/logo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/logo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/logo"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/online-shops</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/online-shops"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/onlineshops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/onlineshops"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/datenschutz"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/process</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/process"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ablauf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ablauf"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/projekte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/projekte"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/projects/mat-elektrotechnik</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/projects/mat-elektrotechnik"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/projekte/mat-elektrotechnik"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/projekte/mat-elektrotechnik"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/seo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/seo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/seo"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/leistungen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/leistungen"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/en/web-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/web-design"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/webdesign"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/webdesign"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/faq</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/faq"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/impressum</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/impressum"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/inhalte</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/inhalte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/content"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/inhalte"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/ki-loesungen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ki-loesungen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ki-loesungen"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/kontakt</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/kontakt"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/landing-pages</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/landing-pages"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/landing-pages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/landing-pages"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/leistungen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/leistungen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/leistungen"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/logo</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/logo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/logo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/logo"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/onlineshops</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/onlineshops"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/online-shops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/onlineshops"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/projekte</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/projekte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/projekte"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/projekte/mat-elektrotechnik</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/projekte/mat-elektrotechnik"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/projects/mat-elektrotechnik"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/projekte/mat-elektrotechnik"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/seo</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/seo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/seo"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/webdesign</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/webdesign"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/web-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/webdesign"/>
+  </url>
+  <url><loc>https://www.webgipfel.com/werbeanzeigen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.webgipfel.com/werbeanzeigen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/advertising"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/werbeanzeigen"/>
+  </url>
 </urlset>

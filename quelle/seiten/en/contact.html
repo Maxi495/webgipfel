@@ -1,0 +1,234 @@
+---
+titel: Start a project: web agency in Munich | webgipfel
+beschreibung: Start a project, book a free initial consultation or request a callback. webgipfel, a web agency from Munich, replies within 24 hours.
+art: kontakt
+pfad: Contact
+css: /assets/css/seiten/kontakt.css
+js: /assets/js/seiten/kontakt.js
+---
+<!-- Englische Kontaktseite (Phase 5, Agent T4), übersetzt aus quelle/seiten/kontakt.html nach Neuaufbau/Englisch-Glossar.md.
+     Aufbau, ids, Klassen, data-Attribute, Feldnamen und Platzhalter wie im Deutschen; die Kommentare dort gelten auch hier.
+     kontakt.js liest die Sprache aus <html lang="en"> und die Texte aus dem template data-kontakt-texte unten.
+     Einzige Abweichung vom Deutschen: In beiden Formularen steht ein verstecktes Feld sprache=en. Ohne JavaScript
+     schickt der Browser das Formular gewöhnlich ab, und api/kontakt.js antwortet nur mit diesem Feld englisch.
+     Mit JavaScript baut kontakt.js die Daten selbst und schickt sprache ohnehin mit. -->
+
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Intro">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">Start a project<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Contact the web agency in Munich</span>
+  </h1>
+  <fieldset class="wege" data-wege>
+    <legend class="nur-vorlesen">How would you like to start?</legend>
+    <label class="weg"><input type="radio" name="weg" value="anfrage" id="weg-wahl-anfrage" aria-controls="weg-anfrage" checked><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Start a project</span><span class="weg-text">Describe your plans. Reply within 24 hours.</span></label>
+    <label class="weg"><input type="radio" name="weg" value="termin" id="weg-wahl-termin" aria-controls="weg-termin"><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Free initial consultation</span><span class="weg-text">30 minutes by video, by phone or in person in Munich.</span></label>
+    <label class="weg"><input type="radio" name="weg" value="rueckruf" id="weg-wahl-rueckruf" aria-controls="weg-rueckruf"><span class="weg-ring" aria-hidden="true"></span><span class="weg-name">Callback</span><span class="weg-text">You leave your number and webgipfel calls you back.</span></label>
+  </fieldset>
+  <script>(function(){var w=new URLSearchParams(location.search).get('weg'),r=w&&document.getElementById('weg-wahl-'+w);if(r&&r.name==='weg')r.checked=true})()</script>
+</section>
+
+<section class="abschnitt-klein weiss s-kontakt" id="kontakt" data-leiste="Contact">
+  <div class="breite aufteilung aufteilung-gedreht">
+
+    <aside class="s-kontakt-gruender" aria-label="Your contacts">
+      <div class="s-kontakt-gesichter">
+        <figure class="s-kontakt-person">
+          <div class="medium medium-4-5"><picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-portrait-maximilian-480.avif 480w" sizes="8rem"><img src="/assets/bild/foto/ueber-uns-portrait-maximilian-480.webp" srcset="/assets/bild/foto/ueber-uns-portrait-maximilian-480.webp 480w" sizes="8rem" width="480" height="596" alt="Portrait of Maximilian Pfeiffer" fetchpriority="low" decoding="async"></picture></div>
+          <figcaption>Maximilian Pfeiffer</figcaption>
+        </figure>
+        <figure class="s-kontakt-person">
+          <div class="medium medium-4-5"><picture><source type="image/avif" srcset="/assets/bild/foto/ueber-uns-portrait-alexander-480.avif 480w" sizes="8rem"><img src="/assets/bild/foto/ueber-uns-portrait-alexander-480.webp" srcset="/assets/bild/foto/ueber-uns-portrait-alexander-480.webp 480w" sizes="8rem" width="480" height="596" alt="Portrait of Aleksandar Djukic" fetchpriority="low" decoding="async"></picture></div>
+          <figcaption>Aleksandar Djukic</figcaption>
+        </figure>
+      </div>
+      <p class="h4 s-kontakt-satz" data-fuer="anfrage">You are writing directly to Maximilian and Aleksandar.</p>
+      <p class="h4 s-kontakt-satz" data-fuer="termin">You talk directly to Maximilian, Aleksandar or both.</p>
+      <p class="h4 s-kontakt-satz" data-fuer="rueckruf">Maximilian or Aleksandar will call you back.</p>
+      <ul class="s-kontakt-zusagen">
+        <li>Reply within 24 hours</li>
+        <li>Free of charge and without obligation</li>
+      </ul>
+      <p class="s-kontakt-mail">Prefer email: <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></p>
+      <!-- F6 (Bildkonzept): nur ab 900 px, wie im Deutschen. -->
+      <div class="medium medium-4-5 s-kontakt-bild"><picture><source type="image/avif" srcset="/assets/bild/foto/kontakt-stadt-480.avif 480w, /assets/bild/foto/kontakt-stadt-960.avif 960w" sizes="22rem"><img src="/assets/bild/foto/kontakt-stadt-960.webp" srcset="/assets/bild/foto/kontakt-stadt-480.webp 480w, /assets/bild/foto/kontakt-stadt-960.webp 960w" sizes="22rem" width="960" height="1200" alt="Church tower in Haidhausen behind snow-covered trees, blue winter sky" loading="lazy" decoding="async"></picture></div>
+    </aside>
+
+    <div class="s-kontakt-teile">
+
+      <!-- Weg 1: Projekt-Anfrage in vier Schritten (wie im Deutschen). -->
+      <div class="s-kontakt-teil" id="weg-anfrage">
+        <h2 class="nur-vorlesen">Start a project</h2>
+        <noscript><div class="meldung meldung-fehler s-kontakt-ohne"><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><div><p class="meldung-titel">The form needs JavaScript.</p><p>Email your plans to <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>. You will get a reply within 24 hours.</p></div></div></noscript>
+        <form class="formular s-kontakt-formular" id="anfrage-formular" action="/api/kontakt" method="post" novalidate aria-label="Project enquiry" data-kontakt="anfrage" data-danke="{{seite:danke}}">
+          <input type="hidden" name="sprache" value="en">
+          <div class="fortschritt" data-fortschritt>
+            <p class="fortschritt-stand mono" aria-hidden="true" data-stand>Step 1 of 4 · Services</p>
+            <ol class="fortschritt-liste" aria-hidden="true">
+              <li aria-current="step">Services</li><li>Description</li><li>Contact</li><li>Send</li>
+            </ol>
+          </div>
+
+          <div class="s-kontakt-schritt" data-schritt="1">
+            <fieldset class="wahlfeld">
+              <legend><h3 class="h4 s-kontakt-schritt-titel" tabindex="-1"><span class="nur-vorlesen">Step 1 of 4: </span>What is it about?</h3></legend>
+              <p class="feld-hilfe">You can choose more than one. If you are not sure yet, choose “Not sure yet”.</p>
+              <div class="wahlen">
+                <label class="wahl"><input type="checkbox" name="leistungen" value="webdesign"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Websites</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="landing-pages"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Landing pages</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="onlineshops"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Online shops</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="seo"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>SEO</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="werbeanzeigen"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Advertising</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="ki-loesungen"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>AI solutions</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="3d"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>3D</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="logo"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Logo and visual identity</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="inhalte"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Copy, photos, videos</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="betreuung"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Care and hosting</label>
+                <label class="wahl"><input type="checkbox" name="leistungen" value="unsicher"><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>Not sure yet</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="s-kontakt-schritt" data-schritt="2" hidden>
+            <h3 class="h4 s-kontakt-schritt-titel" tabindex="-1"><span class="nur-vorlesen">Step 2 of 4: </span>What do you have in mind?</h3>
+            <div class="feld">
+              <label class="feld-name" for="a-beschreibung">Your plans</label>
+              <p class="feld-hilfe" id="a-beschreibung-hilfe">What should be built, and what is your goal? A few sentences are enough.</p>
+              <textarea class="eingabe" id="a-beschreibung" name="beschreibung" rows="6" maxlength="5000" required aria-describedby="a-beschreibung-hilfe"></textarea>
+            </div>
+          </div>
+
+          <div class="s-kontakt-schritt" data-schritt="3" hidden>
+            <h3 class="h4 s-kontakt-schritt-titel" tabindex="-1"><span class="nur-vorlesen">Step 3 of 4: </span>How can webgipfel reach you?</h3>
+            <div class="feld">
+              <label class="feld-name" for="a-name">Name</label>
+              <input class="eingabe" id="a-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+            </div>
+            <div class="feld">
+              <label class="feld-name" for="a-unternehmen">Company</label>
+              <p class="feld-hilfe" id="a-unternehmen-hilfe">If there is no company yet, the name of your venture is enough.</p>
+              <input class="eingabe" id="a-unternehmen" name="unternehmen" type="text" maxlength="160" autocomplete="organization" required aria-describedby="a-unternehmen-hilfe">
+            </div>
+            <div class="feld">
+              <label class="feld-name" for="a-email">Email</label>
+              <input class="eingabe" id="a-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" required>
+            </div>
+          </div>
+
+          <div class="s-kontakt-schritt" data-schritt="4" hidden>
+            <h3 class="h4 s-kontakt-schritt-titel" tabindex="-1"><span class="nur-vorlesen">Step 4 of 4: </span>Check and send</h3>
+            <dl class="s-kontakt-pruefen">
+              <div><dt>Services</dt><dd data-zeigt="leistungen"></dd><dd><button class="s-kontakt-aendern" type="button" data-geh="1">Edit<span class="nur-vorlesen">: Services</span></button></dd></div>
+              <div><dt>Your plans</dt><dd data-zeigt="beschreibung"></dd><dd><button class="s-kontakt-aendern" type="button" data-geh="2">Edit<span class="nur-vorlesen">: Your plans</span></button></dd></div>
+              <div><dt>Contact</dt><dd data-zeigt="kontakt"></dd><dd><button class="s-kontakt-aendern" type="button" data-geh="3">Edit<span class="nur-vorlesen">: Contact</span></button></dd></div>
+            </dl>
+            <div class="feld">
+              <label class="haken"><input type="checkbox" name="datenschutz" id="a-datenschutz" required><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span>I agree that webgipfel may store my details to handle my enquiry. More about this in the <a href="{{seite:datenschutz}}#projekt-anfrage" target="_blank" rel="noopener">privacy policy<span class="nur-vorlesen"> (opens in a new tab)</span></a>.</span></label>
+            </div>
+          </div>
+
+          <div class="s-kontakt-falle" aria-hidden="true">
+            <label for="a-webseite">Website</label>
+            <input id="a-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="s-kontakt-meldung" role="alert" data-meldung></div>
+          <div class="s-kontakt-steuerung">
+            <button class="knopf knopf-haupt" type="submit" data-weiter><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Next">Next</span></span></button>
+            <button class="knopf knopf-haupt" type="submit" data-senden hidden><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Start a project">Start a project</span></span></button>
+            <button class="knopf knopf-ruhig" type="button" data-zurueck hidden><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Back">Back</span></span></button>
+            <p class="s-kontakt-status" role="status" data-status></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Weg 2: Erstgespräch über Calendly mit Zwei-Klick (wie im Deutschen). -->
+      <div class="s-kontakt-teil" id="weg-termin">
+        <h2 class="nur-vorlesen">Free initial consultation</h2>
+        <div class="zweiklick flaeche" data-zweiklick data-quelle="" data-titel="Calendar for the initial consultation" data-text-laden="Loading calendar" data-platzhalter="Nr. 22, Calendly-Adresse fehlt: Maxi legt das Erstgespräch in Calendly an und trägt die Adresse hier in data-quelle ein">
+          <svg class="symbol" aria-hidden="true" focusable="false" data-zweiklick-hinweis><use href="/assets/symbol/symbole.svg#kalender"/></svg>
+          <p class="h4" data-zweiklick-hinweis>Free initial consultation, 30 minutes</p>
+          <p class="zweiklick-text" data-zweiklick-hinweis>By video, by phone or in person in Munich. You choose an available appointment in the calendar.</p>
+          <p class="zweiklick-text" data-zweiklick-hinweis>The calendar comes from Calendly. Data is only transferred to Calendly once you load it. More about this in the <a href="{{seite:datenschutz}}#calendly">privacy policy</a>.</p>
+          <button class="knopf knopf-haupt" type="button" data-zweiklick-laden data-zweiklick-hinweis><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Load calendar">Load calendar</span></span></button>
+          <p class="zweiklick-text" data-zweiklick-ersatz>Email <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> to say when suits you. webgipfel will then suggest an appointment.</p>
+          <noscript><p class="zweiklick-text">The calendar needs JavaScript. Email <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>, and webgipfel will arrange the appointment by email.</p></noscript>
+          <div data-zweiklick-ziel hidden></div>
+        </div>
+        <p class="s-kontakt-kalender-link" data-kalender-link hidden><a class="pfeillink" href="" target="_blank" rel="noopener"><span class="rollen"><span data-text="Open calendar in a new window">Open calendar in a new window</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg></a></p>
+        <div class="karte flaeche s-kontakt-notiz" data-frage-notiz hidden>
+          <p class="label">Your question to the assistant</p>
+          <p class="s-kontakt-frage" data-frage></p>
+          <p class="klein nebentext">It does not go to Calendly. If you would rather write, it is already in the description under “Start a project”.</p>
+        </div>
+      </div>
+
+      <!-- Weg 3: Rückruf (wie im Deutschen). -->
+      <div class="s-kontakt-teil" id="weg-rueckruf">
+        <h2 class="nur-vorlesen">Callback</h2>
+        <noscript><div class="meldung meldung-fehler s-kontakt-ohne"><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#hinweis"/></svg><div><p class="meldung-titel">The form needs JavaScript.</p><p>Email your number to <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>, and webgipfel will call you back.</p></div></div></noscript>
+        <form class="formular s-kontakt-formular" id="rueckruf-formular" action="/api/kontakt" method="post" novalidate aria-label="Callback" data-kontakt="rueckruf">
+          <input type="hidden" name="sprache" value="en">
+          <h3 class="h4 s-kontakt-schritt-titel" tabindex="-1">How can webgipfel reach you by phone?</h3>
+          <div class="feld">
+            <label class="feld-name" for="r-name">Name</label>
+            <input class="eingabe" id="r-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="r-telefon">Phone number</label>
+            <p class="feld-hilfe" id="r-telefon-hilfe">Your number only goes to webgipfel by email and is not stored in any database.</p>
+            <input class="eingabe" id="r-telefon" name="telefon" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required aria-describedby="r-telefon-hilfe">
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="r-wann">When suits you? <span class="feld-zusatz">optional</span></label>
+            <p class="feld-hilfe" id="r-wann-hilfe">For example: weekdays after 5 pm</p>
+            <input class="eingabe" id="r-wann" name="wann" type="text" maxlength="120" autocomplete="off" aria-describedby="r-wann-hilfe">
+          </div>
+          <div class="feld">
+            <label class="haken"><input type="checkbox" name="datenschutz" id="r-datenschutz" required><span class="kaestchen" aria-hidden="true"><svg class="symbol" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span>I agree that webgipfel may use my name and number for the callback. More about this in the <a href="{{seite:datenschutz}}#rueckruf" target="_blank" rel="noopener">privacy policy<span class="nur-vorlesen"> (opens in a new tab)</span></a>.</span></label>
+          </div>
+          <div class="s-kontakt-falle" aria-hidden="true">
+            <label for="r-webseite">Website</label>
+            <input id="r-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="s-kontakt-meldung" role="alert" data-meldung></div>
+          <div class="s-kontakt-steuerung">
+            <button class="knopf knopf-haupt" type="submit" data-senden><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Request a callback">Request a callback</span></span></button>
+            <p class="s-kontakt-status" role="status" data-status></p>
+          </div>
+        </form>
+        <div class="meldung flaeche s-kontakt-erledigt" data-rueckruf-erledigt tabindex="-1" hidden><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#haken"/></svg><div><p class="meldung-titel">Thank you, your callback request has been received.</p><p>Maximilian or Aleksandar will call you back.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Texte für assets/js/seiten/kontakt.js, dieselben Schlüssel wie im Deutschen. {n} und {max} setzt das Skript ein. -->
+<template data-kontakt-texte>
+  <p data-t="stand">Step {n} of 4</p>
+  <p data-t="schritt-1">Services</p>
+  <p data-t="schritt-2">Description</p>
+  <p data-t="schritt-3">Contact</p>
+  <p data-t="schritt-4">Send</p>
+  <p data-t="keine-leistung">None selected</p>
+  <p data-t="fehlt">Please fill in this field.</p>
+  <p data-t="fehlt-name">Please enter your name.</p>
+  <p data-t="fehlt-unternehmen">Please enter your company or venture.</p>
+  <p data-t="fehlt-email">Please enter your email address.</p>
+  <p data-t="fehlt-beschreibung">Please describe briefly what it is about.</p>
+  <p data-t="fehlt-telefon">Please enter your phone number.</p>
+  <p data-t="fehlt-datenschutz">Please tick the box. Without your consent, webgipfel may not process your details.</p>
+  <p data-t="zu-lang">Please shorten the text to no more than {max} characters.</p>
+  <p data-t="ungueltig">Please write this on one line.</p>
+  <p data-t="ungueltig-email">Please check the email address, for example name@company.com.</p>
+  <p data-t="ungueltig-telefon">Please enter the number with the dialling code, using only digits and + ( ) / -.</p>
+  <p data-t="ungueltig-leistungen">Please select the services again.</p>
+  <p data-t="sendet-anfrage">Sending your enquiry</p>
+  <p data-t="sendet-rueckruf">Sending your request</p>
+  <p data-t="titel-zeit">That did not work.</p>
+  <p data-t="zeit">Please send it again in a few seconds.</p>
+  <p data-t="titel-zu-viele">Too many messages in a short time.</p>
+  <p data-t="zu-viele">Several messages from you have already arrived in the last hour. Please try again later or write to <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>.</p>
+  <p data-t="titel-stoerung">Your message did not go through just now.</p>
+  <p data-t="stoerung">Your entries are still here. Please try again in a few minutes or write to <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>.</p>
+</template>

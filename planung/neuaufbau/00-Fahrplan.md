@@ -57,6 +57,8 @@ Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
 
 - 16.12.2026: **Phase 4 (Funktionen und Recht) abgeschlossen**, lokal gesichert auf `neuaufbau` (Commit `060d012`): Kontakt mit drei Wegen und Danke-Seite, neue Serverfunktion für Anfragen und Rückruf, KI-Assistent mit Verlauf und englischer Seite, Kundenbereich mit Projektstand, Cookie-Fenster, Messung, 404, Impressum und Datenschutz als Entwürfe für den Anwalt. Zwei Prüfer, 30 Befunde, 23 Punkte behoben. Kein echter Dienst aufgerufen, nichts an Konten geändert. Platzhalter Nr. 18 bis 31. Was nur Maxi in den Konten tun kann, steht in `Aufgaben-Maxi-Konten.md`.
 
+- 16.12.2026: **Phase 5 (Englisch und Technik) abgeschlossen**, lokal gesichert auf `neuaufbau`: alle 23 englischen Seiten nach einem verbindlichen Glossar (`Englisch-Glossar.md`, britisches Englisch), Sprachverweise, Sitemap mit 42 Adressen, Strukturdaten, `llms.txt`, sechs Weiterleitungen der alten englischen Adressen, Überwachung (täglicher Aufruf hält Supabase wach, gebündelte Fehler-Mails, Anleitung `Ueberwachung.md`), Durchgang Barrierefreiheit und Tempo über alle 47 Seiten (alle am Handy unter 1 s, kein axe-Verstoß). Vier Prüfer, alle Befunde „hoch“ und „mittel“ behoben. Kein echter Dienst aufgerufen, nichts an Konten geändert. Neu für Maxi: Umgebungsvariable `CRON_SECRET` vor dem Live-Gang anlegen (`Aufgaben-Maxi-Konten.md`, Abschnitt F). Keine neuen Platzhalter (Nr. 1 bis 31, 379 Stellen in beiden Sprachen).
+
 ## Grundlagen, die es schon gibt
 
 - `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).

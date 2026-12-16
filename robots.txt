@@ -1,7 +1,11 @@
 # webgipfel.com
 User-agent: *
 Allow: /
-# Referenzprojekte sind Konzeptarbeiten und tragen selbst noindex
+# Serverfunktionen (Formular, Assistent, Anmeldung, täglicher Aufruf) sind keine Seiten
+Disallow: /api/
+# Alte Abschnitte (werden ohnehin nicht ausgeliefert)
 Disallow: /archiv/
+# Die Referenzseiten unter /referenzen/ bleiben erlaubt: Sie tragen selbst noindex,
+# und Suchmaschinen müssen das lesen können.
 
 Sitemap: https://www.webgipfel.com/sitemap.xml

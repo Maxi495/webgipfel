@@ -1,6 +1,6 @@
 # Datenbank (Supabase): Anleitung für Maxi
 
-Stand 15.12.2026 (Korrektur Phase 4). Diese Datei fasst die Anleitungen der einzelnen Themen zusammen. Die Einzeldateien `LIESMICH-kontakt.md`, `LIESMICH-assistent.md` und `LIESMICH-kundenbereich.md` bleiben liegen und stehen unten wörtlich.
+Stand 15.12.2026 (Korrektur Phase 4), Überwachung ergänzt am 16.12.2026 (Phase 5, Korrektur Phase 5: täglicher Aufruf und `CRON_SECRET`). Diese Datei fasst die Anleitungen der einzelnen Themen zusammen. Die Einzeldateien `LIESMICH-kontakt.md`, `LIESMICH-assistent.md` und `LIESMICH-kundenbereich.md` bleiben liegen und stehen unten wörtlich.
 
 Alle SQL-Dateien führt nur Maxi im SQL-Editor von Supabase aus (Supabase → Projekt → SQL Editor → „New query“ → Inhalt einfügen → „Run“). Kein Agent hat sie gegen die echte Datenbank ausgeführt. Es ist dieselbe Datenbank, die heute die Live-Seite (Branch `main`) benutzt; alle neuen Dateien sind deshalb so gebaut, dass die Live-Seite weiterläuft: Sie fügen nur hinzu, benennen nichts um und löschen nichts, und jede lässt sich mehrfach ausführen.
 
@@ -13,15 +13,38 @@ Alle SQL-Dateien führt nur Maxi im SQL-Editor von Supabase aus (Supabase → Pr
 | 1 | `assistent.sql` | vier freiwillige Spalten am Protokoll, Löschung nach 12 Monaten (täglich über pg_cron) | kann schon vor dem Live-Gang laufen, spätestens beim Live-Gang |
 | 2 | `kundenbereich-projektstand.sql` | Projektstand im Kundenbereich (Spalten `ablauf`, `schritt`, `stand_zeile`, Datum) | kann schon vor dem Live-Gang laufen |
 | 3 | `kontakt-zaehlung.sql` | Zählung der Anfragen und Rückruf-Wünsche ohne persönliche Daten; auch der Tagesdeckel für Bestätigungsmails liest hier | kann schon vor dem Live-Gang laufen, am besten vorher |
-| 4 | `rechte-nachschaerfen.sql` | nimmt den öffentlichen Rollen ein paar unnötige Standardrechte | nach 1 bis 3; kann schon vor dem Live-Gang laufen |
+| 4 | `ueberwachung.sql` | Überwachung (Phase 5): zählt Fehler der Serverfunktionen ohne persönliche Daten, damit Fehler-Mails gebündelt kommen; merkt sich den täglichen Aufruf von `/api/wach` | vor dem Live-Gang, jederzeit (siehe Abschnitt „Überwachung“ unten) |
+| 5 | `rechte-nachschaerfen.sql` | nimmt den öffentlichen Rollen ein paar unnötige Standardrechte | nach 1 bis 4; kann schon vor dem Live-Gang laufen |
 
-Keine Datei muss „erst beim Live-Gang“ laufen. Die Reihenfolge 1 bis 3 ist beliebig, Nummer 4 kommt zuletzt.
+Keine Datei muss „erst beim Live-Gang“ laufen. Die Reihenfolge 1 bis 4 ist beliebig, Nummer 5 kommt zuletzt.
 
 ## Wichtig beim erneuten Ausführen
 
 - **`schema.sql` erneut ausgeführt?** Danach `assistent.sql` noch einmal ausführen. `schema.sql` baut die Sicht `fragen_uebersicht` neu (seit der Korrektur von Phase 4 löscht es sie vorher, damit kein Fehler „cannot drop columns from view“ kommt), dabei fallen die neuen Spalten der Sicht weg. Daten gehen nicht verloren.
 - **`kundenbereich.sql` erneut ausgeführt?** Danach `kundenbereich-projektstand.sql` noch einmal ausführen, sonst liefert die Anmeldung den Projektstand nicht mehr mit.
-- **Eine der vier Tabellen neu angelegt?** (`antworten`, `anfragen`, `kunden`, `kontakt_zaehlung`) Danach `rechte-nachschaerfen.sql` noch einmal ausführen. Die Datei fasst nur die Zähler dieser vier Tabellen an; andere Tabellen im selben Supabase-Projekt bleiben unberührt.
+- **Eine der Tabellen von webgipfel neu angelegt?** (`antworten`, `anfragen`, `kunden`, `kontakt_zaehlung`, `ueberwachung_fehler`, `ueberwachung_stand`) Danach `rechte-nachschaerfen.sql` noch einmal ausführen. Die Datei fasst nur die Zähler dieser Tabellen an; andere Tabellen im selben Supabase-Projekt bleiben unberührt.
+
+## Überwachung (`supabase/ueberwachung.sql`)
+
+Stand 16.12.2026 (Phase 5). Ausführlich, mit allen Mails und was dann zu tun ist: `Neuaufbau/Ueberwachung.md` (im Repository `planung/neuaufbau/Ueberwachung.md`).
+
+**Was die Datei tut:**
+- Tabelle **ueberwachung_fehler**: Wenn Formular, Anmeldung, KI-Assistent oder der tägliche Aufruf scheitern, zählt sie den Fehler: Tag, Funktion, ein fester Code (zum Beispiel `mail-resend-500`), wie oft, wann zuerst und zuletzt. Keine Namen, keine E-Mail-Adressen, keine Inhalte, keine IP-Adressen. Zeilen älter als 30 Tage löschen die Funktionen selbst.
+- Tabelle **ueberwachung_stand**: eine einzige Zeile mit der Zeit des letzten täglichen Aufrufs und dem zuletzt benutzten Mail-Fenster.
+- Drei Funktionen, die nur der Server aufrufen darf: `ueberwachung_fehler_melden` (zählt und entscheidet, ob eine Mail hinausgeht: höchstens eine je acht Stunden), `ueberwachung_wach` (der tägliche Aufruf von `/api/wach`) und `ueberwachung_pruefen` (sagt dem Prüfdienst nur „in Ordnung“ oder „überfällig“). Dazu zwei Hilfsfunktionen, die niemand direkt aufrufen kann.
+- Row Level Security ist an, von außen (anon) kommt niemand an Tabellen oder Funktionen.
+
+**Wann:** vor dem Live-Gang, jederzeit. Die heutige Live-Seite merkt nichts davon. Fehlt die Datei beim Live-Gang, läuft die Seite trotzdem: Der tägliche Aufruf hält Supabase über eine Ersatz-Abfrage wach und meldet einmal am Tag „datenbank-funktion-fehlt“; Fehler-Mails kommen dann im Notbetrieb (höchstens eine je Stunde und Server, über Resend höchstens eine je acht Stunden).
+
+**So geht es:** wie oben (SQL Editor → New query → Inhalt von `ueberwachung.sql` einfügen → Run), danach `rechte-nachschaerfen.sql` noch einmal.
+
+**Täglicher Aufruf:** Nach dem Live-Gang ruft Vercel `/api/wach` jeden Tag zwischen 5:00 und 5:59 Uhr UTC auf (`vercel.json`, „crons“). Dafür muss in Vercel die Variable `CRON_SECRET` gesetzt sein (KONTO, `Neuaufbau/Aufgaben-Maxi-Konten.md` F). Ohne sie hält der Aufruf Supabase nur über eine lesende Ersatz-Abfrage wach, vermerkt den Lauf nicht (`ueberwachung_pruefen` bleibt `false`, der Prüfdienst schlägt an) und meldet einmal am Tag `cron-secret-fehlt`.
+
+**Prüfen:** `select public.ueberwachung_pruefen();` ergibt `{"in_ordnung": false}`, bis der erste tägliche Aufruf gelaufen ist, danach `true`. Fehler ansehen: `select * from public.ueberwachung_fehler order by letztes desc;`
+
+**Mehrfach ausführbar.** Die Datei legt nur Neues an; vorhandene Zählungen bleiben.
+
+**Rückweg** (nur bei Bedarf): steht oben in der Datei (`drop function …`, `drop table …`). Danach meldet `/api/wach` „überfällig“, und der Prüfdienst schlägt an.
 
 ## Rechte nachschärfen (`supabase/rechte-nachschaerfen.sql`)
 

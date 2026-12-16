@@ -1,5 +1,37 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/en/leistungen",
+      "destination": "/en/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/webdesign",
+      "destination": "/en/web-design",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontakt",
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/ihr-projekt",
+      "destination": "/en/your-project",
+      "permanent": true
+    },
+    {
+      "source": "/en/impressum",
+      "destination": "/en/legal-notice",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenschutz",
+      "destination": "/en/privacy",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/frage.js": {
       "maxDuration": 30,
@@ -10,6 +42,9 @@
     },
     "api/kontakt.js": {
       "maxDuration": 15
+    },
+    "api/wach.js": {
+      "maxDuration": 20
     }
   },
   "headers": [
@@ -37,6 +72,12 @@
           "value": "nosniff"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/wach",
+      "schedule": "0 5 * * *"
     }
   ]
 }

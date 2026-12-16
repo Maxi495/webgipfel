@@ -2,7 +2,7 @@
  * Kundenbereich „Ihr Projekt": Anmeldung und Projektstand
  * --------------------------------------------------------
  * Gegenstück zum Formular auf /ihr-projekt (Quelle quelle/seiten/ihr-projekt.html,
- * Verhalten assets/js/seiten/ihr-projekt.js) und zur alten Seite en/ihr-projekt.html
+ * Verhalten assets/js/seiten/ihr-projekt.js) und zur englischen Seite /en/your-project
  * samt Login-Fenster der alten Seiten (assets/site.js), die bis Phase 5 bleiben.
  *
  * Prüft Benutzername und Passwort eines Kunden. Die Zugänge liegen in der
@@ -41,6 +41,7 @@
  */
 
 const crypto = require("crypto");
+const meldung = require("./_meldung.js");  // Fehler-Meldung per Mail, gebündelt (Phase 5)
 
 /* Notbremse je Serverinstanz, zusätzlich zur Sperre je Zugang in der Datenbank.
    Instanzen teilen sich keinen Speicher; die Adresse bleibt im Arbeitsspeicher
@@ -112,10 +113,10 @@ const SCHRITTE = {
     betreuung: [],
   },
   en: {
-    website: ["Initial call and analysis", "Concept and design", "Development", "Launch"],
-    seo: ["Initial call and analysis", "Concept", "Implementation", "Review"],
-    werbeanzeigen: ["Initial call", "Setup", "Running and optimising", "Evaluation"],
-    ki: ["Initial call and analysis", "Concept", "Implementation", "Launch and support"],
+    website: ["Initial consultation and analysis", "Concept and design", "Development", "Launch"],
+    seo: ["Initial consultation and analysis", "Concept", "Implementation", "Review"],
+    werbeanzeigen: ["Initial consultation", "Setup", "Running and optimising", "Reporting"],
+    ki: ["Initial consultation and analysis", "Concept", "Implementation", "Launch and care"],
     betreuung: [],
   },
 };
@@ -228,17 +229,17 @@ const MELDUNG = {
     projekt: "Ihr Projekt", aktuell: "aktueller Schritt", schritte: "Schritte Ihres Projekts",
   },
   en: {
-    zugang: "The username or password is incorrect. Please check both and mind upper and lower case in the password.",
-    gesperrt: "After several failed attempts your access is locked for 15 minutes. Please try again after that.",
-    inaktiv: "Your access is no longer active. If you need it again, write to webgipfel51@gmail.com.",
-    "kein-ziel": "Your access is set up, but the preview of your project is not available yet. webgipfel will get in touch as soon as there is something to see.",
+    zugang: "The username or password is incorrect. Please check both; the password is case-sensitive.",
+    gesperrt: "After several failed attempts, your account is locked for 15 minutes. Please try again after that.",
+    inaktiv: "Your account is no longer active. If you need it again, write to webgipfel51@gmail.com.",
+    "kein-ziel": "Your account is set up, but the preview of your project is not available yet. webgipfel will get in touch as soon as there is something to see.",
     eingabe: "Please enter your username and password.",
-    herkunft: "Please sign in directly on webgipfel.com under “Your project”.",
-    methode: "Please sign in using the form under “Your project”.",
-    limit: "Too many sign-in attempts in a short time. Please wait 15 minutes and try again.",
-    technik: "Signing in is not possible right now. Please try again in a few minutes or write to webgipfel51@gmail.com.",
-    titel: "Your project", zurueck: "Back to sign-in", fehlerTitel: "Sign-in failed.",
-    stand: "Status as of", vorschau: "Open the preview of your site", abmelden: "Sign out",
+    herkunft: "Please log in directly on webgipfel.com under “Your project”.",
+    methode: "Please log in using the form under “Your project”.",
+    limit: "Too many login attempts in a short time. Please wait 15 minutes and try again.",
+    technik: "Logging in is not possible right now. Please try again in a few minutes or write to webgipfel51@gmail.com.",
+    titel: "Your project", zurueck: "Back to login", fehlerTitel: "Login failed.",
+    stand: "Status as of", vorschau: "Open the preview of your site", abmelden: "Log out",
     leer: "No status has been entered for your project yet. webgipfel will add it as soon as work starts.",
     betreuung: "Care and hosting run month by month.",
     ohneVorschau: "There is no preview of your site yet. webgipfel will make it available as soon as there is something to see.",
@@ -286,7 +287,7 @@ function antworteSeite(res, status, html) {
 
 function fehlerSeite(fehler, sprache) {
   const t = MELDUNG[sprache] || MELDUNG.de;
-  const zurueck = sprache === "en" ? "/en/ihr-projekt" : "/ihr-projekt";
+  const zurueck = sprache === "en" ? "/en/your-project" : "/ihr-projekt";
   return seitenRahmen(sprache, `<header class="abschnittskopf"><h1 class="h2">${t.titel}</h1></header>
 <div class="meldung meldung-fehler" role="alert">${symbol("hinweis")}<div><p class="meldung-titel">${t.fehlerTitel}</p><p>${maskiere(t[fehler] || t.technik)}</p></div></div>
 <p><a href="${zurueck}">${t.zurueck}</a></p>`);
@@ -295,7 +296,7 @@ function fehlerSeite(fehler, sprache) {
 /* Stand als HTML (Baustein Schritte, der aktuelle mit aria-current) */
 function standSeite(name, ziel, stand, sprache) {
   const t = MELDUNG[sprache] || MELDUNG.de;
-  const zurueck = sprache === "en" ? "/en/ihr-projekt" : "/ihr-projekt";
+  const zurueck = sprache === "en" ? "/en/your-project" : "/ihr-projekt";
   let teile = `<header class="abschnittskopf"><p class="label">${t.projekt}</p><h1 class="h2">${maskiere(name || t.projekt)}</h1></header>`;
   if (!stand) {
     teile += `<p class="vorspann">${t.leer}</p>`;
@@ -373,6 +374,7 @@ async function handler(req, res) {
     default:
       // Der Grund geht nur ins Log, die Antwort an den Browser bleibt ohne Interna
       console.error("Kundenbereich: technischer Fehler:", ergebnis.grund || "unbekannt");
+      meldung.melde("anmelden", ergebnis.grund || "unbekannt");  // läuft im Hintergrund weiter
       return scheitere("technik");
   }
 }

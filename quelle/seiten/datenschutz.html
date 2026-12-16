@@ -54,6 +54,7 @@ css-spaet: /assets/css/seiten/recht.css
         <li>Der Kalender von Calendly lädt erst, wenn Sie auf „Kalender laden“ klicken.</li>
         <li>Anfragen und Rückruf-Bitten kommen als E-Mail bei webgipfel an. Ihre Telefonnummer steht in keiner Datenbank.</li>
         <li>Fragen an den KI-Assistenten gehen an Anthropic und werden zwölf Monate gespeichert.</li>
+        <li>Fehler-Meldungen an webgipfel enthalten keine Angaben zu Ihrer Person.</li>
         <li>Sie können jederzeit Auskunft, Berichtigung und Löschung verlangen und eine Einwilligung widerrufen.</li>
       </ul>
 
@@ -76,7 +77,11 @@ css-spaet: /assets/css/seiten/recht.css
           </li>
           <li><a href="#ki-assistent">KI-Assistent</a></li>
           <li><a href="#kundenbereich">Kundenbereich „Ihr Projekt“</a></li>
-          <li><a href="#dienstleister">Dienstleister und Übermittlung in Drittländer</a></li>
+          <li><a href="#dienstleister">Dienstleister und Übermittlung in Drittländer</a>
+            <ul>
+              <li><a href="#ueberwachung">Ausfall-Warnung und Fehler-Meldungen</a></li>
+            </ul>
+          </li>
           <li><a href="#speicherdauer">Wie lange Daten bleiben</a></li>
           <li><a href="#rechte">Ihre Rechte</a></li>
         </ul>
@@ -232,24 +237,27 @@ css-spaet: /assets/css/seiten/recht.css
   <div class="breite aufteilung aufteilung-5-7">
     <header class="abschnittskopf">
       <h2>Dienstleister und Übermittlung in Drittländer</h2>
-      <p>Sechs Anbieter verarbeiten Daten im Auftrag von webgipfel, einige auch außerhalb der EU.</p>
+      <p>Sieben Anbieter verarbeiten Daten im Auftrag von webgipfel, einige auch außerhalb der EU.</p>
     </header>
     <div class="fliesstext">
       <p>Für den Betrieb der Seite setzt webgipfel diese Dienstleister ein. Sie verarbeiten Daten nur im Auftrag und nach Weisung von webgipfel (Art.&nbsp;28 DSGVO):</p>
       <ul>
         <li>Vercel (Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA): Hosting der Seite und ihrer Server-Funktionen</li>
         <li>Supabase (Supabase, Inc., 970 Toa Payoh North #07-04, Singapur 318992): Datenbank für Zählung, KI-Assistent und Kundenbereich. <span data-platzhalter="Nr. 28, Konto Supabase: Maxi prüft die Region">Die Daten liegen auf Servern in Frankfurt am Main.</span> Mehr bei Supabase: <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
-        <li>Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA): Versand der E-Mails aus den Formularen</li>
+        <li>Resend (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA): Versand der E-Mails aus den Formularen und der <a href="#ueberwachung">Fehler-Meldungen</a></li>
         <li>Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland): E-Mail-Postfach und, nach Ihrer Einwilligung, Google Analytics</li>
         <li>Anthropic (Anschrift unter <a href="#anthropic">Anthropic</a>): Antworten des KI-Assistenten</li>
         <li>Calendly (Calendly LLC, USA): Terminbuchung, erst nach Ihrem Klick</li>
+        <li><span data-platzhalter="Nr. 30, Name und Anschrift des Prüfdienstes: Maxi richtet ihn ein (Aufgaben-Maxi-Konten.md, F)">Prüfdienst (Anbieter wird ergänzt)</span>: <a href="#ueberwachung">Ausfall-Warnung</a>, ruft nur die öffentliche Seite ab</li>
       </ul>
       <p data-platzhalter="Nr. 29, Verträge zur Auftragsverarbeitung: Maxi schließt ab (Recht/Auftragsverarbeitung.md)">Mit allen diesen Dienstleistern hat webgipfel einen Vertrag zur Auftragsverarbeitung geschlossen.</p>
       <p>Die Dienstleister sitzen teils außerhalb der EU (USA, Singapur) oder verarbeiten Daten auch dort. Für die USA stützt sich die Übermittlung auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art.&nbsp;45 DSGVO), soweit der Anbieter danach zertifiziert ist. Im Übrigen stützt sie sich auf Standardvertragsklauseln der EU-Kommission (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO).</p>
       <p>Darüber hinaus gibt webgipfel Daten nur weiter, wenn ein Gesetz es verlangt (etwa an Behörden, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO), wenn es für einen Auftrag nötig ist (etwa an Steuerberatung oder Bank, Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b oder f DSGVO) oder wenn Sie eingewilligt haben.</p>
 
       <h3 id="ueberwachung">Ausfall-Warnung und Fehler-Meldungen</h3>
-      <p data-platzhalter="Nr. 30, Überwachung entsteht in Phase 5">Ein Prüfdienst ruft die Seite regelmäßig auf und meldet webgipfel per E-Mail, wenn sie nicht erreichbar ist. Scheitern Formular, Anmeldung oder Assistent, bekommt webgipfel eine kurze Fehler-Meldung per E-Mail über Resend, ohne Angaben zu Ihrer Person. Anbieter und Einzelheiten werden ergänzt, sobald die Überwachung eingerichtet ist.</p>
+      <p>Einmal am Tag stellt die Seite selbst eine kleine Abfrage an die Datenbank bei Supabase, damit diese nicht pausiert. Daten von Besuchern fließen dabei nicht.</p>
+      <p>Scheitern Formular, Anmeldung, Assistent oder diese Abfrage, bekommt webgipfel eine kurze E-Mail über Resend. Sie nennt nur die Funktion, die Art des Fehlers, wie oft und wann er auftrat, nie Angaben zu Ihrer Person. Damit die Meldungen gebündelt kommen, zählt die Datenbank die Fehler, ebenfalls ohne Personenbezug.</p>
+      <p>Ein Prüfdienst ruft die öffentliche Seite regelmäßig ab und meldet webgipfel per E-Mail, wenn sie nicht erreichbar ist. Er bekommt keine Daten von Besuchern. <span data-platzhalter="Nr. 30, Name und Anschrift des Prüfdienstes: Maxi richtet ihn ein (Aufgaben-Maxi-Konten.md, F)">Anbieter: wird ergänzt, sobald der Dienst eingerichtet ist.</span></p>
     </div>
   </div>
 </section>
@@ -276,6 +284,7 @@ css-spaet: /assets/css/seiten/recht.css
         <li><span data-platzhalter="Nr. 25, Konto Google Analytics: Maxi stellt 2 Monate ein">Google Analytics: Cookies bis zu 14 Monate, Einzeldaten zwei Monate.</span></li>
         <li><span data-platzhalter="Nr. 24, Konto Vercel und Resend: Maxi prüft die Dauer">Server-Protokolle bei Vercel und Versanddaten bei Resend: wird vor dem Live-Gang ergänzt.</span></li>
         <li>Prüfwerte gegen Spam und Missbrauch: nur im Arbeitsspeicher, höchstens 24 Stunden.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Zählung der Fehler (ohne Angaben zu Personen): 30 Tage, danach löscht die Datenbank sie automatisch.</li>
         <li>Im Browser: wg-consent zwölf Monate, Einträge im Sitzungsspeicher bis Sie den Tab schließen.</li>
       </ul>
     </div>

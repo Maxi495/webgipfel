@@ -92,7 +92,8 @@ function lauf(profil, nr) {
   mkdirSync(AUSGABE, { recursive: true });
   const datei = join(AUSGABE, `${profil}-${nr}.json`);
   const opt = [adresse, '--output=json', `--output-path=${datei}`, '--only-categories=performance', '--quiet',
-    '--chrome-flags=--headless=new --no-first-run --no-default-browser-check --disable-extensions'];
+    // Fremde Rechner gesperrt: alles außer localhost/127.0.0.1 geht an einen toten Proxy (Korrektur Phase 5)
+    '--chrome-flags=--headless=new --no-first-run --no-default-browser-check --disable-extensions --proxy-server=127.0.0.1:9 --proxy-bypass-list=localhost;127.0.0.1'];
   if (profil === 'rechner') opt.push('--preset=desktop');
   return new Promise((ok, no) => {
     const p = spawn(befehl, [...vorne, ...opt], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, CHROME_PATH: CHROME } });

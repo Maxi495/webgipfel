@@ -1,0 +1,85 @@
+---
+# Englischer Kundenbereich (Phase 5, Agent T4), übersetzt aus quelle/seiten/ihr-projekt.html. noindex, keine Knopfgruppe, kein Handy-Knopf wie im Deutschen.
+titel: Your project: client area | webgipfel
+beschreibung: webgipfel’s client area: log in and see which step your project has reached, with a link to the preview of your site.
+art: seite
+pfad: Your project
+index: nein
+handyknopf: nein
+css: /assets/css/seiten/ihr-projekt.css
+knoepfe: keine
+js: /assets/js/seiten/ihr-projekt.js
+---
+<!-- Aufbau, ids, Klassen und data-Attribute wie im Deutschen; die Kommentare dort gelten auch hier.
+     Einzige Abweichung: Das versteckte Feld „sprache“ steht schon im HTML auf „en“, damit auch die Seite ohne
+     JavaScript (api/anmelden.js) englisch antwortet. Mit JavaScript setzt ihr-projekt.js denselben Wert. -->
+
+<section class="einstieg einstieg-unterseite breite" id="einstieg" data-leiste="Intro">
+  <h1 class="einstieg-titel">
+    <span class="einstieg-gross">Where does your project stand now?</span>
+    <span class="einstieg-klein">Client area with project status and preview</span>
+  </h1>
+
+  <div class="s-ihr-projekt-anmeldung" data-anmeldung>
+    <h2 class="h4 s-ihr-projekt-titel" tabindex="-1">Log in</h2>
+    <form class="formular s-ihr-projekt-formular" action="/api/anmelden" method="post" novalidate aria-label="Client area login">
+      <input type="hidden" name="sprache" value="en">
+      <input type="hidden" name="ansicht" value="stand">
+      <div class="nur-vorlesen" aria-hidden="true">
+        <label for="kb-webseite">Website</label>
+        <input id="kb-webseite" name="webseite" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="feld">
+        <label class="feld-name" for="kb-benutzer">Username</label>
+        <input class="eingabe" id="kb-benutzer" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+      </div>
+      <div class="feld">
+        <label class="feld-name" for="kb-passwort">Password</label>
+        <input class="eingabe" id="kb-passwort" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+      </div>
+      <div class="s-ihr-projekt-meldung" role="alert" data-meldung></div>
+      <div class="s-ihr-projekt-senden">
+        <button class="knopf knopf-haupt" type="submit"><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Log in">Log in</span></span></button>
+        <span class="laden" data-laden hidden><span class="laden-punkte" aria-hidden="true"><i></i><i></i><i></i></span><span>Logging in</span></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="s-ihr-projekt-stand" data-stand hidden>
+    <header class="abschnittskopf">
+      <p class="label">Project status</p>
+      <h2 class="s-ihr-projekt-titel" tabindex="-1" data-stand-name>Your project</h2>
+    </header>
+    <ol class="schritte s-ihr-projekt-schritte" aria-label="Steps of your project" data-stand-schritte hidden></ol>
+    <p class="vorspann s-ihr-projekt-satz" data-stand-satz hidden></p>
+    <p class="klein nebentext s-ihr-projekt-datum" data-stand-datum hidden>Status as of <time></time></p>
+    <div class="s-ihr-projekt-wege">
+      <a class="pfeillink" href="/" target="_blank" rel="noopener noreferrer" data-stand-vorschau hidden><span class="rollen"><span data-text="Open the preview of your site">Open the preview of your site</span></span><span class="nur-vorlesen"> (opens in a new tab)</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil-schraeg"/></svg></a>
+      <p class="klein nebentext" data-stand-ohne-vorschau hidden>There is no preview of your site yet. webgipfel will make it available as soon as there is something to see.</p>
+      <button class="knopf knopf-ruhig" type="button" data-abmelden><span class="knopf-fuellung" aria-hidden="true"></span><span class="knopf-beschriftung"><span data-text="Log out">Log out</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt weiss" id="zugang" data-leiste="Access">
+  <div class="breite">
+    <div class="aufteilung aufteilung-7-5">
+      <div class="kapitel">
+        <h2>What you see here</h2>
+        <!-- Kurzer Absatz und Liste wie im Deutschen (größtes Element am Handy bleibt die h1). -->
+        <p>After you log in, the client area shows the status of your project.</p>
+        <ul>
+          <li>Which step of the process it has reached</li>
+          <li>A short note on it from webgipfel</li>
+          <li>The date of the status</li>
+          <li>The link to the preview of your site</li>
+        </ul>
+        <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="How a project works">How a project works</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+      </div>
+      <article class="karte flaeche">
+        <h3>Missing your login details?</h3>
+        <p>You receive your username and password from webgipfel at the start of the project. Forgotten your password or account locked: a short email to <a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a> is enough.</p>
+      </article>
+    </div>
+  </div>
+</section>

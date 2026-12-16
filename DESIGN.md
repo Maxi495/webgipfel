@@ -208,7 +208,7 @@ Eine dunkle Karte auf hellem Grund bekommt einfach die Klasse `dunkel`. Ein hell
 
 ## Typography
 
-**Textschrift:** Host Grotesk, variabel 300 bis 800 (Ersatz bis zum Laden: „Host Grotesk Ersatz“ aus Arial mit angepassten Maßen, danach system-ui)
+**Textschrift:** Host Grotesk, variabel 300 bis 800 (Ersatz bis zum Laden: „Host Grotesk Ersatz“ aus Arial mit angepassten Maßen, danach system-ui). Seit der Korrektur von Phase 5 lädt Host Grotesk mit `font-display: fallback` (höchstens etwa 100 ms ohne Text, danach Ersatz, Tausch bis 3 s), die Maße der Ersatzschrift sind je Stärke an den Hauptüberschriften aller Seiten eingestellt (`grund.css`). Grund: Beim späten Tausch brachen einzelne Überschriften anders um, und die Seite sprang (/ablauf am Handy).
 **Monospace:** Geist Mono, variabel 100 bis 900 (Ersatz: ui-monospace, Menlo, Consolas)
 
 **Charakter:** Eine sachliche Grotesk mit eigenen Formen bei „a“, „g“ und „t“, kompakt in den fetten Stufen. Dazu eine ruhige Monospace, die nach Werkzeug aussieht, ohne verspielt zu sein.

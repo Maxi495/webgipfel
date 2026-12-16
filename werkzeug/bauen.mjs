@@ -205,11 +205,27 @@ function pruefeWahl(q, kopf, schluessel, erlaubt, standard) {
 /* ---------- Sitemap ----------
    sitemap.xml entsteht aus allen Quellen, die in Suchmaschinen sollen (ohne Stilproben, Fehlerseite und „index: nein“).
    Seiten der alten Website ohne Quelle stehen nicht darin; sie kommen mit ihrer Quelle dazu. Ohne Datum, damit
-   zweimal bauen dasselbe ergibt. */
+   zweimal bauen dasselbe ergibt. Seitenpaare Deutsch/Englisch bekommen dieselben Sprachverweise wie im Kopf
+   (xhtml:link mit hreflang de, en, x-default; seit Phase 5). */
 const inSitemap = [];
 function sitemap() {
-  const zeilen = [...inSitemap].sort((a, b) => a.localeCompare(b)).map(a => `  <url><loc>${esc(texte.domain + a)}</loc></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${KENNZEICHEN} aus allen Quellen in quelle/seiten/. Nicht hier ändern. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${zeilen.join('\n')}\n</urlset>\n`;
+  const zeilen = [...inSitemap].sort((a, b) => a.adresse.localeCompare(b.adresse)).map(e => {
+    const verweise = e.verweise.map(v => `\n    <xhtml:link rel="alternate" hreflang="${v.hreflang}" href="${esc(texte.domain + v.adresse)}"/>`).join('');
+    return `  <url><loc>${esc(texte.domain + e.adresse)}</loc>${verweise}${verweise ? '\n  ' : ''}</url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${KENNZEICHEN} aus allen Quellen in quelle/seiten/. Nicht hier ändern. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${zeilen.join('\n')}\n</urlset>\n`;
+}
+
+// Soll eine Seite in Suchmaschinen? Standard „nein“ für Stilproben und die Fehlerseite, sonst „ja“ (Kopfschlüssel index).
+// Vorab für alle Quellen gelesen: Sprachverweise gibt es nur, wenn beide Fassungen in Suchmaschinen sollen.
+const indexStandard = (q, art) => (art === 'stilprobe' || art === 'fehler' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja');
+let indexListe = null;
+function indexierteAdressen() {
+  if (!indexListe) indexListe = new Set(quellen.filter(q => {
+    const { kopf } = leseKopfblock(q, readFileSync(q.datei, 'utf8'));
+    return (kopf.index || indexStandard(q, kopf.art || 'seite')) === 'ja';
+  }).map(q => q.adresse));
+  return indexListe;
 }
 
 /* ---------- Eine Seite bauen ---------- */
@@ -223,8 +239,7 @@ function baueSeite(q) {
   // knoepfe: wie oft die Knopfgruppe stehen soll (Entscheidung der Leitung Phase 4: manche Seiten nur am Ende oder gar nicht)
   const knoepfeSoll = { beide: 2, ende: 1, keine: 0 }[pruefeWahl(q, kopf, 'knoepfe', ['beide', 'ende', 'keine'], 'beide')];
   // noindex als Standard für Stilproben und die Fehlerseite
-  const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], art === 'stilprobe' || art === 'fehler' || q.pfad.startsWith('stilprobe/') ? 'nein' : 'ja') === 'ja';
-  if (index) inSitemap.push(q.adresse);
+  const index = pruefeWahl(q, kopf, 'index', ['ja', 'nein'], indexStandard(q, art)) === 'ja';
   const kopfFarbe = pruefeWahl(q, kopf, 'kopf', ['hell', 'dunkel'], 'hell');
   const leistung = kopf.leistung || '';
   if (leistung && !KENNUNGEN.includes(leistung)) fehler(q.name, `„leistung: ${leistung}“ ist keine Kennung. Erlaubt: ${KENNUNGEN.join(', ')}`);
@@ -300,6 +315,16 @@ function baueSeite(q) {
   const andereGibtEs = andereAdresse && gebauteAdressen.has(andereAdresse);
   if (andereAdresse && !andereGibtEs) andereAdresse = null;
   const menueSprache = andereAdresse || texte.seiten.start[andere];
+  // Sprachverweise (hreflang) nur für Seitenpaare, die beide in Suchmaschinen sollen; x-default ist die deutsche Fassung
+  const verweise = andereGibtEs && index && indexierteAdressen().has(andereAdresse) ? [
+    { hreflang: sprache, adresse: q.adresse },
+    { hreflang: andere, adresse: andereAdresse },
+    { hreflang: 'x-default', adresse: sprache === 'de' ? q.adresse : andereAdresse },
+  ] : [];
+  if (index) inSitemap.push({ adresse: q.adresse, verweise });
+  // Vorschaubild für das Teilen: eigenes „bild:“ oder das der Sprache (texte.json „vorschaubild“); Stilproben ohne
+  const bild = kopf.bild || (art === 'stilprobe' ? '' : T.vorschaubild || '');
+  if (bild && (!bild.startsWith('/') || !existsSync(join(WURZEL, bild)))) fehler(q.name, `bild: Datei „${bild}“ gibt es nicht (Adresse ab Wurzel, 1200 × 630, z. B. /assets/marke/vorschau-1200x630.png).`);
 
   // Pfad-Anzeige: „Leistungen=leistungen > SEO“; der letzte Eintrag ist die Seite selbst
   let pfad = [];
@@ -375,12 +400,14 @@ function baueSeite(q) {
   // Strukturdaten: auf der Startseite die Angaben zu webgipfel (nur belegbare Fakten aus texte.json),
   // sonst der Pfad als BreadcrumbList, mit der Startseite vorne
   let strukturdaten = '';
+  const ld = daten => `<script type="application/ld+json">${JSON.stringify(daten).replaceAll('<', '\\u003c')}</script>`;
   if (art === 'start') {
     const [strasse, ort] = T.adresse;
+    // Ein Unternehmen für beide Sprachen (gleiche @id und url), Texte in der Sprache der Seite
     strukturdaten = `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': texte.domain + '/#webgipfel',
-      name: 'webgipfel', url: texte.domain + texte.seiten.start[sprache], description: T['fuss-satz'], email: T.email,
-      ...(kopf.bild ? { image: texte.domain + kopf.bild } : {}),
+      name: 'webgipfel', url: texte.domain + '/', description: T['fuss-satz'], email: T.email,
+      ...(bild ? { image: texte.domain + bild } : {}),
       logo: texte.domain + '/assets/marke/apple-touch-icon.png',
       address: { '@type': 'PostalAddress', streetAddress: strasse, postalCode: ort.split(' ')[0], addressLocality: ort.split(' ').slice(1).join(' '), addressCountry: 'DE' },
       areaServed: { '@type': 'City', name: sprache === 'de' ? 'München' : 'Munich' }, foundingDate: '2024',
@@ -388,12 +415,27 @@ function baueSeite(q) {
       hasOfferCatalog: { '@type': 'OfferCatalog', name: T['fuss-leistungen'], itemListElement: texte.leistungen.map(l => ({
         '@type': 'Offer', itemOffered: { '@type': 'Service', name: l[sprache], url: texte.domain + seite(l.kennung, 'Strukturdaten') } })) },
     }).replaceAll('<', '\\u003c')}</script>`;
+    // Die Website selbst (Name der Website in Google), je Sprache
+    strukturdaten += '\n' + ld({
+      '@context': 'https://schema.org', '@type': 'WebSite', '@id': texte.domain + q.adresse + '#website',
+      name: 'webgipfel', url: texte.domain + q.adresse, inLanguage: sprache, publisher: { '@id': texte.domain + '/#webgipfel' },
+    });
   } else if (pfad.length) {
     const liste = [{ name: T.startseite, adresse: texte.seiten.start[sprache] }, ...pfad];
     strukturdaten = `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: liste.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, item: texte.domain + p.adresse })),
     }).replaceAll('<', '\\u003c')}</script>`;
+  }
+  // Leistungsseite: die Leistung als Service mit webgipfel als Anbieter (seit Phase 5). Nur Name, Beschreibung und
+  // Adresse, keine Preise, Bewertungen oder Gebiete.
+  if (art === 'leistung' && leistung) {
+    const l = texte.leistungen.find(x => x.kennung === leistung);
+    strukturdaten += (strukturdaten ? '\n' : '') + ld({
+      '@context': 'https://schema.org', '@type': 'Service', '@id': texte.domain + q.adresse + '#leistung',
+      name: l[sprache], serviceType: l[sprache], description: kopf.beschreibung, url: texte.domain + q.adresse,
+      provider: { '@type': 'ProfessionalService', '@id': texte.domain + '/#webgipfel', name: 'webgipfel', url: texte.domain + '/' },
+    });
   }
   // FAQ: Fragen als FAQPage, aus den Aufklappern der kleinen Fassung (details.aufklapper-klein). Fragen mit
   // data-platzhalter (ausgedacht, noch nicht geprüft) kommen nicht hinein; erst wenn Maxi sie freigibt.
@@ -409,10 +451,11 @@ function baueSeite(q) {
     }).replaceAll('<', '\\u003c')}</script>`;
   }
 
-  const sprachverweise = andereGibtEs ? [
-    `<link rel="alternate" hreflang="${sprache}" href="${esc(texte.domain + q.adresse)}">`,
-    `<link rel="alternate" hreflang="${andere}" href="${esc(texte.domain + andereAdresse)}">`,
-    `<link rel="alternate" hreflang="x-default" href="${esc(texte.domain + (sprache === 'de' ? q.adresse : andereAdresse))}">`,
+  const sprachverweise = verweise.map(v => `<link rel="alternate" hreflang="${v.hreflang}" href="${esc(texte.domain + v.adresse)}">\n`).join('');
+  const bildAdresse = bild ? esc(texte.domain + bild) : '';
+  const ogBild = bild ? [
+    `<meta property="og:image" content="${bildAdresse}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:image" content="${bildAdresse}">`,
   ].join('\n') + '\n' : '';
   // css: lädt blockierend (für den ersten Bildschirm), css-spaet: wie seite.css, ohne die erste Anzeige aufzuhalten
   const cssDateien = schluessel => (kopf[schluessel] || '').split(',').map(s => s.trim()).filter(Boolean).map(c => {
@@ -429,7 +472,8 @@ function baueSeite(q) {
     kanonisch: texte.domain + q.adresse,
     robots: index ? '' : '<meta name="robots" content="noindex">\n',
     sprachverweise,
-    'og-bild': kopf.bild ? `<meta property="og:image" content="${esc(texte.domain + kopf.bild)}">\n` : '',
+    'og-locale-andere': andereGibtEs ? `<meta property="og:locale:alternate" content="${esc(texte.sprachen[andere].locale)}">\n` : '',
+    'og-bild': ogBild,
     'css-kritisch': cssKritisch, 'css-spaeter': CSS_ADRESSE, js: JS_ADRESSE,
     strukturdaten,
   }, 'kopf.html').trim() + extraCss + extraJs;

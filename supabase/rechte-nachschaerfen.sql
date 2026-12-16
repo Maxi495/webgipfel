@@ -4,7 +4,7 @@
 -- Was die Datei tut:
 --   Supabase gibt den Rollen anon und authenticated (das sind Besucher mit
 --   dem öffentlichen Schlüssel) von Haus aus ein paar Rechte, die webgipfel
---   nicht braucht: Sie dürfen die Zähler der vier Tabellen von webgipfel
+--   nicht braucht: Sie dürfen die Zähler der Tabellen von webgipfel
 --   (Sequenzen von antworten, anfragen, kunden, kontakt_zaehlung) benutzen
 --   und die Hilfsfunktion kunden_vorbereiten() aufrufen. Schaden konnte das
 --   nicht, weil beide Rollen an keine Tabelle kommen. Die Datei nimmt die
@@ -12,14 +12,17 @@
 --   Datenbank kommt.
 --
 -- Wann: nach allen anderen Dateien (schema.sql, kundenbereich.sql,
---   assistent.sql, kundenbereich-projektstand.sql, kontakt-zaehlung.sql).
+--   assistent.sql, kundenbereich-projektstand.sql, kontakt-zaehlung.sql,
+--   ueberwachung.sql).
 --   Kann schon vor dem Live-Gang laufen; die heutige Seite merkt nichts,
 --   weil sie nur über den Server-Schlüssel arbeitet.
 -- Mehrfach ausführbar. Rückweg: nicht nötig (es fallen nur unnötige Rechte weg).
 -- =====================================================================
 
--- Nur die Zähler der vier eigenen Tabellen (antworten, anfragen, kunden,
--- kontakt_zaehlung). Liegen im selben Supabase-Projekt noch andere Tabellen,
+-- Nur die Zähler der eigenen Tabellen (antworten, anfragen, kunden,
+-- kontakt_zaehlung; die Tabellen der Überwachung ueberwachung_fehler und
+-- ueberwachung_stand haben keine Zähler, stehen aber der Vollständigkeit halber
+-- in der Liste). Liegen im selben Supabase-Projekt noch andere Tabellen,
 -- bleiben deren Zähler und Rechte unberührt.
 do $$
 declare
@@ -36,7 +39,8 @@ begin
     join pg_class t on t.oid = d.refobjid and t.relnamespace = n.oid
     where c.relkind = 'S'
       and n.nspname = 'public'
-      and t.relname in ('antworten', 'anfragen', 'kunden', 'kontakt_zaehlung')
+      and t.relname in ('antworten', 'anfragen', 'kunden', 'kontakt_zaehlung',
+                        'ueberwachung_fehler', 'ueberwachung_stand')
   loop
     execute format('revoke all on sequence public.%I from anon, authenticated', z.zaehler);
   end loop;

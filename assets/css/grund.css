@@ -1,16 +1,20 @@
 /* webgipfel: Grundlagen. Schrift, Zurücksetzen, Grundtypografie, Seitenbreite, Raster, Abschnitte,
    Links, Fokus. Keine Bausteine (Knöpfe, Karten, Kopf, Menü, Fuß). Braucht werte.css. Regeln: DESIGN.md */
 
-/* ---- Schrift: selbst gehostet, blockiert das Rendern nicht (swap) ----
+/* ---- Schrift: selbst gehostet, blockiert das Rendern höchstens etwa 100 ms (fallback) ----
    Bis die Datei da ist, steht Arial mit angepassten Maßen da („Host Grotesk Ersatz“), damit beim Tausch
    nichts springt. Werte gemessen am 14./15.12.2026: Host Grotesk ist bei 400 um 3,4 % breiter als Arial,
-   bei 600 bis 800 um 3,75 % schmaler als Arial Bold; Oberlänge 1015, Unterlänge 315 von 1000. */
+   bei 600 bis 800 um 3,75 % schmaler als Arial Bold; Oberlänge 1015, Unterlänge 315 von 1000.
+   Korrektur Phase 5 (16.12.2026): size-adjust so gesucht, dass der Einstieg aller 47 Seiten bei 15 Breiten
+   (360 bis 1920 px) mit Ersatz und Host Grotesk möglichst gleich viele Zeilen hat: 800 → 96,4 %, 400 → 103,5 %
+   (600 bis 700 bleiben 96,25 %). Ganz gleich geht es nicht, darum „fallback“ statt „swap“: Kommt die Datei
+   (vorgeladen, 20 KB) in den ersten etwa 100 ms, steht die Schrift gleich richtig und nichts springt. */
 @font-face {
   font-family: "Host Grotesk";
   src: url("/assets/schrift/host-grotesk-variabel.woff2") format("woff2");
   font-weight: 300 800;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 @font-face {
   font-family: "Geist Mono";
@@ -23,7 +27,7 @@
   font-family: "Host Grotesk Ersatz";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
   font-weight: 300 500;
-  size-adjust: 103.4%;
+  size-adjust: 103.5%;
   ascent-override: 98.2%;
   descent-override: 30.5%;
   line-gap-override: 0%;
@@ -31,8 +35,17 @@
 @font-face {
   font-family: "Host Grotesk Ersatz";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
-  font-weight: 600 800;
+  font-weight: 600 700;
   size-adjust: 96.25%;
+  ascent-override: 105.5%;
+  descent-override: 32.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Host Grotesk Ersatz";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 701 800;
+  size-adjust: 96.4%;
   ascent-override: 105.5%;
   descent-override: 32.7%;
   line-gap-override: 0%;

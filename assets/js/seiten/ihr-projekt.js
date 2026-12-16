@@ -21,11 +21,11 @@
   /* Texte: jede Meldung sagt, was zu tun ist (gleich wie in api/anmelden.js für die Seite ohne JavaScript) */
   const T = en ? {
     fehlt: { titel: 'Something is missing.', username: 'Please enter your username.', password: 'Please enter your password.' },
-    zugang: ['Sign-in failed.', 'The username or password is incorrect. Please check both and mind upper and lower case in the password.'],
-    gesperrt: ['Access briefly locked.', 'After several failed attempts your access is locked for 15 minutes. Please try again after that.'],
-    inaktiv: ['This access is no longer active.', 'If you need it again, write to webgipfel51@gmail.com.'],
-    limit: ['Too many attempts.', 'Please wait 15 minutes and try again.'],
-    technik: ['Signing in is not possible right now.', 'Please try again in a few minutes or write to webgipfel51@gmail.com.'],
+    zugang: ['Login failed.', 'The username or password is incorrect. Please check both; the password is case-sensitive.'],
+    gesperrt: ['Account locked for a short time.', 'After several failed attempts, your account is locked for 15 minutes. Please try again after that.'],
+    inaktiv: ['This account is no longer active.', 'If you need it again, write to webgipfel51@gmail.com.'],
+    limit: ['Too many attempts in a short time.', 'Please wait 15 minutes and try again.'],
+    technik: ['Logging in is not possible right now.', 'Please try again in a few minutes or write to webgipfel51@gmail.com.'],
     leer: 'No status has been entered for your project yet. webgipfel will add it as soon as work starts.',
     betreuung: 'Care and hosting run month by month.',
     aktuell: 'current step', projekt: 'Your project', sprache: 'en-GB',

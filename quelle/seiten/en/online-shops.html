@@ -1,0 +1,224 @@
+---
+titel: Online shop design in Munich | webgipfel
+beschreibung: Your online shop with a basket and checkout, planned and built by webgipfel in Munich. You can follow progress under “Your project”.
+art: leistung
+pfad: Services=leistungen > Online shops
+leistung: onlineshops
+css-spaet: /assets/css/oberflaechen.css, /assets/css/seiten/onlineshops.css
+---
+<!-- Englische Fassung (Phase 5, Agent T1), übersetzt aus quelle/seiten/onlineshops.html nach Neuaufbau/Englisch-Glossar.md;
+     Suchbegriff online shop design Munich (Glossar 4, Vorschlag). Deutsche Notizen von L1:
+     Leistungsseite „Onlineshops“ (Phase 3, Agent L1). Muster: quelle/vorlagen/leistung.html, quelle/seiten/webdesign.html.
+     Text: Neuaufbau/Texte/leistungen/onlineshops.md.
+     Folge der Anordnungen A, C, B, D: Baustein 2 (Kasse im Handy und die Mails danach) hat das breiteste Bild und ist die
+     Bühne. Baustein 3 zeigt statt des Linien-Symbols aus der Bildidee (gibt es nicht im Set) den Bestellknopf mit
+     sichtbarem Fokus in einer Kasse. Baustein 4: statt des Fotos (keins in assets/bild/foto/) eine Liste der Probebestellungen.
+     Kreative Momente (zwei): Punkt der Hauptüberschrift, Punkt (Haken der Probebestellungen).
+     Kein passendes Projekt: Abschnitt Projekte entfällt, „Alle Projekte ansehen“ steht bei den Verweisen.
+     Was sich auf Stichpunkte mit „Annahme, bitte prüfen“ stützt, trägt data-platzhalter. -->
+
+<!-- Einstieg: nur Schrift. Große Zeile endet mit Punkt, darum data-moment="punkt". -->
+<section class="einstieg breite" id="einstieg" data-leiste="Intro">
+  <h1 class="einstieg-titel" data-moment="punkt">
+    <span class="einstieg-gross">A shop where your customers order&nbsp;quickly<span class="punkt">.</span></span>
+    <span class="einstieg-klein">Online shop design in Munich</span>
+  </h1>
+  <p class="vorspann einstieg-satz">webgipfel builds your online shop with a basket and checkout, <span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">and every order reaches you as a notification</span>.</p>
+  <!-- teil:knoepfe -->
+</section>
+
+<!-- Baustein 1, Anordnung A: Kapitel schmal links, Produktseite im Browser groß rechts. Oberfläche 5.3. -->
+<section class="abschnitt weiss" id="sortiment" data-leiste="Range">
+  <div class="breite aufteilung aufteilung-5-7 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>A clear structure for your range</h2>
+      <p>A handful of products needs a different structure from a full warehouse. <span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">webgipfel sets up categories, search and filters to suit your range.</span> <span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">On the product page, shipping costs and delivery time appear right next to the price.</span></p>
+      <ul>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Photos and variants for every product</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">A separate URL, title and description for each product, for Google</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Copy for the home page, categories and info pages</li>
+      </ul>
+    </div>
+    <figure class="rahmen-browser" role="img" aria-label="Product page of an unbranded shop: on the left the image of a mug with three small thumbnails, on the right the product name, two colour variants, the price as a bar, the note incl. VAT, plus shipping, the delivery time and the button “Add to basket”." data-herein data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">your-domain.com</span></div>
+      <div class="ob">
+        <p class="ob-pfad">Shop › Category › Product</p>
+        <div class="ob-spalten">
+          <div class="ob-stapel">
+            <span class="ob-bild">
+              <svg class="ob-ding" viewBox="0 0 120 90" aria-hidden="true"><path class="f4" d="M42 24h32v28a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10z"/><path d="M74 30h5a8 8 0 0 1 0 16h-5M30 68h56"/></svg>
+            </span>
+            <span class="ob-ansichten">
+              <span class="ob-aktiv"><span class="ob-bild ob-bild-quadrat"></span></span>
+              <span><span class="ob-bild ob-bild-quadrat"></span></span>
+              <span><span class="ob-bild ob-bild-quadrat"></span></span>
+            </span>
+          </div>
+          <div class="ob-stapel">
+            <i class="ob-titel"></i>
+            <span class="ob-zeilen"><i></i><i></i></span>
+            <span class="ob-varianten"><span class="ob-variante ob-variante-dunkel ob-aktiv"></span><span class="ob-variante"></span></span>
+            <p class="ob-gross ob-mono ob-stark"><span class="ob-betrag"></span> €</p>
+            <p class="ob-neben">incl. VAT, plus shipping</p>
+            <p class="ob-reihe"><span>Delivery time</span><i class="ob-zeile ob-wert"></i></p>
+            <span class="ob-knopf">Add to basket</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 2, Anordnung C (Bühne): dunkel. Darunter über die volle Breite die Kasse im Handy und daneben die beiden
+     Nachrichten nach der Bestellung. Beide Teile tragen hell. Beträge nur als Balken. Neue Teile ob-onlineshops-…
+     in assets/css/seiten/onlineshops.css. -->
+<section class="abschnitt dunkel" id="kasse" data-leiste="Checkout">
+  <div class="breite stapel">
+    <div class="aufteilung aufteilung-7-5 aufteilung-unten" data-herein>
+      <div class="kapitel">
+        <h2>At the checkout</h2>
+        <p data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">It takes only a few steps from basket to order, and a customer account is not required. Customers pay with the payment methods you choose to offer. The account with the payment provider is in your name.</p>
+      </div>
+      <ul>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Shipping methods, shipping costs, delivery countries and tax rates as you specify</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Email confirmation to your customers</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">A notification to you for every order</li>
+      </ul>
+    </div>
+    <figure class="ob-paar ob-onlineshops-paar" role="img" aria-label="Checkout on a phone: at the top three steps, Address, Shipping and Payment, with the third one active. Below, the payment methods Invoice, Direct debit, Card and Payment service, then items, shipping and total as bars, and the button “Order with obligation to pay”. Next to it the view afterwards: the line “Confirmation sent by email”, an order confirmation to the customer and a notification about the new order to the shop." data-herein data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">
+      <div class="rahmen-handy hell">
+        <div class="ob ob-onlineshops-kasse">
+          <ol class="ob-onlineshops-schritte">
+            <li><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg><span>Address</span></li>
+            <li><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg><span>Shipping</span></li>
+            <li class="ob-onlineshops-jetzt"><span class="ob-punkt"></span><span>Payment</span></li>
+          </ol>
+          <ul class="ob-liste">
+            <li><span>Invoice</span><span class="ob-punkt ob-punkt-hohl"></span></li>
+            <li><span>Direct debit</span><span class="ob-punkt ob-punkt-hohl"></span></li>
+            <li><span>Card</span><span class="ob-punkt"></span></li>
+            <li><span>Payment service</span><span class="ob-punkt ob-punkt-hohl"></span></li>
+          </ul>
+          <div class="ob-tabelle ob-tabelle-1 ob-onlineshops-summe">
+            <span>Items</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+            <span>Shipping</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+            <span class="ob-stark">Total</span><span class="ob-stark"><span class="ob-betrag"></span>&nbsp;€</span>
+          </div>
+          <span class="ob-knopf ob-knopf-breit">Order with obligation to pay</span>
+        </div>
+      </div>
+      <div class="ob ob-karte hell ob-onlineshops-mails">
+        <p class="ob-reihe"><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg><span class="ob-stark">Confirmation sent by email</span></p>
+        <div class="ob-spalten">
+          <div class="ob-kasten ob-kasten-ruhig">
+            <p class="ob-kopf"><span>To the customer</span></p>
+            <p class="ob-stark">Your order</p>
+            <span class="ob-zeilen"><i></i><i></i></span>
+            <div class="ob-tabelle ob-tabelle-1">
+              <span>Items</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+              <span>Shipping</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+              <span class="ob-stark">Total</span><span class="ob-stark"><span class="ob-betrag"></span>&nbsp;€</span>
+            </div>
+          </div>
+          <div class="ob-kasten">
+            <p class="ob-kopf"><span>To you</span></p>
+            <p class="ob-stark">New order</p>
+            <span class="ob-zeilen"><i></i><i></i><i></i></span>
+            <p class="ob-reihe ob-zwischen"><span>Payment method</span><span class="ob-etikett">Card</span></p>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 3, Anordnung B (gedreht): Kapitel zuerst im Quelltext, ab 900 px die Kasse im Browser links.
+     Bildidee war ein Linien-Symbol (Bestellknopf mit Fokusrahmen und Paragrafenzeichen); es gibt kein solches Symbol im Set.
+     Darum dieselbe Idee als Oberfläche: Gesamtpreis und Versandkosten vor dem Knopf, der Knopf mit sichtbarem Fokus wie bei
+     der Bedienung per Tastatur, daneben das Etikett „§“, darunter die Rechtsseiten und der Knopf für den Widerruf. -->
+<section class="abschnitt weiss" id="recht" data-leiste="Legal">
+  <div class="breite aufteilung aufteilung-gedreht aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Legal requirements and accessibility</h2>
+      <p>An online shop has obligations that an ordinary website does not have. <span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">webgipfel builds in the terms and conditions, withdrawal policy, privacy policy and legal notice; they are written by your law firm or a specialised service. Above a certain company size, shops that sell to consumers must also be accessible. webgipfel clarifies with you before the build what this means for your shop.</span></p>
+      <ul>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Total price and shipping costs right before the order button</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">A button for withdrawal</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Accessibility clarified before the build</li>
+      </ul>
+    </div>
+    <figure class="rahmen-browser" role="img" aria-label="Last step of a checkout in the browser: items, shipping costs and total price as bars, directly below them the button “Order with obligation to pay” with a visible focus ring as when using a keyboard, and a small section sign. At the very bottom the links Terms, Withdrawal, Privacy and Legal notice, and a button to withdraw from the contract." data-herein data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">
+      <div class="rahmen-leiste" aria-hidden="true"><span class="rahmen-adresse mono hell">your-domain.com</span></div>
+      <div class="ob ob-onlineshops-pruefen">
+        <p class="ob-pfad">Basket › Checkout › Review</p>
+        <div class="ob-tabelle ob-tabelle-1">
+          <span>Items</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+          <span>Shipping costs</span><span><span class="ob-betrag"></span>&nbsp;€</span>
+          <span class="ob-stark">Total price</span><span class="ob-stark"><span class="ob-betrag"></span>&nbsp;€</span>
+        </div>
+        <p class="ob-reihe ob-onlineshops-bestellen"><span class="ob-knopf ob-onlineshops-fokus">Order with obligation to pay</span><span class="ob-etikett">§</span></p>
+        <div class="ob-reihe ob-zwischen ob-onlineshops-fuss">
+          <p class="ob-reihe ob-mono ob-neben"><span>Terms</span><span>Withdrawal</span><span>Privacy</span><span>Legal notice</span></p>
+          <span class="ob-knopf ob-knopf-ruhig">Withdraw from contract</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Baustein 4, Anordnung D: Kapitel breit links, Probebestellungen schmal rechts. Moment „Punkt“: Die Haken setzen sich
+     Zeile für Zeile. Der eine erlaubte Link zum Ablauf steht am Ende des letzten Kapitels. -->
+<section class="abschnitt weiss" id="start" data-leiste="Launch">
+  <div class="breite aufteilung aufteilung-7-5 aufteilung-mitte">
+    <div class="kapitel" data-herein>
+      <h2>Before the shop opens</h2>
+      <p><span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">The team places test orders itself, with every payment method, on phone and desktop.</span> You can follow progress beforehand under “Your project”. <span data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">After that, you manage products and prices yourself if you want to, or you leave it to webgipfel.</span></p>
+      <ul>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Test orders before launch</li>
+        <li data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">Training and a short guide for updates</li>
+        <li>Hosting and security as part of website care, with no minimum term</li>
+      </ul>
+      <p><a class="pfeillink" href="{{seite:ablauf}}"><span class="rollen"><span data-text="How a project works">How a project works</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    </div>
+    <figure class="ob ob-karte" role="img" aria-label="List of test orders before launch: Invoice, Direct debit, Card and Payment service each have a tick for phone and for desktop." data-moment="punkt" data-platzhalter="Nr. 8, Annahme: Maxi bestätigt">
+      <p class="ob-kopf"><span>Test orders · your-domain.com</span></p>
+      <div class="ob-tabelle ob-onlineshops-probe">
+        <span class="ob-tabelle-kopf">Payment</span><span class="ob-tabelle-kopf">Phone</span><span class="ob-tabelle-kopf">Desktop</span>
+        <span>Invoice</span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>
+        <span>Direct debit</span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>
+        <span>Card</span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>
+        <span>Payment service</span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span><span><svg class="symbol ob-haken" aria-hidden="true"><use href="/assets/symbol/symbole.svg#haken"/></svg></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Verweise: kein passendes Projekt (Fall d), darum steht „Alle Projekte ansehen“ zwischen Verweis-Zeile und Hinweis-Zeile. -->
+<section class="abschnitt-klein" id="verweise">
+  <div class="breite stapel">
+    <nav class="verweise verweise-zeilen" aria-label="Related services" data-herein>
+      <p class="label">See also</p>
+      <ul class="leistungszeilen">
+        <li><a class="leistungszeile" href="{{seite:inhalte}}"><span class="leistungszeile-name">Copy, photos, videos</span><span class="leistungszeile-text">If your products do not have good photos yet.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:werbeanzeigen}}"><span class="leistungszeile-name">Advertising</span><span class="leistungszeile-text">If the new shop should get visitors from the start.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+        <li><a class="leistungszeile" href="{{seite:betreuung}}"><span class="leistungszeile-name">Care and hosting</span><span class="leistungszeile-text">For hosting, security and changes after launch.</span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></li>
+      </ul>
+    </nav>
+    <p data-herein><a class="pfeillink" href="{{seite:projekte}}"><span class="rollen"><span data-text="View all projects">View all projects</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a></p>
+    <aside class="hinweiszeile flaeche" data-herein>
+      <p class="hinweiszeile-text"><strong>Any questions about your shop?</strong> The assistant answers straight away.</p>
+      <a class="pfeillink" href="{{seite:assistent}}"><span class="rollen"><span data-text="Ask the AI assistant">Ask the AI assistant</span></span><svg class="symbol" aria-hidden="true" focusable="false"><use href="/assets/symbol/symbole.svg#pfeil"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Abschluss: Frage ohne Punkt, ein Satz, beide Knöpfe mit angekreuzter Leistung. -->
+<section class="abschnitt dunkel abschluss" id="anfrage" data-leiste="Enquiry">
+  <div class="breite raster">
+    <div class="abschluss-inhalt">
+      <h2 class="h1 abschluss-titel">What would you like to <em>sell</em>?</h2>
+      <p class="vorspann abschluss-satz">In your enquiry, mention roughly how many products there are and how you sell today.</p>
+      <!-- teil:knoepfe -->
+    </div>
+  </div>
+</section>

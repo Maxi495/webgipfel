@@ -4,6 +4,30 @@
    Aufklapper …) werden unten nach demselben Muster angehängt. Regeln: DESIGN.md, Abschnitt „Gerüst“. */
 (() => {
   'use strict';
+  /* ---- Alte Sprungziele der Startseite (Gesamtplan 7, Phase 5): Wer mit einer alten Adresse wie
+     /#faq oder /en/#kontakt von außen kommt (Lesezeichen, Suchmaschine, fremde Seite), landet auf der
+     eigenen Seite. Nur beim ersten Laden und nur ohne Herkunft von webgipfel selbst: nicht beim
+     Neuladen, nicht beim Zurückgehen und nicht bei Sprüngen innerhalb der Seite (die Nummern-Leiste
+     springt zu #leistungen, #ablauf, #projekte). Dann startet hier nichts weiter. ---- */
+  const alteSprungziele = {
+    de: { projekte: '/projekte', agentur: '/about', leistungen: '/leistungen', ablauf: '/ablauf', faq: '/faq', kontakt: '/kontakt', login: '/ihr-projekt' },
+    en: { projekte: '/en/projects', agentur: '/en/about', leistungen: '/en/services', ablauf: '/en/process', faq: '/en/faq', kontakt: '/en/contact', login: '/en/your-project' },
+  };
+  const weiterAufAlteSprungziele = (() => {
+    try {
+      const sprache = /^\/(index\.html)?$/.test(location.pathname) ? 'de' : /^\/en(\/(index\.html)?)?$/.test(location.pathname) ? 'en' : '';
+      const marke = location.hash.slice(1);
+      if (!sprache || !Object.prototype.hasOwnProperty.call(alteSprungziele[sprache], marke)) return false;
+      const eintrag = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      const art = eintrag ? eintrag.type : (['navigate', 'reload', 'back_forward'][performance.navigation ? performance.navigation.type : 0] || 'navigate');
+      if (art !== 'navigate') return false;
+      if (document.referrer && new URL(document.referrer).origin === location.origin) return false;
+      location.replace(alteSprungziele[sprache][marke] + location.search);
+      return true;
+    } catch (e) { return false; }
+  })();
+  if (weiterAufAlteSprungziele) return;
+
   const html = document.documentElement;
   const ruhigAbfrage = matchMedia('(prefers-reduced-motion: reduce)');
   const mausAbfrage = matchMedia('(hover: hover) and (pointer: fine)');
@@ -48,16 +72,19 @@
   });
 
   /* ---- Feste Teile (Menü-Knopf, Handy-Knopf) passen ihre Farbe dem Abschnitt darunter an ---- */
-  const unterGrund = el => {
+  // huelle: dieses Element und alles darin zählt nicht als Grund (für Teile der Nummern-Leiste).
+  // Gibt den Abschnitt unter dem Element zurück (oder null).
+  const unterGrund = (el, huelle = el) => {
     const r = el.getBoundingClientRect();
-    if (!r.width) return;
+    if (!r.width) return null;
     // Gemessen wird an der Endlage: Eine laufende Verschiebung (Handy-Knopf gleitet herein) wird abgezogen,
     // sonst trifft die Messung nach einem Sprung den Grund unter der Startlage.
     const t = getComputedStyle(el).transform, m = t && t !== 'none' ? new DOMMatrixReadOnly(t) : null;
     const x = r.left + r.width / 2 - (m ? m.m41 : 0), y = r.top + r.height / 2 - (m ? m.m42 : 0);
-    const drunter = document.elementsFromPoint(x, y).find(n => !el.contains(n) && !n.closest('.zeiger'));
+    const drunter = document.elementsFromPoint(x, y).find(n => !huelle.contains(n) && !n.closest('.zeiger'));
     const bereich = drunter && drunter.closest('.dunkel, .hell, .weiss');
     el.classList.toggle('dunkel', !!bereich && bereich.classList.contains('dunkel'));
+    return bereich;
   };
 
   /* ---- Menü: Vollbild, Fokus bleibt drin, Escape schließt, Fokus kehrt zum Menü-Knopf zurück ---- */
@@ -321,10 +348,20 @@
       }
       // Über dem Fuß tritt die Leiste zurück
       leiste.classList.toggle('ist-aus', !!fuss && fuss.getBoundingClientRect().top < innerHeight * .5);
-      unterGrund(leiste);
+      // Jedes Feld nach seinem eigenen Grund färben: oben kann noch ein heller, unten schon ein dunkler Abschnitt liegen
+      // Die Nummern bekommen den Grund ihres Abschnitts als eigene Fläche (gleiche Farbe, unsichtbar), damit der
+      // Kontrast auch dort eindeutig ist, wo zwei Abschnitte aneinanderstoßen.
+      for (const feld of [jetztFeld, spur, endeFeld]) {
+        const bereich = unterGrund(feld, leiste);
+        if (feld !== spur) feld.classList.toggle('weiss', !!bereich && bereich.classList.contains('weiss'));
+      }
     };
     wg.beimScrollen(pruefe);
     breit.addEventListener('change', () => { schritt = 0; pruefe(); });
+    // Nach dem Laden (Bilder, späte CSS, Schrift) können sich die Abschnitte verschieben: Farben neu prüfen
+    addEventListener('load', pruefe);
+    addEventListener('resize', pruefe);
+    if (document.fonts) document.fonts.ready.then(pruefe);
     pruefe();
   });
 
@@ -529,7 +566,7 @@
       if (!gueltig) {
         // Ohne Adresse wird nichts geladen. Den Hinweis gibt es nur in der lokalen Vorschau (Stilprobe).
         setTimeout(() => {
-          ziel.innerHTML = html.classList.contains('vorschau') ? '<p class="zweiklick-text">In der Vorschau wird kein fremder Inhalt geladen.</p>' : '';
+          ziel.innerHTML = html.classList.contains('vorschau') ? `<p class="zweiklick-text">${en ? 'The preview does not load external content.' : 'In der Vorschau wird kein fremder Inhalt geladen.'}</p>` : '';
         }, 1600);
         return;
       }
@@ -562,13 +599,13 @@
     html.classList.add('cookie-bereit');   // zeigt „Cookie-Einstellungen“ im Fuß (ohne Skript gibt es kein Fenster)
     const T = en ? {
       titel: 'Cookies and statistics',
-      text: 'webgipfel would like to use Google Analytics to count how this site is used. Google sets cookies for this and receives data, also in the USA. You can change your choice at any time under “Cookie settings” at the very bottom.',
+      text: 'webgipfel would like to use Google Analytics to count how this site is used. Google sets cookies for this and receives data, including in the USA. You can change your choice at any time under “Cookie settings” at the bottom of the page.',
       mehr: 'Details', datenschutz: 'Privacy policy', datenschutzAdresse: '/en/privacy#cookies',
-      details: ['Without your consent, nothing loads from Google, and the site works just the same.',
+      details: ['Without your consent, nothing loads from Google, and the site works exactly the same.',
         'Provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.',
-        'Counted in totals: pages viewed, time on page, device, approximate location and steps towards an enquiry, such as a started form, an opened calendar or a click on the email address.',
-        'With your consent, the site also remembers until you close the tab which link brought you here (for example from Instagram) and sends this along with an enquiry.',
-        'Cookies: _ga and _ga_…, up to 14 months. Transfer to the USA based on the EU-US Data Privacy Framework.',
+        'Counted in aggregate: pages viewed, time on page, device, approximate location and steps towards an enquiry, such as a started form, an opened calendar or a click on the email address.',
+        'With your consent, the site also remembers which link brought you here (for example from Instagram) until you close the tab, and sends this with an enquiry.',
+        'Cookies: _ga and _ga_…, up to 14 months. Transfers to the USA are based on the EU-US Data Privacy Framework.',
         'Legal basis: your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).',
         'Your browser stores your choice for 12 months (localStorage “wg-consent”). This is technically necessary, and nothing is sent to webgipfel or anyone else.'],
       nein: 'Decline', ja: 'Accept',

@@ -37,6 +37,7 @@
 
 const crypto = require("node:crypto");
 const { domainToASCII } = require("node:url");
+const meldung = require("./_meldung.js");  // Fehler-Meldung per Mail, gebündelt (Phase 5)
 
 /* =====================================================================
    Einstellungen
@@ -400,7 +401,7 @@ const BESTAETIGUNG = {
     absaetze: [
       "Hello,",
       "Thank you for your enquiry. It has reached webgipfel, and you will get a reply within 24 hours.",
-      "Next, webgipfel will offer you a free 30-minute initial call, by video, by phone or in person in Munich. You will receive a quote within one week of the call.",
+      "Next, webgipfel will offer you a free 30-minute initial consultation, by video, by phone or in person in Munich. You will receive a quote within a week of the consultation.",
       "If you would like to add anything, simply reply to this email.",
     ],
     gruss: ["Kind regards", "Maximilian Pfeiffer and Aleksandar Djukic"],
@@ -507,10 +508,11 @@ async function sendeBestaetigung(w, VON, AN, schluessel, jetzt) {
     bestaetigt.delete(schluessel);
     alleBestaetigungen.pop();
     console.error("Kontakt: Bestätigung ausgelassen: Deckel erreicht (" + BESTAETIGUNGEN_JE_TAG + " Anfragen in 24 Stunden).");
+    meldung.melde("kontakt", "deckel-bestaetigungen");
     return;
   }
   const r = await sendeMail(bestaetigung(w.sprache, VON, w.email, AN), ZEITLIMIT_NACH_MS);
-  if (!r.ok) { bestaetigt.delete(schluessel); console.error("Kontakt: Bestätigung gescheitert:", r.grund); }
+  if (!r.ok) { bestaetigt.delete(schluessel); console.error("Kontakt: Bestätigung gescheitert:", r.grund); meldung.melde("kontakt", "bestaetigung-" + r.grund); }
 }
 
 /* =====================================================================
@@ -611,6 +613,7 @@ const handler = async function kontakt(req, res) {
   const haupt = await sendeMail(mailAnWebgipfel(w, VON, AN), ZEITLIMIT_MAIL_MS);
   if (!haupt.ok) {
     console.error("Kontakt: Mail an webgipfel gescheitert:", w.art, haupt.grund);
+    meldung.melde("kontakt", "mail-" + haupt.grund);  // läuft im Hintergrund weiter
     return antworteJson(res, "stoerung");
   }
 
@@ -627,7 +630,7 @@ const handler = async function kontakt(req, res) {
     herkunft_source: w.herkunft.source || null,
     herkunft_medium: w.herkunft.medium || null,
     herkunft_campaign: w.herkunft.campaign || null,
-  }).then((r) => { if (!r.ok) console.error("Kontakt: Zählung gescheitert:", w.art, r.grund); }));
+  }).then((r) => { if (!r.ok) { console.error("Kontakt: Zählung gescheitert:", w.art, r.grund); meldung.melde("kontakt", "zaehlung-" + r.grund); } }));
   await Promise.allSettled(arbeiten);
 
   return antworteJson(res, "gesendet");

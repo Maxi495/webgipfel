@@ -48,6 +48,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const Anthropic = require("@anthropic-ai/sdk");
+const meldung = require("./_meldung.js");  // Fehler-Meldung per Mail, gebündelt (Phase 5)
 
 /* Modell und Aufwand wie bisher: ein Wechsel ist eine Zeile. */
 const MODELL = "claude-sonnet-5-5";
@@ -139,6 +140,7 @@ async function supabaseRoh(pfad, { methode = "GET", koerper, prefer } = {}) {
       // Nur Status, Tabelle und Fehlercode ins Log, keine Inhalte
       const code = (text.match(/"code"\s*:\s*"([^"]{1,20})"/) || [])[1] || "";
       console.error("Supabase meldet einen Fehler:", res.status, pfad.split("?")[0], code);
+      if (res.status >= 500) meldung.melde("frage", "supabase-" + res.status);
       return { status: res.status, daten: null };
     }
     if (res.status === 204) return { status: 204, daten: [] };
@@ -146,6 +148,7 @@ async function supabaseRoh(pfad, { methode = "GET", koerper, prefer } = {}) {
     return { status: res.status, daten: text ? JSON.parse(text) : [] };
   } catch (e) {
     console.error("Supabase nicht erreichbar:", e && (e.name === "AbortError" ? "zeitlimit" : e.name));
+    meldung.melde("frage", e && e.name === "AbortError" ? "supabase-zeitlimit" : "supabase-verbindung");
     return { status: 0, daten: null };
   } finally {
     clearTimeout(zeit);
@@ -431,6 +434,7 @@ module.exports = async function handler(req, res) {
 
   if (!schluessel() || !WISSEN) {
     console.error("Assistent nicht bereit:", !schluessel() ? "schluessel-fehlt" : "wissen-fehlt");
+    meldung.melde("frage", !schluessel() ? "schluessel-fehlt" : "wissen-fehlt");
     return lehneAb(res, 503, "technik");
   }
 
@@ -495,6 +499,7 @@ module.exports = async function handler(req, res) {
       schreibe({ fehler: "abgelehnt" });
       await protokolliereAnfrage({ ...eintrag, antwort: null, fehler: "abgelehnt" });
     } else if (!zeichen) {
+      meldung.melde("frage", "claude-leere-antwort");
       schreibe({ fehler: "technik" });
       await protokolliereAnfrage({ ...eintrag, fehler: "technik" });
     } else {
@@ -533,6 +538,7 @@ module.exports = async function handler(req, res) {
     }
     // Der Grund steht nur im Log, nie in der Antwort an den Browser.
     console.error("Assistent, Fehler bei Claude:", grund);
+    meldung.melde("frage", "claude-" + grund);  // läuft im Hintergrund weiter
 
     await protokolliereAnfrage({ ...zeile, antwort: zeichen ? text : null, aus_cache: false, fehler: fehler + ":" + grund, dauer_ms: Date.now() - start });
     if (begonnen) {

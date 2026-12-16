@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Tabelle für werkzeug/bauen.mjs: Adressen aller Seiten (Deutsch und Englisch), Leistungen mit Kennung und alle festen Texte von Kopf, Menü, Knöpfen, Pfad-Anzeige und Fuß. Quelle: Neuaufbau/Gesamtplan.md Abschnitte 4, 5, 7 und 8. Die englischen Texte sind vorläufig und werden in Phase 5 geprüft. Seiten, die es erst ab Februar gibt (Wissen, Branchen, Karriere), stehen hier nicht.",
+  "_hinweis": "Tabelle für werkzeug/bauen.mjs: Adressen aller Seiten (Deutsch und Englisch), Leistungen mit Kennung und alle festen Texte von Kopf, Menü, Knöpfen, Pfad-Anzeige und Fuß. Quelle: Neuaufbau/Gesamtplan.md Abschnitte 4, 5, 7 und 8. Die englischen Texte folgen Neuaufbau/Englisch-Glossar.md (britisches Englisch, geprüft in Phase 5, Agent E0). vorschaubild: Vorschaubild für das Teilen, wenn eine Seite kein eigenes „bild:“ hat. Seiten, die es erst ab Februar gibt (Wissen, Branchen, Karriere), stehen hier nicht.",
   "domain": "https://www.webgipfel.com",
   "seiten": {
     "start": { "de": "/", "en": "/en/" },
@@ -34,13 +34,14 @@
     { "kennung": "werbeanzeigen", "de": "Werbeanzeigen", "en": "Advertising" },
     { "kennung": "ki-loesungen", "de": "KI-Lösungen", "en": "AI solutions" },
     { "kennung": "3d", "de": "3D", "en": "3D" },
-    { "kennung": "logo", "de": "Logo und Erscheinungsbild", "en": "Logo and brand identity" },
+    { "kennung": "logo", "de": "Logo und Erscheinungsbild", "en": "Logo and visual identity" },
     { "kennung": "inhalte", "de": "Texte, Fotos, Videos", "en": "Copy, photos, videos" },
     { "kennung": "betreuung", "de": "Betreuung und Hosting", "en": "Care and hosting" }
   ],
   "sprachen": {
     "de": {
       "locale": "de_DE",
+      "vorschaubild": "/assets/marke/vorschau-1200x630.png",
       "andere": "en",
       "andere-name": "English",
       "startseite": "Startseite",
@@ -83,12 +84,13 @@
       "copyright": "© webgipfel, München"
     },
     "en": {
-      "locale": "en_US",
+      "locale": "en_GB",
+      "vorschaubild": "/assets/marke/vorschau-en-1200x630.png",
       "andere": "de",
       "andere-name": "Deutsch",
       "startseite": "Home",
       "sprunglink": "Skip to content",
-      "logo-name": "webgipfel, to the home page",
+      "logo-name": "webgipfel, go to the home page",
       "menue-wort": "Menu",
       "menue-schliessen": "Close",
       "menue-name": "Menu",
@@ -103,9 +105,9 @@
         { "seite": "faq", "text": "FAQ" }
       ],
       "pfad-name": "Breadcrumb",
-      "knopf-anfrage": "Request a project",
-      "knopf-termin": "Free initial call",
-      "sicherheiten": "Revisions until you are satisfied · Code, access and domain belong to you",
+      "knopf-anfrage": "Start a project",
+      "knopf-termin": "Free initial consultation",
+      "sicherheiten": "Revisions until you’re satisfied · Code, logins and domain belong to you",
       "fuss-satz": "Web agency from Munich: websites that bring in enquiries, with SEO, AI and 3D.",
       "fuss-leistungen": "Services",
       "fuss-webgipfel": "webgipfel",
