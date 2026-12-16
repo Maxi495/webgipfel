@@ -160,6 +160,8 @@ revoke all on function public.ueberwachung_pruefen()                            
 grant usage on schema public to service_role;
 grant select on table public.ueberwachung_fehler to service_role;
 grant select on table public.ueberwachung_stand  to service_role;
+-- Schreiben nur über die Funktionen oben (security definer); direkt darf service_role nur lesen
+revoke insert, update, delete, truncate on table public.ueberwachung_fehler, public.ueberwachung_stand from service_role;
 grant execute on function public.ueberwachung_fehler_melden(text, text, integer) to service_role;
 grant execute on function public.ueberwachung_wach()                             to service_role;
 grant execute on function public.ueberwachung_pruefen()                          to service_role;

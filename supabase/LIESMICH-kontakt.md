@@ -55,4 +55,4 @@ Das Formular arbeitet danach weiter, es zählt nur nicht mehr.
 
 ## Geprüft
 
-Die Datei lief am 15.12.2026 in einer lokalen Postgres-Datenbank (PGlite) zweimal hintereinander durch. Geprüft wurde: Der Server-Schlüssel darf anlegen und lesen, aber nicht löschen. anon und authenticated sehen weder Tabelle noch Sichten. Falsche Werte lehnt die Tabelle ab, und die Tabellen des Assistenten bleiben unverändert. Gegen die echte Datenbank lief sie nicht.
+Die Datei lief am 15.12.2026 in einer lokalen Postgres-Datenbank (PGlite) zweimal hintereinander durch. Geprüft wurde: Der Server-Schlüssel darf anlegen und lesen, aber nicht löschen (seit der Korrektur von Phase 6 ausdrücklich entzogen, auch gegen die Standardrechte von Supabase). anon und authenticated sehen weder Tabelle noch Sichten. Falsche Werte lehnt die Tabelle ab, und die Tabellen des Assistenten bleiben unverändert. Gegen die echte Datenbank lief sie nicht.

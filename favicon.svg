@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#1f5aa6"/>
-  <path d="M5 53 L22 21 L31 33 L42 13 L59 53 Z" fill="#ffffff"/>
-  <path d="M22 21 L26.6 27.6 L22 25.8 L18.8 27.2 Z" fill="#9fc4ff"/>
-  <path d="M42 13 L47.4 23.4 L42.4 21.6 L37.2 22.6 Z" fill="#9fc4ff"/>
-  <path d="M15 35 L22.5 48.5 L31.5 38.5 L40.5 48.5 L49 35" fill="none" stroke="#1f5aa6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>webgipfel</title><style>.d{display:none}@media (prefers-color-scheme:dark){.h{display:none}.d{display:inline}}</style><g class="h"><path fill="#2F5B95" d="M3.38 43.91A31 31 0 1 1 61.87 40.29L45.54 15.8Z"/><path fill="#2F5B95" d="M7.09 50.45L43.46 26.2L58.28 48.44A31 31 0 0 1 7.09 50.45Z"/></g><g class="d"><path fill="#FAFAF8" d="M3.38 43.91A31 31 0 1 1 61.87 40.29L45.54 15.8Z"/><path fill="#FAFAF8" d="M7.09 50.45L43.46 26.2L58.28 48.44A31 31 0 0 1 7.09 50.45Z"/></g></svg>

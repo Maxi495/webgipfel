@@ -158,9 +158,22 @@ function bestaetigungErlaubt(adresse, jetzt) {
   return true;
 }
 
+/* IPv6: Ein Anschluss hat meist ein ganzes /64-Netz. Gezählt wird darum das Netz,
+   nicht die einzelne Adresse (sonst umgeht jede neue Adresse die Grenze). */
+function netzVon(adresse) {
+  let a = String(adresse).trim().split("%")[0];
+  if (/^::ffff:\d+\.\d+\.\d+\.\d+$/i.test(a)) return a.slice(7);
+  if (!a.includes(":")) return a;
+  const [vorne, hinten] = a.split("::");
+  const v = vorne ? vorne.split(":") : [];
+  const h = hinten === undefined ? null : (hinten ? hinten.split(":") : []);
+  const gruppen = h === null ? v : [...v, ...Array(Math.max(8 - v.length - h.length, 0)).fill("0"), ...h];
+  return gruppen.slice(0, 4).map((g) => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64";
+}
+
 function absenderVon(req) {
   const weitergereicht = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  return String(req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt");
+  return netzVon(req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt");
 }
 
 /* Nur die eigene Seite darf senden (wie in api/anmelden.js) */
@@ -389,7 +402,7 @@ const BESTAETIGUNG = {
       "Guten Tag,",
       "danke für Ihre Anfrage. Sie ist bei webgipfel angekommen, eine Antwort bekommen Sie innerhalb von 24 Stunden.",
       "Im nächsten Schritt bietet webgipfel Ihnen ein kostenloses Erstgespräch von 30 Minuten an, per Video, am Telefon oder persönlich in München. Ein Angebot bekommen Sie innerhalb einer Woche nach dem Gespräch.",
-      "Wenn Sie noch etwas ergänzen möchten, antworten Sie einfach auf diese Mail.",
+      "Wenn Sie noch etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.",
     ],
     gruss: ["Viele Grüße", "Maximilian Pfeiffer und Aleksandar Djukic"],
     fuss: "webgipfel · Webagentur aus München · Seitzstraße 23, 80538 München",
@@ -531,8 +544,8 @@ function antworteJson(res, kennung, extra) {
 /* Ohne JavaScript schickt der Browser das Formular als gewöhnliches Formular.
    Das Formular braucht aber die Zeitmarke, also nur ein freundlicher Hinweis. */
 const OHNE_JS = {
-  de: { titel: "Kontakt", text: "Das Formular braucht JavaScript. Schalten Sie es bitte ein und laden Sie die Seite neu, oder schreiben Sie direkt an", zurueck: "Zurück zur Kontaktseite", ziel: "/kontakt" },
-  en: { titel: "Contact", text: "The form needs JavaScript. Please turn it on and reload the page, or write directly to", zurueck: "Back to the contact page", ziel: "/en/contact" },
+  de: { titel: "Kontakt", kopf: "Das Formular braucht JavaScript.", text: "Schalten Sie es bitte ein und laden Sie die Seite neu, oder schreiben Sie direkt an", zurueck: "Zurück zur Kontaktseite", ziel: "/kontakt" },
+  en: { titel: "Contact", kopf: "The form needs JavaScript.", text: "Please turn it on and reload the page, or write directly to", zurueck: "Back to the contact page", ziel: "/en/contact" },
 };
 
 function antworteSeite(res, sprache) {
@@ -545,8 +558,8 @@ function antworteSeite(res, sprache) {
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>${t.titel} | webgipfel</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.6 "Host Grotesk",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:#111318;background:#F4F3F0}
-main{max-width:32rem;margin:1.5rem;padding:2rem;border-radius:8px;background:#FAFAF8}a{color:#2F5B95}a:focus-visible{outline:2px solid #2F5B95;outline-offset:3px}</style></head>
-<body><main><p>${t.text} <a href="mailto:${POSTFACH}">${POSTFACH}</a>.</p><p><a href="${t.ziel}">${t.zurueck}</a></p></main></body></html>`);
+main{max-width:32rem;margin:1.5rem;padding:2rem;border-radius:8px;background:#FAFAF8}h1{font-size:1.5rem;line-height:1.3;margin:0 0 .75rem}a{color:#2F5B95}a:focus-visible{outline:2px solid #2F5B95;outline-offset:3px}</style></head>
+<body><main><h1>${t.kopf}</h1><p>${t.text} <a href="mailto:${POSTFACH}">${POSTFACH}</a>.</p><p><a href="${t.ziel}">${t.zurueck}</a></p></main></body></html>`);
 }
 
 /* =====================================================================
@@ -613,7 +626,7 @@ const handler = async function kontakt(req, res) {
   const haupt = await sendeMail(mailAnWebgipfel(w, VON, AN), ZEITLIMIT_MAIL_MS);
   if (!haupt.ok) {
     console.error("Kontakt: Mail an webgipfel gescheitert:", w.art, haupt.grund);
-    meldung.melde("kontakt", "mail-" + haupt.grund);  // läuft im Hintergrund weiter
+    await meldung.melde("kontakt", "mail-" + haupt.grund);  // abwarten (höchstens 4,5 s), damit Vercel die Meldung nicht abbricht
     return antworteJson(res, "stoerung");
   }
 

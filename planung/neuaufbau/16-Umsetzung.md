@@ -100,6 +100,7 @@ Dazu, mit eurem Ja: **webgipfel.com in Resend als Absender bestätigen** (DNS-Ei
 
 ### Notfall
 - **Sofort zurück:** Bei einem größeren Fehler schaltet Vercel auf die vorige Version zurück, dann wird in Ruhe repariert.
+  - **Ergänzung vom 16.12.2026 (Abnahme, Phase 6), für den Tarif Hobby:** Vor dem Umschalten die Kennung (ID) der letzten Produktion der alten Seite in Vercel notieren. Der Klick zurück („Instant Rollback“) erreicht nur die unmittelbar vorige Produktion; deshalb in den ersten 48 Stunden Fixes bündeln. Ist schon ein weiterer Stand live gegangen, die notierte Produktion unter „Deployments“ mit „Promote“ zurückholen. Geht auch das nicht, die Übernahme über Git rückgängig machen: `git revert -m 1 <Merge-Commit>` auf `main` und normal pushen, nie mit `--force`, nur auf Maxis Ja. Soll die neue Seite danach wieder live gehen, zuerst diesen Revert-Commit rückgängig machen (`git revert <Revert-Commit>`), dann erst weitere Änderungen übernehmen. Nach einem Zurückschalten gehen neue Pushes auf `main` erst wieder live, wenn ein Stand in Vercel mit „Promote“ freigegeben wird. Einzelheiten: `Abnahme.md`, Abschnitt 7, und `Aufgaben-Maxi-Konten.md`, Abschnitt „Notfall“.
 
 ### Ankündigung
 - Beitrag auf **LinkedIn und Instagram**.

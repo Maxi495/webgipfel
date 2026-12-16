@@ -50,3 +50,30 @@ referenzen/mat-elektrotechnik/_redirects
 
 # Bildauswahl (nur für /stilprobe/bilder, die selbst nicht ausgeliefert wird)
 assets/bild/foto/auswahl/
+
+# Bilder und Videos, die keine ausgelieferte Seite benutzt (Reserve und Stilprobe; Prüfer P6, Phase 6).
+# Die Dateien bleiben im Repository. Wird eine davon gebraucht, die Zeile hier entfernen.
+assets/bild/foto/3d-relief-*
+assets/bild/foto/kontakt-isar-standbild-*
+assets/bild/foto/projekte-dach-*
+assets/bild/foto/ueber-uns-berg-640.*
+assets/bild/foto/ueber-uns-isar-1440.*
+assets/bild/foto/ueber-uns-muenchen-morgen-standbild-*
+assets/bild/projekte/fallstudie/mat-handy-leistung-*
+assets/bild/projekte/projekt-isarwave-handy-*
+assets/bild/projekte/projekt-kontorhaus-handy-*
+assets/bild/projekte/projekt-ladehof-handy-*
+assets/bild/projekte/projekt-schlotz-handy-*
+assets/bild/projekte/szene-isarwave-handy-*
+assets/bild/projekte/szene-kontorhaus-handy-*
+assets/bild/projekte/szene-ladehof-rechner-*
+assets/bild/projekte/szene-mat-elektrotechnik-handy-*
+assets/bild/projekte/szene-schlotz-rechner-*
+assets/video/kontakt-isar.mp4
+assets/video/ueber-uns-muenchen-morgen.mp4
+
+# Alte Schrift Inter Tight: lädt nur die Stilprobe des Logos (stilprobe/ wird nicht ausgeliefert)
+assets/fonts/
+
+# Git-Hilfsdateien (auch in referenzen/)
+.gitignore

@@ -166,7 +166,7 @@ Alles Ausgedachte (z. B. Kundenzitat in der Fallstudie) bekommt `data-platzhalte
 | `quelle/teile/pfad.html` | Pfad-Anzeige |
 | `quelle/teile/knoepfe.html`, `knopf.html` | die zwei Knöpfe mit Sicherheiten-Zeile, ein einzelner Knopf |
 | `quelle/teile/handyknopf.html` | fester Knopf unten am Handy |
-| `quelle/teile/fuss.html` | Fuß mit Panorama |
+| `quelle/teile/fuss.html` | Fuß mit Panorama; seit Phase 6 unten zusätzlich ein `<noscript>`-Block mit Leistungen, KI-Assistent und Sprachwechsel (ohne JavaScript gibt es kein Menü; die Texte kommen aus `menue` und `andere-name` in `texte.json`) |
 
 In den Vorlagen steht `{{name}}` für Text und `{{{name}}}` für fertiges HTML. Neue Menüpunkte, Fuß-Links oder Seiten trägt man in `texte.json` ein, nicht in die Vorlagen. Seiten, die es noch nicht gibt (Wissen, Branchen, Karriere), nicht eintragen.
 
@@ -230,7 +230,7 @@ Nimmt die lokalen Referenzseiten `referenzen/<name>/` mit Chrome ohne Fenster au
 
 | Teil | Dateien | Woher |
 |---|---|---|
-| `standbild` | `projekt-<name>-480` und `-960`, je `.avif` und `.webp` (3 : 2) | Rechner 1440 × 960, oberer Bereich |
+| `standbild` | `projekt-<name>-480`, `-960` und `-1440`, je `.avif` und `.webp` (3 : 2) | Rechner 1440 × 960, oberer Bereich |
 | `showreel` | `projekt-<name>.mp4` (960 × 640, 7 s, stumm, höchstens 700 KB) | Rechner, die Seite scrollt Bild für Bild ruhig 2200 px nach unten |
 | `szene` | `szene-<name>-rechner-640.webp`, `-1120.webp`, `szene-<name>-handy-240.webp`, `-360.webp` | Rechner 1440 × 900, Handy 390 × 844 |
 | `handy` | `projekt-<name>-handy-390` und `-780`, je `.avif` und `.webp` | Handy 390 × 844 (für den Rahmen „Handy“) |
@@ -258,11 +258,12 @@ Die Seiten verweisen im Kopf (`quelle/teile/kopf.html`) fest auf `assets/marke/f
 2. `node stilprobe/logo/werkzeug/erzeugen.mjs` und danach `node stilprobe/logo/werkzeug/marke.mjs` ausführen (schreibt alle Dateien in `assets/marke/` neu, auch die PNG).
 3. Die Wortmarke in Kopfzeile und Fuß ist Text mit rundem Punkt (`.wortmarke-punkt`) und bleibt gleich.
 
-Die alten Favicon-Dateien im Wurzelordner (`favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`) gehören zur alten Seite und bleiben bis zum Umschalten liegen.
+Im Wurzelordner liegen dieselben Symbole noch einmal (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` als Kopien aus `assets/marke/`, dazu `favicon.ico` mit 16 und 32 px), weil Browser und Suchmaschinen `/favicon.ico` auch ohne Verweis abrufen. Wer das Logo tauscht, kopiert die drei Dateien danach erneut in den Wurzelordner und erzeugt `favicon.ico` neu, zum Beispiel: `python3 -c "from PIL import Image; Image.open('assets/marke/favicon-32.png').convert('RGBA').save('favicon.ico', sizes=[(32, 32), (16, 16)])"`. Die alten Dateien mit dem Berg und „W“ liegen seit dem 16.12.2026 im Archiv `~/Archiv/webgipfel-neubau/phase6-alte-dateien/`.
 
 ## Nicht anfassen
 
 - Die alte Seite (HTML im Wurzelordner, `en/`, `assets/site.css`, `assets/site.js`, `assets/menu.css`, `Bilder Webgipfel/`, `referenzen/`, `api/`) bleibt, bis ihre Seiten bewusst ersetzt werden.
+  Stand 16.12.2026: Alle Seiten sind ersetzt. Die alten Dateien, die nichts mehr benutzt (`assets/site.css`, `assets/site.js`, `assets/menu.css`, `assets/chat.css`, `assets/chat.js`, `assets/consent.js`, `assets/kundenbereich.css`, `assets/leistungen.css`, `assets/footer-lichter.json`, `assets/muenchen-nacht.svg` und alle Dateien aus `Bilder Webgipfel/`), liegen seitdem im Archiv unter `~/Archiv/webgipfel-neubau/phase6-alte-dateien/` (gleicher Pfad, Liste in `LIESMICH.txt` dort). Zurückholen: von dort zurücklegen oder `git show 621be17:<pfad>`. Im Repository bleiben `assets/og-webgipfel.jpg` (alte geteilte Links) und `assets/fonts/inter-tight-latin.woff2` (lädt `stilprobe/logo/`; seit 16.12.2026 in `.vercelignore`, wird also nicht ausgeliefert). Ebenfalls in `.vercelignore` stehen seitdem 62 Bilder und Videos, die keine ausgelieferte Seite benutzt (Reserve). Wer eine davon in eine Seite einbaut, nimmt ihre Zeile dort heraus.
 - Fertiges HTML nie von Hand ändern, immer die Quelle. `assets/css/seite.css` nie von Hand ändern.
 - `.scratch/dev.mjs` und `.scratch/intro_shots.mjs` nicht ändern.
 - Keine Schriften, Bilder oder Skripte von fremden Servern einbinden.

@@ -19,9 +19,10 @@
   form.elements.sprache.value = en ? 'en' : 'de';
 
   /* Texte: jede Meldung sagt, was zu tun ist (gleich wie in api/anmelden.js für die Seite ohne JavaScript) */
+  /* „gesperrt“ ist Reserve: Seit Phase 6 antwortet der Server bei einer Sperre wie bei „zugang“ */
   const T = en ? {
     fehlt: { titel: 'Something is missing.', username: 'Please enter your username.', password: 'Please enter your password.' },
-    zugang: ['Login failed.', 'The username or password is incorrect. Please check both; the password is case-sensitive.'],
+    zugang: ['Login failed.', 'The username or password is incorrect. Please check both; the password is case-sensitive. After several failed attempts, login is locked for 15 minutes.'],
     gesperrt: ['Account locked for a short time.', 'After several failed attempts, your account is locked for 15 minutes. Please try again after that.'],
     inaktiv: ['This account is no longer active.', 'If you need it again, write to webgipfel51@gmail.com.'],
     limit: ['Too many attempts in a short time.', 'Please wait 15 minutes and try again.'],
@@ -31,7 +32,7 @@
     aktuell: 'current step', projekt: 'Your project', sprache: 'en-GB',
   } : {
     fehlt: { titel: 'Eine Angabe fehlt noch.', username: 'Bitte geben Sie Ihren Benutzernamen ein.', password: 'Bitte geben Sie Ihr Passwort ein.' },
-    zugang: ['Die Anmeldung hat nicht geklappt.', 'Benutzername oder Passwort stimmen nicht. Bitte prüfen Sie beides und achten Sie beim Passwort auf Groß- und Kleinschreibung.'],
+    zugang: ['Die Anmeldung hat nicht geklappt.', 'Benutzername oder Passwort stimmt nicht. Bitte prüfen Sie beides und achten Sie beim Passwort auf Groß- und Kleinschreibung. Nach mehreren falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.'],
     gesperrt: ['Zugang kurz gesperrt.', 'Nach mehreren falschen Versuchen ist Ihr Zugang für 15 Minuten gesperrt. Bitte versuchen Sie es danach noch einmal.'],
     inaktiv: ['Dieser Zugang ist nicht mehr aktiv.', 'Wenn Sie ihn wieder brauchen, schreiben Sie an webgipfel51@gmail.com.'],
     limit: ['Zu viele Versuche in kurzer Zeit.', 'Bitte warten Sie 15 Minuten und versuchen Sie es dann noch einmal.'],
@@ -222,6 +223,11 @@
     }
     const [titel, text] = T[fehler] && Array.isArray(T[fehler]) ? T[fehler] : T.technik;
     zeigeMeldung(titel, text);
-    if (fehler === 'zugang') { passwort.value = ''; passwort.focus(); }
+    if (fehler === 'zugang') {
+      // Beide Felder als falsch kennzeichnen und auf die Meldung verweisen (wie Kontakt und Assistent)
+      if (!meldung.id) meldung.id = 'anmelde-meldung';
+      [benutzer, passwort].forEach((feld) => { feld.setAttribute('aria-invalid', 'true'); feld.setAttribute('aria-describedby', meldung.id); });
+      passwort.value = ''; passwort.focus();
+    }
   });
 })();

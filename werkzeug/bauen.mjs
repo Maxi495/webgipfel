@@ -494,6 +494,10 @@ function baueSeite(q) {
     adresse: T.adresse.map(esc).join('<br>'),
     impressum: T.impressum, datenschutz: T.datenschutz, 'cookie-einstellungen': T['cookie-einstellungen'], 'ihr-projekt': T['ihr-projekt'], copyright: T.copyright,
     'impressum-adresse': seite('impressum'), 'datenschutz-adresse': seite('datenschutz'), 'ihr-projekt-adresse': seite('ihr-projekt'),
+    // Ohne JavaScript gibt es kein Menü: Sprachwechsel, Leistungen und Assistent stehen dann im Fuß (Phase 6)
+    'andere-adresse': menueSprache, andere, 'andere-name': T['andere-name'],
+    'leistungen-adresse': seite('leistungen'), 'leistungen-name': T.menue.find(m => m.seite === 'leistungen').text,
+    'assistent-adresse': seite('assistent'), 'assistent-name': T.menue.find(m => m.seite === 'assistent').text,
   }, 'fuss.html').trim();
 
   const handy = handyknopf ? fuelle(vorlage.handyknopf, { 'knopf-anfrage': knopf('anfrage', leistung) }, 'handyknopf.html').trim() + '\n' : '';

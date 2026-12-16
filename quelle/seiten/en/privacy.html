@@ -161,7 +161,7 @@ css-spaet: /assets/css/seiten/recht.css
       <p>To prevent spam, the server checks that the form is not sent too quickly and limits the number of messages per sender. For this, it keeps only non-reversible check values derived from your IP address (for at most one hour) and your email address (for at most 24 hours) in working memory and does not store them permanently anywhere. The legal basis is webgipfel’s legitimate interest in protecting the form from misuse (Art.&nbsp;6(1)(f) GDPR).</p>
 
       <h3 id="zaehlung">Count of enquiries</h3>
-      <p>For each enquiry and each callback request, the server creates a row in a database at Supabase: type of message, services selected, language, source tag (if any) and the hour of receipt. Name, email address, phone number and texts are not stored there. This shows webgipfel how many enquiries come in and from where, without storing data about you.</p>
+      <p>For each enquiry and each callback request, the server creates a row in a database at Supabase: type of message, services selected, language, source tag (if any) and the hour of receipt. Name, email address, phone number and message text are not stored there. This shows webgipfel how many enquiries come in and from where, without storing data about you.</p>
 
       <h3 id="rueckruf">Callback</h3>
       <p>If you request a <a href="{{link:rueckruf}}">callback</a>, you enter your name, your phone number and, optionally, when suits you. These details only go to webgipfel as an email, via Resend to the mailbox at Google. Your number is not stored in any database; only the fact that a callback request arrived is counted. webgipfel only uses the number for the callback. <span data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">webgipfel then deletes the email.</span></p>
@@ -194,7 +194,7 @@ css-spaet: /assets/css/seiten/recht.css
 
       <h3 id="protokoll">Log and retention period</h3>
       <p>webgipfel stores each question with the answer, the language, the time, a random conversation ID and the number of the question within the conversation in a database at Supabase. In addition, the first question of a conversation and its answer go into a cache: if someone later asks the same question, the answer comes from there and not from Anthropic again. webgipfel does not store your IP address or any other information about you. As long as you do not enter any personal details, the entries cannot be linked to anyone.</p>
-      <p>webgipfel uses the log to see which questions are on visitors’ minds and to improve the site and the assistant. After twelve months, the database deletes questions and answers automatically: in the log twelve months after the question, in the cache twelve months after the question was last asked.</p>
+      <p>webgipfel uses the log to see which questions are on visitors’ minds and to improve the site and the assistant. The database deletes questions and answers automatically twelve months after they were stored, in the log as well as in the cache.</p>
 
       <h3 id="assistent-erstgespraech">On to the initial consultation</h3>
       <p>If you click “Free initial consultation” below an answer, webgipfel only notes the time of the click in the log, without any information about you. Your browser stores the question in session storage (wg-assistent-frage) so that it is ready on the contact page. The contact page deletes the entry immediately; the question never goes to Calendly. If you include it in a project enquiry, it is sent to webgipfel with the enquiry.</p>
@@ -269,7 +269,7 @@ css-spaet: /assets/css/seiten/recht.css
         <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Project enquiry and emails: if no contract results, webgipfel deletes them no later than six months after the last message. If a contract results, business correspondence is kept for as long as commercial and tax law require: six or ten years under Section&nbsp;257 of the German Commercial Code (<span lang="de">Handelsgesetzbuch</span>, HGB) and Section&nbsp;147 of the German Fiscal Code (<span lang="de">Abgabenordnung</span>, AO).</li>
         <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Callback request: webgipfel deletes the email with your number after the callback, at the latest after one month.</li>
         <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Appointments via Calendly: bookings are kept until after the appointment; after that, the periods for the project enquiry apply.</li>
-        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Client area: as long as your project or your care and hosting runs. After that, webgipfel deletes the account within three months.</li>
+        <li data-platzhalter="Nr. 31, Vorschlag Speicherdauer: Maxi bestätigt, Anwalt prüft">Client area: for as long as your project or your website care is running. After that, webgipfel deletes the account within three months.</li>
         <li>Count of enquiries: contains no information about individuals and is kept as long as webgipfel needs it for analysis.</li>
       </ul>
 

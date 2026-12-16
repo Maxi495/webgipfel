@@ -271,10 +271,22 @@ function zuViele(art, besucher, jetzt) {
    dieser Instanz im Arbeitsspeicher gehalten (ohne den Zufallswert nicht umkehrbar),
    nirgends gespeichert und nie protokolliert. */
 const SALZ = crypto.randomBytes(32);
+/* IPv6: Ein Anschluss hat meist ein ganzes /64-Netz. Gezählt wird darum das Netz,
+   nicht die einzelne Adresse (sonst umgeht jede neue Adresse die Grenze). */
+function netzVon(adresse) {
+  let a = String(adresse).trim().split("%")[0];
+  if (/^::ffff:\d+\.\d+\.\d+\.\d+$/i.test(a)) return a.slice(7);
+  if (!a.includes(":")) return a;
+  const [vorne, hinten] = a.split("::");
+  const v = vorne ? vorne.split(":") : [];
+  const h = hinten === undefined ? null : (hinten ? hinten.split(":") : []);
+  const gruppen = h === null ? v : [...v, ...Array(Math.max(8 - v.length - h.length, 0)).fill("0"), ...h];
+  return gruppen.slice(0, 4).map((g) => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64";
+}
 function besucherVon(req) {
   const weitergereicht = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  const adresse = req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt";
-  return crypto.createHmac("sha256", SALZ).update(String(adresse)).digest("hex").slice(0, 24);
+  const adresse = netzVon(req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt");
+  return crypto.createHmac("sha256", SALZ).update(adresse).digest("hex").slice(0, 24);
 }
 
 /* Nur die eigene Seite darf fragen. Das hält fremde Seiten fern, die die Funktion im
@@ -355,7 +367,8 @@ module.exports = async function handler(req, res) {
   }
   if (!vonEigenerSeite(req)) return lehneAb(res, 403, "herkunft");
 
-  let daten = req.body;
+  let daten;
+  try { daten = req.body; } catch { daten = {}; }  // Vercel wirft bei kaputtem JSON schon beim Lesen
   if (typeof daten === "string") {
     try { daten = JSON.parse(daten); } catch { daten = {}; }
   }
@@ -434,7 +447,7 @@ module.exports = async function handler(req, res) {
 
   if (!schluessel() || !WISSEN) {
     console.error("Assistent nicht bereit:", !schluessel() ? "schluessel-fehlt" : "wissen-fehlt");
-    meldung.melde("frage", !schluessel() ? "schluessel-fehlt" : "wissen-fehlt");
+    await meldung.melde("frage", !schluessel() ? "schluessel-fehlt" : "wissen-fehlt");  // abwarten, damit Vercel die Meldung nicht abbricht
     return lehneAb(res, 503, "technik");
   }
 

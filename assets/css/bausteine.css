@@ -599,6 +599,9 @@ textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: verti
 .zweiklick-text { font-size: var(--gr-klein); line-height: var(--zh-klein); color: var(--nebentext); }
 .zweiklick-text a { color: var(--text); }
 .zweiklick-rahmen { width: 100%; min-height: 40rem; border: 0; border-radius: var(--ecke); }
+/* Der Kalender nimmt die ganze Breite (justify-items:start ließ den Behälter auf 300 px schrumpfen) */
+.zweiklick [data-zweiklick-ziel] { justify-self: stretch; width: 100%; }
+@media (max-width: 399px) { .zweiklick:has([data-zweiklick-ziel]:not([hidden])) { padding-inline: var(--abstand-2); } }
 
 /* ---- Ladesymbol: drei Punkte, die nacheinander gesetzt werden ---- */
 .laden { display: inline-flex; align-items: center; gap: var(--abstand-3); color: var(--nebentext); font-size: var(--gr-klein); }
@@ -711,7 +714,7 @@ textarea.eingabe { min-height: 10rem; line-height: var(--zh-text); resize: verti
 }
 @media (max-height: 500px) and (min-width: 600px) { .cookie { width: min(46rem, calc(100% - 2 * var(--rand))); } .cookie-knoepfe { grid-template-columns: repeat(2, minmax(0, 12rem)); } }
 /* Am Handy rückt das Fenster über den Handy-Knopf, sobald der erscheint (beide bleiben bedienbar) */
-@media (max-width: 599px) { html:has(.handyknopf.ist-sichtbar) .cookie.ist-offen { transform: translateY(calc(-3rem - var(--abstand-3))); } }
+@media (max-width: 599px) { html:has(.handyknopf.ist-sichtbar) .cookie.ist-offen { transform: translateY(calc(-3rem - var(--abstand-3))); max-height: calc(100vh - var(--abstand-6) - 3rem - var(--abstand-3)); max-height: calc(100dvh - var(--abstand-6) - 3rem - var(--abstand-3)); } }
 .menue-offen .cookie { visibility: hidden; }
 /* Platz unter dem offenen Fenster: Fußzeile und fokussierte Elemente bleiben erreichbar (WCAG 2.4.11) */
 html.cookie-offen { scroll-padding-bottom: calc(var(--cookie-hoehe, 0px) + var(--abstand-5)); }
@@ -719,3 +722,13 @@ html.cookie-offen { scroll-padding-bottom: calc(var(--cookie-hoehe, 0px) + var(-
 .cookie-offen .fuss-unten { padding-bottom: calc(var(--cookie-hoehe, 0px) + var(--abstand-6)); }
 /* Ohne JavaScript gibt es kein Fenster und keine Messung: „Cookie-Einstellungen“ erst zeigen, wenn site.js läuft */
 html:not(.cookie-bereit) .fuss-recht li:has(> [data-cookie-einstellungen]) { display: none; }
+
+/* Druck (Phase 6): feste Bedienelemente weg, Momente im Endzustand, zugeklappte Antworten sichtbar */
+@media print {
+  .menueknopf, .zeiger, .handyknopf, .cookie, .leiste { display: none !important; }
+  .moment-warten[data-moment~="ausschnitt"] { clip-path: none; }
+  .moment-warten[data-moment~="ausschnitt"] :is(img, video), .moment-warten[data-moment~="zeilen"] .zeile > span { transform: none; }
+  .abschnittskopf.moment-warten[data-moment~="linie"]::before, .schritte.moment-warten[data-moment~="linie"] > .schritt::before { transform: none; }
+  .abschnittskopf.moment-warten[data-moment~="linie"] > *, .schritte.moment-warten[data-moment~="linie"] > .schritt > * { opacity: 1; transform: none; }
+  details::details-content { content-visibility: visible; }
+}

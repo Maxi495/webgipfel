@@ -113,3 +113,5 @@ grant select on table public.kontakt_je_monat         to service_role;
 grant select on table public.kontakt_leistungen_monat to service_role;
 grant select on table public.kontakt_herkunft_monat   to service_role;
 grant usage, select on sequence public.kontakt_zaehlung_id_seq to service_role;
+-- Supabase gibt service_role auf neue Tabellen sonst alle Rechte; Ändern und Löschen ausdrücklich nicht
+revoke update, delete, truncate on table public.kontakt_zaehlung from service_role;

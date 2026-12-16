@@ -49,7 +49,7 @@ Terms:
 
 ## Projekte
 
-- [Projekte](https://www.webgipfel.com/projekte): MAT Elektrotechnik ist ein Kundenprojekt: eine Website für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen ohne Auftraggeber, also keine Kundenprojekte.
+- [Projekte](https://www.webgipfel.com/projekte): MAT Elektrotechnik ist ein Kundenprojekt: Website und SEO für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung. Kontorhaus, SCHLOTZ, Isarwave und Ladehof sind Designreferenzen ohne Auftraggeber, also keine Kundenprojekte.
 
 ## Ablauf
 

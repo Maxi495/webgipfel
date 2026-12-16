@@ -107,5 +107,12 @@ grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.antworten to service_role;
 grant select, insert, update, delete on table public.anfragen  to service_role;
 grant select on table public.fragen_uebersicht to service_role;
-grant usage, select on all sequences in schema public to service_role;
+-- Nur die eigenen Zähler (nie pauschal alle im Schema: dort können Tabellen anderer Vorhaben liegen)
+do $$
+declare s text;
+begin
+  foreach s in array array[pg_get_serial_sequence('public.antworten', 'id'), pg_get_serial_sequence('public.anfragen', 'id')] loop
+    if s is not null then execute format('grant usage, select on sequence %s to service_role', s); end if;
+  end loop;
+end $$;
 grant execute on function public.antwort_gefragt(bigint) to service_role;

@@ -156,5 +156,10 @@ revoke all on function public.kunden_anmelden(text, text) from public, anon, aut
 
 grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.kunden to service_role;
-grant usage, select on all sequences in schema public to service_role;
+-- Nur der eigene Zähler (nie pauschal alle im Schema: dort können Tabellen anderer Vorhaben liegen)
+do $$
+declare s text := pg_get_serial_sequence('public.kunden', 'id');
+begin
+  if s is not null then execute format('grant usage, select on sequence %s to service_role', s); end if;
+end $$;
 grant execute on function public.kunden_anmelden(text, text) to service_role;

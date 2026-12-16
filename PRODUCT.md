@@ -149,7 +149,7 @@ Alle zehn stehen gleichberechtigt auf der Seite. Intern sind Websites, Landing P
 - **Tonwert** (liegt in `referenzen/tonwert/`) kommt nie auf die Seite. Die archivierten Platzhalter-Kundenstimmen ebenso.
 - **Kundenstimmen:** keine. Der Abschnitt entfällt, bis es echte gibt (dann als Zitat mit Name und Foto). Google-Bewertungen werden ab jetzt gesammelt.
 - **Belege, die verwendet werden dürfen:** gemessene Ladezeit der eigenen Seite, Antwort innerhalb von 24 Stunden, seit 2024.
-- **Gründer-Porträts:** nur `Bilder Webgipfel/maximilian-portrait-900.webp` und `Bilder Webgipfel/alexander-portrait-900.webp`. Sie sind KI-erzeugt und übergangsweise erlaubt, bis neue Fotos kommen.
+- **Gründer-Porträts:** nur `Bilder Webgipfel/maximilian-portrait-900.webp` und `Bilder Webgipfel/alexander-portrait-900.webp`. Sie sind KI-erzeugt und übergangsweise erlaubt, bis neue Fotos kommen. Auf der Seite stehen sie als `assets/bild/foto/ueber-uns-portrait-maximilian-*` und `ueber-uns-portrait-alexander-*`; die Originale liegen seit dem 16.12.2026 im Archiv unter `~/Archiv/webgipfel-neubau/phase6-alte-dateien/Bilder Webgipfel/`.
 - **Nicht vorhanden und nicht zu erfinden:** Preise, Kundenzahlen, Rankings, Erfolgszahlen, Bewertungen, Logos von Kunden, Auszeichnungen, Projektdauern.
 
 ## Product Principles

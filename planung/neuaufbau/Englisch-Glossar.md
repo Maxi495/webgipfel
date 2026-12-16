@@ -311,6 +311,13 @@ Diese Begriffe haben die Bau-Agenten T1 bis T4 gewählt und die Prüfer abgeglic
 | Das Wichtigste in Kürze | The main points in brief | Key points |
 | Lieber per E-Mail: | Prefer email: | – |
 | Groß- und Kleinschreibung beachten (Passwort) | the password is case-sensitive | mind upper and lower case |
+| Start und Betreuung (Schrittname im Kundenbereich und auf `/en/process`; nachgetragen Phase 6) | Launch and care | – |
+| Umsetzung / Überprüfung / Einrichtung / Laufen und optimieren (Schrittnamen bei SEO, Werbeanzeigen und KI; nachgetragen Phase 6) | Implementation / Review / Setup / Running and optimising | „Review“ ist hier der Schrittname, nicht die SEO-Prüfung (die heißt audit) |
+| … ist bei webgipfel angekommen (Anfrage; Danke-Seite, Betreff und erster Satz der Bestätigungsmail; nachgetragen Phase 6) | … has reached webgipfel | – (2.6 „has been received“ gilt für Meldungen im Formular) |
+| Laufende Pflege für Google (Listenpunkt; Phase 6) | Ongoing SEO | Ongoing maintenance for Google |
+| alte Adressen (auch „die 20 Adressen der alten Website“; Phase 6 angeglichen) | old URLs, the 20 URLs of the old website | old addresses |
+| Betreuung im Fließtext (Phase 6 angeglichen in Beschreibung und Kopfzeile von `/en/faq`, `/en/process`, `/en/privacy`) | website care | care (allein) |
+| Probe-Antwort der lokalen Vorschau (nur `.scratch/dev.mjs`) | Sample answer from the local preview | – |
 
 **Gesetzesnamen:** Es gilt 2.8 (englischer Name, der deutsche Name beim ersten Vorkommen in `<span lang="de">` in Klammern). Ein Auftragstext der Phase 5 nannte die Reihenfolge umgekehrt; die Korrektur hat entschieden, dass dieses Glossar gilt.
 

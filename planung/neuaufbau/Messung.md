@@ -71,6 +71,11 @@ Alles unter analytics.google.com, Property mit der Mess-ID `G-YQFL0BZYLS`. Nicht
 
 **Tests landen nie in dieser Property:** Die echte Mess-ID benutzt die Seite nur auf `webgipfel.com` und `www.webgipfel.com`. In der lokalen Vorschau, in Tests und in Vercel-Vorschauen nimmt sie die Attrappe `G-0000000000`, die es bei Google nicht gibt. Nach dem Live-Gang prüft Maxi einmal in „Berichte › Echtzeit“, ob ein eigener Besuch mit Zustimmung ankommt.
 
+## Zahlen jede Woche und Ladezeit (ergänzt in der Korrektur von Phase 6)
+
+- **Wöchentlich** schaut jemand auf Anfragen (Google Analytics: `anfrage_gesendet`, `termin_gebucht`; Tabelle `kontakt_zaehlung` in Supabase), auf Google (Search Console: Klicks, Suchanfragen) und auf die Ladezeit (Gesamtplan 1 und 18). Wer das ist, legen Maxi und Aleks fest (`Aufgaben-Maxi-Konten.md`, Abschnitt H).
+- **Ladezeit mit PageSpeed Insights** (Handy und Rechner) erst auf der echten Adresse oder auf einer ungeschützten Vorschau: Im Tarif Hobby schützt Vercel die Vorschau mit „Vercel Authentication“, und PageSpeed Insights kommt dort nicht hinein (Prüfer P6). Der Wert für die Startseite (Platzhalter Nr. 1) wird darum direkt nach dem Umschalten gemessen und eingetragen, falls Maxi den Schutz nicht kurz abschaltet. Lokale Werte aus `werkzeug/tempo.mjs` sind nur Richtwerte zum Vergleichen.
+
 ## Was datensparsamer ginge (Vorschläge, nicht umgesetzt)
 
 Die Seite übernimmt die Einstellungen von heute unverändert. Strenger ginge:

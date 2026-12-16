@@ -46,6 +46,14 @@ Stand 16.12.2026 (Phase 5). Ausführlich, mit allen Mails und was dann zu tun is
 
 **Rückweg** (nur bei Bedarf): steht oben in der Datei (`drop function …`, `drop table …`). Danach meldet `/api/wach` „überfällig“, und der Prüfdienst schlägt an.
 
+## Änderungen der Korrektur von Phase 6 (16.12.2026, noch nirgends ausgeführt)
+
+- `schema.sql` und `kundenbereich.sql` geben `service_role` nur noch die eigenen Zähler (`antworten`, `anfragen`, `kunden`; gefunden mit `pg_get_serial_sequence`) statt „aller Zähler im Schema“. Im selben Supabase-Projekt können Tabellen anderer Vorhaben liegen, deren Zähler unberührt bleiben sollen. Beide Dateien stehen schon auf `main`; sie werden nur in den Fällen oben erneut ausgeführt.
+- `kontakt-zaehlung.sql`: `service_role` darf in `kontakt_zaehlung` nur anlegen und lesen (ändern und löschen ausdrücklich entzogen).
+- `ueberwachung.sql`: `service_role` darf `ueberwachung_fehler` und `ueberwachung_stand` nur lesen; geschrieben wird nur über die Funktionen der Datei (sie laufen mit den Rechten ihres Eigentümers).
+- Geprüft in einer lokalen Postgres-Datenbank (PGlite): alle Dateien in der Reihenfolge oben zweimal, mit einer fremden Tabelle samt Zähler, die keine Datei berühren darf (85 Prüfungen ohne Fehler), dazu die Tests von Kontakt, Kundenbereich und Überwachung.
+- Kundenbereich: Nach acht Fehlversuchen antwortet `api/anmelden.js` mit derselben Meldung wie bei einem falschen Passwort (Status 401, Hinweis auf die Sperre von 15 Minuten). So lässt sich nicht herausfinden, ob es einen Benutzernamen gibt. Die Sperre selbst (in `kunden_anmelden`) ist unverändert.
+
 ## Rechte nachschärfen (`supabase/rechte-nachschaerfen.sql`)
 
 Supabase gibt den Rollen `anon` und `authenticated` (Besucher mit dem öffentlichen Schlüssel) von Haus aus Rechte auf die Zähler der Tabellen (Sequenzen) und auf die Hilfsfunktion `kunden_vorbereiten()`. Schaden konnte das nicht, weil beide Rollen an keine Tabelle kommen (Row Level Security ohne Richtlinien, alle Tabellenrechte entzogen). Die Datei nimmt diese Rechte trotzdem weg, damit wirklich nur der Server an die Datenbank kommt. Der Trigger, der Passwörter verschlüsselt, läuft weiter.
@@ -113,7 +121,7 @@ Das Formular arbeitet danach weiter, es zählt nur nicht mehr.
 
 ### Geprüft
 
-Die Datei lief am 15.12.2026 in einer lokalen Postgres-Datenbank (PGlite) zweimal hintereinander durch. Geprüft wurde: Der Server-Schlüssel darf anlegen und lesen, aber nicht löschen. anon und authenticated sehen weder Tabelle noch Sichten. Falsche Werte lehnt die Tabelle ab, und die Tabellen des Assistenten bleiben unverändert. Gegen die echte Datenbank lief sie nicht.
+Die Datei lief am 15.12.2026 in einer lokalen Postgres-Datenbank (PGlite) zweimal hintereinander durch. Geprüft wurde: Der Server-Schlüssel darf anlegen und lesen, aber nicht löschen. anon und authenticated sehen weder Tabelle noch Sichten. Falsche Werte lehnt die Tabelle ab, und die Tabellen des Assistenten bleiben unverändert. Gegen die echte Datenbank lief sie nicht. **Seit der Korrektur von Phase 6** nimmt die Datei `service_role` ausdrücklich das Ändern und Löschen (`revoke update, delete, truncate`), weil Supabase neuen Tabellen sonst alle Rechte gibt; vorher stimmte der Satz „nicht löschen“ nur ohne diese Standardrechte (Prüfer P4, Test `sql-reihenfolge.mjs`).
 
 ---
 

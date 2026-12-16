@@ -59,6 +59,8 @@ Die Liste darf wachsen oder sich ändern, wenn beim Durchgehen etwas auftaucht.
 
 - 16.12.2026: **Phase 5 (Englisch und Technik) abgeschlossen**, lokal gesichert auf `neuaufbau`: alle 23 englischen Seiten nach einem verbindlichen Glossar (`Englisch-Glossar.md`, britisches Englisch), Sprachverweise, Sitemap mit 42 Adressen, Strukturdaten, `llms.txt`, sechs Weiterleitungen der alten englischen Adressen, Überwachung (täglicher Aufruf hält Supabase wach, gebündelte Fehler-Mails, Anleitung `Ueberwachung.md`), Durchgang Barrierefreiheit und Tempo über alle 47 Seiten (alle am Handy unter 1 s, kein axe-Verstoß). Vier Prüfer, alle Befunde „hoch“ und „mittel“ behoben. Kein echter Dienst aufgerufen, nichts an Konten geändert. Neu für Maxi: Umgebungsvariable `CRON_SECRET` vor dem Live-Gang anlegen (`Aufgaben-Maxi-Konten.md`, Abschnitt F). Keine neuen Platzhalter (Nr. 1 bis 31, 379 Stellen in beiden Sprachen).
 
+- 16.12.2026: **Phase 6 (Abnahme) abgeschlossen**, lokal gesichert auf `neuaufbau`: 70 alte Dateien und die alten Favicons im Archiv, Gesamtprüfung aller 47 Seiten in beiden Sprachen durch sechs unabhängige Prüfer, Korrektur aller hohen und mittleren Befunde, Abnahme-Bericht `Abnahme.md` mit der Prüfliste vor dem Umschalten, Geräte-Testbogen, 19 Bilder und zwei Rundgang-Videos, Nachprüfung, Nachkorrektur und Schlussprüfung. **Damit ist der Bau fertig.** Nichts ist gepusht, nichts ist live; kein Punkt der Prüfliste vor dem Umschalten ist erledigt. Als Nächstes sind Maxi und Aleks dran (`Abnahme.md`, Abschnitt 3).
+
 ## Grundlagen, die es schon gibt
 
 - `../Konzepte/Agenturkonzept_Webagentur.md`: Agenturkonzept vom September 2026 (Zielgruppe damals: Startups und Gründer).

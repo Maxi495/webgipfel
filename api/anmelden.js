@@ -2,8 +2,8 @@
  * Kundenbereich „Ihr Projekt": Anmeldung und Projektstand
  * --------------------------------------------------------
  * Gegenstück zum Formular auf /ihr-projekt (Quelle quelle/seiten/ihr-projekt.html,
- * Verhalten assets/js/seiten/ihr-projekt.js) und zur englischen Seite /en/your-project
- * samt Login-Fenster der alten Seiten (assets/site.js), die bis Phase 5 bleiben.
+ * Verhalten assets/js/seiten/ihr-projekt.js) und zur englischen Seite /en/your-project.
+ * (Das Login-Fenster der alten Seite, assets/site.js, liegt seit Phase 6 im Archiv.)
  *
  * Prüft Benutzername und Passwort eines Kunden. Die Zugänge liegen in der
  * Supabase-Tabelle „kunden" (supabase/kundenbereich.sql), der Projektstand in
@@ -24,7 +24,7 @@
  * Antwort mit „Accept: application/json":
  *             200 { ok: true, ziel, name, stand }   ziel ist "" ohne Vorschau (nur mit ansicht)
  *             401 { ok: false, fehler: "zugang" }      Benutzername oder Passwort falsch
- *             423 { ok: false, fehler: "gesperrt" }    zu viele Fehlversuche
+ *             (gesperrt antwortet seit Phase 6 wie „zugang“ mit 401, damit niemand erkennt, ob es einen Benutzer gibt)
  *             403 { ok: false, fehler: "inaktiv" }     Zugang abgeschaltet
  *             409 { ok: false, fehler: "kein-ziel" }   Vorschau fehlt (nur ohne ansicht, wie bisher)
  *             400 eingabe · 403 herkunft · 405 methode · 429 limit · 503 technik
@@ -161,10 +161,22 @@ function zuViele(besucher, jetzt) {
 /* Die Adresse dient nur der Begrenzung. Im Speicher steht nur ein HMAC mit einem Zufallswert
    dieser Instanz (wie in api/kontakt.js), nie die Adresse im Klartext. */
 const SALZ = crypto.randomBytes(32);
+/* IPv6: Ein Anschluss hat meist ein ganzes /64-Netz. Gezählt wird darum das Netz,
+   nicht die einzelne Adresse (sonst umgeht jede neue Adresse die Grenze). */
+function netzVon(adresse) {
+  let a = String(adresse).trim().split("%")[0];
+  if (/^::ffff:\d+\.\d+\.\d+\.\d+$/i.test(a)) return a.slice(7);
+  if (!a.includes(":")) return a;
+  const [vorne, hinten] = a.split("::");
+  const v = vorne ? vorne.split(":") : [];
+  const h = hinten === undefined ? null : (hinten ? hinten.split(":") : []);
+  const gruppen = h === null ? v : [...v, ...Array(Math.max(8 - v.length - h.length, 0)).fill("0"), ...h];
+  return gruppen.slice(0, 4).map((g) => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64";
+}
 function besucherVon(req) {
   const weitergereicht = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  const adresse = req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt";
-  return crypto.createHmac("sha256", SALZ).update(String(adresse)).digest("hex").slice(0, 24);
+  const adresse = netzVon(req.headers["x-real-ip"] || weitergereicht || (req.socket && req.socket.remoteAddress) || "unbekannt");
+  return crypto.createHmac("sha256", SALZ).update(adresse).digest("hex").slice(0, 24);
 }
 
 /* Nur die eigene Seite darf anmelden (wie in api/frage.js) */
@@ -178,7 +190,8 @@ function vonEigenerSeite(req) {
 /* Inhalt der Anfrage: Vercel liefert JSON und Formulare schon ausgelesen; sonst
    (etwa bei anderen Servern) wird der Strom selbst gelesen, höchstens 8 KB. */
 async function liesKoerper(req) {
-  let roh = req.body;
+  let roh;
+  try { roh = req.body; } catch { return {}; }  // Vercel wirft bei kaputtem JSON schon beim Lesen
   if (roh === undefined) {
     roh = await new Promise((fertig) => {
       let inhalt = "";
@@ -212,7 +225,7 @@ const STATUS = { zugang: 401, gesperrt: 423, inaktiv: 403, "kein-ziel": 409, ein
    Die Seite mit JavaScript hat dieselben Texte in assets/js/seiten/ihr-projekt.js. */
 const MELDUNG = {
   de: {
-    zugang: "Benutzername oder Passwort stimmen nicht. Bitte prüfen Sie beides und achten Sie beim Passwort auf Groß- und Kleinschreibung.",
+    zugang: "Benutzername oder Passwort stimmt nicht. Bitte prüfen Sie beides und achten Sie beim Passwort auf Groß- und Kleinschreibung. Nach mehreren falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.",
     gesperrt: "Nach mehreren falschen Versuchen ist Ihr Zugang für 15 Minuten gesperrt. Bitte versuchen Sie es danach noch einmal.",
     inaktiv: "Ihr Zugang ist nicht mehr aktiv. Wenn Sie ihn wieder brauchen, schreiben Sie an webgipfel51@gmail.com.",
     "kein-ziel": "Ihr Zugang ist eingerichtet, die Vorschau Ihres Projekts ist aber noch nicht freigeschaltet. webgipfel meldet sich, sobald es etwas zu sehen gibt.",
@@ -229,7 +242,7 @@ const MELDUNG = {
     projekt: "Ihr Projekt", aktuell: "aktueller Schritt", schritte: "Schritte Ihres Projekts",
   },
   en: {
-    zugang: "The username or password is incorrect. Please check both; the password is case-sensitive.",
+    zugang: "The username or password is incorrect. Please check both; the password is case-sensitive. After several failed attempts, login is locked for 15 minutes.",
     gesperrt: "After several failed attempts, your account is locked for 15 minutes. Please try again after that.",
     inaktiv: "Your account is no longer active. If you need it again, write to webgipfel51@gmail.com.",
     "kein-ziel": "Your account is set up, but the preview of your project is not available yet. webgipfel will get in touch as soon as there is something to see.",
@@ -369,12 +382,12 @@ async function handler(req, res) {
       return res.end();
     }
     case "falsch": return scheitere("zugang");
-    case "gesperrt": return scheitere("gesperrt");
+    case "gesperrt": return scheitere("zugang");  // wie falsch: verrät nicht, ob es den Benutzer gibt
     case "inaktiv": return scheitere("inaktiv");
     default:
       // Der Grund geht nur ins Log, die Antwort an den Browser bleibt ohne Interna
       console.error("Kundenbereich: technischer Fehler:", ergebnis.grund || "unbekannt");
-      meldung.melde("anmelden", ergebnis.grund || "unbekannt");  // läuft im Hintergrund weiter
+      await meldung.melde("anmelden", ergebnis.grund || "unbekannt");  // abwarten (höchstens 4,5 s), damit Vercel die Meldung nicht abbricht
       return scheitere("technik");
   }
 }

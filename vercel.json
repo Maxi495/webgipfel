@@ -30,6 +30,36 @@
       "source": "/en/datenschutz",
       "destination": "/en/privacy",
       "permanent": true
+    },
+    {
+      "source": "/en/leistungen/",
+      "destination": "/en/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/webdesign/",
+      "destination": "/en/web-design",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontakt/",
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/ihr-projekt/",
+      "destination": "/en/your-project",
+      "permanent": true
+    },
+    {
+      "source": "/en/impressum/",
+      "destination": "/en/legal-notice",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenschutz/",
+      "destination": "/en/privacy",
+      "permanent": true
     }
   ],
   "functions": {
@@ -38,7 +68,7 @@
       "includeFiles": "api/_wissen.md"
     },
     "api/anmelden.js": {
-      "maxDuration": 10
+      "maxDuration": 15
     },
     "api/kontakt.js": {
       "maxDuration": 15

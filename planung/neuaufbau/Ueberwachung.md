@@ -1,6 +1,6 @@
 # Überwachung der Website
 
-Stand 16.12.2026 (Phase 5, Agent TU; Korrektur Phase 5: Notlauf ohne `CRON_SECRET`, Grenze „Mail gescheitert“). Gilt für die neue Seite ab dem Live-Gang. Aufgaben in den Konten: `Aufgaben-Maxi-Konten.md`, Abschnitt F. Technik: `website/api/_meldung.js`, `website/api/wach.js`, `website/supabase/ueberwachung.sql`.
+Stand 16.12.2026 (Phase 5, Agent TU; Korrektur Phase 5: Notlauf ohne `CRON_SECRET`, Grenze „Mail gescheitert“; Korrektur Phase 6: Meldung vor der Antwort, IPv6-Begrenzung, Notfall). Gilt für die neue Seite ab dem Live-Gang. Aufgaben in den Konten: `Aufgaben-Maxi-Konten.md`, Abschnitt F. Technik: `website/api/_meldung.js`, `website/api/wach.js`, `website/supabase/ueberwachung.sql`.
 
 ## Kurz
 
@@ -71,6 +71,7 @@ Vor dem ersten täglichen Aufruf meldet die Adresse „überfällig“. Den zwei
 - **Fällt Resend ganz aus**, kommt auch keine Fehler-Mail. Das Formular zeigt Besuchern dann eine Störungsmeldung mit der E-Mail-Adresse; im Vercel-Protokoll steht `mail-resend-…`. Der Prüfdienst sieht das nicht, weil die Seite selbst erreichbar ist.
 - **Fehlt ein Resend-Wert in Vercel** (`RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`), kann keine Mail hinausgehen; die Fehler stehen nur im Vercel-Protokoll. Deshalb beim Live-Gang die Probe-Anfrage (Aufgaben E).
 - **Zahlen können etwas zu niedrig sein:** Jeder Server gibt höchstens einmal je Minute und Fehlerart an die Datenbank weiter; was er bis zu seinem Ende noch gesammelt hat, kann verloren gehen. Für eine Warnung reicht das.
+- **Arbeit nach der Antwort (Korrektur Phase 6):** Normalerweise läuft eine Meldung im Hintergrund weiter, während der Besucher schon seine Antwort hat. Das hält die Funktion auf Vercel über einen internen Weg am Leben (derselbe, den das Paket `@vercel/functions` mit `waitUntil` benutzt; Vercel dokumentiert ihn nicht, Prüfer P6). Damit gerade die seltenen echten Fehler nicht verloren gehen, wartet die Antwort seit Phase 6 in drei Fällen auf die Meldung: Mail an webgipfel gescheitert (`api/kontakt.js`), technischer Fehler bei der Anmeldung (`api/anmelden.js`), Schlüssel oder Wissensdatei fehlt (`api/frage.js`). Der Besucher wartet dann höchstens 4,5 Sekunden länger (Zeitlimits 1,5 s Datenbank und 3 s Mail). Dazu kommt die Wartezeit der Funktion selbst: Hängt Supabase bei der Anmeldung, wartet sie zuerst 6 s, zusammen also 10,5 s. Darum darf `api/anmelden.js` seit der Nachkorrektur von Phase 6 bis 15 s laufen (`vercel.json`, wie `api/kontakt.js`; Nachprüfer N1). Fehler bei Claude mitten in einer Antwort bleiben im Hintergrund, weil die Funktion sonst ihre Höchstdauer von 30 s überschreiten könnte. Auf der Vercel-Vorschau prüfen: `Aufgaben-Maxi-Konten.md`, E1.
 - **Vercel nennt Cron-Jobs „legacy“** und will sie später auf „Schedules“ umstellen. Wenn Vercel dazu schreibt: Claude Bescheid geben.
 - Mails, die Resend in einem Fenster schon verschickt hat, lassen sich nicht noch einmal auslösen. Was danach kommt, steht in der nächsten Mail.
 - **Scheitert die Fehler-Mail selbst** (Resend gestört, Zeitlimit), gelten die darin gezählten Fehler trotzdem als gemeldet, und das Fenster ist verbraucht. Sie kommen in keiner späteren Mail; nur das Vercel-Protokoll zeigt „Meldung: Mail gescheitert“. Bewusst so gelassen (Korrektur Phase 5): Ein Zurückgeben des Fensters bräuchte eine weitere Datenbank-Funktion, und eine gestörte Resend-Verbindung zeigt sich ohnehin bei der nächsten Anfrage.
@@ -82,6 +83,8 @@ Die Fehler-Mails teilen sich den kostenlosen Tarif von Resend (100 Mails am Tag,
 - **Schlimmster Fall mit Datenbank:** drei Fehler-Mails am Tag, also höchstens 93 im Monat (rund 3 % des Monats, 3 % eines Tages).
 - **Ohne Datenbank (Notbetrieb):** Jede Mail trägt das Fenster als „Idempotency-Key“; Resend verschickt je Schlüssel nur eine Mail. Damit bleibt es bei höchstens drei am Tag, auch wenn viele Server gleichzeitig laufen. Nur falls Resend das nicht beachtet: höchstens drei am Tag je Server.
 - Im Vergleich: Bestätigungen an Kunden sind auf 30 Anfragen in 24 Stunden gedeckelt (`api/kontakt.js`).
+- **Spam kann das Tageskontingent trotzdem leeren:** Die Grenze von fünf Sendungen je Absender und Stunde gilt je Server-Instanz. Seit der Korrektur von Phase 6 zählt sie bei IPv6 das ganze /64-Netz (vorher jede Adresse einzeln). Wer viele Netze hat, kommt trotzdem durch; dann bleiben echte Anfragen und Fehler-Mails bis zum nächsten Tag aus. Schutz: Warnung bei Resend einschalten und, falls der Vercel-Tarif es erlaubt, eine Ratenbegrenzung in der Vercel-Firewall (`Aufgaben-Maxi-Konten.md`, A).
+- **Notfall (Rollback):** Schaltet jemand nach dem Live-Gang auf die alte Seite zurück, fällt der tägliche Aufruf weg (die alte Seite hat keinen Cron), und der Prüfdienst meldet „überfällig“. Das ist dann kein neuer Fehler. Ablauf: `Aufgaben-Maxi-Konten.md`, Abschnitt „Notfall“.
 
 ## Was gespeichert wird
 

@@ -11,7 +11,7 @@
 //     --probe          nichts in assets/ schreiben, nur in den Arbeitsordner (zum Ansehen)
 //
 // Ergebnis in assets/bild/projekte/ (vorhandene Dateien gleichen Namens werden ersetzt):
-//   standbild  projekt-<name>-480|960.avif|webp   Rechner 1440 × 960, oberer Bereich, 3 : 2
+//   standbild  projekt-<name>-480|960|1440.avif|webp   Rechner 1440 × 960, oberer Bereich, 3 : 2
 //   showreel   projekt-<name>.mp4                 960 × 640, 7 s, stumm, H.264, höchstens 500 KB (Ablauf je Projekt: DREHBUCH)
 //   szene      szene-<name>-rechner-640|1120.webp (16 : 10) und szene-<name>-handy-240|360.webp (390 : 844)
 //   handy      projekt-<name>-handy-390|780.avif|webp  Handy 390 × 844, Pixeldichte 2
@@ -166,8 +166,8 @@ try {
         await c.js(SCROLL(0)); await sleep(600);
         if (teile.includes('standbild')) {
           await bild(c, join(ordner, 'rechner-960.png'));
-          for (const b of [480, 960]) bilder(join(ordner, 'rechner-960.png'), join(ordner, `projekt-${name}-${b}`), `scale=${b}:${b * 2 / 3}`);
-          ergebnis.push(...[480, 960].flatMap(b => [`projekt-${name}-${b}.avif`, `projekt-${name}-${b}.webp`]));
+          for (const b of [480, 960, 1440]) bilder(join(ordner, 'rechner-960.png'), join(ordner, `projekt-${name}-${b}`), `scale=${b}:${b * 2 / 3}`);
+          ergebnis.push(...[480, 960, 1440].flatMap(b => [`projekt-${name}-${b}.avif`, `projekt-${name}-${b}.webp`]));
         }
         if (teile.includes('showreel')) {
           // Bild für Bild nach Drehbuch: halten oder ruhig anfahren und abbremsen

@@ -34,9 +34,10 @@
       "_fallstudie": true,
       "name": "MAT Elektrotechnik",
       "etikett": { "de": "Website", "en": "Website" },
+      "etikett-2": { "de": "SEO", "en": "SEO" },
       "satz": { "de": "Für einen Elektrofachbetrieb aus Germering, mit einer eigenen Seite je Leistung.", "en": "For an electrical contractor in Germering, with a separate page for each service." },
       "ziel": "{{seite:mat-elektrotechnik}}",
-      "bild-alt": { "de": "Startseite der Website von MAT Elektrotechnik", "en": "Home page of the MAT Elektrotechnik website" },
+      "bild-alt": { "de": "Startseite der Website von MAT Elektrotechnik", "en": "Home page of the German-language MAT Elektrotechnik website" },
       "ausgangslage": { "de": "Die bisherige Website zeigte die Leistungen des Betriebs nur knapp und war am Handy mühsam zu bedienen.", "en": "The previous website described the business’s services only briefly and was awkward to use on a phone." }
     }
   }
