@@ -1,49 +1,28 @@
 /* =====================================================================
-   Neue Startseite (Dezember 2026)
-   Vorbilder: AirLST (kleine Symbole über der Überschrift, zweifarbige
-   Überschrift, Bausteine), DEPT (große Versalien, Bildraster mit
-   Akzentfarbe), Links der Isar (Text füllt sich beim Scrollen,
-   nummerierte Leiste am Rand). Farben und Logo: webgipfel, Logo C.
-   Alle Klassen beginnen mit „s-“, damit nichts mit site.css kollidiert.
+   Neuer Einstieg der Startseite (Dezember 2026)
+   Vorbild AirLST: kleine glänzende Symbole über einer zweifarbigen
+   Überschrift, darunter eine Leiste mit den Bereichen. Farben und Logo:
+   webgipfel, Logo C. Alle Klassen beginnen mit „s-“, damit nichts mit
+   site.css kollidiert. Alles unterhalb des Einstiegs bleibt wie bisher.
    ===================================================================== */
 
 :root {
-  --s-grau: #F4F3F0;
-  --s-hell: #FAFAF8;
   --s-blau: #2F5B95;
-  --s-blau-hell: #A9C1E4;
   --s-blau-zart: #E9F0F9;
   --s-dunkel: #1A2333;
   --s-text-leise: #5B6472;
   --s-text-blass: #A3AAB5;
   --s-linie: rgba(26, 35, 51, .1);
-  --s-rund: 1.6rem;
-  --s-rund-gross: 2.4rem;
-  --s-schatten: 0 1.2rem 3.2rem rgba(26, 35, 51, .08);
   --s-weich: cubic-bezier(.16, 1, .3, 1);
 }
 
 .s-wrap { width: 100%; max-width: 112rem; margin: 0 auto; padding: 0 2.4rem; }
-.s-label { display: inline-block; font-size: 1.1rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--s-blau); }
-.s-label--hell { color: var(--s-blau-hell); }
-.s-blass { color: var(--s-text-blass); font-weight: 400; }
-
-/* Knöpfe */
-.s-knoepfe { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
-.s-btn { display: inline-flex; align-items: center; gap: .8rem; min-height: 4.4rem; padding: 0 2rem; border-radius: 1rem; font-size: 1.5rem; font-weight: 500; text-decoration: none; transition: transform .3s var(--s-weich), background-color .3s, box-shadow .3s; }
-.s-btn svg { width: 1.6rem; height: 1.6rem; transition: transform .3s var(--s-weich); }
-.s-btn:hover svg { transform: translateX(.3rem); }
-.s-btn--voll { background: var(--s-dunkel); color: #fff; box-shadow: 0 .6rem 1.6rem rgba(26, 35, 51, .18); }
-.s-btn--voll:hover { background: var(--s-blau); }
-.s-btn--rand { background: #fff; color: var(--s-dunkel); border: 1px solid var(--s-linie); }
-.s-btn--rand:hover { border-color: var(--s-blau); }
-.s-btn:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 3px; }
-
-/* Glänzende Symbole (Sprite oben im body) */
+.s-label { display: inline-block; margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--s-blau); }
+.s-blass { color: var(--s-text-blass); font-weight: 300; }
 .s-sym { display: block; width: 100%; height: 100%; overflow: visible; }
+.s-linie { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ===================== EINSTIEG ===================== */
-.s-einstieg { position: relative; padding: 17rem 0 6rem; text-align: center; overflow: hidden;
+.s-einstieg { position: relative; padding: 17rem 0 8rem; text-align: center; overflow: hidden;
   background: radial-gradient(60% 55% at 50% 18%, var(--s-blau-zart) 0%, rgba(233, 240, 249, 0) 100%), #fff; }
 .s-einstieg::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(var(--s-linie) 1px, transparent 1px), linear-gradient(90deg, var(--s-linie) 1px, transparent 1px);
@@ -51,21 +30,35 @@
   -webkit-mask-image: radial-gradient(50% 60% at 50% 30%, #000 0%, transparent 100%); mask-image: radial-gradient(50% 60% at 50% 30%, #000 0%, transparent 100%); }
 .s-einstieg > * { position: relative; }
 
+/* Reihe der Symbole */
 .s-symbolreihe { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1.2rem, 2.4vw, 2.8rem); margin: 0 0 2.8rem; padding: 0; list-style: none; }
 .s-symbolreihe li { width: clamp(3.8rem, 4.4vw, 5.2rem); height: clamp(3.8rem, 4.4vw, 5.2rem);
   filter: drop-shadow(0 .9rem 1rem rgba(15, 52, 102, .16)); animation: s-schweben 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1s); }
 .s-symbolreihe li.s-gross { width: clamp(4.8rem, 5.6vw, 6.6rem); height: clamp(4.8rem, 5.6vw, 6.6rem); }
 @keyframes s-schweben { 50% { transform: translateY(-.7rem) rotate(-2deg); } }
 
+/* Überschrift und Text */
 .s-einstieg__titel { margin: 1.8rem auto 0; font-size: clamp(3.8rem, 6.4vw, 7.6rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; color: var(--s-dunkel); }
 .s-einstieg__titel span { display: block; }
-.s-einstieg__titel .s-blass { font-weight: 300; letter-spacing: -.04em; }
+.s-einstieg__titel .s-blass { letter-spacing: -.04em; }
 .s-einstieg__text { max-width: 60rem; margin: 2.8rem auto 3.6rem; font-size: 1.7rem; line-height: 1.6; color: var(--s-text-leise); }
 
-/* Leiste mit Bereichen (wie die Kategorien bei AirLST) */
+/* Knöpfe */
+.s-knoepfe { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
+.s-btn { display: inline-flex; align-items: center; gap: .8rem; min-height: 4.4rem; padding: 0 2rem; border-radius: 1rem; font-size: 1.5rem; font-weight: 500; text-decoration: none; transition: background-color .3s, border-color .3s; }
+.s-btn .s-linie { transition: transform .3s var(--s-weich); }
+.s-btn--voll:hover .s-linie { transform: translateX(.3rem); }
+.s-btn--rand:hover .s-linie { transform: translateY(.3rem); }
+.s-btn--voll { background: var(--s-dunkel); color: #fff; box-shadow: 0 .6rem 1.6rem rgba(26, 35, 51, .18); }
+.s-btn--voll:hover { background: var(--s-blau); }
+.s-btn--rand { background: #fff; color: var(--s-dunkel); border: 1px solid var(--s-linie); }
+.s-btn--rand:hover { border-color: var(--s-blau); }
+.s-btn:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 3px; }
+
+/* Leiste mit den Bereichen */
 .s-bereiche { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin: 6.4rem auto 0; padding: .8rem; max-width: 92rem;
-  background: rgba(255, 255, 255, .7); border: 1px solid var(--s-linie); border-radius: var(--s-rund-gross); box-shadow: var(--s-schatten); backdrop-filter: blur(8px); }
-.s-bereiche a { flex: 1 1 10rem; display: grid; justify-items: center; gap: .8rem; padding: 1.4rem .8rem 1.2rem; border-radius: 1.6rem; color: var(--s-dunkel); text-decoration: none; font-size: 1.3rem; font-weight: 500; transition: background-color .3s, transform .3s var(--s-weich); }
+  background: rgba(255, 255, 255, .7); border: 1px solid var(--s-linie); border-radius: 2.4rem; box-shadow: 0 1.2rem 3.2rem rgba(26, 35, 51, .08); backdrop-filter: blur(8px); }
+.s-bereiche a { flex: 1 1 10rem; display: grid; justify-items: center; gap: .8rem; padding: 1.4rem .8rem 1.2rem; border-radius: 1.6rem; color: var(--s-dunkel); text-decoration: none; font-size: 1.3rem; font-weight: 500; transition: background-color .3s; }
 .s-bereiche a:hover { background: var(--s-blau-zart); }
 .s-bereiche a:hover .s-bereiche__sym { transform: translateY(-.3rem) scale(1.06); }
 .s-bereiche a:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 2px; }
@@ -76,150 +69,16 @@
 .s-auftritt { animation: s-auftritt 1s var(--s-weich) both; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
 @keyframes s-auftritt { from { opacity: 0; transform: translateY(2.4rem); } }
 
-/* ===================== VERTRAUEN ===================== */
-.s-vertrauen { padding: 5.6rem 0; border-bottom: 1px solid var(--s-linie); }
-.s-vertrauen__liste { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
-.s-vertrauen__liste li { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.4rem; padding: 0 2.4rem; border-left: 1px solid var(--s-linie); }
-.s-vertrauen__liste li:first-child { border-left: 0; padding-left: 0; }
-.s-vertrauen__sym { grid-row: span 2; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 1.2rem; background: var(--s-blau-zart); color: var(--s-blau); }
-.s-linie { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.s-vertrauen strong { font-size: 1.5rem; color: var(--s-dunkel); }
-.s-vertrauen span { font-size: 1.35rem; line-height: 1.5; color: var(--s-text-leise); }
-
-/* ===================== HALTUNG ===================== */
-.s-haltung { padding: 12rem 0; background: var(--s-grau); }
-.s-karte { background: #fff; border-radius: var(--s-rund-gross); padding: clamp(3.2rem, 6vw, 8rem); box-shadow: var(--s-schatten); }
-.s-haltung__satz { margin: 2.4rem 0 0; font-size: clamp(2.6rem, 3.6vw, 4.6rem); line-height: 1.18; letter-spacing: -.03em; font-weight: 700; color: #D3D7DE; }
-.s-haltung__satz span { transition: color .35s; }
-.s-haltung__satz span.voll { color: var(--s-dunkel); }
-.s-haltung__satz em { font-style: normal; }
-.s-gruender { display: flex; flex-wrap: wrap; gap: 3.2rem; margin-top: 4.8rem; }
-.s-gruender div { display: flex; align-items: center; gap: 1.2rem; }
-.s-gruender img { width: 4.8rem; height: 4.8rem; border-radius: 50%; object-fit: cover; background: var(--s-grau); }
-.s-gruender strong { display: block; font-size: 1.4rem; color: var(--s-dunkel); }
-.s-gruender small { display: block; font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--s-text-leise); }
-
-/* ===================== LEISTUNGEN (dunkel) ===================== */
-.s-leistungen { position: relative; padding: 12rem 0 13rem; color: #fff; overflow: hidden;
-  background: radial-gradient(50% 40% at 15% 0%, rgba(47, 91, 149, .55) 0%, rgba(47, 91, 149, 0) 100%),
-              radial-gradient(45% 45% at 100% 100%, rgba(47, 91, 149, .35) 0%, rgba(47, 91, 149, 0) 100%), var(--s-dunkel); }
-.s-kopf { text-align: center; max-width: 84rem; margin: 0 auto; }
-.s-h2 { margin: 1.6rem 0 0; font-size: clamp(3.4rem, 5vw, 6rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 700; }
-.s-h2 span { display: block; }
-.s-leistungen .s-h2 .s-blass { color: rgba(255, 255, 255, .45); }
-.s-kopf p { margin: 2rem auto 0; max-width: 60rem; font-size: 1.6rem; line-height: 1.6; color: rgba(255, 255, 255, .7); }
-
-.s-merkmale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6rem; margin: 6.4rem 0 5.6rem; padding: 0; list-style: none; text-align: center; }
-.s-merkmale li { display: grid; justify-items: center; gap: 1rem; font-size: 1.35rem; font-weight: 500; color: rgba(255, 255, 255, .9); }
-.s-merkmale .s-linie { width: 2.2rem; height: 2.2rem; color: var(--s-blau-hell); }
-
-.s-bausteine { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
-.s-baustein { display: flex; flex-direction: column; padding: 2.8rem 2.4rem 2.4rem; border-radius: var(--s-rund-gross); background: #fff; color: var(--s-dunkel); scroll-margin-top: 12rem;
-  transition: transform .5s var(--s-weich), box-shadow .5s; }
-.s-baustein:hover { transform: translateY(-.6rem); box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, .28); }
-.s-baustein:first-child { background: linear-gradient(180deg, #fff 55%, var(--s-blau-zart) 100%); }
-.s-baustein__sym { width: 5.2rem; height: 5.2rem; margin-bottom: 2.4rem; filter: drop-shadow(0 .8rem .9rem rgba(15, 52, 102, .16)); }
-.s-baustein h3 { margin: 0; font-size: 2.2rem; font-weight: 650; letter-spacing: -.02em; }
-.s-baustein p { margin: 1rem 0 2rem; font-size: 1.45rem; line-height: 1.55; color: var(--s-text-leise); }
-.s-baustein ul { display: grid; gap: 1.1rem; margin: 0 0 2.8rem; padding: 0; list-style: none; font-size: 1.4rem; font-weight: 500; }
-.s-baustein li { display: flex; align-items: center; gap: 1rem; }
-.s-baustein li .s-linie { width: 1.6rem; height: 1.6rem; color: var(--s-blau); flex: none; }
-.s-mehr { margin-top: auto; display: inline-flex; align-items: center; gap: .6rem; font-size: 1.45rem; font-weight: 600; color: var(--s-blau); text-decoration: none; }
-.s-mehr svg { width: 1.5rem; height: 1.5rem; transition: transform .3s var(--s-weich); }
-.s-mehr:hover svg { transform: translateX(.3rem); }
-.s-baustein--neu { background: rgba(255, 255, 255, .04) !important; border: 1.5px dashed rgba(255, 255, 255, .28); color: #fff; justify-content: center; text-align: center; align-items: center; }
-.s-baustein--neu:hover { box-shadow: none; border-color: rgba(255, 255, 255, .5); }
-.s-baustein--neu p { color: rgba(255, 255, 255, .65); }
-.s-baustein--neu .s-plus { display: grid; place-items: center; width: 5.2rem; height: 5.2rem; margin-bottom: 2rem; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, .4); }
-.s-baustein--neu .s-plus .s-linie { width: 2.2rem; height: 2.2rem; }
-.s-baustein--neu .s-mehr { margin-top: 0; color: var(--s-blau-hell); }
-
-/* ===================== PROJEKTE (Raster wie bei DEPT) ===================== */
-.s-projekte { padding: 12rem 0; background: #fff; }
-.s-versal { margin: 1.6rem 0 0; font-size: clamp(4.4rem, 8.4vw, 10.4rem); line-height: .92; letter-spacing: -.035em; font-weight: 800; text-transform: uppercase; color: var(--s-dunkel); }
-.s-versal span { display: block; }
-.s-versal .s-akzent { color: var(--s-blau); }
-.s-projekte__kopf { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: end; margin-bottom: 6.4rem; }
-.s-projekte__kopf p { margin: 0; font-size: 1.6rem; line-height: 1.6; color: var(--s-text-leise); }
-.s-raster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3.2rem 2rem; }
-.s-projekt { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; color: var(--s-dunkel); }
-.s-projekt--breit { grid-column: span 3; }
-.s-projekt__bild { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--s-rund); background: var(--s-grau); }
-.s-projekt--breit .s-projekt__bild { aspect-ratio: 16 / 11; }
-.s-projekt__bild img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 1.2s var(--s-weich), filter .6s; }
-.s-projekt:hover .s-projekt__bild img { transform: scale(1.04); }
-.s-projekt__marke { position: absolute; left: 1.4rem; top: 1.4rem; padding: .6rem 1.1rem; border-radius: 99rem; font-size: 1.15rem; font-weight: 600; background: rgba(255, 255, 255, .92); color: var(--s-dunkel); backdrop-filter: blur(6px); }
-.s-projekt__marke--kunde { background: var(--s-blau); color: #fff; }
-.s-projekt h3 { margin: 2rem 0 .6rem; font-size: 2.2rem; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; color: var(--s-blau); }
-.s-projekt p { margin: 0 0 1.8rem; font-size: 1.45rem; line-height: 1.55; color: var(--s-text-leise); }
-.s-pille { align-self: flex-start; margin-top: auto; padding: 1rem 1.8rem; border: 1.5px solid var(--s-blau); border-radius: 99rem; font-size: 1.2rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--s-blau); transition: background-color .3s, color .3s; }
-.s-projekt:hover .s-pille { background: var(--s-blau); color: #fff; }
-.s-projekt:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 6px; border-radius: var(--s-rund); }
-.s-hinweis { margin: 4.8rem 0 0; font-size: 1.3rem; color: var(--s-text-leise); }
-
-/* ===================== ABLAUF ===================== */
-.s-ablauf { padding: 12rem 0; background: var(--s-grau); }
-.s-ablauf .s-h2 { color: var(--s-dunkel); }
-.s-etappen-rahmen { position: relative; margin-top: 7.2rem; }
-.s-etappen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
-.s-etappen__berg { position: absolute; left: 0; right: 0; top: -4.8rem; width: 100%; height: 4rem; overflow: visible; pointer-events: none; }
-.s-etappen__berg path { fill: none; stroke: var(--s-blau); stroke-width: 1.5; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
-.s-etappen__berg circle { fill: var(--s-blau); }
-.s-etappe { display: flex; flex-direction: column; padding: 2.8rem 2.4rem; border-radius: var(--s-rund-gross); background: #fff; box-shadow: var(--s-schatten); }
-.s-etappe__nr { font-size: 4.4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--s-dunkel); }
-.s-etappe__ort { margin-top: 1.6rem; font-size: 1.1rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--s-blau); }
-.s-etappe h3 { margin: .6rem 0 1rem; font-size: 2rem; font-weight: 650; letter-spacing: -.02em; color: var(--s-dunkel); }
-.s-etappe p { margin: 0; font-size: 1.45rem; line-height: 1.55; color: var(--s-text-leise); }
-.s-etappe:last-child { background: var(--s-dunkel); }
-.s-etappe:last-child .s-etappe__nr, .s-etappe:last-child h3 { color: #fff; }
-.s-etappe:last-child .s-etappe__ort { color: var(--s-blau-hell); }
-.s-etappe:last-child p { color: rgba(255, 255, 255, .7); }
-
-/* ===================== LEISTE AM RAND (wie bei Links der Isar) ===================== */
-.s-schiene { position: fixed; right: 2rem; top: 50%; z-index: 40; transform: translateY(-50%); display: none; }
-.s-schiene ol { display: grid; gap: 1.4rem; margin: 0; padding: 0 1.2rem 0 0; list-style: none; border-right: 1px solid var(--s-linie); }
-.s-schiene a { position: relative; display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: .06em; color: var(--s-text-blass); text-decoration: none; font-variant-numeric: tabular-nums; transition: color .3s; }
-.s-schiene a::after { content: ""; position: absolute; right: -1.35rem; top: -.2rem; bottom: -.2rem; width: 2px; background: var(--s-dunkel); transform: scaleY(0); transition: transform .3s var(--s-weich); }
-.s-schiene a[aria-current="true"] { color: var(--s-dunkel); }
-.s-schiene a[aria-current="true"]::after { transform: none; }
-.s-schiene.auf-dunkel a { color: rgba(255, 255, 255, .35); }
-.s-schiene.auf-dunkel a[aria-current="true"] { color: #fff; }
-.s-schiene.auf-dunkel a::after { background: #fff; }
-.s-schiene.auf-dunkel ol { border-color: rgba(255, 255, 255, .15); }
-@media (min-width: 1200px) { .s-schiene { display: block; } }
-
-/* Einblenden beim Scrollen */
-[data-s-ein] { opacity: 0; transform: translateY(3.2rem); transition: opacity .9s var(--s-weich), transform .9s var(--s-weich); transition-delay: calc(var(--d, 0) * 80ms); }
-[data-s-ein].ist-da { opacity: 1; transform: none; }
-
-/* ===================== KLEINERE BILDSCHIRME ===================== */
-@media (max-width: 1023px) {
-  .s-vertrauen__liste { grid-template-columns: repeat(2, 1fr); gap: 3.2rem 0; }
-  .s-vertrauen__liste li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .s-merkmale { grid-template-columns: repeat(3, 1fr); gap: 3.2rem 1.6rem; }
-  .s-bausteine { grid-template-columns: repeat(2, 1fr); }
-  .s-raster { grid-template-columns: repeat(2, 1fr); }
-  .s-projekt, .s-projekt--breit { grid-column: span 1; }
-  .s-projekte__kopf { grid-template-columns: 1fr; gap: 2.4rem; }
-  .s-etappen { grid-template-columns: repeat(2, 1fr); }
-  .s-etappen__berg { display: none; }
-}
 @media (max-width: 639px) {
-  .s-einstieg { padding: 13rem 0 4.8rem; }
+  .s-einstieg { padding: 13rem 0 5.6rem; }
   .s-symbolreihe li:nth-child(n+6) { display: none; }
   .s-einstieg__text { font-size: 1.6rem; }
   .s-knoepfe .s-btn { flex: 1 1 100%; justify-content: center; }
   .s-bereiche { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4.8rem; }
   .s-bereiche a { padding: 1.2rem .4rem; font-size: 1.2rem; }
-  .s-vertrauen__liste { grid-template-columns: 1fr; }
-  .s-vertrauen__liste li { border-left: 0; padding-left: 0; }
-  .s-haltung, .s-leistungen, .s-projekte, .s-ablauf { padding: 8rem 0; }
-  .s-merkmale { grid-template-columns: repeat(2, 1fr); }
-  .s-bausteine, .s-raster, .s-etappen { grid-template-columns: 1fr; }
+  .s-bereiche__neu { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .s-symbolreihe li, .s-auftritt { animation: none; }
-  [data-s-ein] { opacity: 1; transform: none; transition: none; }
-  .s-baustein, .s-projekt__bild img { transition: none; }
 }
