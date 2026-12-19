@@ -13,7 +13,7 @@
 <link rel="preload" href="Bilder%20Webgipfel/leistungen-muenchen-2400.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)">
 <link rel="preload" href="Bilder%20Webgipfel/leistungen-muenchen-1200.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/site.css?v=202612091">
-<link rel="stylesheet" href="assets/menu.css?v=202612191">
+<link rel="stylesheet" href="assets/menu.css?v=202612192">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/leistungen">
@@ -51,10 +51,10 @@
 <div class="mobile-menu" id="mobile-menu">
   <nav aria-label="Hauptnavigation">
     <div class="menu-gruppe">
-      <span class="menu-gruppe__kopf"><a href="leistungen.html" aria-current="page">Leistungen</a><button class="menu-gruppe__auf" type="button" aria-expanded="false" aria-controls="menu-leistungen" aria-label="Leistungen aufklappen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span>
+      <button class="menu-gruppe__kopf" type="button" aria-expanded="false" aria-controls="menu-leistungen">Leistungen<svg class="menu-gruppe__pfeil" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
       <div class="menu-unter" id="menu-leistungen">
-        <span class="menu-unter__titel" aria-hidden="true">Alle Leistungen</span>
         <ul aria-label="Leistungen">
+          <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html" aria-current="page">Alle Leistungen</a></li>
           <li><a class="menu-unter__link" href="webdesign.html">Webdesign</a></li>
           <li><a class="menu-unter__link" href="landing-pages.html">Landing Pages</a></li>
           <li><a class="menu-unter__link" href="seo.html">SEO</a></li>
@@ -320,6 +320,6 @@ if (under && stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('scroll', fade, { passive: true });
 }
 </script>
-<script src="assets/menu-unter.js?v=1" defer></script>
+<script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>

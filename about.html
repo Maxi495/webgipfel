@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
-<link rel="stylesheet" href="assets/menu.css?v=202612191">
+<link rel="stylesheet" href="assets/menu.css?v=202612192">
 <style>
 /* =====================================================================
    ABOUT – Aufbau nach dem Prinzip von cuberto.com/about
@@ -148,10 +148,10 @@
 <div class="mobile-menu" id="mobile-menu">
   <nav aria-label="Hauptnavigation">
     <div class="menu-gruppe">
-      <span class="menu-gruppe__kopf"><a href="leistungen.html">Leistungen</a><button class="menu-gruppe__auf" type="button" aria-expanded="false" aria-controls="menu-leistungen" aria-label="Leistungen aufklappen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></span>
+      <button class="menu-gruppe__kopf" type="button" aria-expanded="false" aria-controls="menu-leistungen">Leistungen<svg class="menu-gruppe__pfeil" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
       <div class="menu-unter" id="menu-leistungen">
-        <span class="menu-unter__titel" aria-hidden="true">Alle Leistungen</span>
         <ul aria-label="Leistungen">
+          <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html">Alle Leistungen</a></li>
           <li><a class="menu-unter__link" href="webdesign.html">Webdesign</a></li>
           <li><a class="menu-unter__link" href="landing-pages.html">Landing Pages</a></li>
           <li><a class="menu-unter__link" href="seo.html">SEO</a></li>
@@ -355,6 +355,6 @@ const aboutIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 document.querySelectorAll('.ab-preview, .ov__rule, .benefit').forEach(el => aboutIO.observe(el));
 </script>
-<script src="assets/menu-unter.js?v=1" defer></script>
+<script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>
