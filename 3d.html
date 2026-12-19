@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Modellierung – webgipfel</title>
+<meta name="description" content="3D aus München: 3D auf Websites, 3D-Produktmodelle zum Drehen, 3D für Werbung und 3D-Logos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f5aa6">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=202612091">
+<link rel="stylesheet" href="assets/menu.css?v=202612091">
+<link rel="stylesheet" href="assets/leistungen.css?v=6">
+  <!-- Teilen-Vorschau und Canonical -->
+  <link rel="canonical" href="https://www.webgipfel.com/3d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://www.webgipfel.com/3d">
+  <meta property="og:title" content="3D-Modellierung – webgipfel">
+  <meta property="og:description" content="3D aus München: 3D auf Websites, 3D-Produktmodelle zum Drehen, 3D für Werbung und 3D-Logos.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /Teilen-Vorschau -->
+</head>
+<body class="nav-menu">
+<a class="skip-link" href="#top">Zum Inhalt springen</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><img class="logo__bild" src="/assets/marke/logo-hell.svg" alt="" width="152" height="26"></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Hauptnavigation">
+    <a href="leistungen.html">Leistungen</a>
+    <a href="index.html#projekte">Projekte</a>
+    <a href="about.html">Über uns</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="assistent.html">KI-Assistent</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
+    <a class="mobile-menu__lang" href="en/webdesign.html" hreflang="en" lang="en">English</a>
+  </nav>
+  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
+</div>
+
+<!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
+<dialog class="login" id="login" aria-labelledby="login-title">
+  <div class="login__inner">
+    <button class="login__close" type="button" data-close-login aria-label="Fenster schließen"></button>
+    <div>
+      <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+      <h2 class="login__title" id="login-title">Kunden-Login</h2>
+      <p class="login__text">Melden Sie sich mit Ihren Zugangsdaten an, um den aktuellen Stand Ihres Projekts zu sehen.</p>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-user">Benutzername</label><input id="login-user" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="login-pass">Passwort</label><input id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Anmelden">Anmelden</span></span></button>
+    </form>
+    <p class="login__help">Noch keine Zugangsdaten? <a class="link" href="kontakt.html">Schreiben Sie uns</a></p>
+  </div>
+</dialog>
+
+<main id="top" tabindex="-1">
+  <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
+       Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
+  <!-- ===================== KOPF ===================== -->
+  <section class="lp-head wrap">
+    <div class="eyebrow" data-split>3D-Modellierung</div>
+    <h1 data-split data-split-delay="120">
+      <span class="line">Produkte und Marken</span>
+      <span class="line">in drei Dimensionen.</span>
+    </h1>
+  </section>
+  <!-- ===================== ÜBERBLICK ===================== -->
+  <section class="ld-overview wrap">
+    <h2 class="lp-title" data-split>Überblick</h2>
+    <div class="lp-rule" aria-hidden="true"></div>
+    <div class="ld-cols">
+      <div class="ld-cols__label">Unser Angebot</div>
+      <div class="ld-cols__text"><p class="fade-up">Wir modellieren in 3D, auf Ihrer Website und auch außerhalb: animierte Szenen, Produkte zum Drehen und Ansehen, Bilder und Clips für Anzeigen und Ihre Marke als 3D-Element.</p></div>
+    </div>
+  </section>
+  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
+  <section class="wrap">
+    <div class="ld-dark">
+      <div class="wrap">
+        <h2 class="lp-title" data-split>Das bekommen Sie</h2>
+        <div class="ld-grid">
+          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">3D auf Websites</h3><p class="ld-card__text">Animierte Elemente und Szenen, die Ihre Seite lebendig machen.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">3D-Produktmodelle</h3><p class="ld-card__text">Ihre Produkte zum Drehen und Ansehen, direkt im Browser.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">3D für Werbung</h3><p class="ld-card__text">Bilder und Clips für Anzeigen und Social Media.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">04</span><div><h3 class="ld-card__title">3D-Logos und Markenelemente</h3><p class="ld-card__text">Ihre Marke als räumliches Element.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
+  <section class="lp-stage">
+    <div class="wrap">
+      <div class="lp-outro">
+        <h2 data-split>
+          <span class="line">Ihr Produkt</span>
+          <span class="line">in 3D?</span>
+        </h2>
+        <p class="body-lg muted-inv fade-up">Erzählen Sie uns von Ihrem Vorhaben – wir melden uns persönlich bei Ihnen.</p>
+        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+        <div class="ld-more fade-up"><a href="werbeanzeigen.html"><div><span>Weitere Leistung</span>Werbeanzeigen</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="onlineshops.html"><div><span>Weitere Leistung</span>Onlineshops</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+      </div>
+      <footer class="footer">
+        <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
+        <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="logo logo--footer" href="index.html" aria-label="webgipfel – Startseite"><img class="logo__bild" src="/assets/marke/logo-dunkel.svg" alt="" width="186" height="32"></a>
+            <p class="footer__claim">Webdesign, Landing Pages und SEO aus München. Zwei Gründer, eigener Code und ein direkter Draht – vom ersten Gespräch bis nach dem Launch.</p>
+            <address class="footer__addr">Seitzstraße 23<br>80538 München</address>
+          </div>
+          <nav class="footer__col" aria-label="Leistungen"><h2 class="footer__head">Leistungen</h2><a class="roll" href="webdesign.html"><span data-text="Webdesign">Webdesign</span></a><a class="roll" href="landing-pages.html"><span data-text="Landing Pages">Landing Pages</span></a><a class="roll" href="seo.html"><span data-text="SEO">SEO</span></a><a class="roll" href="ki-loesungen.html"><span data-text="KI-Lösungen">KI-Lösungen</span></a><a class="roll" href="3d.html"><span data-text="3D">3D</span></a><a class="roll" href="werbeanzeigen.html"><span data-text="Werbeanzeigen">Werbeanzeigen</span></a><a class="roll" href="onlineshops.html"><span data-text="Onlineshops">Onlineshops</span></a><a class="roll" href="logo.html"><span data-text="Logo und Erscheinungsbild">Logo und Erscheinungsbild</span></a><a class="roll" href="betreuung.html"><span data-text="Betreuung und Hosting">Betreuung und Hosting</span></a><a class="roll" href="inhalte.html"><span data-text="Texte, Fotos, Videos">Texte, Fotos, Videos</span></a><a class="roll" href="leistungen.html"><span data-text="Alle Leistungen">Alle Leistungen</span></a></nav>
+          <nav class="footer__col" aria-label="Agentur"><h2 class="footer__head">Agentur</h2><a class="roll" href="index.html#projekte"><span data-text="Projekte">Projekte</span></a><a class="roll" href="about.html"><span data-text="Über uns">Über uns</span></a><a class="roll" href="index.html#faq"><span data-text="FAQ">FAQ</span></a><a class="roll" href="kontakt.html"><span data-text="Kontakt">Kontakt</span></a></nav>
+          <div class="footer__col footer__col--contact"><h2 class="footer__head">Kontakt</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Antwort innerhalb von 24&nbsp;Stunden</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a></div>
+        </div>
+        <div class="footer__bottom"><span class="footer__legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button class="footer__login" type="button" data-open-login>Kunden-Login</button><button class="footer__login" type="button" data-cookie-settings>Cookie-Einstellungen</button></span><span class="footer__copy">© 2026 webgipfel, München</span></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="assets/consent.js?v=2"></script>
+<script src="assets/site.js?v=202612091"></script>
+<script>
+/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
+const opener = document.querySelector('[data-opener]');
+if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
+const ldIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
+}), { threshold: .2 });
+document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
+</script>
+</body>
+</html>
