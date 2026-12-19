@@ -71,6 +71,14 @@
 }
 
 /* =====================================================================
+   01 Projekte: Schrift wie im Einstieg (fett, eng), Kopf links wie bei den Leistungen
+   ===================================================================== */
+#projekte .tag-wrap { margin-bottom: 2.4rem; }
+#projekte .work__title { text-align: left; font-size: clamp(3.6rem, 4.6vw, 6.4rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; color: var(--s-dunkel); }
+#projekte .card__title { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: var(--s-dunkel); }
+#projekte .card__sub { font-size: 1.6rem; line-height: 1.5; opacity: 1; color: var(--s-text-leise); }
+
+/* =====================================================================
    02 Leistungen: fünf Bereiche, jeder mit Bild und glänzendem Symbol
    ===================================================================== */
 .s-bento { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; margin: 0; padding: 0; list-style: none; }
