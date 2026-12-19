@@ -27,3 +27,9 @@ Auf der Startseite genutzt: `ueber-uns-muenchen-alpen-480/960` (Bereich Sichtbar
 ## MAT Elektrotechnik (Kundenprojekt, Startseite)
 
 `assets/bild/projekte/mat-handy-lang.webp`: Aufnahme der eigenen MAT-Referenzseite (`referenzen/mat-elektrotechnik/`) in Handybreite, 19.12.2026. Die Fotos der MAT-Karte (`referenzen/mat-elektrotechnik/bilder/schaltschrank-10-sm.webp`, `man-worker-firld-by-solar-panels.webp`, `bild-06-sm.webp`) stammen von der MAT-Website; die Bildrechte sind mit MAT geklärt.
+
+## Showreels der Projektkarten (Startseite, seit 19.12.2026)
+
+`assets/bild/projekte/reel/*.webp`: eigene Aufnahmen der Seiten in Handy- bzw. Rechnerbreite. MAT (`mat-1` bis `mat-4`): die echte Website matelektrotechnik.vercel.app (Start, Leistungs-Schalter, 3D-Haus, KI-Assistent). Kontorhaus, SCHLOTZ, Ladehof, Isarwave: die eigenen Designreferenzen unter `referenzen/`. Fotos und Grafiken, die darin zu sehen sind, stammen aus deren eigenen Quellen (README der jeweiligen Referenz).
+
+Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f561a654a353-480/1200.webp`, Labor, Unsplash (Unsplash-Lizenz, laut `referenzen/isarwave/README.md`).
