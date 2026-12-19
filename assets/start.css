@@ -58,9 +58,9 @@
    <canvas>. Bis dahin (oder ohne WebGL) steht das flache Zeichen als Ersatz da. */
 .s-held__logo { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .s-logo3d { position: relative; width: min(84vh, 84rem, 96vw); aspect-ratio: 1; }
-.s-logo3d__ersatz { position: absolute; inset: 9%; width: 82%; height: 82%; opacity: .7; transition: opacity .8s; }
+.s-logo3d__ersatz { position: absolute; inset: 12%; width: 76%; height: 76%; opacity: .45; transition: opacity .8s; }
 .s-logo3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
-.s-logo3d.ist-3d canvas { opacity: 1; }
+.s-logo3d.ist-3d canvas { opacity: .5; } /* zurückhaltend, nur Hintergrund */
 .s-logo3d.ist-3d .s-logo3d__ersatz { opacity: 0; }
 
 /* Am Rechner steht das Zeichen rechts neben der Mitte und ragt über den Rand hinaus,

@@ -1,7 +1,7 @@
 /* 3D-Logo im Einstieg der Startseite.
    Das webgipfel-Zeichen (zwei Flächen, die Lücke dazwischen ist der Grat) wird aus den
-   Pfaden von assets/marke/logo-hell.svg als echter 3D-Körper ausgestanzt: Tiefe, leicht
-   abgerundete Kanten, weiches Licht. Es dreht sich langsam und neigt sich leicht mit der Maus.
+   Pfaden von assets/marke/logo-hell.svg als echter 3D-Körper ausgestanzt: Tiefe, scharfe
+   Kanten wie im Logo, weiches Licht. Es dreht sich langsam und neigt sich leicht mit der Maus.
    - Bis WebGL bereit ist (oder wenn es fehlt), steht das flache Zeichen als Ersatz da.
    - „Bewegung reduzieren“: ein ruhiges Standbild, schräg gestellt.
    - Außerhalb des Bildes oder im Hintergrund-Tab wird nicht gerechnet.
@@ -33,7 +33,7 @@ function starte() {
   szene.environment = pmrem.fromScene(new T.RoomEnvironment(), 0.04).texture;
 
   const kamera = new T.PerspectiveCamera(28, 1, 1, 1000);
-  kamera.position.set(0, 0, 165);
+  kamera.position.set(0, 0, 190); // genug Rand, damit beim Drehen nichts abgeschnitten wird
 
   // ---- Zeichen aus den SVG-Pfaden (viewBox um den Kreismittelpunkt 37/37, Radius 36,4) ----
   const R = 36.4, M = 37;
@@ -55,11 +55,10 @@ function starte() {
   // Fläche unten: Grat entlang, dann Bogen unten herum zurück
   const unten = flaeche([[6.73, 57.49], [51.1, 27.91], [68.37, 53.81], 'bogen'], [winkel(68.37, 53.81), winkel(6.73, 57.49)]);
 
-  const TIEFE = 11;
-  const form = new T.ExtrudeGeometry([oben, unten], {
-    depth: TIEFE, curveSegments: 96, steps: 1,
-    bevelEnabled: true, bevelThickness: 1.4, bevelSize: 0.8, bevelOffset: -0.8, bevelSegments: 8,
-  });
+  // Ohne abgerundete Kanten: three.js versetzt die Rundung an den sehr spitzen Ecken
+  // (Bogen trifft auf Grat) nach innen, dann wirken die Spitzen abgeschnitten.
+  const TIEFE = 10;
+  const form = new T.ExtrudeGeometry([oben, unten], { depth: TIEFE, curveSegments: 128, steps: 1, bevelEnabled: false });
   form.translate(0, 0, -TIEFE / 2);
   form.computeVertexNormals();
 
