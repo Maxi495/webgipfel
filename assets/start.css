@@ -54,21 +54,19 @@
 .s-held__text { max-width: 58rem; margin: 3.2rem auto 4rem; font-size: 1.8rem; line-height: 1.6; color: var(--s-text-leise); }
 .s-held__knoepfe { justify-content: center; }
 
-/* Das Zeichen: viele Schichten hintereinander ergeben einen Körper. Er pendelt langsam
-   um die senkrechte Achse; assets/start.js neigt ihn zusätzlich leicht mit der Maus. */
-@property --s-dreh { syntax: "<angle>"; inherits: false; initial-value: -26deg; }
-.s-held__logo { position: absolute; inset: 0; display: grid; place-items: center; perspective: 2000px; pointer-events: none; }
-.s-logo3d { position: relative; width: min(84vh, 84rem, 96vw); aspect-ratio: 1; transform-style: preserve-3d; will-change: transform;
-  transform: rotateX(calc(-10deg + var(--rx, 0deg))) rotateY(calc(var(--s-dreh) + var(--ry, 0deg)));
-  animation: s-pendeln 18s ease-in-out infinite alternate; }
-@keyframes s-pendeln { from { --s-dreh: -26deg; } to { --s-dreh: 26deg; } }
-.s-logo3d__schicht { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
-  color: hsl(214 22% calc(80% + var(--i) * .25%)); transform: translateZ(calc((var(--i) - 17.5) * 1.6px)); }
-.s-logo3d__flaeche { color: inherit; }
+/* Das Zeichen als echter 3D-Körper: assets/logo3d.js zeichnet es mit WebGL in ein
+   <canvas>. Bis dahin (oder ohne WebGL) steht das flache Zeichen als Ersatz da. */
+.s-held__logo { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.s-logo3d { position: relative; width: min(84vh, 84rem, 96vw); aspect-ratio: 1; }
+.s-logo3d__ersatz { position: absolute; inset: 9%; width: 82%; height: 82%; opacity: .7; transition: opacity .8s; }
+.s-logo3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.s-logo3d.ist-3d canvas { opacity: 1; }
+.s-logo3d.ist-3d .s-logo3d__ersatz { opacity: 0; }
+
 /* Am Rechner steht das Zeichen rechts neben der Mitte und ragt über den Rand hinaus,
    damit es nicht genau hinter dem Slogan liegt. Die Perspektive schaut von dort aus. */
 @media (min-width: 1024px) {
-  .s-held__logo { justify-items: end; perspective-origin: 78% 50%; }
+  .s-held__logo { justify-items: end; }
   .s-logo3d { width: min(88vh, 88rem); margin-right: -9vw; }
 }
 
@@ -155,6 +153,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .s-auftritt, .s-logo3d, .s-orbit__mitte, .s-orbit__ring { animation: none; }
+  .s-auftritt, .s-orbit__mitte, .s-orbit__ring { animation: none; }
   .s-bereich, .s-bereich__bild picture img, .s-mini__rechner, .s-mini__handy { transition: none; }
 }
