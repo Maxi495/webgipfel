@@ -67,3 +67,28 @@
 
 /* Niedrige Fenster: die Liste darf im Menü scrollen, statt unten abgeschnitten zu werden */
 .nav-menu .mobile-menu { overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---- Untermenü „Leistungen“ (Dezember 2026) ----
+   Am Handy steht unter „Leistungen“ ein runder Knopf, der die zehn Leistungen auf- und
+   zuklappt (assets/menu-unter.js). Ohne JavaScript bleibt die Liste offen. Am Rechner steht
+   die Liste immer sichtbar in der rechten Hälfte des Menüs, wo bisher nichts stand. */
+.menu-gruppe { display: grid; justify-items: start; }
+.menu-gruppe__kopf { display: inline-flex; align-items: center; gap: 1.6rem; }
+.mobile-menu nav button.menu-gruppe__auf { display: grid; place-items: center; font-size: 0; gap: 0; flex: none; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--ds-surface); color: var(--ds-ink); -webkit-tap-highlight-color: transparent; }
+.mobile-menu nav .menu-gruppe__auf svg { width: 1.8rem; height: 1.8rem; transition: transform var(--ds-dur-base) var(--ds-ease-out-expo); }
+.menu-gruppe:not(.ist-zu) .menu-gruppe__auf svg { transform: rotate(45deg); }
+.menu-gruppe__auf:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 3px; }
+.menu-gruppe.ist-zu .menu-unter { display: none; }
+.menu-unter__titel { display: none; }
+.menu-unter ul { display: grid; gap: 0; margin: 1rem 0 .6rem; padding: 0; list-style: none; }
+.mobile-menu nav .menu-unter a.menu-unter__link { display: inline-flex; align-items: center; min-height: 4rem; font-size: var(--ds-fs-body-lg); font-weight: 500; line-height: 1.2; letter-spacing: 0; color: var(--ds-grey-600); transition: color var(--ds-dur-quick); }
+.mobile-menu nav .menu-unter a.menu-unter__link[aria-current="page"] { color: var(--ds-contrast); }
+@media (pointer: fine) { .mobile-menu nav .menu-unter a.menu-unter__link:hover { color: var(--ds-ink); } }
+@media (min-width: 1024px) {
+  .mobile-menu nav button.menu-gruppe__auf { display: none; }
+  .menu-gruppe.ist-zu .menu-unter { display: block; }
+  .nav-menu .mobile-menu .menu-unter { position: absolute; top: 16rem; left: 58%; right: var(--ds-space-7); }
+  .menu-unter__titel { display: block; margin-bottom: 1.6rem; font-size: var(--ds-fs-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-grey-600); }
+  .menu-unter ul { margin: 0; padding-top: 1.6rem; border-top: 1px solid var(--ds-hairline); }
+  .nav-menu .mobile-menu nav .menu-unter a.menu-unter__link { min-height: 4.4rem; font-size: 2.2rem; letter-spacing: -.01em; }
+}
