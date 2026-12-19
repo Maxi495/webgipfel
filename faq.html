@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Häufige Fragen – webgipfel</title>
+<meta name="description" content="Häufige Fragen an webgipfel: Kosten, Dauer, Landing Page oder Website, Google und Zusammenarbeit. Eigene Fragen beantwortet der KI-Assistent.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f5aa6">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=202612091">
+<link rel="stylesheet" href="assets/menu.css?v=202612192">
+<link rel="stylesheet" href="assets/leistungen.css?v=6">
+<style>
+/* Nur diese Seite braucht einen Lesesatz fuer langen Text. Darum steht das hier
+   und nicht in site.css: so muss die Version der gemeinsamen Datei nicht wandern
+   und die anderen sieben Seiten bleiben unberuehrt. Alles nutzt die Tokens.
+   Die Spalte ist auf 75rem begrenzt — bei 1.8rem Schrift sind das rund 70
+   Zeichen pro Zeile. Der Container der Seite ist 160rem breit, das waere fuer
+   Text unlesbar. */
+.rt-page { padding-top: 16rem; padding-bottom: var(--ds-space-12); }
+@media (min-width: 768px) { .rt-page { padding-top: 22rem; } }
+.rt-head { max-width: 75rem; margin-bottom: var(--ds-space-8); }
+.rt-head .eyebrow { margin-bottom: var(--ds-space-3); }
+.rt-head h1 { font-size: var(--ds-fs-h3); font-weight: 500; line-height: var(--ds-lh-none);
+  letter-spacing: var(--ds-ls-tight); margin-bottom: var(--ds-space-4); }
+.rt-stand { font-size: var(--ds-fs-small); opacity: .6; margin-top: var(--ds-space-4); }
+
+.rt { max-width: 75rem; }
+.rt section { margin-top: var(--ds-space-7); }
+.rt h2 { font-size: var(--ds-fs-h4); font-weight: 500; line-height: var(--ds-lh-snug);
+  letter-spacing: var(--ds-ls-tight); margin-bottom: var(--ds-space-3); }
+.rt h3 { font-size: var(--ds-fs-body-lg); font-weight: 500; margin: var(--ds-space-5) 0 var(--ds-space-2); }
+.rt p { line-height: var(--ds-lh-loose); margin-bottom: var(--ds-space-3); }
+.rt ul { list-style: none; margin-bottom: var(--ds-space-3); }
+/* Eigene Aufzaehlungspunkte, weil site.css list-style global abschaltet. */
+.rt li { position: relative; padding-left: var(--ds-space-3); line-height: var(--ds-lh-loose); margin-bottom: var(--ds-space-1); }
+.rt li::before { content: ""; position: absolute; left: 0; top: 1.1em; width: .6rem; height: .6rem;
+  border-radius: 50%; background: var(--ds-contrast); }
+.rt a:not(.link) { color: var(--ds-contrast); text-decoration: underline; text-underline-offset: .3rem; }
+.rt dl { margin-bottom: var(--ds-space-3); }
+.rt dt { font-weight: 500; margin-top: var(--ds-space-3); }
+.rt dd { margin: 0; line-height: var(--ds-lh-loose); opacity: .8; }
+
+</style>
+  <!-- Teilen-Vorschau und Canonical -->
+  <link rel="canonical" href="https://www.webgipfel.com/faq">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://www.webgipfel.com/faq">
+  <meta property="og:title" content="Häufige Fragen – webgipfel">
+  <meta property="og:description" content="Häufige Fragen an webgipfel: Kosten, Dauer, Landing Page oder Website, Google und Zusammenarbeit.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/faq">
+  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/faq">
+  <!-- /Teilen-Vorschau -->
+</head>
+<body class="nav-menu">
+<a class="skip-link" href="#top">Zum Inhalt springen</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Startseite"><img class="logo__bild" src="/assets/marke/logo-hell.svg" alt="" width="152" height="26"></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menü</span><span>Schließen</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Hauptnavigation">
+    <div class="menu-gruppe">
+      <button class="menu-gruppe__kopf" type="button" aria-expanded="false" aria-controls="menu-leistungen">Leistungen<svg class="menu-gruppe__pfeil" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+      <div class="menu-unter" id="menu-leistungen">
+        <ul aria-label="Leistungen">
+          <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html">Alle Leistungen</a></li>
+          <li><a class="menu-unter__link" href="webdesign.html">Webdesign</a></li>
+          <li><a class="menu-unter__link" href="landing-pages.html">Landing Pages</a></li>
+          <li><a class="menu-unter__link" href="seo.html">SEO</a></li>
+          <li><a class="menu-unter__link" href="ki-loesungen.html">KI-Lösungen</a></li>
+          <li><a class="menu-unter__link" href="3d.html">3D</a></li>
+          <li><a class="menu-unter__link" href="werbeanzeigen.html">Werbeanzeigen</a></li>
+          <li><a class="menu-unter__link" href="onlineshops.html">Onlineshops</a></li>
+          <li><a class="menu-unter__link" href="logo.html">Logo und Erscheinungsbild</a></li>
+          <li><a class="menu-unter__link" href="betreuung.html">Betreuung und Hosting</a></li>
+          <li><a class="menu-unter__link" href="inhalte.html">Texte, Fotos, Videos</a></li>
+        </ul>
+      </div>
+    </div>
+    <a href="index.html#projekte">Projekte</a>
+    <a href="about.html">Über uns</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="assistent.html">KI-Assistent</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
+    <a class="mobile-menu__lang" href="en/index.html" hreflang="en" lang="en">English</a>
+  </nav>
+  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
+</div>
+
+<!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
+<dialog class="login" id="login" aria-labelledby="login-title">
+  <div class="login__inner">
+    <button class="login__close" type="button" data-close-login aria-label="Fenster schließen"></button>
+    <div>
+      <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+      <h2 class="login__title" id="login-title">Kunden-Login</h2>
+      <p class="login__text">Melden Sie sich mit Ihren Zugangsdaten an, um den aktuellen Stand Ihres Projekts zu sehen.</p>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-user">Benutzername</label><input id="login-user" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="login-pass">Passwort</label><input id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Anmelden">Anmelden</span></span></button>
+    </form>
+    <p class="login__help">Noch keine Zugangsdaten? <a class="link" href="kontakt.html">Schreiben Sie uns</a></p>
+  </div>
+</dialog>
+
+<main id="top" tabindex="-1">
+  <section class="section wrap faq-section faq-section--seite" id="faq">
+      <!-- FAQ nach dem Vorbild von cuberto.com: große Überschrift, Linien zeichnen sich
+           und federn wie Saiten unter der Maus, Antworten klappen weich auf -->
+      <div class="faq">
+        <div class="faq__head">
+          <span class="tag">FAQ</span>
+          <h1 class="faq__title" data-split>Häufige Fragen</h1>
+        </div>
+        <!-- KI-Assistent: Besucher stellen eine eigene Frage. Auf dieser Seite ist das Feld der
+             Einstieg ins Chat-Fenster (data-ask-chat): Beim Absenden wandert die Frage über den
+             Sitzungsspeicher nach assistent.html und wird dort sofort beantwortet. Fehlt das
+             Attribut (englische Fassung), antwortet der Assistent wie bisher direkt unter dem Feld:
+             Die Antwort kommt von api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
+             Die festen Fragen darunter bleiben, an ihnen hängt das FAQPage-Markup.
+             Der Block ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript
+             würde das Formular die Frage sonst in die Adresse schreiben. Kommt er ins Bild,
+             setzt das Skript die Klasse „in“: Die Kachel baut sich gestaffelt auf, und ein
+             blauer Schein wischt einmal über die Umrandung des Feldes. Solange das Feld
+             leer ist, tippen sich darin Beispielfragen von selbst: Sie stehen an .ask__demo,
+             mit „|“ getrennt. Kurz halten (höchstens rund 35 Zeichen), sonst werden sie
+             auf schmalen Bildschirmen abgeschnitten. -->
+        <div class="ask" data-ask data-ask-chat="assistent.html" data-state="leer" hidden>
+          <div class="ask__intro">
+            <span class="tag ask__tag">KI-Assistent</span>
+            <h3 class="ask__title"><span class="line"><span>Ihre Frage.</span></span> <span class="line"><span>Sofort beantwortet.</span></span></h3>
+          </div>
+          <div class="ask__main">
+            <form class="ask__form" novalidate>
+              <div class="cf__hp" aria-hidden="true">
+                <label for="ask-web">Webseite</label>
+                <input id="ask-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <label class="sr-only" for="ask-frage">Ihre Frage</label>
+              <div class="ask__field">
+                <textarea class="ask__input" id="ask-frage" name="frage" rows="1" maxlength="500" required enterkeyhint="send" autocomplete="off" placeholder="Ihre Frage eintippen …" aria-describedby="ask-hinweis"></textarea>
+                <span class="ask__demo" aria-hidden="true" data-ask-beispiele="Wie läuft ein Projekt ab?|Lohnt sich SEO für mich?|Meine Webseite ist alt. Was tun?"></span>
+                <button class="round ask__send" type="submit" aria-label="Frage senden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+              </div>
+            </form>
+            <div class="ask__out" hidden>
+              <p class="ask__status" role="status"></p>
+              <div class="ask__answer" aria-live="polite" aria-atomic="true"></div>
+              <div class="ask__actions" hidden>
+                <a class="btn" href="kontakt.html" data-ask-kontakt><span class="btn__fill"></span><span class="btn__label"><span data-text="Erstgespräch anfragen">Erstgespräch anfragen</span></span></a>
+                <button class="link ask__again" type="button">Weitere Frage stellen</button>
+              </div>
+            </div>
+          </div>
+          <p class="ask__hint" id="ask-hinweis">Bitte keine persönlichen Daten eingeben. <a href="datenschutz.html#ki-assistent">Datenschutz</a></p>
+        </div>
+        <div class="faq__items">
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        <details class="faq__item">
+          <summary class="faq__toggle"><span class="faq__q">Was kostet eine Webseite bei webgipfel?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__content"><div class="faq__text"><p>Das hängt vom Umfang ab – eine einzelne Landing Page ist weniger aufwendig als eine Webseite mit vielen Unterseiten.</p><p>Im Erstgespräch klären wir gemeinsam, was Sie wirklich brauchen. Danach erhalten Sie ein klares Angebot, sodass Sie vorab genau wissen, womit Sie rechnen können.</p></div></div>
+        </details>
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        <details class="faq__item">
+          <summary class="faq__toggle"><span class="faq__q">Wie lange dauert es, bis meine Seite online ist?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__content"><div class="faq__text"><p>Auch das richtet sich nach dem Umfang: Eine Landing Page ist deutlich schneller umgesetzt als eine größere Webseite.</p><p>Den Zeitplan legen wir gemeinsam fest. Weil Sie immer direkt mit uns sprechen, gibt es keine langen Wartezeiten zwischen den einzelnen Schritten.</p></div></div>
+        </details>
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        <details class="faq__item">
+          <summary class="faq__toggle"><span class="faq__q">Was ist der Unterschied zwischen einer Webseite und einer Landing Page?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__content"><div class="faq__text"><p>Eine Webseite stellt Ihr Unternehmen umfassend vor – mit eigenen Seiten für Leistungen, Team und Kontakt.</p><p>Eine Landing Page konzentriert sich auf ein einziges Ziel, etwa eine Anfrage, eine Buchung oder einen Kauf, und führt Besucher ohne Ablenkung dorthin. Oft ergänzen sich beide.</p></div></div>
+        </details>
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        <details class="faq__item">
+          <summary class="faq__toggle"><span class="faq__q">Kümmern Sie sich auch darum, dass ich bei Google gefunden werde?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__content"><div class="faq__text"><p>Ja. SEO ist eine unserer drei Kernleistungen. Schon beim Bau achten wir auf saubere Technik, schnelle Ladezeiten und eine klare Struktur.</p><p>Zusätzlich optimieren wir Ihre Inhalte so, dass Kunden Sie dort finden, wo sie suchen – bei neuen und bei bestehenden Webseiten.</p></div></div>
+        </details>
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        <details class="faq__item">
+          <summary class="faq__toggle"><span class="faq__q">Arbeiten Sie nur mit Unternehmen aus München?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__content"><div class="faq__text"><p>Nein. Wir sitzen in München und treffen uns gern persönlich, arbeiten aber für Kunden in ganz Deutschland und auch international.</p><p>Vieles lässt sich problemlos online abstimmen – Sie sprechen trotzdem immer direkt mit den Menschen, die Ihre Seite bauen.</p></div></div>
+        </details>
+        <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
+        </div>
+      </div>
+  </section>
+
+  <section class="lp-stage kontakt-foot">
+    <div class="wrap">
+      <footer class="footer">
+        <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
+        <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="logo logo--footer" href="index.html" aria-label="webgipfel – Startseite"><img class="logo__bild" src="/assets/marke/logo-dunkel.svg" alt="" width="186" height="32"></a>
+            <p class="footer__claim">Webdesign, Landing Pages und SEO aus München. Zwei Gründer, eigener Code und ein direkter Draht – vom ersten Gespräch bis nach dem Launch.</p>
+            <address class="footer__addr">Seitzstraße 23<br>80538 München</address>
+          </div>
+          <nav class="footer__col" aria-label="Leistungen"><h2 class="footer__head">Leistungen</h2><a class="roll" href="webdesign.html"><span data-text="Webdesign">Webdesign</span></a><a class="roll" href="landing-pages.html"><span data-text="Landing Pages">Landing Pages</span></a><a class="roll" href="seo.html"><span data-text="SEO">SEO</span></a><a class="roll" href="ki-loesungen.html"><span data-text="KI-Lösungen">KI-Lösungen</span></a><a class="roll" href="3d.html"><span data-text="3D">3D</span></a><a class="roll" href="werbeanzeigen.html"><span data-text="Werbeanzeigen">Werbeanzeigen</span></a><a class="roll" href="onlineshops.html"><span data-text="Onlineshops">Onlineshops</span></a><a class="roll" href="logo.html"><span data-text="Logo und Erscheinungsbild">Logo und Erscheinungsbild</span></a><a class="roll" href="betreuung.html"><span data-text="Betreuung und Hosting">Betreuung und Hosting</span></a><a class="roll" href="inhalte.html"><span data-text="Texte, Fotos, Videos">Texte, Fotos, Videos</span></a><a class="roll" href="leistungen.html"><span data-text="Alle Leistungen">Alle Leistungen</span></a></nav>
+          <nav class="footer__col" aria-label="Agentur"><h2 class="footer__head">Agentur</h2><a class="roll" href="index.html#projekte"><span data-text="Projekte">Projekte</span></a><a class="roll" href="about.html"><span data-text="Über uns">Über uns</span></a><a class="roll" href="faq.html"><span data-text="FAQ">FAQ</span></a><a class="roll" href="kontakt.html"><span data-text="Kontakt">Kontakt</span></a></nav>
+          <div class="footer__col footer__col--contact"><h2 class="footer__head">Kontakt</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Antwort innerhalb von 24&nbsp;Stunden</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a></div>
+        </div>
+        <div class="footer__bottom"><span class="footer__legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button class="footer__login" type="button" data-open-login>Kunden-Login</button><button class="footer__login" type="button" data-cookie-settings>Cookie-Einstellungen</button></span><span class="footer__copy">© 2026 webgipfel, München</span></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="assets/consent.js?v=2"></script>
+<script src="assets/site.js?v=202612091"></script>
+<script src="assets/menu-unter.js?v=2" defer></script>
+</body>
+</html>
