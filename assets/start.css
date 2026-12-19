@@ -247,3 +247,84 @@
   .s-auftritt, .s-orbit__mitte, .s-orbit__ring { animation: none; }
   .s-bereich, .s-bereich__bild picture img, .s-mini__rechner, .s-mini__handy { transition: none; }
 }
+
+/* =====================================================================
+   Projekt-Showreels (Ablauf wie Kontorhaus, Klassen kr-* in site.css)
+   ===================================================================== */
+@font-face { font-family: "SZ Display"; src: url("../referenzen/schlotz/assets/fonts/anton-latin.woff2") format("woff2"); font-display: swap; }
+
+/* Echte Handys in allen Showreels: Metallrahmen, schwarzer Rand, Dynamic Island, Glanz */
+.kr .kr-phone { padding: 1.1cqw; background: linear-gradient(135deg, #b9bfc7 0%, #5d626a 9%, #2a2d33 27%, #3b3f46 68%, #a0a6ae 100%);
+  box-shadow: inset 0 0 0 .25cqw rgba(255,255,255,.4), 0 4cqw 8cqw -3cqw rgba(23,25,28,.45), 0 12cqw 18cqw -9cqw rgba(23,25,28,.35); }
+.kr .kr-phone__screen { box-shadow: 0 0 0 1.3cqw #060708; }
+.kr .kr-phone::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 2.2%; width: 27%; aspect-ratio: 3.3; border-radius: 99rem; background: #000; transform: translateX(-50%); }
+.kr .kr-phone::after { content: ""; position: absolute; z-index: 3; inset: 1.1cqw; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.07) 24%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 82%, rgba(255,255,255,.1) 100%); }
+/* Handy-Bewegungen: in Szene 1 läuft die Seite auf dem Schirm sanft weiter,
+   in Szene 4 kommt das Handy langsam näher und richtet sich auf */
+.kr.is-playing .kr-phone--tilt .kr-phone__screen > img { animation: kr-scroll1 7.5s infinite both; }
+@keyframes kr-scroll1 { 0% { transform: translateY(0); } 13%, 100% { transform: translateY(-9%); } }
+.kr.is-playing .kr-phone--close { animation: kr-phone4 7.5s infinite both; }
+@keyframes kr-phone4 { 0%, 46.67% { transform: perspective(260cqw) rotateX(24deg) rotateZ(-32deg) translateY(5cqw); } 66.67%, 100% { transform: perspective(260cqw) rotateX(18deg) rotateZ(-26deg) translateY(-3cqw); } }
+.kr .kr-col img { border: .9cqw solid #08090b; border-radius: 5.4cqw; }
+
+/* ---- SCHLOTZ: knallig, Sticker mit schwarzer Kontur, Schrift Anton ---- */
+.kr--schlotz .kr-s1 { background: linear-gradient(160deg, #e3eeff, #c9ddfb); }
+.kr--schlotz .kr-ill { bottom: -4cqw; width: 58cqw; }
+.kr--schlotz .kr-blob--a { background: #ffd43b; } .kr--schlotz .kr-blob--b { background: #ff5a1f; } .kr--schlotz .kr-blob--c { background: #4f9bff; }
+.kr.kr--schlotz .kr-word, .kr.kr--schlotz.has-fonts .kr-word { font-family: "SZ Display", Impact, sans-serif; font-weight: 400; font-size: 19cqw; color: #111; text-transform: uppercase; }
+.kr--schlotz .kr-l { margin: 0 .4cqw; }
+.kr--schlotz .kr-mark { width: 30cqw; margin-top: 1cqw; }
+.kr--schlotz .kr-s3 { background: #ffe45c; }
+.kr--schlotz .kr-tile { background: #fff; box-shadow: 0 0 0 .6cqw #111, 1.4cqw 1.4cqw 0 #111; }
+.kr--schlotz .kr-badge { outline: .6cqw solid #111; outline-offset: 0; box-shadow: none; }
+.kr--schlotz .kr-badge svg { color: #111; }
+.kr--schlotz .kr-s4 { background: linear-gradient(160deg, #ff8a3d, #ff5a1f); }
+.kr--schlotz .kr-dot { background: #4f9bff; }
+.kr.kr--schlotz .kr-s4word, .kr.kr--schlotz.has-fonts .kr-s4word { font-family: "SZ Display", Impact, sans-serif; font-weight: 400; font-size: 14cqw; letter-spacing: 0; color: #111; }
+.kr--schlotz .kr-s5 { background: #4f9bff; }
+.kr--schlotz .kr-s6 { background: radial-gradient(120% 90% at 60% 30%, #2f5bd3 0%, #142a6b 60%, #0b1533 100%); }
+.kr--schlotz .kr-leaf { display: none; }
+
+/* ---- Ladehof: frisches Grün, ruhige runde Formen ---- */
+.kr--ladehof .kr-s1 { background: linear-gradient(160deg, #f2f9ec, #dcefd0); }
+.kr--ladehof .kr-ill { left: -14cqw; bottom: -10cqw; width: 70cqw; transform: rotate(-4deg); }
+.kr--ladehof .kr-blob--a { background: #e2f6d5; } .kr--ladehof .kr-blob--b { background: #c4ecaa; } .kr--ladehof .kr-blob--c { background: #9fe870; }
+.kr.kr--ladehof .kr-word, .kr.kr--ladehof.has-fonts .kr-word { font-family: "KR Sans", var(--ds-font); font-weight: 800; font-size: 13cqw; letter-spacing: -.04em; color: #163300; }
+.kr--ladehof .kr-l { margin: 0 .2cqw; }
+.kr--ladehof .kr-mark { width: 30cqw; margin-top: 2cqw; }
+.kr--ladehof .kr-s3 { background: #e7ece6; }
+.kr--ladehof .kr-badge { outline-color: rgba(22,51,0,.35); }
+.kr--ladehof .kr-badge svg { color: #163300; }
+.kr--ladehof .kr-s4 { background: linear-gradient(160deg, #24510a, #0e2200); }
+.kr--ladehof .kr-dot { background: #9fe870; }
+.kr.kr--ladehof .kr-s4word, .kr.kr--ladehof.has-fonts .kr-s4word { font-family: "KR Sans", var(--ds-font); font-weight: 800; font-size: 10cqw; letter-spacing: -.04em; color: #163300; }
+.kr--ladehof .kr-s5 { background: #e2f6d5; }
+.kr--ladehof .kr-s6 { background: radial-gradient(120% 90% at 60% 30%, #1d3a10 0%, #0c1a05 60%, #060c02 100%); }
+
+/* ---- Isarwave: dunkel, Violett und Gold, feine Linien ---- */
+.kr--isarwave .kr-s1 { background: radial-gradient(90% 80% at 40% 30%, #241a4f 0%, #0b0817 60%, #050409 100%); }
+.kr--isarwave .kr-ill { left: -6cqw; bottom: -4cqw; width: 110cqw; transform: none; }
+.kr--isarwave .kr-blob--a { background: #f5b83d; } .kr--isarwave .kr-blob--b { background: #3b2c8f; } .kr--isarwave .kr-blob--c { background: #120c2c; }
+.kr.kr--isarwave .kr-word, .kr.kr--isarwave.has-fonts .kr-word { font-family: "KR Sans", var(--ds-font); font-weight: 300; font-size: 12cqw; letter-spacing: -.02em; color: #fff; }
+.kr--isarwave .kr-l { margin: 0 .3cqw; }
+.kr--isarwave .kr-mark { width: 26cqw; margin-top: 3cqw; }
+.kr--isarwave .kr-s3 { background: #0b0b12; }
+.kr--isarwave .kr-tile { background: #16161f; box-shadow: inset 0 0 0 .3cqw rgba(255,255,255,.07); }
+.kr--isarwave .kr-badge { outline-color: rgba(245,184,61,.55); box-shadow: none; }
+.kr--isarwave .kr-badge svg { color: #f5b83d; }
+.kr--isarwave .kr-s4 { background: linear-gradient(160deg, #3a2a8a, #0b0820); }
+.kr--isarwave .kr-white { background: #050409; }
+.kr--isarwave .kr-dot { background: #8b7bff; }
+.kr.kr--isarwave .kr-s4word, .kr.kr--isarwave.has-fonts .kr-s4word { font-family: "KR Sans", var(--ds-font); font-weight: 300; font-size: 10cqw; color: #fff; }
+.kr--isarwave .kr-s5 { background: #0b0b12; }
+.kr--isarwave .kr-s6 { background: radial-gradient(120% 90% at 60% 30%, #2a1f6b 0%, #0b0820 55%, #030206 100%); }
+.kr--isarwave .kr-leaf { display: none; }
+.kr--schlotz .kr-laptop__screen img, .kr--ladehof .kr-laptop__screen img, .kr--isarwave .kr-laptop__screen img { object-position: top; }
+
+/* ---- MAT-Handy: sofort sichtbar, mit Statusleiste wie ein echtes iPhone ---- */
+.s-iphone__schirm { background: #0b0c0e; }
+.s-iphone__status { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 13cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 9cqw; background: #0b0c0e; color: #fff; font: 600 4.2cqw/1 var(--ds-font); }
+.s-iphone__status i { width: 13cqw; height: 3.6cqw; border-radius: 1cqw; background: linear-gradient(90deg, #fff 70%, rgba(255,255,255,.35) 70%); }
+.s-mat__handy .s-folien { top: 13cqw; }
+.s-mat__handy .s-folie { animation-delay: calc(var(--k) * 4.5s - 1.2s); }
