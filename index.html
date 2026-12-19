@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612192">
-<link rel="stylesheet" href="assets/start.css?v=9">
+<link rel="stylesheet" href="assets/start.css?v=11">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -144,9 +144,18 @@
     </div>
   </section>
 
-  <section class="section wrap" id="projekte">
-    <div class="tag-wrap"><span class="tag">01 — Projekte</span></div>
-    <h2 class="trust__title work__title" data-split>Projekte</h2>
+  <section class="s-abschnitt s-projekte" id="projekte" aria-labelledby="s-projekte-titel">
+   <div class="s-wrap">
+    <div class="s-kopf">
+      <div>
+        <div class="tag-wrap"><span class="tag">01 — Projekte</span></div>
+        <h2 class="s-titel" id="s-projekte-titel">Ausgewählte <em>Projekte.</em></h2>
+      </div>
+      <div class="s-kopf__rechts">
+        <p class="s-text">Designprojekte, an denen wir zeigen, wie wir gestalten und bauen: jede Seite mit eigener Idee und eigenem Code.</p>
+        <a class="s-btn" href="kontakt.html">Projekt anfragen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+      </div>
+    </div>
     <div class="work-grid">
       <!-- Referenzprojekt 4: Kontorhaus  unter
            referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
@@ -196,9 +205,10 @@
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Finanzen &amp; Steuer</span><span class="tag tag--secondary">Website</span></div>
+          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Finanzen &amp; Steuer</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Kontorhaus</h3>
           <p class="card__sub">Finanz-App mit Steuerkanzlei für Handwerk und Gastro · eine Website, die zeigt, wie die App funktioniert, und direkt zum Erstgespräch führt.</p>
+          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
       <!-- Referenzprojekt 3: SCHLOTZ  unter referenzen/schlotz/.
@@ -232,9 +242,10 @@
           </div></div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Gastronomie</span><span class="tag tag--secondary">Onepager</span></div>
+          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Gastronomie</span><span class="tag tag--secondary">Onepager</span></div>
           <h3 class="card__title">SCHLOTZ</h3>
           <p class="card__sub">Fruchtslush aus Obergiesing · ein Onepager, der Sorten, Standl und Partner zeigt – damit München den nächsten Slush findet.</p>
+          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
       <!-- Referenzprojekt 1: Isarwave  unter referenzen/isarwave/.
@@ -285,9 +296,10 @@
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Medizintechnik</span><span class="tag tag--secondary">Website</span></div>
+          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Medizintechnik</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Isarwave</h3>
           <p class="card__sub">Neurotechnologie aus Garching · eine Website, die eine komplexe Technik verständlich erklärt und Pilotpartner gewinnt – auf Deutsch und Englisch.</p>
+          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
       <!-- Referenzprojekt 2: Ladehof  unter referenzen/ladehof/.
@@ -397,9 +409,10 @@
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">E-Mobilität</span><span class="tag tag--secondary">Website</span></div>
+          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">E-Mobilität</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Ladehof</h3>
           <p class="card__sub">Preisvergleich für Ladestrom · eine Website, die in Sekunden zeigt, was Laden wirklich kostet, und Besucher zur kostenlosen Anmeldung führt.</p>
+          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
       <!-- Anfrage mitten auf der Seite: schließt das Raster als sechste Kachel ab (Handy: direkt nach den Projekten) -->
@@ -408,10 +421,11 @@
         <div class="work-cta__body">
         <h3 class="work-cta__title">Ihr Betrieb als nächstes Projekt?</h3>
         <p class="work-cta__text">Erzählen Sie uns kurz, was Ihre Seite leisten soll. Wir melden uns innerhalb von 24 Stunden – persönlich, ohne Verkaufsgespräch.</p>
-        <a class="btn btn--inverse" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+        <a class="s-btn s-btn--weiss" href="kontakt.html">Projekt anfragen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
         </div>
       </div>
     </div>
+   </div>
   </section>
 
   <!-- ===================== LEISTUNGEN: zehn Leistungen in fünf Bereichen ===================== -->
