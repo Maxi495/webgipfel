@@ -65,6 +65,12 @@
 .s-logo3d__schicht { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
   color: hsl(214 22% calc(80% + var(--i) * .25%)); transform: translateZ(calc((var(--i) - 17.5) * 1.6px)); }
 .s-logo3d__flaeche { color: inherit; }
+/* Am Rechner steht das Zeichen rechts neben der Mitte und ragt über den Rand hinaus,
+   damit es nicht genau hinter dem Slogan liegt. Die Perspektive schaut von dort aus. */
+@media (min-width: 1024px) {
+  .s-held__logo { justify-items: end; perspective-origin: 78% 50%; }
+  .s-logo3d { width: min(88vh, 88rem); margin-right: -9vw; }
+}
 
 /* =====================================================================
    02 Leistungen: fünf Bereiche, jeder mit Bild und glänzendem Symbol
