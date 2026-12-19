@@ -341,41 +341,6 @@
 .rv-handy-bild { position: absolute; left: 0; top: 13cqw; width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) { .rv.is-playing * { animation: none !important; } .rv-iw__rahmen { display: none; } }
 
-/* ---- Isarwave: das echte Partikel-Gehirn der Seite, dann EEG und Daten ---- */
-.rv--iw { background: #000; color: #fff; font-family: "KR Sans", var(--ds-font); }
-.rv-iw-s1 { background: #000; transform-origin: 50% 35%; }
-.rv-iw__bild { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
-.rv-iw__rahmen { position: absolute; left: 0; top: 0; width: 600px; height: 690px; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; background: #000; }
-[data-live].ist-geladen .rv-iw__rahmen { opacity: 1; }
-.rv-iw-s2 { background: radial-gradient(90% 70% at 30% 40%, #1d1546 0%, #07050f 70%); }
-.rv-iw__eeg { position: absolute; left: 0; top: 14%; width: 100%; height: 46%; }
-.rv-iw__eeg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.rv-iw__satz { position: absolute; left: 7%; right: 7%; bottom: 9%; font-size: 10cqw; font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
-.rv-iw__w, .rv-lh__w { display: inline-block; overflow: hidden; vertical-align: top; }
-.rv-iw__w > span, .rv-lh__w > span { display: inline-block; }
-.rv-iw-s3 { background: #07050f; }
-.rv-iw__daten { position: absolute; left: 7%; right: 7%; top: 11%; display: grid; grid-template-columns: 1fr 1fr; gap: 9cqw 6cqw; }
-.rv-iw__daten div { display: grid; gap: 1.6cqw; padding-top: 3cqw; border-top: .3cqw solid rgba(255,255,255,.14); }
-.rv-iw__daten span { font-size: 3cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #f5b83d; }
-.rv-iw__daten b { font-size: 10cqw; font-weight: 300; letter-spacing: -.03em; }
-.rv-iw__marke { position: absolute; left: 7%; bottom: 9%; display: flex; align-items: center; gap: 3cqw; font-size: 7cqw; font-weight: 500; }
-.rv-iw__marke svg { width: 9cqw; height: 9cqw; }
-.rv--iw.is-playing .rv-iw-s1 { animation: rv-iw-1 9s infinite both; }
-.rv--iw.is-playing .rv-iw-s2 { animation: rv-iw-2 9s infinite both; }
-.rv--iw.is-playing .rv-iw-s3 { animation: rv-iw-3 9s infinite both; }
-@keyframes rv-iw-1 { 0% { opacity: 1; transform: scale(1); } 46% { opacity: 1; transform: scale(1.1); } 50%, 96% { opacity: 0; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes rv-iw-2 { 0%, 46% { opacity: 0; } 50%, 72% { opacity: 1; } 76%, 100% { opacity: 0; } }
-@keyframes rv-iw-3 { 0%, 72% { opacity: 0; } 76%, 96% { opacity: 1; } 100% { opacity: 0; } }
-.rv--iw.is-playing .rv-iw__eeg path { animation: rv-iw-linie 9s infinite both; }
-.rv--iw.is-playing .rv-iw__eeg path:nth-child(2) { animation-delay: .25s; } .rv--iw.is-playing .rv-iw__eeg path:nth-child(3) { animation-delay: .5s; }
-@keyframes rv-iw-linie { 0%, 48% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.4,0,.2,1); } 66%, 100% { stroke-dashoffset: 0; } }
-.rv--iw.is-playing .rv-iw__w > span { animation: rv-iw-wort 9s infinite both; animation-delay: calc(var(--w) * .12s); }
-@keyframes rv-iw-wort { 0%, 53% { transform: translateY(110%); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 59%, 100% { transform: none; } }
-.rv--iw.is-playing .rv-iw__daten div { animation: rv-iw-daten 9s infinite both; animation-delay: calc(var(--i) * .15s); }
-@keyframes rv-iw-daten { 0%, 75% { opacity: 0; transform: translateY(4cqw); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 81%, 100% { opacity: 1; transform: none; } }
-.rv--iw.is-playing .rv-iw__marke { animation: rv-iw-marke 9s infinite both; }
-@keyframes rv-iw-marke { 0%, 84% { opacity: 0; transform: translateX(-4cqw); } 89%, 100% { opacity: 1; transform: none; } }
-
 /* ---- SCHLOTZ: Sticker, Schlauch, fette Anton-Schrift, die Sorten als Kartenfächer ---- */
 .rv--sz { background: #dcebff; font-family: "KR Sans", var(--ds-font); color: #111; }
 .rv-sz-s1, .rv-sz-s3 { background: #dcebff; }
@@ -424,49 +389,135 @@
 .rv--sz.is-playing .rv-sz__st--klein { animation: rv-sz-dreh 7.5s infinite both; }
 @keyframes rv-sz-dreh { 0%, 74% { transform: scale(0) rotate(-90deg); animation-timing-function: cubic-bezier(.3,1.6,.5,1); } 82% { transform: scale(1) rotate(0); } 100% { transform: scale(1) rotate(25deg); } }
 
-/* ---- Ladehof: Überschrift, der Preisvergleich mit wachsenden Balken, Foto vom Laden ---- */
-.rv--lh { background: #f4f8f1; font-family: "KR Sans", var(--ds-font); color: #0e0f0c; }
-.rv-lh-s1 { background: linear-gradient(170deg, #ffffff 0%, #eef6e7 100%); }
-.rv-lh__titel { position: absolute; left: 7%; right: 7%; top: 9%; font-size: 11.5cqw; font-weight: 800; line-height: 1; letter-spacing: -.045em; }
-.rv-lh__stecker { position: absolute; right: -6%; bottom: -4%; width: 66cqw; }
-.rv-lh__kabel { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.rv-lh-s2 { background: #e7ece6; }
-.rv-lh__klein { position: absolute; left: 7%; right: 7%; top: 8%; font-size: 8cqw; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
-.rv-lh__karte { position: absolute; left: 7%; right: 7%; top: 31%; display: grid; gap: 4.6cqw; padding: 6cqw 6cqw 5cqw; border-radius: 6cqw; background: #fff; box-shadow: 0 3cqw 8cqw -3cqw rgba(14,15,12,.18); }
-.rv-lh__zeile { display: grid; grid-template-columns: 1fr auto; row-gap: 1.6cqw; }
-.rv-lh__name, .rv-lh__preis { font-size: 4.2cqw; font-weight: 700; }
-.rv-lh__zeile i { position: relative; grid-column: 1 / -1; height: 2cqw; border-radius: 1cqw; background: #e9ede7; }
-.rv-lh__zeile i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--b); border-radius: inherit; background: var(--farbe); transform-origin: left; }
-.rv-lh__zeile small { grid-column: 1 / -1; font-size: 3cqw; color: #6b6f68; }
-.rv-lh-s3 { background: #0e0f0c; }
-.rv-lh__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
-.rv-lh-s3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,15,12,.75) 0%, rgba(14,15,12,0) 55%); }
-.rv-lh__foto-titel { position: absolute; z-index: 1; left: 7%; bottom: 8%; font-size: 8.4cqw; font-weight: 800; line-height: 1.02; letter-spacing: -.04em; color: #fff; }
-.rv-lh__handy { position: absolute; z-index: 1; right: 7%; top: 7%; width: 34%; rotate: 5deg; }
-.rv--lh.is-playing .rv-lh-s1 { animation: rv-lh-1 7.5s infinite both; }
-.rv--lh.is-playing .rv-lh-s2 { animation: rv-lh-2 7.5s infinite both; }
-.rv--lh.is-playing .rv-lh-s3 { animation: rv-lh-3 7.5s infinite both; }
-@keyframes rv-lh-1 { 0%, 31% { opacity: 1; } 34%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes rv-lh-2 { 0%, 32% { opacity: 0; } 35%, 66% { opacity: 1; } 69%, 100% { opacity: 0; } }
-@keyframes rv-lh-3 { 0%, 67% { opacity: 0; } 70%, 97% { opacity: 1; } 100% { opacity: 0; } }
-.rv--lh.is-playing .rv-lh__w > span { animation: rv-lh-wort 7.5s infinite both; animation-delay: calc(var(--w) * .09s); }
-@keyframes rv-lh-wort { 0% { transform: translateY(110%); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 8%, 100% { transform: none; } }
-.rv--lh.is-playing .rv-lh__kabel { animation: rv-lh-kabel 7.5s infinite both; }
-@keyframes rv-lh-kabel { 0%, 6% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.4,0,.2,1); } 24%, 100% { stroke-dashoffset: 0; } }
-.rv--lh.is-playing .rv-lh__stecker { animation: rv-lh-stecker 7.5s infinite both; }
-@keyframes rv-lh-stecker { 0% { transform: translateY(20cqw) rotate(12deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 12%, 100% { transform: none; } }
-.rv--lh.is-playing .rv-lh__zeile i::before { animation: rv-lh-balken 7.5s infinite both; animation-delay: calc(var(--i) * .2s); }
-@keyframes rv-lh-balken { 0%, 37% { transform: scaleX(0); animation-timing-function: cubic-bezier(.3,0,.2,1); } 50%, 100% { transform: scaleX(1); } }
-.rv--lh.is-playing .rv-lh__karte { animation: rv-lh-karte 7.5s infinite both; }
-@keyframes rv-lh-karte { 0%, 33% { transform: translateY(14cqw); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.2,1); } 40%, 100% { transform: none; opacity: 1; } }
-.rv--lh.is-playing .rv-lh__foto { animation: rv-lh-foto 7.5s infinite both; }
-@keyframes rv-lh-foto { 0%, 68% { transform: scale(1.12); } 100% { transform: scale(1); } }
-.rv--lh.is-playing .rv-lh__handy { animation: rv-lh-handy 7.5s infinite both; }
-@keyframes rv-lh-handy { 0%, 70% { transform: translateY(80cqw); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 82%, 100% { transform: none; } }
-
 /* ---- Laptop im Kontorhaus-Showreel: statt der gezeichneten Tastatur die schmale
    Aluminium-Kante eines echten MacBooks ---- */
 .kr .kr-laptop__screen { box-shadow: inset 0 0 0 .3cqw #2b2d31, 0 0 0 .35cqw #9fa3a9, 0 0 6cqw rgba(170,190,220,.12); }
 .kr .kr-laptop__keys { position: relative; height: 2.6cqw; margin: 0 -6cqw; border-radius: 0 0 2.6cqw 2.6cqw; transform: none;
   background: linear-gradient(180deg, #eef0f3 0%, #c3c7cd 45%, #8e9299 100%); box-shadow: 0 2.4cqw 5cqw rgba(0,0,0,.5); }
 .kr .kr-laptop__keys::after { content: ""; position: absolute; left: 41%; right: 41%; top: 0; height: 45%; border-radius: 0 0 1.2cqw 1.2cqw; background: linear-gradient(#9ea2a8, #c9ccd1); }
+
+/* ---- Isarwave: schnelles Showreel, sechs Szenen in 6 s mit harten Schnitten.
+   1 echtes Partikel-Gehirn mit schnellem Heranzoomen · 2 Partikel-Explosion ·
+   3 EEG-Linien und „72 h“ · 4 Partikel-Ring als 3D-Band · 5 Zahlen im Schnitt · 6 Logo ---- */
+.rv--iw { background: #000; color: #fff; font-family: "KR Sans", var(--ds-font); }
+.rv-iw-s1 { background: #000; transform-origin: 50% 32%; }
+.rv-iw__bild { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.rv-iw__rahmen { position: absolute; left: 0; top: 0; width: 600px; height: 690px; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; background: #000; }
+[data-live].ist-geladen .rv-iw__rahmen { opacity: 1; }
+.rv-iw-s2 { background: radial-gradient(40% 40% at 50% 45%, #2a1f6b 0%, #000 70%); }
+.rv-iw__funken i { position: absolute; left: 50%; top: 45%; width: var(--g); aspect-ratio: 1; margin: calc(var(--g) / -2); background: var(--f); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 0; }
+.rv-iw-s3 { background: radial-gradient(90% 70% at 30% 40%, #1d1546 0%, #07050f 70%); }
+.rv-iw__eeg { position: absolute; left: 0; top: 10%; width: 100%; height: 50%; }
+.rv-iw__eeg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rv-iw__gross { position: absolute; left: 6%; bottom: 4%; font-size: 34cqw; font-weight: 300; line-height: 1; letter-spacing: -.06em; }
+.rv-iw-s4 { background: radial-gradient(70% 60% at 50% 50%, #17123a 0%, #000 75%); perspective: 220cqw; }
+.rv-iw__band { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(70deg); }
+.rv-iw__ring { position: absolute; transform-style: preserve-3d; }
+.rv-iw__ring i { position: absolute; left: -1.4cqw; top: -1.4cqw; width: 2.8cqw; height: 2.8cqw; background: var(--f); clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: rotate(var(--a)) translateX(34cqw) rotate(calc(-1 * var(--a))) rotateX(-70deg); }
+.rv-iw__klein { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-size: 4cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f5b83d; }
+.rv-iw-s5 { background: #000; }
+.rv-iw__zahl { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2cqw; opacity: 0; }
+.rv-iw__zahl b { font-size: 30cqw; font-weight: 300; line-height: .9; letter-spacing: -.06em; }
+.rv-iw__zahl span { font-size: 4cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #f5b83d; }
+.rv .rv-iw__zahl:first-child { opacity: 1; }
+.rv-iw-s6 { background: radial-gradient(60% 50% at 50% 50%, #2a1f6b 0%, #000 70%); }
+.rv-iw__marke { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 5cqw; font-size: 11cqw; font-weight: 400; letter-spacing: -.03em; }
+.rv-iw__marke svg { width: 30cqw; height: 30cqw; }
+.rv--iw.is-playing .rv-szene { animation: 6s infinite both; animation-timing-function: linear; }
+.rv--iw.is-playing .rv-iw-s1 { animation-name: rv-iw-1; } .rv--iw.is-playing .rv-iw-s2 { animation-name: rv-iw-2; } .rv--iw.is-playing .rv-iw-s3 { animation-name: rv-iw-3; }
+.rv--iw.is-playing .rv-iw-s4 { animation-name: rv-iw-4; } .rv--iw.is-playing .rv-iw-s5 { animation-name: rv-iw-5; } .rv--iw.is-playing .rv-iw-s6 { animation-name: rv-iw-6; }
+@keyframes rv-iw-1 { 0% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.5,0,.9,.6); } 21.9% { opacity: 1; transform: scale(1.5); } 22%, 99.9% { opacity: 0; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rv-iw-2 { 0%, 21.9% { opacity: 0; } 22%, 35.9% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes rv-iw-3 { 0%, 35.9% { opacity: 0; } 36%, 53.9% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes rv-iw-4 { 0%, 53.9% { opacity: 0; } 54%, 69.9% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes rv-iw-5 { 0%, 69.9% { opacity: 0; } 70%, 84.9% { opacity: 1; } 85%, 100% { opacity: 0; } }
+@keyframes rv-iw-6 { 0%, 84.9% { opacity: 0; } 85%, 99.8% { opacity: 1; } 100% { opacity: 0; } }
+.rv--iw.is-playing .rv-iw__funken i { animation: rv-iw-funke 6s infinite both; animation-delay: var(--v); }
+@keyframes rv-iw-funke { 0%, 22% { opacity: 1; transform: translate(0, 0) scale(.2); animation-timing-function: cubic-bezier(.1,.8,.2,1); } 34% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } 36%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+.rv--iw.is-playing .rv-iw__eeg path { animation: rv-iw-linie 6s infinite both; }
+.rv--iw.is-playing .rv-iw__eeg path:nth-child(2) { animation-delay: .08s; } .rv--iw.is-playing .rv-iw__eeg path:nth-child(3) { animation-delay: .16s; }
+@keyframes rv-iw-linie { 0%, 36% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.3,0,.2,1); } 45%, 100% { stroke-dashoffset: 0; } }
+.rv--iw.is-playing .rv-iw__gross { animation: rv-iw-knall 6s infinite both; }
+@keyframes rv-iw-knall { 0%, 39% { opacity: 0; transform: scale(1.8); filter: blur(2cqw); animation-timing-function: cubic-bezier(.2,.9,.3,1); } 44% { opacity: 1; transform: scale(1); filter: blur(0); } 45% { transform: translate(-.8cqw, .6cqw); } 46% { transform: translate(.6cqw, -.4cqw); } 47%, 100% { opacity: 1; transform: none; } }
+.rv--iw.is-playing .rv-iw__ring { animation: rv-iw-drehen 6s infinite both; }
+@keyframes rv-iw-drehen { 0%, 54% { transform: rotateZ(0) scale(.4); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 60% { transform: rotateZ(120deg) scale(1); animation-timing-function: linear; } 70%, 100% { transform: rotateZ(260deg) scale(1.05); } }
+.rv--iw.is-playing .rv-iw__zahl { animation: 6s infinite both; animation-timing-function: linear; }
+.rv--iw.is-playing .rv-iw__zahl:nth-child(1) { animation-name: rv-iw-z1; } .rv--iw.is-playing .rv-iw__zahl:nth-child(2) { animation-name: rv-iw-z2; } .rv--iw.is-playing .rv-iw__zahl:nth-child(3) { animation-name: rv-iw-z3; }
+@keyframes rv-iw-z1 { 0%, 69.9% { opacity: 0; } 70% { opacity: 1; transform: scale(1.25); } 74.9% { opacity: 1; transform: scale(1); } 75%, 100% { opacity: 0; } }
+@keyframes rv-iw-z2 { 0%, 74.9% { opacity: 0; } 75% { opacity: 1; transform: scale(1.25); } 79.9% { opacity: 1; transform: scale(1); } 80%, 100% { opacity: 0; } }
+@keyframes rv-iw-z3 { 0%, 79.9% { opacity: 0; } 80% { opacity: 1; transform: scale(1.25); } 84.9% { opacity: 1; transform: scale(1); } 85%, 100% { opacity: 0; } }
+.rv--iw.is-playing .rv-iw__marke svg { animation: rv-iw-logo 6s infinite both; }
+@keyframes rv-iw-logo { 0%, 85% { transform: scale(3) rotate(-60deg); opacity: 0; animation-timing-function: cubic-bezier(.2,.9,.3,1.2); } 91%, 100% { transform: none; opacity: 1; } }
+.rv--iw.is-playing .rv-iw__marke span { animation: rv-iw-name 6s infinite both; }
+@keyframes rv-iw-name { 0%, 88% { opacity: 0; letter-spacing: .4em; } 94%, 100% { opacity: 1; letter-spacing: -.03em; } }
+
+/* ---- Ladehof: schnelles Showreel, sechs Szenen in 6 s mit harten Schnitten.
+   1 Überschrift knallt herein · 2 Preisbalken rasen · 3 Kamerafahrt in den Stecker ·
+   4 Ladeanzeige mit Speed-Linien · 5 Anbieter fliegen durch · 6 Foto vom Einstecken ---- */
+.rv--lh { background: #f4f8f1; font-family: "KR Sans", var(--ds-font); color: #0e0f0c; }
+.rv-lh-s1 { background: #fff; }
+.rv-lh__titel { position: absolute; left: 7%; right: 7%; top: 50%; translate: 0 -50%; font-size: 15cqw; font-weight: 800; line-height: .98; letter-spacing: -.05em; }
+.rv-lh__w { display: inline-block; vertical-align: top; }
+.rv-lh__w > span { display: inline-block; }
+.rv-lh__w:nth-child(n+5) > span { color: #163300; background: #9fe870; padding: 0 1.4cqw; border-radius: 2cqw; }
+.rv-lh-s2 { background: #e7ece6; }
+.rv-lh__karte { position: absolute; left: 6%; right: 6%; top: 50%; translate: 0 -50%; display: grid; gap: 6cqw; padding: 7cqw 6cqw; border-radius: 6cqw; background: #fff; box-shadow: 0 4cqw 10cqw -4cqw rgba(14,15,12,.25); }
+.rv-lh__zeile { display: grid; grid-template-columns: 1fr auto; row-gap: 2cqw; font-size: 5cqw; font-weight: 700; }
+.rv-lh__zeile i { position: relative; grid-column: 1 / -1; height: 3cqw; border-radius: 1.5cqw; background: #e9ede7; }
+.rv-lh__zeile i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--b); border-radius: inherit; background: var(--farbe); transform-origin: left; }
+.rv-lh-s3 { background: radial-gradient(60% 60% at 50% 50%, #24510a 0%, #0c1a05 80%); }
+.rv-lh__stecker { position: absolute; left: 50%; top: 50%; width: 70cqw; translate: -50% -50%; }
+.rv-lh-s4 { background: #9fe870; }
+.rv-lh__tempo i { position: absolute; left: 0; top: var(--t); width: var(--l); height: var(--h); border-radius: 1cqw; background: #163300; opacity: .22; }
+.rv-lh__akku { position: absolute; left: 14%; right: 18%; top: 36%; height: 22cqw; border: 1.4cqw solid #163300; border-radius: 5cqw; padding: 1.6cqw; }
+.rv-lh__akku::after { content: ""; position: absolute; right: -5.2cqw; top: 50%; width: 3cqw; height: 8cqw; margin-top: -4cqw; border-radius: 0 1.4cqw 1.4cqw 0; background: #163300; }
+.rv-lh__akku i { display: block; height: 100%; border-radius: 2.6cqw; background: #163300; transform-origin: left; }
+.rv-lh__akku svg { position: absolute; left: 50%; top: 50%; width: 16cqw; height: 16cqw; translate: -50% -50%; }
+.rv-lh__akku svg path { fill: #9fe870; }
+.rv-lh__kwh { position: absolute; left: 14%; bottom: 14%; font-size: 15cqw; font-weight: 800; letter-spacing: -.05em; color: #163300; }
+.rv-lh-s5 { background: #fff; }
+.rv-lh__band { position: absolute; left: -10%; display: flex; gap: 2.4cqw; width: max-content; rotate: -8deg; transform-origin: 0 50%; }
+.rv-lh__band--a { top: 16%; } .rv-lh__band--b { top: 44%; } .rv-lh__band--c { top: 72%; }
+.rv-lh__chip { display: inline-flex; align-items: center; gap: 2cqw; padding: 1.6cqw 3.6cqw 1.6cqw 1.6cqw; border: .3cqw solid #e2e6e0; border-radius: 99rem; background: #fff; font-size: 4.4cqw; font-weight: 600; white-space: nowrap; }
+.rv-lh__chip i { display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%; font-style: normal; font-size: 2.8cqw; font-weight: 800; color: #fff; }
+.rv-lh__mitte { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 4cqw 6cqw; border-radius: 4cqw; background: #163300; color: #9fe870; font-size: 7cqw; font-weight: 800; line-height: 1.02; letter-spacing: -.04em; text-align: center; white-space: nowrap; }
+.rv-lh-s6 { background: #0e0f0c; }
+.rv-lh__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.rv-lh-s6::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,15,12,.7) 0%, rgba(14,15,12,0) 50%); }
+.rv-lh__foto-titel { position: absolute; z-index: 1; left: 7%; bottom: 8%; font-size: 10cqw; font-weight: 800; letter-spacing: -.045em; color: #fff; }
+.rv-lh__handy { position: absolute; z-index: 1; right: 7%; top: 7%; width: 34%; rotate: 6deg; }
+.rv--lh.is-playing .rv-szene { animation: 6s infinite both; animation-timing-function: linear; }
+.rv--lh.is-playing .rv-lh-s1 { animation-name: rv-lh-1; } .rv--lh.is-playing .rv-lh-s2 { animation-name: rv-lh-2; } .rv--lh.is-playing .rv-lh-s3 { animation-name: rv-lh-3; }
+.rv--lh.is-playing .rv-lh-s4 { animation-name: rv-lh-4; } .rv--lh.is-playing .rv-lh-s5 { animation-name: rv-lh-5; } .rv--lh.is-playing .rv-lh-s6 { animation-name: rv-lh-6; }
+@keyframes rv-lh-1 { 0%, 16.9% { opacity: 1; } 17%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rv-lh-2 { 0%, 16.9% { opacity: 0; } 17%, 35.9% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes rv-lh-3 { 0%, 35.9% { opacity: 0; } 36%, 47.9% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes rv-lh-4 { 0%, 47.9% { opacity: 0; } 48%, 63.9% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes rv-lh-5 { 0%, 63.9% { opacity: 0; } 64%, 81.9% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes rv-lh-6 { 0%, 81.9% { opacity: 0; } 82%, 99.8% { opacity: 1; } 100% { opacity: 0; } }
+.rv--lh.is-playing .rv-lh__w > span { animation: rv-lh-knall 6s infinite both; animation-delay: calc(var(--w) * .07s); }
+@keyframes rv-lh-knall { 0% { opacity: 0; transform: scale(1.9); filter: blur(1.6cqw); animation-timing-function: cubic-bezier(.2,.9,.3,1); } 5%, 100% { opacity: 1; transform: none; filter: blur(0); } }
+.rv--lh.is-playing .rv-lh__karte { animation: rv-lh-karte 6s infinite both; }
+@keyframes rv-lh-karte { 0%, 17% { transform: scale(.8) rotate(-4deg); animation-timing-function: cubic-bezier(.2,.9,.3,1.2); } 22%, 100% { transform: none; } }
+.rv--lh.is-playing .rv-lh__zeile i::before { animation: rv-lh-rasen 6s infinite both; animation-delay: calc(var(--i) * .1s); }
+@keyframes rv-lh-rasen { 0%, 19% { transform: scaleX(0); animation-timing-function: cubic-bezier(.3,0,.2,1.3); } 27%, 100% { transform: scaleX(1); } }
+.rv--lh.is-playing .rv-lh__stecker svg { animation: rv-lh-rein 6s infinite both; }
+@keyframes rv-lh-rein { 0%, 36% { transform: scale(.55) rotate(-20deg); animation-timing-function: cubic-bezier(.6,0,1,.4); } 47.9%, 100% { transform: scale(7) rotate(10deg); } }
+.rv--lh.is-playing .rv-lh__tempo i { animation: rv-lh-tempo .45s linear infinite; animation-delay: calc(var(--v) * -1); }
+@keyframes rv-lh-tempo { from { transform: translateX(110cqw); } to { transform: translateX(-70cqw); } }
+.rv--lh.is-playing .rv-lh__akku i { animation: rv-lh-laden 6s infinite both; }
+@keyframes rv-lh-laden { 0%, 48% { transform: scaleX(.05); animation-timing-function: cubic-bezier(.3,0,.2,1); } 61%, 100% { transform: scaleX(1); } }
+.rv--lh.is-playing .rv-lh__kwh { animation: rv-lh-kwh 6s infinite both; }
+@keyframes rv-lh-kwh { 0%, 52% { opacity: 0; transform: translateY(6cqw); animation-timing-function: cubic-bezier(.2,.9,.3,1); } 56%, 100% { opacity: 1; transform: none; } }
+.rv--lh.is-playing .rv-lh__band--a { animation: rv-lh-links 2.2s linear infinite; }
+.rv--lh.is-playing .rv-lh__band--b { animation: rv-lh-rechts 2.2s linear infinite; }
+@keyframes rv-lh-links { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes rv-lh-rechts { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.rv--lh.is-playing .rv-lh__mitte { animation: rv-lh-mitte 6s infinite both; }
+@keyframes rv-lh-mitte { 0%, 66% { transform: scale(0) rotate(-8deg); animation-timing-function: cubic-bezier(.3,1.6,.5,1); } 71%, 100% { transform: none; } }
+.rv--lh.is-playing .rv-lh__foto { animation: rv-lh-foto 6s infinite both; }
+@keyframes rv-lh-foto { 0%, 82% { transform: scale(1.35); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 100% { transform: scale(1); } }
+.rv--lh.is-playing .rv-lh__handy { animation: rv-lh-handy 6s infinite both; }
+@keyframes rv-lh-handy { 0%, 84% { transform: translateX(70cqw) rotate(20deg); animation-timing-function: cubic-bezier(.2,.9,.3,1.1); } 91%, 100% { transform: none; } }
+.rv--lh.is-playing .rv-lh__foto-titel { animation: rv-lh-ftitel 6s infinite both; }
+@keyframes rv-lh-ftitel { 0%, 86% { opacity: 0; transform: translateY(5cqw); } 90%, 100% { opacity: 1; transform: none; } }
