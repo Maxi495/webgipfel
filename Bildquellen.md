@@ -23,3 +23,7 @@ Bildschirmfotos der eigenen Referenzseiten, aufgenommen am 15.12.2026. MAT Elekt
 | `assets/bild/foto/inhalte-objektiv-480/960/1440` (3 : 2) | F9 Texte, Fotos, Videos: Kamera-Objektiv, Nahaufnahme ohne Marke | Unsplash, abgerufen 15.12.2026 | Wioson JIANG | Unsplash-Lizenz (gewerblich frei, ohne Namensnennung; kein Unsplash+, Seite als „Free Photo“ geprüft) | [unsplash.com/photos/MBv1VJ2Q4-Q](https://unsplash.com/photos/MBv1VJ2Q4-Q) |
 
 Auf der Startseite genutzt: `ueber-uns-muenchen-alpen-480/960` (Bereich Sichtbarkeit), `3d-relief-480/960` (KI und 3D), `inhalte-objektiv-480/960` (Marke und Inhalte), `ueber-uns-isar-480/960` (Betreuung), `szene-kontorhaus-rechner-640/1120` und `szene-isarwave-handy-240/360` (Bereich Web).
+
+## MAT Elektrotechnik (Kundenprojekt, Startseite)
+
+`assets/bild/projekte/mat-handy-lang.webp`: Aufnahme der eigenen MAT-Referenzseite (`referenzen/mat-elektrotechnik/`) in Handybreite, 19.12.2026. Die Fotos der MAT-Karte (`referenzen/mat-elektrotechnik/bilder/schaltschrank-10-sm.webp`, `man-worker-firld-by-solar-panels.webp`, `bild-06-sm.webp`) stammen von der MAT-Website; die Bildrechte sind mit MAT geklärt.
