@@ -1,5 +1,5 @@
 /* Startseite: leichte 3D-Bewegung (siehe assets/start.css).
-   1. Die Bühne im Einstieg neigt sich sanft mit der Maus und beim Scrollen.
+   1. Das 3D-Logo im Einstieg neigt sich sanft mit der Maus und beim Scrollen.
    2. Die Karten der Leistungen ([data-kipp]) kippen leicht zur Maus hin.
    Nur mit Maus und nur, wenn „Bewegung reduzieren“ nicht eingestellt ist. */
 (() => {
@@ -7,9 +7,9 @@
   const maus = matchMedia('(pointer: fine)').matches;
   if (ruhig) return;
 
-  // 1. Bühne
+  // 1. 3D-Logo
   const raum = document.querySelector('[data-raum]');
-  const einstieg = document.querySelector('.s-einstieg');
+  const einstieg = document.querySelector('.s-held');
   if (raum && einstieg) {
     let zielX = 0, zielY = 0, x = 0, y = 0, laeuft = false;
     const schritt = () => {

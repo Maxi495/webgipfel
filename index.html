@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612192">
-<link rel="stylesheet" href="assets/start.css?v=4">
+<link rel="stylesheet" href="assets/start.css?v=5">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -115,44 +115,32 @@
     <symbol id="s-rakete" viewBox="0 0 64 64"><path d="M32 5c9.5 7.5 13.5 18 13.5 29.5L39.5 43h-15l-6-8.5C18.5 23 22.5 12.5 32 5z" fill="url(#sg-weiss)"/><path d="M32 5c4.6 3.6 7.8 8 10 13H22c2.2-5 5.4-9.4 10-13z" fill="url(#sg-blau)"/><circle cx="32" cy="27" r="5.2" fill="url(#sg-blau)" stroke="#fff" stroke-width="2"/><path d="M19.5 33.5l-7.5 9.5 10 1.2zM44.5 33.5l7.5 9.5-10 1.2z" fill="url(#sg-dunkel)"/><path d="M26.5 45h11L32 58z" fill="url(#sg-sonne)"/></symbol>
     <symbol id="s-zeiger" viewBox="0 0 64 64"><path d="M18 10l30 14.5-12.2 3.6 8 14.6-6.6 3.6-8-14.6-9.3 9.2z" fill="url(#sg-dunkel)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 40l5 3M44 47l2 5.5M51 33l5.5-.5" stroke="#EE9A4E" stroke-width="2.6" stroke-linecap="round"/></symbol>
     <symbol id="s-baustein" viewBox="0 0 64 64"><path d="M12 22h11a6.5 6.5 0 1 1 13 0h11v11a6.5 6.5 0 1 1 0 13v11H12z" fill="url(#sg-zart)" stroke="#2F5B95" stroke-width="2" stroke-dasharray="3.5 3"/><path d="M29.5 32v14M22.5 39h14" stroke="#2F5B95" stroke-width="3" stroke-linecap="round"/></symbol>
+    <linearGradient id="s-marke-licht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FB"/><stop offset="1" stop-color="#DCE3EC"/></linearGradient>
+    <symbol id="s-marke" viewBox="-3 -3 80 80"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="currentColor"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="currentColor"/></symbol>
     <symbol id="l-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="l-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
     <symbol id="l-frage" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h0A2 2 0 0 1 5 14z"/><path d="M12 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
     <symbol id="l-runter" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   </defs>
 </svg>
-  <!-- ===================== EINSTIEG (Startseite neu, 19.12.2026) =====================
-       Runde Knöpfe, glänzende Symbole und eine leichte 3D-Bühne: Rechner und Handys
-       mit echten Projektansichten schweben im Raum und neigen sich mit der Maus
-       (assets/start.js). Vorne das Kundenprojekt MAT, dahinter Designprojekte. -->
-  <section class="s-einstieg" id="start" aria-labelledby="s-titel">
-    <div class="s-wrap s-einstieg__raster">
-      <div class="s-einstieg__inhalt">
-        <p class="s-ort s-auftritt" style="--d:1"><span class="s-ort__name">Webagentur aus München</span></p>
-        <h1 class="s-einstieg__titel s-auftritt" id="s-titel" style="--d:2">Websites mit <em>Weitblick.</em></h1>
-        <p class="s-unterzeile s-auftritt" style="--d:3">Vom ersten Schritt zum Gipfel.</p>
-        <p class="s-einstieg__text s-auftritt" style="--d:4">webgipfel plant, gestaltet und programmiert Websites, Landing Pages und SEO für Betriebe in München und ganz Deutschland. Mit eigenem Code, kurzen Ladezeiten und direktem Draht zu den Gründern.</p>
-        <div class="s-knoepfe s-auftritt" style="--d:5">
-          <a class="s-btn" href="kontakt.html">Projekt anfragen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
-          <a class="s-btn s-btn--hell" href="#projekte">Projekte ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-runter"/></svg></a>
-          <a class="s-eck" href="mailto:webgipfel51@gmail.com" aria-label="E-Mail an webgipfel" title="E-Mail schreiben"><svg class="s-linie" aria-hidden="true"><use href="#l-mail"/></svg></a>
-          <a class="s-eck" href="#ki-assistent" aria-label="Zum KI-Assistenten" title="KI-Assistent"><svg class="s-linie" aria-hidden="true"><use href="#l-frage"/></svg></a>
-        </div>
+  <!-- ===================== EINSTIEG (Entwurf A, 19.12.2026) =====================
+       Ruhig und mittig: ein Slogan, ein Satz, zwei Knöpfe. Dahinter dreht sich das
+       webgipfel-Zeichen als 3D-Körper langsam hin und her (36 Schichten hintereinander,
+       assets/start.css; mit der Maus neigt es sich leicht, assets/start.js). -->
+  <section class="s-held" id="start" aria-labelledby="s-titel">
+    <div class="s-held__logo" aria-hidden="true">
+      <div class="s-logo3d" data-raum>
+        <svg class="s-logo3d__schicht s-logo3d__flaeche" style="--i:0" viewBox="-3 -3 80 80"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="url(#s-marke-licht)"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="url(#s-marke-licht)"/></svg><svg class="s-logo3d__schicht" style="--i:1" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:2" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:3" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:4" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:5" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:6" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:7" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:8" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:9" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:10" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:11" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:12" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:13" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:14" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:15" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:16" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:17" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:18" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:19" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:20" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:21" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:22" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:23" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:24" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:25" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:26" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:27" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:28" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:29" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:30" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:31" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:32" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:33" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht" style="--i:34" viewBox="-3 -3 80 80"><use href="#s-marke"/></svg><svg class="s-logo3d__schicht s-logo3d__flaeche" style="--i:35" viewBox="-3 -3 80 80"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="url(#s-marke-licht)"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="url(#s-marke-licht)"/></svg>
       </div>
-      <figure class="s-buehne s-auftritt" style="--d:3" aria-labelledby="s-buehne-text">
-        <div class="s-raum" data-raum>
-          <div class="s-teil s-teil--hinten" style="--l:33%;--t:2%;--w:62%;--z:-260px;--i:1"><div class="s-schwebt"><div class="s-laptop"><div class="s-laptop__schirm"><img src="assets/bild/projekte/szene-kontorhaus-rechner-640.webp" srcset="assets/bild/projekte/szene-kontorhaus-rechner-640.webp 640w, assets/bild/projekte/szene-kontorhaus-rechner-1120.webp 1120w" sizes="(max-width: 1023px) 60vw, 34vw" width="1120" height="700" alt="" decoding="async"></div><div class="s-laptop__fuss"></div></div></div></div>
-          <div class="s-teil" style="--l:4%;--t:30%;--w:68%;--z:30px;--i:0"><div class="s-schwebt"><div class="s-laptop"><div class="s-laptop__schirm"><img src="assets/bild/projekte/szene-mat-elektrotechnik-rechner-640.webp" srcset="assets/bild/projekte/szene-mat-elektrotechnik-rechner-640.webp 640w, assets/bild/projekte/szene-mat-elektrotechnik-rechner-1120.webp 1120w" sizes="(max-width: 1023px) 66vw, 38vw" width="1120" height="700" alt="" decoding="async"></div><div class="s-laptop__fuss"></div></div></div></div>
-          <div class="s-teil" style="--l:73%;--t:33%;--w:19%;--z:170px;--i:2"><div class="s-schwebt"><div class="s-handy"><img src="assets/bild/projekte/szene-isarwave-handy-240.webp" srcset="assets/bild/projekte/szene-isarwave-handy-240.webp 240w, assets/bild/projekte/szene-isarwave-handy-360.webp 360w" sizes="(max-width: 1023px) 20vw, 11vw" width="360" height="780" alt="" decoding="async"></div></div></div>
-          <div class="s-teil" style="--l:1%;--t:4%;--w:15%;--z:90px;--i:3"><div class="s-schwebt"><div class="s-handy"><img src="assets/bild/projekte/szene-schlotz-handy-240.webp" srcset="assets/bild/projekte/szene-schlotz-handy-240.webp 240w, assets/bild/projekte/szene-schlotz-handy-360.webp 360w" sizes="(max-width: 1023px) 16vw, 9vw" width="360" height="780" alt="" decoding="async"></div></div></div>
-          <div class="s-teil s-teil--sym" style="--l:22%;--t:4%;--w:10%;--z:220px;--i:4"><div class="s-schwebt"><svg class="s-sym"><use href="#s-chat"/></svg></div></div>
-          <div class="s-teil s-teil--sym" style="--l:88%;--t:6%;--w:9%;--z:140px;--i:5"><div class="s-schwebt"><svg class="s-sym"><use href="#s-lupe"/></svg></div></div>
-          <div class="s-teil s-teil--sym" style="--l:86%;--t:74%;--w:9%;--z:90px;--i:6"><div class="s-schwebt"><svg class="s-sym"><use href="#s-rakete"/></svg></div></div>
-          <div class="s-teil s-teil--sym" style="--l:44%;--t:82%;--w:10%;--z:200px;--i:7"><div class="s-schwebt"><svg class="s-sym"><use href="#s-gipfel"/></svg></div></div>
-        </div>
-        <div class="s-boden" aria-hidden="true"></div>
-        <figcaption class="s-buehne__text" id="s-buehne-text">Vorne das Kundenprojekt MAT Elektrotechnik, dahinter unsere Designprojekte Kontorhaus, Isarwave und SCHLOTZ.</figcaption>
-      </figure>
+    </div>
+    <div class="s-held__innen">
+      <p class="s-held__label s-auftritt" style="--d:1">Digitalagentur aus München</p>
+      <h1 class="s-held__titel s-auftritt" id="s-titel" style="--d:2">Alles Digitale <em>aus einer Hand.</em></h1>
+      <p class="s-held__text s-auftritt" style="--d:3">Websites, Onlineshops, SEO, Werbeanzeigen, KI und 3D: Wir planen, gestalten und betreuen, was Ihr Betrieb online braucht. Mit direktem Draht zu den Gründern.</p>
+      <div class="s-knoepfe s-held__knoepfe s-auftritt" style="--d:4">
+        <a class="s-btn" href="kontakt.html">Projekt anfragen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+        <a class="s-btn s-btn--hell" href="#projekte">Projekte ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-runter"/></svg></a>
+      </div>
     </div>
   </section>
 
