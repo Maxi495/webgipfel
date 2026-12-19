@@ -328,3 +328,145 @@
 .s-iphone__status i { width: 13cqw; height: 3.6cqw; border-radius: 1cqw; background: linear-gradient(90deg, #fff 70%, rgba(255,255,255,.35) 70%); }
 .s-mat__handy .s-folien { top: 13cqw; }
 .s-mat__handy .s-folie { animation-delay: calc(var(--k) * 4.5s - 1.2s); }
+
+/* =====================================================================
+   Eigenständige Showreels (Isarwave, SCHLOTZ, Ladehof). Wie bei Kontorhaus:
+   ohne .is-playing steht Szene 1 als Titelbild, beim Überfahren (Handy: wenn
+   die Karte im Bild ist) läuft die Folge (Steuerung assets/site.js, data-reel).
+   ===================================================================== */
+.rv { position: absolute; inset: 0; overflow: hidden; text-transform: none; font-size: initial; }
+.rv-szene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.rv .rv-szene:first-child { opacity: 1; }
+.rv p { margin: 0; }
+.rv-handy-bild { position: absolute; left: 0; top: 13cqw; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .rv.is-playing * { animation: none !important; } .rv-iw__rahmen { display: none; } }
+
+/* ---- Isarwave: das echte Partikel-Gehirn der Seite, dann EEG und Daten ---- */
+.rv--iw { background: #000; color: #fff; font-family: "KR Sans", var(--ds-font); }
+.rv-iw-s1 { background: #000; transform-origin: 50% 35%; }
+.rv-iw__bild { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.rv-iw__rahmen { position: absolute; left: 0; top: 0; width: 600px; height: 690px; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; background: #000; }
+[data-live].ist-geladen .rv-iw__rahmen { opacity: 1; }
+.rv-iw-s2 { background: radial-gradient(90% 70% at 30% 40%, #1d1546 0%, #07050f 70%); }
+.rv-iw__eeg { position: absolute; left: 0; top: 14%; width: 100%; height: 46%; }
+.rv-iw__eeg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rv-iw__satz { position: absolute; left: 7%; right: 7%; bottom: 9%; font-size: 10cqw; font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
+.rv-iw__w, .rv-lh__w { display: inline-block; overflow: hidden; vertical-align: top; }
+.rv-iw__w > span, .rv-lh__w > span { display: inline-block; }
+.rv-iw-s3 { background: #07050f; }
+.rv-iw__daten { position: absolute; left: 7%; right: 7%; top: 11%; display: grid; grid-template-columns: 1fr 1fr; gap: 9cqw 6cqw; }
+.rv-iw__daten div { display: grid; gap: 1.6cqw; padding-top: 3cqw; border-top: .3cqw solid rgba(255,255,255,.14); }
+.rv-iw__daten span { font-size: 3cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #f5b83d; }
+.rv-iw__daten b { font-size: 10cqw; font-weight: 300; letter-spacing: -.03em; }
+.rv-iw__marke { position: absolute; left: 7%; bottom: 9%; display: flex; align-items: center; gap: 3cqw; font-size: 7cqw; font-weight: 500; }
+.rv-iw__marke svg { width: 9cqw; height: 9cqw; }
+.rv--iw.is-playing .rv-iw-s1 { animation: rv-iw-1 9s infinite both; }
+.rv--iw.is-playing .rv-iw-s2 { animation: rv-iw-2 9s infinite both; }
+.rv--iw.is-playing .rv-iw-s3 { animation: rv-iw-3 9s infinite both; }
+@keyframes rv-iw-1 { 0% { opacity: 1; transform: scale(1); } 46% { opacity: 1; transform: scale(1.1); } 50%, 96% { opacity: 0; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rv-iw-2 { 0%, 46% { opacity: 0; } 50%, 72% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes rv-iw-3 { 0%, 72% { opacity: 0; } 76%, 96% { opacity: 1; } 100% { opacity: 0; } }
+.rv--iw.is-playing .rv-iw__eeg path { animation: rv-iw-linie 9s infinite both; }
+.rv--iw.is-playing .rv-iw__eeg path:nth-child(2) { animation-delay: .25s; } .rv--iw.is-playing .rv-iw__eeg path:nth-child(3) { animation-delay: .5s; }
+@keyframes rv-iw-linie { 0%, 48% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.4,0,.2,1); } 66%, 100% { stroke-dashoffset: 0; } }
+.rv--iw.is-playing .rv-iw__w > span { animation: rv-iw-wort 9s infinite both; animation-delay: calc(var(--w) * .12s); }
+@keyframes rv-iw-wort { 0%, 53% { transform: translateY(110%); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 59%, 100% { transform: none; } }
+.rv--iw.is-playing .rv-iw__daten div { animation: rv-iw-daten 9s infinite both; animation-delay: calc(var(--i) * .15s); }
+@keyframes rv-iw-daten { 0%, 75% { opacity: 0; transform: translateY(4cqw); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 81%, 100% { opacity: 1; transform: none; } }
+.rv--iw.is-playing .rv-iw__marke { animation: rv-iw-marke 9s infinite both; }
+@keyframes rv-iw-marke { 0%, 84% { opacity: 0; transform: translateX(-4cqw); } 89%, 100% { opacity: 1; transform: none; } }
+
+/* ---- SCHLOTZ: Sticker, Schlauch, fette Anton-Schrift, die Sorten als Kartenfächer ---- */
+.rv--sz { background: #dcebff; font-family: "KR Sans", var(--ds-font); color: #111; }
+.rv-sz-s1, .rv-sz-s3 { background: #dcebff; }
+.rv-sz__schlauch { position: absolute; inset: -4% -8%; width: 116%; height: 108%; }
+.rv-sz__wort { position: absolute; left: 0; right: 0; top: 30%; display: flex; justify-content: center; font-family: "SZ Display", Impact, sans-serif; font-size: 24cqw; line-height: 1; letter-spacing: 0; }
+.rv-sz__wort span { display: inline-block; }
+.rv-sz__claim { position: absolute; left: 0; right: 0; top: 58%; text-align: center; font-size: 6.6cqw; font-weight: 800; letter-spacing: -.02em; }
+.rv-sz__st { position: absolute; display: block; filter: drop-shadow(.8cqw 1cqw 0 rgba(17,17,17,.18)); }
+.rv-sz__st svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rv-sz__st--zitrone { left: 5%; top: 13%; width: 25cqw; rotate: -10deg; }
+.rv-sz__st--krug { right: 7%; top: 8%; width: 19cqw; rotate: 8deg; }
+.rv-sz__st--wuerfel { right: 30%; top: 19%; width: 13cqw; }
+.rv-sz__st--abzeichen { left: 9%; bottom: 13%; width: 22cqw; }
+.rv-sz__st--brezn { right: 6%; bottom: 14%; width: 27cqw; rotate: -6deg; }
+.rv-sz__st--klein { left: auto; right: 8%; bottom: auto; top: 10%; width: 20cqw; }
+.rv-sz-s2 { background: #ffe45c; }
+.rv-sz__titel { position: absolute; left: 7%; top: 7%; font-family: "SZ Display", Impact, sans-serif; font-style: italic; font-size: 11.5cqw; line-height: .95; text-transform: uppercase; }
+.rv-sz__faecher { position: absolute; left: 6%; right: 6%; top: 34%; display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw 4cqw; }
+.rv-sz__sorte { display: grid; justify-items: center; gap: 2.4cqw; padding: 3.6cqw 2cqw 3cqw; border: .7cqw solid #111; border-radius: 5cqw; background: var(--farbe); box-shadow: 1.2cqw 1.2cqw 0 #111; rotate: calc((var(--i) - 1.5) * 2.4deg); }
+.rv-sz__rund { width: 20cqw; height: 20cqw; overflow: hidden; border: .7cqw solid #111; border-radius: 50%; background: #111; }
+.rv-sz__rund img { width: 100%; height: 100%; object-fit: cover; }
+.rv-sz__sorte b { font-family: "SZ Display", Impact, sans-serif; font-style: italic; font-weight: 400; font-size: 5.2cqw; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.rv-sz-s3 { background: #ff8a3d; }
+.rv-sz-s3 .rv-sz__schlauch { opacity: .9; }
+.rv-sz__handy { position: absolute; left: 50%; top: 9%; width: 44%; translate: -50% 0; rotate: -7deg; }
+.rv--sz.is-playing .rv-sz-s1 { animation: rv-sz-1 7.5s infinite both; }
+.rv--sz.is-playing .rv-sz-s2 { animation: rv-sz-2 7.5s infinite both; }
+.rv--sz.is-playing .rv-sz-s3 { animation: rv-sz-3 7.5s infinite both; }
+@keyframes rv-sz-1 { 0%, 33% { opacity: 1; } 36%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rv-sz-2 { 0%, 34% { opacity: 0; } 37%, 68% { opacity: 1; } 71%, 100% { opacity: 0; } }
+@keyframes rv-sz-3 { 0%, 69% { opacity: 0; } 72%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.rv--sz.is-playing .rv-sz__wort span { animation: rv-sz-hupf 7.5s infinite both; animation-delay: calc(var(--i) * .05s); }
+@keyframes rv-sz-hupf { 0% { transform: translateY(70%) rotate(-10deg) scale(.5); opacity: 0; animation-timing-function: cubic-bezier(.3,1.6,.5,1); } 9%, 100% { transform: none; opacity: 1; } }
+.rv--sz.is-playing .rv-sz-s1 .rv-sz__st { animation: rv-sz-pop 7.5s infinite both; animation-delay: calc(.35s + var(--i) * .1s); }
+@keyframes rv-sz-pop { 0% { transform: scale(0) rotate(-30deg); animation-timing-function: cubic-bezier(.3,1.7,.5,1); } 8%, 100% { transform: none; } }
+.rv--sz.is-playing .rv-sz__claim { animation: rv-sz-claim 7.5s infinite both; }
+@keyframes rv-sz-claim { 0%, 10% { opacity: 0; transform: translateY(3cqw); } 16%, 100% { opacity: 1; transform: none; } }
+.rv--sz.is-playing .rv-sz__sorte { animation: rv-sz-karte 7.5s infinite both; animation-delay: calc(var(--i) * .22s); }
+@keyframes rv-sz-karte { 0%, 36% { transform: translateX(120cqw) rotate(25deg); animation-timing-function: cubic-bezier(.2,.9,.25,1.15); } 46%, 100% { transform: none; } }
+.rv--sz.is-playing .rv-sz__titel { animation: rv-sz-titel 7.5s infinite both; }
+@keyframes rv-sz-titel { 0%, 37% { opacity: 0; transform: translateY(-4cqw) skewX(-8deg); } 42%, 100% { opacity: 1; transform: none; } }
+.rv--sz.is-playing .rv-sz__handy { animation: rv-sz-handy 7.5s infinite both; }
+@keyframes rv-sz-handy { 0%, 70% { transform: translateY(90cqw); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 80% { transform: translateY(-2cqw); } 100% { transform: translateY(-4cqw); } }
+.rv--sz.is-playing .rv-sz-s3 .rv-sz__handy .rv-handy-bild { animation: rv-sz-lauf 7.5s infinite both; }
+@keyframes rv-sz-lauf { 0%, 78% { transform: none; } 100% { transform: translateY(-14%); } }
+.rv--sz.is-playing .rv-sz__st--klein { animation: rv-sz-dreh 7.5s infinite both; }
+@keyframes rv-sz-dreh { 0%, 74% { transform: scale(0) rotate(-90deg); animation-timing-function: cubic-bezier(.3,1.6,.5,1); } 82% { transform: scale(1) rotate(0); } 100% { transform: scale(1) rotate(25deg); } }
+
+/* ---- Ladehof: Überschrift, der Preisvergleich mit wachsenden Balken, Foto vom Laden ---- */
+.rv--lh { background: #f4f8f1; font-family: "KR Sans", var(--ds-font); color: #0e0f0c; }
+.rv-lh-s1 { background: linear-gradient(170deg, #ffffff 0%, #eef6e7 100%); }
+.rv-lh__titel { position: absolute; left: 7%; right: 7%; top: 9%; font-size: 11.5cqw; font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.rv-lh__stecker { position: absolute; right: -6%; bottom: -4%; width: 66cqw; }
+.rv-lh__kabel { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rv-lh-s2 { background: #e7ece6; }
+.rv-lh__klein { position: absolute; left: 7%; right: 7%; top: 8%; font-size: 8cqw; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.rv-lh__karte { position: absolute; left: 7%; right: 7%; top: 31%; display: grid; gap: 4.6cqw; padding: 6cqw 6cqw 5cqw; border-radius: 6cqw; background: #fff; box-shadow: 0 3cqw 8cqw -3cqw rgba(14,15,12,.18); }
+.rv-lh__zeile { display: grid; grid-template-columns: 1fr auto; row-gap: 1.6cqw; }
+.rv-lh__name, .rv-lh__preis { font-size: 4.2cqw; font-weight: 700; }
+.rv-lh__zeile i { position: relative; grid-column: 1 / -1; height: 2cqw; border-radius: 1cqw; background: #e9ede7; }
+.rv-lh__zeile i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--b); border-radius: inherit; background: var(--farbe); transform-origin: left; }
+.rv-lh__zeile small { grid-column: 1 / -1; font-size: 3cqw; color: #6b6f68; }
+.rv-lh-s3 { background: #0e0f0c; }
+.rv-lh__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.rv-lh-s3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,15,12,.75) 0%, rgba(14,15,12,0) 55%); }
+.rv-lh__foto-titel { position: absolute; z-index: 1; left: 7%; bottom: 8%; font-size: 8.4cqw; font-weight: 800; line-height: 1.02; letter-spacing: -.04em; color: #fff; }
+.rv-lh__handy { position: absolute; z-index: 1; right: 7%; top: 7%; width: 34%; rotate: 5deg; }
+.rv--lh.is-playing .rv-lh-s1 { animation: rv-lh-1 7.5s infinite both; }
+.rv--lh.is-playing .rv-lh-s2 { animation: rv-lh-2 7.5s infinite both; }
+.rv--lh.is-playing .rv-lh-s3 { animation: rv-lh-3 7.5s infinite both; }
+@keyframes rv-lh-1 { 0%, 31% { opacity: 1; } 34%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rv-lh-2 { 0%, 32% { opacity: 0; } 35%, 66% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes rv-lh-3 { 0%, 67% { opacity: 0; } 70%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.rv--lh.is-playing .rv-lh__w > span { animation: rv-lh-wort 7.5s infinite both; animation-delay: calc(var(--w) * .09s); }
+@keyframes rv-lh-wort { 0% { transform: translateY(110%); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 8%, 100% { transform: none; } }
+.rv--lh.is-playing .rv-lh__kabel { animation: rv-lh-kabel 7.5s infinite both; }
+@keyframes rv-lh-kabel { 0%, 6% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.4,0,.2,1); } 24%, 100% { stroke-dashoffset: 0; } }
+.rv--lh.is-playing .rv-lh__stecker { animation: rv-lh-stecker 7.5s infinite both; }
+@keyframes rv-lh-stecker { 0% { transform: translateY(20cqw) rotate(12deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 12%, 100% { transform: none; } }
+.rv--lh.is-playing .rv-lh__zeile i::before { animation: rv-lh-balken 7.5s infinite both; animation-delay: calc(var(--i) * .2s); }
+@keyframes rv-lh-balken { 0%, 37% { transform: scaleX(0); animation-timing-function: cubic-bezier(.3,0,.2,1); } 50%, 100% { transform: scaleX(1); } }
+.rv--lh.is-playing .rv-lh__karte { animation: rv-lh-karte 7.5s infinite both; }
+@keyframes rv-lh-karte { 0%, 33% { transform: translateY(14cqw); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.2,1); } 40%, 100% { transform: none; opacity: 1; } }
+.rv--lh.is-playing .rv-lh__foto { animation: rv-lh-foto 7.5s infinite both; }
+@keyframes rv-lh-foto { 0%, 68% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.rv--lh.is-playing .rv-lh__handy { animation: rv-lh-handy 7.5s infinite both; }
+@keyframes rv-lh-handy { 0%, 70% { transform: translateY(80cqw); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 82%, 100% { transform: none; } }
+
+/* ---- Laptop im Kontorhaus-Showreel: statt der gezeichneten Tastatur die schmale
+   Aluminium-Kante eines echten MacBooks ---- */
+.kr .kr-laptop__screen { box-shadow: inset 0 0 0 .3cqw #2b2d31, 0 0 0 .35cqw #9fa3a9, 0 0 6cqw rgba(170,190,220,.12); }
+.kr .kr-laptop__keys { position: relative; height: 2.6cqw; margin: 0 -6cqw; border-radius: 0 0 2.6cqw 2.6cqw; transform: none;
+  background: linear-gradient(180deg, #eef0f3 0%, #c3c7cd 45%, #8e9299 100%); box-shadow: 0 2.4cqw 5cqw rgba(0,0,0,.5); }
+.kr .kr-laptop__keys::after { content: ""; position: absolute; left: 41%; right: 41%; top: 0; height: 45%; border-radius: 0 0 1.2cqw 1.2cqw; background: linear-gradient(#9ea2a8, #c9ccd1); }

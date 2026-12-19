@@ -33,3 +33,9 @@ Auf der Startseite genutzt: `ueber-uns-muenchen-alpen-480/960` (Bereich Sichtbar
 `assets/bild/projekte/reel/*.webp`: eigene Aufnahmen der Seiten in Handy- bzw. Rechnerbreite. MAT (`mat-1` bis `mat-4`): die echte Website matelektrotechnik.vercel.app (Start, Leistungs-Schalter, 3D-Haus, KI-Assistent). Kontorhaus, SCHLOTZ, Ladehof, Isarwave: die eigenen Designreferenzen unter `referenzen/`. Fotos und Grafiken, die darin zu sehen sind, stammen aus deren eigenen Quellen (README der jeweiligen Referenz).
 
 Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f561a654a353-480/1200.webp`, Labor, Unsplash (Unsplash-Lizenz, laut `referenzen/isarwave/README.md`).
+
+## Eigenständige Showreels (seit 19.12.2026 abends)
+
+- Isarwave: `assets/bild/projekte/reel/isarwave-live.webp` (eigene Aufnahme der Referenzseite, Standbild bis die Seite im Rahmen geladen ist); der Rahmen zeigt `referenzen/isarwave/` selbst.
+- SCHLOTZ: Sortenfotos `referenzen/schlotz/assets/img/sorte-eisbachblau/zitrone/holler/kirsch.webp`, Unsplash (Unsplash-Lizenz, laut `referenzen/schlotz/README.md`).
+- Ladehof: `referenzen/ladehof/bilder/laden-900.webp`, Unsplash-Foto 1704475336842-0ab3798abf0e (Hand steckt Ladekabel ein), laut `referenzen/ladehof/_werkzeug/bildquellen.txt`.
