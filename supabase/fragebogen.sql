@@ -55,3 +55,37 @@ grant usage, select on all sequences in schema public to service_role;
 --   insert into public.fragebogen (kunde, name, schluessel, seite)
 --   values ('<kunde>', '<Name>', '<zufälliger Schlüssel, 20 bis 80 Zeichen>',
 --           $seite$<ganzes HTML des Fragebogens>$seite$);
+
+-- ---------------------------------------------------------------------
+-- Übersicht: jede Frage mit Antwort als eigene Zeile (Stand 23.12.2026)
+-- Der Fragebogen schickt beim Absenden je Frage {nr, frage, antwort,
+-- status} mit (Spalte zeilen). Die Ansicht zeigt davon die zuletzt
+-- abgesendete Fassung jedes Themas.
+-- Ansehen: Table Editor → fragebogen_uebersicht (oben nach kunde filtern).
+-- ---------------------------------------------------------------------
+alter table public.fragebogen_antworten add column if not exists thema_nr int;
+alter table public.fragebogen_antworten add column if not exists zeilen jsonb;
+
+create or replace view public.fragebogen_uebersicht
+with (security_invoker = true) as
+with letzte as (
+  select distinct on (kunde, thema) kunde, thema, thema_nr, zeilen, gesendet_am
+  from public.fragebogen_antworten
+  where zeilen is not null
+  order by kunde, thema, gesendet_am desc
+)
+select l.kunde,
+       l.thema_nr,
+       l.thema,
+       (z.zeile ->> 'nr')::int                          as nr,
+       z.zeile ->> 'frage'                              as frage,
+       replace(z.zeile ->> 'antwort', E'\n', ' · ')     as antwort,
+       z.zeile ->> 'status'                             as status,
+       l.gesendet_am
+from letzte l
+cross join lateral jsonb_array_elements(l.zeilen) as z(zeile)
+order by l.kunde, l.thema_nr, nr;
+
+comment on view public.fragebogen_uebersicht is 'Jede Frage mit Antwort als eigene Zeile, zuletzt abgesendete Fassung je Thema.';
+revoke all on public.fragebogen_uebersicht from anon, authenticated;
+grant select on public.fragebogen_uebersicht to service_role;

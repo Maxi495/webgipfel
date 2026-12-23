@@ -6,8 +6,10 @@
  *                                              vercel.json auf ?k=…&seite=1)
  *   GET  /api/fragebogen?k=<schluessel>        gespeicherten Stand holen
  *   POST /api/fragebogen {k, art:"stand", stand}            Stand speichern
- *   POST /api/fragebogen {k, art:"senden", thema, text, stand}
- *        Thema absenden: Zeile in fragebogen_antworten, Stand speichern, E-Mail
+ *   POST /api/fragebogen {k, art:"senden", thema, thema_nr, text, zeilen, stand}
+ *        Thema absenden: Zeile in fragebogen_antworten (zeilen = je Frage
+ *        {nr, frage, antwort, status}; Übersicht in Supabase: Ansicht
+ *        fragebogen_uebersicht), Stand speichern, E-Mail
  *
  * Fragebogen-Seite und Schlüssel liegen nur in Supabase (Tabelle fragebogen,
  * Schema in supabase/fragebogen.sql), nie im öffentlichen Repository. Der
@@ -67,17 +69,58 @@ async function liesKoerper(req) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-async function mail(name, thema, text) {
+const STATUS_FARBE = { "noch offen": "#b45309", "teilweise offen": "#b45309", "vorausgefüllt, nicht bestätigt": "#6b7a8d" };
+
+/* Zeilen aus dem Fragebogen prüfen und kürzen: [{nr, frage, antwort, status}] */
+function putzeZeilen(roh) {
+  if (!Array.isArray(roh)) return null;
+  return roh.slice(0, 300).map((z, i) => ({
+    nr: Number.isInteger(z && z.nr) ? z.nr : i + 1,
+    frage: String((z && z.frage) || "").slice(0, 500),
+    antwort: String((z && z.antwort) || "").slice(0, 20000),
+    status: String((z && z.status) || "").slice(0, 60),
+  }));
+}
+
+function supabaseLink() {
+  const host = (() => { try { return new URL(supabaseUrl()).host; } catch { return ""; } })();
+  const ref = host.endsWith(".supabase.co") ? host.split(".")[0] : "";
+  return ref ? "https://supabase.com/dashboard/project/" + ref + "/editor" : "";
+}
+
+async function mail(name, thema, themaNr, text, zeilen) {
   const KEY = process.env.RESEND_API_KEY, FROM = process.env.CONTACT_FROM, TO = process.env.CONTACT_TO;
   if (!KEY || !FROM || !TO) { console.error("Fragebogen: E-Mail nicht eingerichtet"); return false; }
-  const html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6;color:#0e1a2b">' +
-    "<p><strong>Fragebogen " + esc(name) + ": Thema „" + esc(thema) + "“ wurde abgesendet.</strong></p>" +
-    '<pre style="white-space:pre-wrap;font:inherit">' + esc(text) + "</pre>" +
-    '<p style="color:#6b7a8d;font-size:13px">Alle Antworten stehen auch in Supabase unter Table Editor → fragebogen_antworten.</p></div>';
+  const titel = (themaNr ? "Thema " + themaNr + ": " : "") + thema;
+  let html, klartext = text;
+  if (zeilen && zeilen.length) {
+    const fertig = zeilen.filter((z) => z.status === "beantwortet").length;
+    const link = supabaseLink();
+    html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0e1a2b;max-width:640px">' +
+      '<p style="margin:0 0 4px;font-size:13px;color:#6b7a8d">Fragebogen ' + esc(name) + "</p>" +
+      '<h1 style="margin:0 0 6px;font-size:22px">' + esc(titel) + "</h1>" +
+      '<p style="margin:0 0 22px;font-size:14px;color:#6b7a8d">' + fertig + " von " + zeilen.length + " Fragen beantwortet</p>" +
+      zeilen.map((z) => {
+        const farbe = STATUS_FARBE[z.status];
+        return '<div style="padding:14px 0;border-top:1px solid #e3e7ec">' +
+          '<p style="margin:0 0 4px;font-size:13px;color:#6b7a8d">' + z.nr + ". " + esc(z.frage) + "</p>" +
+          (z.antwort ? '<p style="margin:0;font-size:16px;line-height:1.5">' + esc(z.antwort).replace(/\n/g, "<br>") + "</p>" : "") +
+          (farbe ? '<p style="margin:' + (z.antwort ? "4px" : "0") + ' 0 0;font-size:13px;color:' + farbe + '">' + esc(z.status[0].toUpperCase() + z.status.slice(1)) + "</p>" : "") +
+          "</div>";
+      }).join("") +
+      (link ? '<p style="margin:24px 0 0;font-size:14px"><a href="' + link + '" style="color:#0e1a2b">Alle Antworten in Supabase öffnen</a> (Tabelle fragebogen_uebersicht)</p>' : "") +
+      "</div>";
+    klartext = "Fragebogen " + name + "\n" + titel + "\n" + fertig + " von " + zeilen.length + " Fragen beantwortet\n\n" +
+      zeilen.map((z) => z.nr + ". " + z.frage + "\n" + (z.antwort || "") + (STATUS_FARBE[z.status] ? (z.antwort ? "\n" : "") + "(" + z.status + ")" : "")).join("\n\n");
+  } else {
+    html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6;color:#0e1a2b">' +
+      "<p><strong>Fragebogen " + esc(name) + ": " + esc(titel) + "</strong></p>" +
+      '<pre style="white-space:pre-wrap;font:inherit">' + esc(text) + "</pre></div>";
+  }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [TO], subject: "Fragebogen " + name + ": " + thema, text, html }),
+    body: JSON.stringify({ from: FROM, to: [TO], subject: "Fragebogen " + name + " · " + titel, text: klartext, html }),
   });
   if (!r.ok) { console.error("Fragebogen: Resend", r.status, (await r.text()).slice(0, 200)); return false; }
   return true;
@@ -127,9 +170,11 @@ module.exports = async (req, res) => {
       const thema = String(d.thema || "").slice(0, 200).trim();
       const text = String(d.text || "").slice(0, 200000).trim();
       if (!thema || !text) return res.status(400).json({ ok: false });
-      await db("fragebogen_antworten", "POST", { kunde: f.kunde, thema, text, stand }, { Prefer: "return=minimal" });
+      const themaNr = Number.isInteger(d.thema_nr) && d.thema_nr > 0 && d.thema_nr < 1000 ? d.thema_nr : null;
+      const zeilen = putzeZeilen(d.zeilen);
+      await db("fragebogen_antworten", "POST", { kunde: f.kunde, thema, thema_nr: themaNr, text, zeilen, stand }, { Prefer: "return=minimal" });
       if (stand) await db("fragebogen?kunde=eq." + encodeURIComponent(f.kunde), "PATCH", { stand, aktualisiert_am: jetzt }, { Prefer: "return=minimal" });
-      const gemailt = await mail(f.name || f.kunde, thema, text);
+      const gemailt = await mail(f.name || f.kunde, thema, themaNr, text, zeilen);
       return res.status(200).json({ ok: true, mail: gemailt });
     }
     return res.status(400).json({ ok: false });
