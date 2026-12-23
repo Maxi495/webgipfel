@@ -7,6 +7,38 @@
     },
     "api/anmelden.js": {
       "maxDuration": 10
+    },
+    "api/fragebogen.js": {
+      "maxDuration": 15
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/kunden/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/kunden/:k",
+      "destination": "/api/fragebogen?k=:k&seite=1"
+    },
+    {
+      "source": "/kunden/:k/",
+      "destination": "/api/fragebogen?k=:k&seite=1"
+    }
+  ]
 }
