@@ -119,7 +119,7 @@ select (l.thema_nr + (z.zeile ->> 'nr')::int / 100.0)::numeric(6,2) as nr,  -- 1
        replace(z.zeile ->> 'antwort', E'\n', ' · ')            as antwort,
        z.zeile ->> 'status'                                    as status,
        coalesce(l.absender, '–')                               as gesendet_von,
-       to_char(l.gesendet_am at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI') as gesendet,
+       (l.gesendet_am at time zone 'Europe/Berlin')::timestamp(0) as gesendet,
        coalesce(l.geraet, '–') || coalesce(' · ' || l.geraet_id, '') as geraet,
        l.thema,
        l.kunde,
@@ -133,9 +133,10 @@ comment on view public.fragebogen_uebersicht is 'Jede Frage mit Antwort als eige
 revoke all on public.fragebogen_uebersicht from anon, authenticated;
 grant select on public.fragebogen_uebersicht to service_role;
 
-create or replace view public.fragebogen_absendungen
+drop view if exists public.fragebogen_absendungen;
+create view public.fragebogen_absendungen
 with (security_invoker = true) as
-select to_char(a.gesendet_am at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI:SS') as zeit,
+select (a.gesendet_am at time zone 'Europe/Berlin')::timestamp(0)  as zeit,  -- deutsche Zeit, sortierbar
        coalesce(a.absender, '–')                                 as gesendet_von,
        coalesce(a.geraet, '–')                                   as geraet,
        coalesce(a.geraet_id, '–')                                as geraet_id,
