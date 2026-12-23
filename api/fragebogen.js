@@ -69,14 +69,14 @@ async function liesKoerper(req) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const STATUS_FARBE = { "noch offen": "#b45309", "teilweise offen": "#b45309", "vorausgefüllt, nicht bestätigt": "#6b7a8d" };
-
-/* Zeilen aus dem Fragebogen prüfen und kürzen: [{nr, frage, antwort, status}] */
+/* Zeilen aus dem Fragebogen prüfen und kürzen: [{nr, frage, art, angabe, antwort, status}] */
 function putzeZeilen(roh) {
   if (!Array.isArray(roh)) return null;
   return roh.slice(0, 300).map((z, i) => ({
     nr: Number.isInteger(z && z.nr) ? z.nr : i + 1,
     frage: String((z && z.frage) || "").slice(0, 500),
+    art: String((z && z.art) || "").slice(0, 20),
+    angabe: String((z && z.angabe) || "").slice(0, 2000),
     antwort: String((z && z.antwort) || "").slice(0, 20000),
     status: String((z && z.status) || "").slice(0, 60),
   }));
@@ -88,30 +88,73 @@ function supabaseLink() {
   return ref ? "https://supabase.com/dashboard/project/" + ref + "/editor" : "";
 }
 
+/* Antwortzeilen einer Frage: angekreuzte Punkte mit Haken, eigener Text extra */
+function antwortTeile(z) {
+  return (z.antwort || "").split("\n").filter(Boolean).map((zeile) => {
+    if (zeile.startsWith("Eigener Text: ")) return { eigen: true, text: zeile.slice(14) };
+    return { haken: z.art === "mehr", text: zeile };
+  });
+}
+
+/* E-Mail je Thema: Zusammenfassung, Beantwortet, Noch zu bestätigen, Noch offen */
+function mailInhalt(name, titel, zeilen) {
+  const gruppe = (s) => zeilen.filter((z) => s(z.status));
+  const fertig = gruppe((s) => s === "beantwortet" || s === "teilweise offen");
+  const pruefen = gruppe((s) => s.startsWith("vorausgefüllt"));
+  const offen = gruppe((s) => s === "noch offen");
+  const grau = "#6b7a8d", linie = "#e3e7ec";
+
+  const frageHtml = (z) => {
+    const teile = antwortTeile(z);
+    return '<div style="padding:14px 0;border-top:1px solid ' + linie + '">' +
+      '<p style="margin:0 0 6px;font-size:15px;font-weight:600">' + z.nr + ". " + esc(z.frage) + "</p>" +
+      (z.angabe ? '<p style="margin:0 0 6px;font-size:13px;color:' + grau + '">Unsere Angabe: ' + esc(z.angabe) + "</p>" : "") +
+      teile.map((p) => p.eigen
+        ? '<p style="margin:6px 0 0;font-size:15px;padding:8px 12px;background:#f3f5f8;border-radius:8px">Eigener Text: ' + esc(p.text) + "</p>"
+        : '<p style="margin:2px 0;font-size:15px">' + (p.haken ? '<span style="color:#15803d;font-weight:700">✓</span>&nbsp; ' : "") + esc(p.text) + "</p>").join("") +
+      (z.status === "teilweise offen" ? '<p style="margin:6px 0 0;font-size:13px;color:#b45309">Teilweise noch offen</p>' : "") +
+      "</div>";
+  };
+  const abschnitt = (ueber, farbe, liste, inhalt) => liste.length
+    ? '<h2 style="margin:30px 0 4px;font-size:17px;color:' + farbe + '">' + ueber + " (" + liste.length + ")</h2>" + inhalt
+    : "";
+  const link = supabaseLink();
+
+  const html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head><body>' +
+    '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0e1a2b;max-width:640px;line-height:1.45">' +
+    '<p style="margin:0 0 4px;font-size:13px;color:' + grau + '">Fragebogen ' + esc(name) + "</p>" +
+    '<h1 style="margin:0 0 12px;font-size:22px">' + esc(titel) + "</h1>" +
+    '<p style="margin:0;font-size:15px">' +
+      '<span style="color:#15803d;font-weight:600">' + fertig.length + " beantwortet</span>" +
+      (pruefen.length ? ' &nbsp;·&nbsp; <span style="color:' + grau + ';font-weight:600">' + pruefen.length + " zu bestätigen</span>" : "") +
+      ' &nbsp;·&nbsp; <span style="color:#b45309;font-weight:600">' + offen.length + " offen</span>" +
+      ' &nbsp;·&nbsp; <span style="color:' + grau + '">' + zeilen.length + " Fragen</span></p>" +
+    abschnitt("Beantwortet", "#15803d", fertig, fertig.map(frageHtml).join("")) +
+    abschnitt("Vorausgefüllt, noch nicht bestätigt", grau, pruefen, pruefen.map(frageHtml).join("")) +
+    abschnitt("Noch offen", "#b45309", offen,
+      '<div style="border-top:1px solid ' + linie + ';padding-top:8px">' +
+      offen.map((z) => '<p style="margin:6px 0;font-size:15px">' + z.nr + ". " + esc(z.frage) + "</p>").join("") + "</div>") +
+    (link ? '<p style="margin:30px 0 0;padding-top:14px;border-top:1px solid ' + linie + ';font-size:14px"><a href="' + link + '" style="color:#0e1a2b">Alle Antworten in Supabase öffnen</a> → Tabelle fragebogen_uebersicht</p>' : "") +
+    "</div></body></html>";
+
+  const zText = (z) => z.nr + ". " + z.frage + (z.angabe ? "\n   Unsere Angabe: " + z.angabe : "") + "\n" +
+    antwortTeile(z).map((p) => "   " + (p.eigen ? "Eigener Text: " : p.haken ? "✓ " : "") + p.text).join("\n") +
+    (z.status === "teilweise offen" ? "\n   (teilweise noch offen)" : "");
+  const text = "Fragebogen " + name + "\n" + titel + "\n" +
+    fertig.length + " beantwortet · " + (pruefen.length ? pruefen.length + " zu bestätigen · " : "") + offen.length + " offen · " + zeilen.length + " Fragen\n" +
+    (fertig.length ? "\nBEANTWORTET (" + fertig.length + ")\n\n" + fertig.map(zText).join("\n\n") + "\n" : "") +
+    (pruefen.length ? "\nVORAUSGEFÜLLT, NOCH NICHT BESTÄTIGT (" + pruefen.length + ")\n\n" + pruefen.map(zText).join("\n\n") + "\n" : "") +
+    (offen.length ? "\nNOCH OFFEN (" + offen.length + ")\n\n" + offen.map((z) => z.nr + ". " + z.frage).join("\n") + "\n" : "");
+  return { html, text, betreff: titel + " · " + fertig.length + " beantwortet, " + offen.length + " offen" };
+}
+
 async function mail(name, thema, themaNr, text, zeilen) {
   const KEY = process.env.RESEND_API_KEY, FROM = process.env.CONTACT_FROM, TO = process.env.CONTACT_TO;
   if (!KEY || !FROM || !TO) { console.error("Fragebogen: E-Mail nicht eingerichtet"); return false; }
   const titel = (themaNr ? "Thema " + themaNr + ": " : "") + thema;
-  let html, klartext = text;
+  let html, klartext = text, betreff = titel;
   if (zeilen && zeilen.length) {
-    const fertig = zeilen.filter((z) => z.status === "beantwortet").length;
-    const link = supabaseLink();
-    html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0e1a2b;max-width:640px">' +
-      '<p style="margin:0 0 4px;font-size:13px;color:#6b7a8d">Fragebogen ' + esc(name) + "</p>" +
-      '<h1 style="margin:0 0 6px;font-size:22px">' + esc(titel) + "</h1>" +
-      '<p style="margin:0 0 22px;font-size:14px;color:#6b7a8d">' + fertig + " von " + zeilen.length + " Fragen beantwortet</p>" +
-      zeilen.map((z) => {
-        const farbe = STATUS_FARBE[z.status];
-        return '<div style="padding:14px 0;border-top:1px solid #e3e7ec">' +
-          '<p style="margin:0 0 4px;font-size:13px;color:#6b7a8d">' + z.nr + ". " + esc(z.frage) + "</p>" +
-          (z.antwort ? '<p style="margin:0;font-size:16px;line-height:1.5">' + esc(z.antwort).replace(/\n/g, "<br>") + "</p>" : "") +
-          (farbe ? '<p style="margin:' + (z.antwort ? "4px" : "0") + ' 0 0;font-size:13px;color:' + farbe + '">' + esc(z.status[0].toUpperCase() + z.status.slice(1)) + "</p>" : "") +
-          "</div>";
-      }).join("") +
-      (link ? '<p style="margin:24px 0 0;font-size:14px"><a href="' + link + '" style="color:#0e1a2b">Alle Antworten in Supabase öffnen</a> (Tabelle fragebogen_uebersicht)</p>' : "") +
-      "</div>";
-    klartext = "Fragebogen " + name + "\n" + titel + "\n" + fertig + " von " + zeilen.length + " Fragen beantwortet\n\n" +
-      zeilen.map((z) => z.nr + ". " + z.frage + "\n" + (z.antwort || "") + (STATUS_FARBE[z.status] ? (z.antwort ? "\n" : "") + "(" + z.status + ")" : "")).join("\n\n");
+    ({ html, text: klartext, betreff } = mailInhalt(name, titel, zeilen));
   } else {
     html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6;color:#0e1a2b">' +
       "<p><strong>Fragebogen " + esc(name) + ": " + esc(titel) + "</strong></p>" +
@@ -120,7 +163,7 @@ async function mail(name, thema, themaNr, text, zeilen) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [TO], subject: "Fragebogen " + name + " · " + titel, text: klartext, html }),
+    body: JSON.stringify({ from: FROM, to: [TO], subject: "Fragebogen " + name + " · " + betreff, text: klartext, html }),
   });
   if (!r.ok) { console.error("Fragebogen: Resend", r.status, (await r.text()).slice(0, 200)); return false; }
   return true;
