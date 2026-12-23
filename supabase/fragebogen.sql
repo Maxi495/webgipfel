@@ -91,3 +91,65 @@ order by l.kunde, l.thema_nr, frage_nr;
 comment on view public.fragebogen_uebersicht is 'Jede Frage mit Antwort als eigene Zeile, zuletzt abgesendete Fassung je Thema.';
 revoke all on public.fragebogen_uebersicht from anon, authenticated;
 grant select on public.fragebogen_uebersicht to service_role;
+
+-- ---------------------------------------------------------------------
+-- Wer hat gesendet (Stand 23.12.2026): Name, Gerät, Geräte-Kennung
+-- absender   Name, den die Person beim Absenden eingibt
+-- geraet     grob aus dem Browser, z. B. „iPhone · Safari“
+-- geraet_id  zufällige Kennung, bleibt auf einem Gerät gleich (z. B. K7QF)
+-- Ansehen: Table Editor → fragebogen_absendungen (jede Absendung eine Zeile)
+--          und fragebogen_uebersicht (Antworten, je Person und Thema die neueste)
+-- ---------------------------------------------------------------------
+alter table public.fragebogen_antworten add column if not exists absender text;
+alter table public.fragebogen_antworten add column if not exists geraet text;
+alter table public.fragebogen_antworten add column if not exists geraet_id text;
+
+drop view if exists public.fragebogen_uebersicht;
+create view public.fragebogen_uebersicht
+with (security_invoker = true) as
+with letzte as (
+  select distinct on (kunde, thema, coalesce(absender, ''), coalesce(geraet_id, ''))
+         kunde, thema, thema_nr, zeilen, gesendet_am, absender, geraet, geraet_id
+  from public.fragebogen_antworten
+  where zeilen is not null
+  order by kunde, thema, coalesce(absender, ''), coalesce(geraet_id, ''), gesendet_am desc
+)
+select (l.thema_nr + (z.zeile ->> 'nr')::int / 100.0)::numeric(6,2) as nr,  -- 1.01 = Thema 1, Frage 1
+       z.zeile ->> 'frage'                                     as frage,
+       replace(z.zeile ->> 'antwort', E'\n', ' · ')            as antwort,
+       z.zeile ->> 'status'                                    as status,
+       coalesce(l.absender, '–')                               as gesendet_von,
+       to_char(l.gesendet_am at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI') as gesendet,
+       coalesce(l.geraet, '–') || coalesce(' · ' || l.geraet_id, '') as geraet,
+       l.thema,
+       l.kunde,
+       l.thema_nr,
+       (z.zeile ->> 'nr')::int                                 as frage_nr
+from letzte l
+cross join lateral jsonb_array_elements(l.zeilen) as z(zeile)
+order by l.kunde, l.thema_nr, frage_nr, l.gesendet_am desc;
+
+comment on view public.fragebogen_uebersicht is 'Jede Frage mit Antwort als eigene Zeile; je Thema und Person die zuletzt abgesendete Fassung.';
+revoke all on public.fragebogen_uebersicht from anon, authenticated;
+grant select on public.fragebogen_uebersicht to service_role;
+
+create or replace view public.fragebogen_absendungen
+with (security_invoker = true) as
+select to_char(a.gesendet_am at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI:SS') as zeit,
+       coalesce(a.absender, '–')                                 as gesendet_von,
+       coalesce(a.geraet, '–')                                   as geraet,
+       coalesce(a.geraet_id, '–')                                as geraet_id,
+       a.thema_nr,
+       a.thema,
+       (select count(*) from jsonb_array_elements(coalesce(a.zeilen, '[]')) z
+         where z ->> 'status' in ('beantwortet', 'teilweise offen'))::int as beantwortet,
+       (select count(*) from jsonb_array_elements(coalesce(a.zeilen, '[]')) z
+         where z ->> 'status' = 'noch offen')::int                as offen,
+       a.kunde,
+       a.id
+from public.fragebogen_antworten a
+order by a.gesendet_am desc;
+
+comment on view public.fragebogen_absendungen is 'Jede Absendung eines Themas: wann, von wem, mit welchem Gerät.';
+revoke all on public.fragebogen_absendungen from anon, authenticated;
+grant select on public.fragebogen_absendungen to service_role;

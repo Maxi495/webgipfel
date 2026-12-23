@@ -6,7 +6,8 @@
  *                                              vercel.json auf ?k=…&seite=1)
  *   GET  /api/fragebogen?k=<schluessel>        gespeicherten Stand holen
  *   POST /api/fragebogen {k, art:"stand", stand}            Stand speichern
- *   POST /api/fragebogen {k, art:"senden", thema, thema_nr, text, zeilen, stand}
+ *   POST /api/fragebogen {k, art:"senden", thema, thema_nr, text, zeilen, stand,
+ *                         absender, geraet_id}
  *        Thema absenden: Zeile in fragebogen_antworten (zeilen = je Frage
  *        {nr, frage, antwort, status}; Übersicht in Supabase: Ansicht
  *        fragebogen_uebersicht), Stand speichern, E-Mail
@@ -88,6 +89,20 @@ function supabaseLink() {
   return ref ? "https://supabase.com/dashboard/project/" + ref + "/editor" : "";
 }
 
+/* Gerät grob aus dem User-Agent: „iPhone · Safari“ */
+function geraetVon(ua) {
+  ua = String(ua || "");
+  const system = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android"
+    : /Macintosh|Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "unbekannt";
+  const browser = /Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /Firefox|FxiOS/.test(ua) ? "Firefox"
+    : /OPR\//.test(ua) ? "Opera" : /Chrome|CriOS/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "";
+  return system + (browser ? " · " + browser : "");
+}
+
+const berlinZeit = (d) => new Intl.DateTimeFormat("de-DE", {
+  timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+}).format(d) + " Uhr";
+
 /* Antwortzeilen einer Frage: angekreuzte Punkte mit Haken, eigener Text extra */
 function antwortTeile(z) {
   return (z.antwort || "").split("\n").filter(Boolean).map((zeile) => {
@@ -97,7 +112,7 @@ function antwortTeile(z) {
 }
 
 /* E-Mail je Thema: Zusammenfassung, Beantwortet, Noch zu bestätigen, Noch offen */
-function mailInhalt(name, titel, zeilen) {
+function mailInhalt(name, titel, zeilen, von) {
   const gruppe = (s) => zeilen.filter((z) => s(z.status));
   const fertig = gruppe((s) => s === "beantwortet" || s === "teilweise offen");
   const pruefen = gruppe((s) => s.startsWith("vorausgefüllt"));
@@ -123,7 +138,10 @@ function mailInhalt(name, titel, zeilen) {
   const html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head><body>' +
     '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0e1a2b;max-width:640px;line-height:1.45">' +
     '<p style="margin:0 0 4px;font-size:13px;color:' + grau + '">Fragebogen ' + esc(name) + "</p>" +
-    '<h1 style="margin:0 0 12px;font-size:22px">' + esc(titel) + "</h1>" +
+    '<h1 style="margin:0 0 8px;font-size:22px">' + esc(titel) + "</h1>" +
+    '<p style="margin:0 0 12px;font-size:14px;padding:10px 12px;background:#f3f5f8;border-radius:8px">' +
+      "Gesendet von <strong>" + esc(von.absender || "unbekannt") + "</strong><br>" +
+      esc(von.zeit) + " &nbsp;·&nbsp; " + esc(von.geraet) + (von.geraetId ? " &nbsp;·&nbsp; Gerät " + esc(von.geraetId) : "") + "</p>" +
     '<p style="margin:0;font-size:15px">' +
       '<span style="color:#15803d;font-weight:600">' + fertig.length + " beantwortet</span>" +
       (pruefen.length ? ' &nbsp;·&nbsp; <span style="color:' + grau + ';font-weight:600">' + pruefen.length + " zu bestätigen</span>" : "") +
@@ -141,20 +159,21 @@ function mailInhalt(name, titel, zeilen) {
     antwortTeile(z).map((p) => "   " + (p.eigen ? "Eigener Text: " : p.haken ? "✓ " : "") + p.text).join("\n") +
     (z.status === "teilweise offen" ? "\n   (teilweise noch offen)" : "");
   const text = "Fragebogen " + name + "\n" + titel + "\n" +
+    "Gesendet von " + (von.absender || "unbekannt") + " · " + von.zeit + " · " + von.geraet + (von.geraetId ? " · Gerät " + von.geraetId : "") + "\n" +
     fertig.length + " beantwortet · " + (pruefen.length ? pruefen.length + " zu bestätigen · " : "") + offen.length + " offen · " + zeilen.length + " Fragen\n" +
     (fertig.length ? "\nBEANTWORTET (" + fertig.length + ")\n\n" + fertig.map(zText).join("\n\n") + "\n" : "") +
     (pruefen.length ? "\nVORAUSGEFÜLLT, NOCH NICHT BESTÄTIGT (" + pruefen.length + ")\n\n" + pruefen.map(zText).join("\n\n") + "\n" : "") +
     (offen.length ? "\nNOCH OFFEN (" + offen.length + ")\n\n" + offen.map((z) => z.nr + ". " + z.frage).join("\n") + "\n" : "");
-  return { html, text, betreff: titel + " · " + fertig.length + " beantwortet, " + offen.length + " offen" };
+  return { html, text, betreff: titel + " · " + fertig.length + " beantwortet, " + offen.length + " offen · von " + (von.absender || "unbekannt") };
 }
 
-async function mail(name, thema, themaNr, text, zeilen) {
+async function mail(name, thema, themaNr, text, zeilen, von) {
   const KEY = process.env.RESEND_API_KEY, FROM = process.env.CONTACT_FROM, TO = process.env.CONTACT_TO;
   if (!KEY || !FROM || !TO) { console.error("Fragebogen: E-Mail nicht eingerichtet"); return false; }
   const titel = (themaNr ? "Thema " + themaNr + ": " : "") + thema;
   let html, klartext = text, betreff = titel;
   if (zeilen && zeilen.length) {
-    ({ html, text: klartext, betreff } = mailInhalt(name, titel, zeilen));
+    ({ html, text: klartext, betreff } = mailInhalt(name, titel, zeilen, von));
   } else {
     html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6;color:#0e1a2b">' +
       "<p><strong>Fragebogen " + esc(name) + ": " + esc(titel) + "</strong></p>" +
@@ -215,9 +234,15 @@ module.exports = async (req, res) => {
       if (!thema || !text) return res.status(400).json({ ok: false });
       const themaNr = Number.isInteger(d.thema_nr) && d.thema_nr > 0 && d.thema_nr < 1000 ? d.thema_nr : null;
       const zeilen = putzeZeilen(d.zeilen);
-      await db("fragebogen_antworten", "POST", { kunde: f.kunde, thema, thema_nr: themaNr, text, zeilen, stand }, { Prefer: "return=minimal" });
+      const absender = String(d.absender || "").replace(/\s+/g, " ").trim().slice(0, 120) || null;
+      const geraetId = typeof d.geraet_id === "string" && /^[A-Z0-9]{4,12}$/.test(d.geraet_id) ? d.geraet_id : null;
+      const geraet = geraetVon(req.headers && req.headers["user-agent"]);
+      await db("fragebogen_antworten", "POST",
+        { kunde: f.kunde, thema, thema_nr: themaNr, text, zeilen, stand, absender, geraet, geraet_id: geraetId },
+        { Prefer: "return=minimal" });
       if (stand) await db("fragebogen?kunde=eq." + encodeURIComponent(f.kunde), "PATCH", { stand, aktualisiert_am: jetzt }, { Prefer: "return=minimal" });
-      const gemailt = await mail(f.name || f.kunde, thema, themaNr, text, zeilen);
+      const gemailt = await mail(f.name || f.kunde, thema, themaNr, text, zeilen,
+        { absender, geraet, geraetId, zeit: berlinZeit(new Date()) });
       return res.status(200).json({ ok: true, mail: gemailt });
     }
     return res.status(400).json({ ok: false });
