@@ -66,7 +66,8 @@ grant usage, select on all sequences in schema public to service_role;
 alter table public.fragebogen_antworten add column if not exists thema_nr int;
 alter table public.fragebogen_antworten add column if not exists zeilen jsonb;
 
-create or replace view public.fragebogen_uebersicht
+drop view if exists public.fragebogen_uebersicht;
+create view public.fragebogen_uebersicht
 with (security_invoker = true) as
 with letzte as (
   select distinct on (kunde, thema) kunde, thema, thema_nr, zeilen, gesendet_am
@@ -74,17 +75,18 @@ with letzte as (
   where zeilen is not null
   order by kunde, thema, gesendet_am desc
 )
-select l.kunde,
-       l.thema_nr,
-       l.thema,
-       (z.zeile ->> 'nr')::int                          as nr,
+select (l.thema_nr + (z.zeile ->> 'nr')::int / 100.0)::numeric(6,2) as nr,  -- 1.01 = Thema 1, Frage 1
        z.zeile ->> 'frage'                              as frage,
        replace(z.zeile ->> 'antwort', E'\n', ' · ')     as antwort,
        z.zeile ->> 'status'                             as status,
-       l.gesendet_am
+       l.thema,
+       l.kunde,
+       l.gesendet_am,
+       l.thema_nr,
+       (z.zeile ->> 'nr')::int                          as frage_nr
 from letzte l
 cross join lateral jsonb_array_elements(l.zeilen) as z(zeile)
-order by l.kunde, l.thema_nr, nr;
+order by l.kunde, l.thema_nr, frage_nr;
 
 comment on view public.fragebogen_uebersicht is 'Jede Frage mit Antwort als eigene Zeile, zuletzt abgesendete Fassung je Thema.';
 revoke all on public.fragebogen_uebersicht from anon, authenticated;
