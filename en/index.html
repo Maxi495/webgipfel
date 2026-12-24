@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=202612091">
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
-<link rel="stylesheet" href="../assets/start.css?v=36">
+<link rel="stylesheet" href="../assets/start.css?v=37">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/">
   <meta property="og:type" content="website">
@@ -341,14 +341,15 @@
           </div>
         </li>
         <li class="s-stapel__karte">
-          <div class="s-stapel__flaeche">
+          <div class="s-stapel__flaeche s-stapel__flaeche--film">
             <div class="s-stapel__text">
               <h3 class="s-stapel__titel">3D</h3>
               <ul class="s-stapel__links"><li><a href="../3d.html" hreflang="de" title="Page in German">3D models and scenes (DE)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
             </div>
-            <div class="s-stapel__bild">
-              <!-- eigener Film „Orbit“: von der Skizze über das Drahtgitter zur fertigen 3D-Szene, füllt die ganze Fläche -->
-              <span class="s-stapel__clip s-stapel__clip--voll"><img src="../assets/bild/projekte/orbit-aufbau.webp" width="1200" height="1144" alt="" loading="lazy" decoding="async"><video data-clip="../assets/bild/projekte/orbit-aufbau.mp4" data-clip-klein="../assets/bild/projekte/orbit-aufbau-klein.mp4" width="1200" height="1144" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+            <div class="s-stapel__bild s-stapel__kino">
+              <!-- eigener Film „Orbit“, ganz und im vollen Format. Startet stumm (Browser erlauben Ton erst nach einem Klick), Knöpfe in start.js -->
+              <span class="s-stapel__clip"><img src="../assets/bild/projekte/orbit-film.webp" width="1600" height="670" alt="" loading="lazy" decoding="async"><video data-clip="../assets/bild/projekte/orbit-film.mp4" data-clip-klein="../assets/bild/projekte/orbit-film-klein.mp4" data-ganz width="1600" height="670" muted loop playsinline preload="none" aria-label="Animated film “Orbit”: from pencil sketch to finished 3D scene"></video></span>
+              <span class="s-stapel__regler"><button type="button" data-ton aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ist-an" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="ist-aus" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span data-an="With sound" data-aus="Sound off">With sound</span></button><button type="button" data-gross><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Full screen</span></button></span>
             </div>
           </div>
         </li>
@@ -465,7 +466,7 @@
 
 <script src="../assets/consent.js?v=4"></script>
 <script src="../assets/site.js?v=202612241"></script>
-<script src="../assets/start.js?v=13" defer></script>
+<script src="../assets/start.js?v=14" defer></script>
 <script type="module" src="../assets/logo3d.js?v=3"></script>
 </body>
 </html>

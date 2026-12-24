@@ -105,12 +105,39 @@
     // Filme in den Karten „3D“ und „Logo & Inhalte“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
     const clips = [...liste.querySelectorAll('[data-clip]')].map((film) => ({ film, karte: film.closest('.s-stapel__karte'), da: false }));
     const abspielen = () => clips.forEach(({ film, karte, da }) => {
-      const an = da && +(karte.style.getPropertyValue('--q') || 0) < .9;
+      // der ganze Film (data-ganz) beginnt erst, wenn die Karte da ist, und jedes Mal von vorne
+      const ganz = 'ganz' in film.dataset;
+      const an = film === document.fullscreenElement || (da && +(karte.style.getPropertyValue('--q') || 0) < .9 && (!ganz || +(karte.style.getPropertyValue('--p') || 1) > .7));
       if (an === !film.paused) return;
-      if (!an) return film.pause();
-      if (!film.src) film.src = (film.clientWidth < film.clientHeight * .96 && film.dataset.clipKlein) || film.dataset.clip;
-      film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
+      if (!an) { film.pause(); if (ganz) film.currentTime = 0; return; }
+      starten(film);
     });
+    const starten = (film) => {
+      if (!film.src) film.src = (film.clientWidth < 500 && film.dataset.clipKlein) || film.dataset.clip;
+      return film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
+    };
+    // Orbit-Film: Ton und Großansicht. Mit Ton läuft er einmal ganz durch, danach stumm weiter
+    const kino = liste.querySelector('.s-stapel__kino');
+    if (kino) {
+      const film = kino.querySelector('video'), knopf = kino.querySelector('[data-ton]'), text = knopf.querySelector('span');
+      const ton = (an) => {
+        film.muted = !an;
+        film.loop = !an;
+        knopf.setAttribute('aria-pressed', an);
+        text.textContent = an ? text.dataset.aus : text.dataset.an;
+        if (an) film.currentTime = 0;
+        return starten(film);
+      };
+      knopf.addEventListener('click', () => ton(film.muted));
+      film.addEventListener('click', () => { if (!film.controls) ton(film.muted); });
+      film.addEventListener('ended', () => { ton(false); });
+      kino.querySelector('[data-gross]').addEventListener('click', () => {
+        if (film.muted) ton(true);
+        if (film.requestFullscreen) film.requestFullscreen().catch(() => {});
+        else if (film.webkitEnterFullscreen) film.readyState ? film.webkitEnterFullscreen() : film.addEventListener('loadedmetadata', () => film.webkitEnterFullscreen(), { once: true });
+      });
+      document.addEventListener('fullscreenchange', () => { film.controls = document.fullscreenElement === film; abspielen(); });
+    }
     const wache = new IntersectionObserver((es) => {
       es.forEach((e) => { clips.find((c) => c.film === e.target).da = e.isIntersecting; });
       abspielen();
