@@ -102,7 +102,7 @@
   if (liste) {
     const karten = [...liste.children];
     let oben = 0, hoch = 1, abstand = 1, bild = 0;
-    // Filme in der Karte „3D & Filme“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
+    // Filme in den Karten „3D“ und „Logo & Inhalte“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
     const clips = [...liste.querySelectorAll('[data-clip]')].map((film) => ({ film, karte: film.closest('.s-stapel__karte'), da: false }));
     const abspielen = () => clips.forEach(({ film, karte, da }) => {
       const an = da && +(karte.style.getPropertyValue('--q') || 0) < .9;
