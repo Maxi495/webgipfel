@@ -203,7 +203,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ============ Buttons & Links ============ */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-1); height: 5.8rem; padding: 0 var(--ds-space-6); border-radius: var(--ds-radius-pill); font-size: var(--ds-fs-body-lg); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; overflow: hidden; transform: translateZ(0); color: var(--ds-on-action); background: var(--ds-action); transition: transform var(--ds-dur-quick), color var(--ds-dur-base), background var(--ds-dur-base); isolation: isolate; }
 .btn__fill { position: absolute; inset: -1px; z-index: -1; background: var(--ds-surface); border-radius: 50% 50% 0 0; transform: translateY(101%); transition: transform var(--ds-dur-fill) var(--ds-ease-fill), border-radius var(--ds-dur-fill) var(--ds-ease-fill); }
-.btn__label { position: relative; display: block; overflow: hidden; }
+/* line-height 1.3 statt 1: sonst schneidet overflow die Unterlängen (j, g, p) ab */
+.btn__label { position: relative; display: block; overflow: hidden; line-height: 1.3; }
 .btn__label > span { display: block; transition: transform var(--ds-dur-slow) var(--ds-ease-out-expo); }
 .btn__label > span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
 .btn--inverse { color: var(--ds-contrast); background: var(--ds-white); }
