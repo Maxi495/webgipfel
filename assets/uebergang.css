@@ -6,7 +6,7 @@
    View Transitions laden die Seite ganz normal.
    ===================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  /* Die Freigabe (@view-transition) steht direkt im <head> der Projektseiten, vor allen Stylesheets */
   :root { view-transition-name: projekt; }
   ::view-transition { background: #0D0E13; }
   ::view-transition-group(projekt) { animation: wg-kante .96s cubic-bezier(.5, 0, 0, 1) both; }
