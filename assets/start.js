@@ -102,6 +102,20 @@
   if (liste) {
     const karten = [...liste.children];
     let oben = 0, hoch = 1, abstand = 1, bild = 0;
+    // Filme in der Karte „3D & Filme“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
+    const clips = [...liste.querySelectorAll('[data-clip]')].map((film) => ({ film, karte: film.closest('.s-stapel__karte'), da: false }));
+    const abspielen = () => clips.forEach(({ film, karte, da }) => {
+      const an = da && +(karte.style.getPropertyValue('--q') || 0) < .9;
+      if (an === !film.paused) return;
+      if (!an) return film.pause();
+      if (!film.src) film.src = film.dataset.clip;
+      film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
+    });
+    const wache = new IntersectionObserver((es) => {
+      es.forEach((e) => { clips.find((c) => c.film === e.target).da = e.isIntersecting; });
+      abspielen();
+    });
+    clips.forEach((c) => wache.observe(c.film));
     const klebt = () => getComputedStyle(karten[0]).position === 'sticky';
     const messen = () => {
       oben = parseFloat(getComputedStyle(karten[0]).top) || 0;
@@ -120,6 +134,7 @@
         k.style.setProperty('--p', da[i].toFixed(3));
         k.style.setProperty('--q', (fest && i + 1 < da.length ? da[i + 1] : 0).toFixed(3));
       });
+      abspielen();
     };
     addEventListener('scroll', () => { bild = bild || requestAnimationFrame(zeichnen); }, { passive: true });
     addEventListener('resize', messen);
