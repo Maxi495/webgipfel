@@ -108,7 +108,7 @@
       const an = da && +(karte.style.getPropertyValue('--q') || 0) < .9;
       if (an === !film.paused) return;
       if (!an) return film.pause();
-      if (!film.src) film.src = film.dataset.clip;
+      if (!film.src) film.src = (film.clientWidth < film.clientHeight * .96 && film.dataset.clipKlein) || film.dataset.clip;
       film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
     });
     const wache = new IntersectionObserver((es) => {
