@@ -33,7 +33,7 @@
 .s-btn[href^="#"]:hover .s-linie { transform: translateY(.3rem); }
 .s-eck { display: grid; place-items: center; flex: none; width: 5.2rem; height: 5.2rem; border-radius: 1.2rem; border: 1px solid var(--s-linie); background: #fff; color: var(--s-dunkel); transition: background-color .3s, color .3s, border-color .3s; }
 .s-eck:hover { background: var(--s-dunkel); border-color: var(--s-dunkel); color: #fff; }
-.s-btn:focus-visible, .s-eck:focus-visible, .s-bereich a:focus-visible, .s-ki__faq:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 3px; }
+.s-btn:focus-visible, .s-eck:focus-visible, .s-bereich a:focus-visible { outline: 2px solid var(--s-blau); outline-offset: 3px; }
 
 /* ---- Überschriften der Abschnitte ---- */
 .s-kopf { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 3.2rem 6.4rem; margin-bottom: 5.6rem; }
@@ -191,26 +191,6 @@
 .s-bereich:hover .s-mini__rechner { transform: rotateY(-5deg) rotateX(3deg); }
 .s-bereich:hover .s-mini__handy { transform: rotateY(-5deg) translateZ(90px) translateY(-1rem); }
 
-/* =====================================================================
-   03 KI-Assistent: Fragefeld aus site.css, daneben Symbole im 3D-Umlauf
-   ===================================================================== */
-.s-ki { padding-top: 0; }
-.s-ki__flaeche { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 4rem; padding: 6.4rem; border-radius: 3.2rem; background: var(--s-blau-zart); }
-.s-ki__feld .ask { margin: 0; }
-.s-ki__mehr { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 2.4rem; margin-top: 3.2rem; }
-.s-ki__faq { font-size: 1.5rem; font-weight: 500; color: var(--s-text-leise); text-decoration: underline; text-underline-offset: .3em; }
-.s-ki__faq:hover { color: var(--s-blau); }
-
-.s-orbit { position: relative; width: min(100%, 36rem); aspect-ratio: 1; margin: 0 auto; perspective: 900px; }
-.s-orbit__mitte { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; filter: drop-shadow(0 2rem 2.4rem rgba(15, 52, 102, .26)); animation: s-schweben 6s ease-in-out infinite; }
-@property --s-w { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
-.s-orbit__ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(68deg); animation: s-kreisen 18s linear infinite; }
-.s-orbit__ring::before { content: ""; position: absolute; inset: 6%; border: 1.5px dashed rgba(47, 91, 149, .35); border-radius: 50%; }
-.s-orbit__ring span { position: absolute; left: 50%; top: 50%; width: 20%; height: 20%; margin: -10% 0 0 -10%; transform-style: preserve-3d;
-  transform: rotateZ(calc(var(--a) + var(--s-w))) translateY(-220%) rotateZ(calc(-1 * (var(--a) + var(--s-w)))) rotateX(-68deg); }
-.s-orbit__ring span .s-sym { filter: drop-shadow(0 1rem 1.2rem rgba(15, 52, 102, .22)); }
-@keyframes s-kreisen { to { --s-w: 360deg; } }
-
 @keyframes s-schweben { 50% { transform: translateY(-1rem); } }
 
 /* ---- Einblenden beim Laden ---- */
@@ -225,8 +205,6 @@
   .s-bento { grid-template-columns: 1fr 1fr; }
   .s-bereich-zelle--web { grid-column: 1 / -1; grid-row: auto; }
   .s-bereich-zelle--web .s-bereich__bild { min-height: 32rem; }
-  .s-ki__flaeche { grid-template-columns: 1fr; padding: 4.8rem 3.2rem; }
-  .s-orbit { width: min(60%, 26rem); }
 }
 /* ---- Handy ---- */
 @media (max-width: 639px) {
@@ -239,11 +217,10 @@
   .s-bento { grid-template-columns: 1fr; gap: 1.6rem; }
   .s-bereich-zelle--web .s-bereich__bild { min-height: 24rem; }
   .s-bereich__titel { font-size: 2.3rem; }
-  .s-ki__flaeche { padding: 4rem 2rem; border-radius: 2.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .s-auftritt, .s-orbit__mitte, .s-orbit__ring { animation: none; }
+  .s-auftritt { animation: none; }
   .s-bereich, .s-bereich__bild picture img, .s-mini__rechner, .s-mini__handy { transition: none; }
 }
 
@@ -534,9 +511,6 @@
 .s-raster.ist-bereit .s-raster__wort > span { opacity: 0; transform: translateY(100%) rotate(7deg); }
 .s-raster.ist-da .s-raster__wort > span { opacity: 1; transform: none; transition: transform 1.5s var(--s-weich), opacity 1.5s var(--s-weich); }
 .s-raster__gitter { display: grid; gap: 4.8rem; }
-.s-raster__label { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.6rem; font-size: 1.4rem; font-weight: 500; color: var(--s-dunkel); }
-.s-raster__label::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--s-blau); }
-.s-raster__text { margin: 0; max-width: 34rem; font-size: 1.9rem; line-height: 1.35; letter-spacing: -.01em; color: var(--s-dunkel); }
 .s-projekte .s-kachel { --r: 2.4rem; --p: 1rem; min-width: 0; will-change: transform; }
 .s-projekte .s-kachel .card__preview { border-radius: var(--r); transform: translateZ(0); box-shadow: 0 0 0 1px rgba(26, 35, 51, .08), 0 3rem 6rem -2.6rem rgba(26, 35, 51, .34); transition: box-shadow .6s var(--s-weich); }
 /* 1 px kleiner als die Kachel, sonst blitzt an den Rundungen ein dunkler Saum neben dem Glas auf */
@@ -570,16 +544,13 @@
   .s-raster__wort { margin: 0 0 calc(var(--e) * 5) calc(var(--e) * 2.7); font-size: calc(var(--e) * 10); }
   .s-raster__gitter { gap: 0; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: start; }
   .s-raster__gitter > * { width: calc(var(--e) * var(--b)); margin-left: calc(var(--e) * var(--l)); margin-top: calc(var(--e) * var(--o, 0)); }
-  .s-raster__label { font-size: max(1.4rem, var(--e) * .972); margin-bottom: calc(var(--e) * 2.4); }
-  .s-raster__text { max-width: none; font-size: max(1.7rem, var(--e) * 1.667); line-height: 1.333; }
   .s-projekte .s-kachel { --r: 3.2rem; --p: 1.4rem; }
   .s-projekte .s-kachel:hover .card__preview { transform: translateZ(0); box-shadow: 0 0 0 1px rgba(26, 35, 51, .08), 0 4rem 7rem -2.4rem rgba(26, 35, 51, .42); }
   .s-kachel__zeile { padding-top: calc(var(--e) * 1.1); font-size: max(1.3rem, var(--e) * .972); white-space: nowrap; }
   /* --b Breite, --l Abstand von links, --o Abstand nach oben, alles in --e. Links und rechts
      schließen die Kacheln 1, 3 und 4 mit der MAT-Karte darüber ab */
-  .s-raster__seite { --b: 30; --l: 53.333; grid-area: 1 / 1; }
   .s-kachel:nth-of-type(1) { --b: 44.5; --l: 3.2; grid-area: 1 / 1; }
-  .s-kachel:nth-of-type(2) { --b: 30; --l: 53.333; --o: 25; grid-area: 1 / 1; }
+  .s-kachel:nth-of-type(2) { --b: 30; --l: 53.333; --o: 12; grid-area: 1 / 1; }
   .s-kachel:nth-of-type(3) { --b: 38.5; --l: 41.6; --o: 10; grid-area: 2 / 1; }
   .s-kachel:nth-of-type(4) { --b: 28.5; --l: 3.2; --o: -14; grid-area: 3 / 1; }
 }

@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
-<link rel="stylesheet" href="assets/start.css?v=27">
+<link rel="stylesheet" href="assets/start.css?v=29">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -182,10 +182,6 @@
       <div class="s-raster">
       <h3 class="s-raster__wort"><span>Designprojekte</span></h3>
       <div class="s-raster__gitter">
-      <div class="s-raster__seite">
-        <p class="s-raster__label">Eigene Entwürfe</p>
-        <p class="s-raster__text">Vier Branchen, vier eigene Auftritte: frei entworfen, vollständig gebaut und zum Durchklicken.</p>
-      </div>
       <!-- Referenzprojekt 4: Kontorhaus  unter
            referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
            aus sechs Szenen mit denselben Schnitten und Übergängen, nur mit Kontorhaus-Bildern, -Farben
@@ -413,68 +409,12 @@
     </div>
   </section>
 
-  <!-- ===================== KI-ASSISTENT =====================
-       Das Fragefeld kommt aus dem bisherigen FAQ-Abschnitt (gleiches Markup, gleiche
-       Funktion aus assets/site.js): Die Frage wandert nach assistent.html und wird dort
-       sofort beantwortet. Links schweben glänzende Symbole in einer leichten 3D-Umlaufbahn. -->
-  <section class="s-abschnitt s-ki" id="ki-assistent" aria-label="KI-Assistent">
-    <div class="s-wrap">
-      <div class="s-ki__flaeche">
-        <div class="s-ki__bild" aria-hidden="true">
-          <div class="s-orbit">
-            <div class="s-orbit__mitte"><svg class="s-sym"><use href="#s-chat"/></svg></div>
-            <div class="s-orbit__ring">
-              <span style="--a:0deg"><svg class="s-sym"><use href="#s-lupe"/></svg></span>
-              <span style="--a:120deg"><svg class="s-sym"><use href="#s-gipfel"/></svg></span>
-              <span style="--a:240deg"><svg class="s-sym"><use href="#s-browser"/></svg></span>
-            </div>
-          </div>
-        </div>
-        <div class="s-ki__feld">
-        <div class="ask" data-ask data-ask-chat="assistent.html" data-state="leer" hidden>
-          <div class="ask__intro">
-            <span class="tag ask__tag">03 — KI-Assistent</span>
-            <h3 class="ask__title"><span class="line"><span>Ihre Frage.</span></span> <span class="line"><span>Sofort beantwortet.</span></span></h3>
-          </div>
-          <div class="ask__main">
-            <form class="ask__form" novalidate>
-              <div class="cf__hp" aria-hidden="true">
-                <label for="ask-web">Webseite</label>
-                <input id="ask-web" name="webseite" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <label class="sr-only" for="ask-frage">Ihre Frage</label>
-              <div class="ask__field">
-                <textarea class="ask__input" id="ask-frage" name="frage" rows="1" maxlength="500" required enterkeyhint="send" autocomplete="off" placeholder="Ihre Frage eintippen …" aria-describedby="ask-hinweis"></textarea>
-                <span class="ask__demo" aria-hidden="true" data-ask-beispiele="Wie läuft ein Projekt ab?|Lohnt sich SEO für mich?|Meine Webseite ist alt. Was tun?"></span>
-                <button class="round ask__send" type="submit" aria-label="Frage senden"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-              </div>
-            </form>
-            <div class="ask__out" hidden>
-              <p class="ask__status" role="status"></p>
-              <div class="ask__answer" aria-live="polite" aria-atomic="true"></div>
-              <div class="ask__actions" hidden>
-                <a class="btn" href="kontakt.html" data-ask-kontakt><span class="btn__fill"></span><span class="btn__label"><span data-text="Erstgespräch anfragen">Erstgespräch anfragen</span></span></a>
-                <button class="link ask__again" type="button">Weitere Frage stellen</button>
-              </div>
-            </div>
-          </div>
-          <p class="ask__hint" id="ask-hinweis">Bitte keine persönlichen Daten eingeben. <a href="datenschutz.html#ki-assistent">Datenschutz</a></p>
-        </div>
-          <div class="s-ki__mehr">
-            <a class="s-btn s-btn--hell" href="assistent.html">Zum KI-Assistenten <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
-            <a class="s-ki__faq" href="faq.html">Häufige Fragen ansehen</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== PANEL: FOOTER ===================== -->
   <section class="panel panel--footer" id="kontakt">
     <div class="wrap">
       <!-- Abschluss wie auf About und Leistungen: mittig auf Blau, darunter direkt das Panorama -->
       <div class="cta-out">
-        <span class="tag tag--inverse">04 — Kontakt</span>
+        <span class="tag tag--inverse">03 — Kontakt</span>
         <h2 class="cta-out__title" data-split>
           <span class="line">Sie haben ein Projekt im Kopf?</span>
           <span class="line">Lassen Sie uns darüber sprechen.</span>
@@ -487,6 +427,7 @@
         <div class="cta-out__actions fade-up">
           <a class="btn btn--inverse" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
           <a class="link cta-out__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a>
+          <a class="link cta-out__mail" href="faq.html">Häufige Fragen</a>
         </div>
       </div>
       <!-- Footer -->
