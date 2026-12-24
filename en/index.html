@@ -10,10 +10,9 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../Bilder%20Webgipfel/gipfel-2000.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)">
-<link rel="preload" href="../Bilder%20Webgipfel/gipfel-1300.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
 <link rel="stylesheet" href="../assets/site.css?v=202612091">
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
+<link rel="stylesheet" href="../assets/start.css?v=25">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/">
   <meta property="og:type" content="website">
@@ -80,38 +79,94 @@
 </dialog>
 
 <main id="top" tabindex="-1">
-  <!-- ===================== HERO ===================== -->
-  <section class="hero" aria-label="Introduction">
-    <div class="wrap">
-      <div class="eyebrow" data-split style="margin-bottom:var(--ds-space-5)">Web design · Landing pages · SEO · Munich</div>
-      <h1 class="hero__title" data-split data-split-delay="120">
-        <span class="line">From the first step</span>
-        <span class="line">to the summit.</span>
-      </h1>
-      <p class="hero__intro body-lg" data-split data-split-delay="220">Whether a new website or a focused landing page – we guide you from the first idea to greater visibility and reach.</p>
-      <div class="hero__actions fade-up" style="transition-delay:.4s">
-        <a class="btn" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
-        <a class="btn btn--glass" href="#projekte"><span class="btn__fill"></span><span class="btn__label"><span data-text="Our projects">Our projects</span></span></a>
+<!-- ===================== SYMBOLE (glänzend, in den Markenfarben) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sg-blau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA3D6"/><stop offset="1" stop-color="#2F5B95"/></linearGradient>
+    <linearGradient id="sg-zart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FA"/><stop offset="1" stop-color="#B9CDE9"/></linearGradient>
+    <linearGradient id="sg-dunkel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46587A"/><stop offset="1" stop-color="#1A2333"/></linearGradient>
+    <linearGradient id="sg-weiss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9F2"/></linearGradient>
+    <linearGradient id="sg-sonne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD7A6"/><stop offset="1" stop-color="#EE9A4E"/></linearGradient>
+    <linearGradient id="sg-glanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <symbol id="s-browser" viewBox="0 0 64 64"><rect x="5" y="10" width="54" height="44" rx="10" fill="url(#sg-weiss)"/><path d="M5 20a10 10 0 0 1 10-10h34a10 10 0 0 1 10 10v3H5z" fill="url(#sg-blau)"/><circle cx="13" cy="16.5" r="1.9" fill="#fff"/><circle cx="19" cy="16.5" r="1.9" fill="#fff" opacity=".75"/><circle cx="25" cy="16.5" r="1.9" fill="#fff" opacity=".5"/><rect x="12" y="29" width="26" height="4.5" rx="2.2" fill="#2F5B95"/><rect x="12" y="37" width="36" height="3" rx="1.5" fill="#B9CDE9"/><rect x="12" y="44" width="17" height="5.5" rx="2.75" fill="url(#sg-sonne)"/><path d="M9 14a6 6 0 0 1 5-3h12" stroke="url(#sg-glanz)" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="s-landing" viewBox="0 0 64 64"><rect x="17" y="4" width="30" height="56" rx="8.5" fill="url(#sg-dunkel)"/><rect x="20" y="9" width="24" height="46" rx="5.5" fill="url(#sg-weiss)"/><rect x="28" y="6" width="8" height="1.8" rx=".9" fill="#fff" opacity=".35"/><rect x="24" y="15" width="16" height="3.5" rx="1.75" fill="#2F5B95"/><rect x="24" y="22" width="11" height="2.4" rx="1.2" fill="#B9CDE9"/><rect x="24" y="27" width="14" height="2.4" rx="1.2" fill="#B9CDE9"/><rect x="24" y="41" width="16" height="7.5" rx="3.75" fill="url(#sg-blau)"/><path d="M27.5 44.75h7m-2.5-2.3 2.5 2.3-2.5 2.3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="s-lupe" viewBox="0 0 64 64"><path d="M38 38l15 15" stroke="url(#sg-dunkel)" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="27" r="18" fill="url(#sg-blau)"/><circle cx="27" cy="27" r="12.5" fill="url(#sg-zart)"/><path d="M19 24a9 9 0 0 1 8-6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M21.5 33.5l4-5 3.5 3 5-7" stroke="#2F5B95" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="s-chat" viewBox="0 0 64 64"><path d="M8 19a11 11 0 0 1 11-11h26a11 11 0 0 1 11 11v15a11 11 0 0 1-11 11H27l-10.5 9.5V44.4A11 11 0 0 1 8 34z" fill="url(#sg-blau)"/><path d="M32 15.5l2.7 7.8 7.8 2.7-7.8 2.7L32 36.5l-2.7-7.8-7.8-2.7 7.8-2.7z" fill="#fff"/><circle cx="44" cy="17" r="2.2" fill="url(#sg-sonne)"/><path d="M13 16a8 8 0 0 1 6-4h9" stroke="url(#sg-glanz)" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="s-gipfel" viewBox="-3 -3 80 80"><circle cx="37" cy="37" r="36.4" fill="url(#sg-weiss)"/><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="url(#sg-blau)"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="url(#sg-blau)"/><path d="M12 22a30 30 0 0 1 22-14" stroke="url(#sg-glanz)" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="s-rakete" viewBox="0 0 64 64"><path d="M32 5c9.5 7.5 13.5 18 13.5 29.5L39.5 43h-15l-6-8.5C18.5 23 22.5 12.5 32 5z" fill="url(#sg-weiss)"/><path d="M32 5c4.6 3.6 7.8 8 10 13H22c2.2-5 5.4-9.4 10-13z" fill="url(#sg-blau)"/><circle cx="32" cy="27" r="5.2" fill="url(#sg-blau)" stroke="#fff" stroke-width="2"/><path d="M19.5 33.5l-7.5 9.5 10 1.2zM44.5 33.5l7.5 9.5-10 1.2z" fill="url(#sg-dunkel)"/><path d="M26.5 45h11L32 58z" fill="url(#sg-sonne)"/></symbol>
+    <symbol id="s-zeiger" viewBox="0 0 64 64"><path d="M18 10l30 14.5-12.2 3.6 8 14.6-6.6 3.6-8-14.6-9.3 9.2z" fill="url(#sg-dunkel)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 40l5 3M44 47l2 5.5M51 33l5.5-.5" stroke="#EE9A4E" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="s-baustein" viewBox="0 0 64 64"><path d="M12 22h11a6.5 6.5 0 1 1 13 0h11v11a6.5 6.5 0 1 1 0 13v11H12z" fill="url(#sg-zart)" stroke="#2F5B95" stroke-width="2" stroke-dasharray="3.5 3"/><path d="M29.5 32v14M22.5 39h14" stroke="#2F5B95" stroke-width="3" stroke-linecap="round"/></symbol>
+    <linearGradient id="s-marke-licht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FB"/><stop offset="1" stop-color="#DCE3EC"/></linearGradient>
+    <symbol id="s-marke" viewBox="-3 -3 80 80"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="currentColor"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="currentColor"/></symbol>
+    <symbol id="l-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="l-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="l-frage" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h0A2 2 0 0 1 5 14z"/><path d="M12 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
+    <symbol id="l-runter" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+  <!-- ===================== EINSTIEG (Entwurf A, 19.12.2026) =====================
+       Ruhig und mittig: ein Slogan, ein Satz, zwei Knöpfe. Dahinter dreht sich das
+       webgipfel-Zeichen als echter 3D-Körper (WebGL, ../assets/logo3d.js). Bis es geladen
+       ist oder ohne WebGL steht das flache Zeichen da. -->
+  <section class="s-held" id="start" aria-labelledby="s-titel">
+    <div class="s-held__logo" aria-hidden="true">
+      <div class="s-logo3d" data-logo3d>
+        <svg class="s-logo3d__ersatz" viewBox="-3 -3 80 80"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z" fill="url(#s-marke-licht)"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z" fill="url(#s-marke-licht)"/></svg>
       </div>
     </div>
-    <div class="wrap hero__foot">
-      <a class="scroll-hint eyebrow" href="#projekte"><i></i>Scroll</a>
+    <div class="s-held__innen">
+      <p class="s-held__label s-auftritt" style="--d:1">Digital agency from Munich</p>
+      <h1 class="s-held__titel s-auftritt" id="s-titel" style="--d:2">Everything digital, <em>one team.</em></h1>
+      <p class="s-held__text s-auftritt" style="--d:3">Websites, online shops, SEO, ads, AI and 3D: we plan, design and look after what your business needs online. With a direct line to the founders.</p>
+      <div class="s-knoepfe s-held__knoepfe s-auftritt" style="--d:4">
+        <a class="s-btn" href="kontakt.html">Start a project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+        <a class="s-btn s-btn--hell" href="#projekte">View projects <svg class="s-linie" aria-hidden="true"><use href="#l-runter"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <!-- ===================== PROJEKTE ===================== -->
-  <section class="section wrap" id="projekte">
-    <h2 class="trust__title work__title" data-split>Projects</h2>
+  <section class="s-abschnitt s-projekte" id="projekte" aria-labelledby="s-projekte-titel">
+   <div class="s-wrap">
+    <div class="s-kopf">
+      <div>
+        <div class="tag-wrap"><span class="tag">01 — Projects</span></div>
+        <h2 class="s-titel" id="s-projekte-titel">Selected <em>projects.</em></h2>
+      </div>
+      <div class="s-kopf__rechts">
+        <p class="s-text">One client project from the region, plus design projects that show how we design and build: every site with its own idea and its own code.</p>
+        <a class="s-btn" href="kontakt.html">Start a project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+      </div>
+    </div>
     <div class="work-grid">
+      <!-- Kundenprojekt MAT Elektrotechnik: breite Karte über beide Spalten. Ruhiges Showreel:
+           ein Handy zeigt nacheinander Start, Leistungs-Schalter, 3D-Haus und KI-Assistent der
+           echten Website (matelektrotechnik.vercel.app), darum schweben echte Fotos aus den
+           Leistungsbereichen (Bildrechte MAT geklärt). -->
+      <a class="card s-karte--kunde fade-up" href="https://matelektrotechnik.vercel.app/" target="_blank" rel="noopener" data-cursor="opaque">
+        <div class="card__preview s-mat" aria-hidden="true">
+          <div class="s-mat__foto s-mat__foto--1"><img src="../referenzen/mat-elektrotechnik/bilder/schaltschrank-10-sm.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="s-mat__foto s-mat__foto--2"><img src="../referenzen/mat-elektrotechnik/bilder/man-worker-firld-by-solar-panels.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="s-mat__foto s-mat__foto--3"><img src="../referenzen/mat-elektrotechnik/bilder/bild-06-sm.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="s-mat__handy"><div class="s-iphone"><i class="s-iphone__knopf s-iphone__knopf--1"></i><i class="s-iphone__knopf s-iphone__knopf--2"></i><i class="s-iphone__knopf s-iphone__knopf--3"></i><i class="s-iphone__knopf s-iphone__knopf--4"></i><div class="s-iphone__rand"><div class="s-iphone__schirm"><span class="s-iphone__status"><b>9:41</b><i></i></span><div class="s-folien s-folien--4"><img class="s-folie" style="--k:0" src="../assets/bild/projekte/reel/mat-1.webp" width="460" height="1000" alt="" loading="lazy" decoding="async"><img class="s-folie" style="--k:1" src="../assets/bild/projekte/reel/mat-2.webp" width="460" height="1000" alt="" loading="lazy" decoding="async"><img class="s-folie" style="--k:2" src="../assets/bild/projekte/reel/mat-3.webp" width="460" height="1000" alt="" loading="lazy" decoding="async"><img class="s-folie" style="--k:3" src="../assets/bild/projekte/reel/mat-4.webp" width="460" height="1000" alt="" loading="lazy" decoding="async"></div><span class="s-iphone__insel"></span><span class="s-iphone__glanz"></span></div></div></div></div>
+        </div>
+        <div class="card__meta">
+          <div class="tags"><span class="tag s-tag-kunde">Client project</span><span class="tag tag--secondary">Electrical engineering</span><span class="tag tag--secondary">Website</span></div>
+          <h3 class="card__title">MAT Elektrotechnik</h3>
+          <span class="s-btn s-btn--hell s-karte__knopf">View project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
+        </div>
+      </a>
+      <!-- Die vier Designprojekte als Stapel: je eine große Karte, die nächste schiebt sich beim
+           Scrollen über die vorige (start.css .s-stapel, start.js) -->
+      <div class="s-stapel">
       <!-- Referenzprojekt 4: Kontorhaus  unter
-           referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
+           ../referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
            aus sechs Szenen mit denselben Schnitten und Übergängen, nur mit Kontorhaus-Bildern, -Farben
            und -Schrift. Läuft beim Überfahren (Maus) bzw. sobald sichtbar (Touch). -->
-      <a class="card fade-up" href="../referenzen/kontorhaus/" data-cursor="opaque">
+      <a class="card s-stapel__karte" style="--i:0" href="../referenzen/kontorhaus/" data-cursor="opaque">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="kr" data-reel aria-hidden="true">
             <div class="kr-scene kr-s1"><div class="kr-cam1">
-              <div class="kr-phone kr-phone--tilt"><div class="kr-phone__screen"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus-Startseite auf dem Smartphone" loading="lazy" decoding="async"></div><i class="kr-phone__island"></i></div>
+              <div class="kr-phone kr-phone--tilt"><div class="kr-phone__screen"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus home page on a smartphone" loading="lazy" decoding="async"></div><i class="kr-phone__island"></i></div>
               <svg class="kr-ill" viewBox="0 0 250 267" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M96 40h40v52l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4z" fill="#d8efdf"/><path d="M104 54h24M104 64h24M104 74h14" opacity=".6"/>
   <path d="M150 70h34v44l-4-3.5-4.25 3.5-4.25-3.5-4.25 3.5-4.25-3.5-4.25 3.5-4.75-3.5z" fill="#fbe1d1"/><path d="M156 82h22M156 92h14" opacity=".6"/>
@@ -135,13 +190,13 @@
                 <div class="kr-s4word"><span class="kr-m" style="--d:0.00"><span>K</span></span><span class="kr-m" style="--d:0.03"><span>o</span></span><span class="kr-m" style="--d:0.06"><span>n</span></span><span class="kr-m" style="--d:0.09"><span>t</span></span><span class="kr-m" style="--d:0.12"><span>o</span></span><span class="kr-m" style="--d:0.15"><span>r</span></span><span class="kr-m" style="--d:0.18"><span>h</span></span><span class="kr-m" style="--d:0.21"><span>a</span></span><span class="kr-m" style="--d:0.24"><span>u</span></span><span class="kr-m" style="--d:0.27"><span>s</span></span></div>
               </div></div>
             </div>
-            <div class="kr-scene kr-s5"><div class="kr-collage"><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus-Kanzleiseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus-Startseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus-Produktseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus-Seite für Handwerk auf dem Smartphone" loading="lazy" decoding="async"></div><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus-Produktseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus-Seite für Handwerk auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus-Kanzleiseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus-Startseite auf dem Smartphone" loading="lazy" decoding="async"></div><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus-Startseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus-Kanzleiseite auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus-Seite für Handwerk auf dem Smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus-Produktseite auf dem Smartphone" loading="lazy" decoding="async"></div></div></div>
+            <div class="kr-scene kr-s5"><div class="kr-collage"><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus tax office page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus home page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus product page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus page for trades on a smartphone" loading="lazy" decoding="async"></div><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus product page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus page for trades on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus tax office page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus home page on a smartphone" loading="lazy" decoding="async"></div><div class="kr-col"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_home.webp" alt="Kontorhaus home page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_kanzlei.webp" alt="Kontorhaus tax office page on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_handwerk.webp" alt="Kontorhaus page for trades on a smartphone" loading="lazy" decoding="async"><img width="540" height="1168" src="../Bilder%20Webgipfel/kontorhaus-reel/m_produkt.webp" alt="Kontorhaus product page on a smartphone" loading="lazy" decoding="async"></div></div></div>
             <div class="kr-scene kr-s6"><div class="kr-cam6">
               <i class="kr-leaf kr-leaf--a"></i><i class="kr-leaf kr-leaf--b"></i>
               <div class="kr-laptop">
                 <div class="kr-laptop__screen">
-                  <img width="1200" height="750" class="kr-screen-a" src="../Bilder%20Webgipfel/kontorhaus-reel/d_gastro.webp" alt="Kontorhaus-Seite für Gastro am Laptop" loading="lazy" decoding="async">
-                  <div class="kr-screen-b"><img width="1400" height="875" src="../Bilder%20Webgipfel/kontorhaus-reel/d_home_bare.webp" alt="Kontorhaus-Startseite am Laptop" loading="lazy" decoding="async">
+                  <img width="1200" height="750" class="kr-screen-a" src="../Bilder%20Webgipfel/kontorhaus-reel/d_gastro.webp" alt="Kontorhaus page for hospitality on a laptop" loading="lazy" decoding="async">
+                  <div class="kr-screen-b"><img width="1400" height="875" src="../Bilder%20Webgipfel/kontorhaus-reel/d_home_bare.webp" alt="Kontorhaus home page on a laptop" loading="lazy" decoding="async">
                     <div class="kr-headline"><div><span class="kr-h" style="--d:0.00"><span>D</span></span><span class="kr-h" style="--d:0.01"><span>e</span></span><span class="kr-h" style="--d:0.02"><span>i</span></span><span class="kr-h" style="--d:0.04"><span>n</span></span><span class="kr-h" style="--d:0.05"><span>e</span></span><span class="kr-sp"></span><span class="kr-h" style="--d:0.07"><span>Z</span></span><span class="kr-h" style="--d:0.08"><span>a</span></span><span class="kr-h" style="--d:0.10"><span>h</span></span><span class="kr-h" style="--d:0.11"><span>l</span></span><span class="kr-h" style="--d:0.12"><span>e</span></span><span class="kr-h" style="--d:0.13"><span>n</span></span><span class="kr-h" style="--d:0.14"><span>,</span></span><span class="kr-sp"></span><span class="kr-h" style="--d:0.17"><span>e</span></span><span class="kr-h" style="--d:0.18"><span>n</span></span><span class="kr-h" style="--d:0.19"><span>d</span></span><span class="kr-h" style="--d:0.20"><span>l</span></span><span class="kr-h" style="--d:0.22"><span>i</span></span><span class="kr-h" style="--d:0.23"><span>c</span></span><span class="kr-h" style="--d:0.24"><span>h</span></span></div><div><span class="kr-h kr-h--em" style="--d:0.26"><span>i</span></span><span class="kr-h kr-h--em" style="--d:0.27"><span>n</span></span><span class="kr-sp"></span><span class="kr-h kr-h--em" style="--d:0.30"><span>R</span></span><span class="kr-h kr-h--em" style="--d:0.31"><span>u</span></span><span class="kr-h kr-h--em" style="--d:0.32"><span>h</span></span><span class="kr-h kr-h--em" style="--d:0.33"><span>e</span></span><span class="kr-sp"></span><span class="kr-h kr-h--em" style="--d:0.36"><span>e</span></span><span class="kr-h kr-h--em" style="--d:0.37"><span>r</span></span><span class="kr-h kr-h--em" style="--d:0.38"><span>z</span></span><span class="kr-h kr-h--em" style="--d:0.39"><span>ä</span></span><span class="kr-h kr-h--em" style="--d:0.40"><span>h</span></span><span class="kr-h kr-h--em" style="--d:0.42"><span>l</span></span><span class="kr-h kr-h--em" style="--d:0.43"><span>t</span></span></div></div>
                   </div>
                 </div>
@@ -151,397 +206,225 @@
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Finance &amp; tax</span><span class="tag tag--secondary">Website</span></div>
+          <span class="s-stapel__nr" aria-hidden="true">01<i>/04</i></span>
+          <div class="tags"><span class="tag s-tag-design">Design project</span><span class="tag tag--secondary">Finance &amp; tax</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Kontorhaus</h3>
-          <p class="card__sub">A finance app with a tax firm for trades and hospitality · a website that shows how the app works and leads straight to an initial consultation.</p>
+          <span class="s-btn s-btn--hell s-karte__knopf">View project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
-      <!-- Referenzprojekt 3: SCHLOTZ  unter referenzen/schlotz/.
+      <!-- Referenzprojekt 3: SCHLOTZ  unter ../referenzen/schlotz/.
            Vorschau nach cuberto.com „Selected Work“ (PuntoPago): isometrisches Feld aus weißen Platten,
            darauf eine blaue Platte mit liegendem iPad. Alles CSS-3D; auf dem Bildschirm gleitet ein langer
            Screenshot der Website (GPU, flüssig) beim Überfahren hinunter und hinauf, die Kamera schwenkt leicht. -->
-      <a class="card fade-up" href="../referenzen/schlotz/" data-cursor="opaque">
-        <div class="card__preview"><div class="card__media card__media--iso" data-iso data-iso-live>
-          <div class="iso" aria-hidden="true"><div class="iso__world">
-            <div class="box box--tile box--ice" style="--amp:9cqw;--dur:6.9s;--del:-0.4s;--x:-124cqw;--y:-124cqw;--w:70cqw;--d:60cqw;--h:24cqw;--z:-30cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--sand" style="--amp:12cqw;--dur:7.5s;--del:-7.3s;--x:-50cqw;--y:-128cqw;--w:60cqw;--d:50cqw;--h:24cqw;--z:-35cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--ice" style="--amp:9cqw;--dur:7.0s;--del:-0.6s;--x:14cqw;--y:-122cqw;--w:58cqw;--d:42cqw;--h:24cqw;--z:-28cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--grey" style="--amp:12cqw;--dur:5.7s;--del:-4.5s;--x:76cqw;--y:-112cqw;--w:52cqw;--d:62cqw;--h:24cqw;--z:-36cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--white" style="--amp:7cqw;--dur:7.5s;--del:-0.5s;--x:-128cqw;--y:-60cqw;--w:54cqw;--d:62cqw;--h:24cqw;--z:-38cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--dark" style="--amp:9cqw;--dur:8.9s;--del:-0.4s;--x:56cqw;--y:-46cqw;--w:44cqw;--d:50cqw;--h:24cqw;--z:-32cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--sand" style="--amp:-12cqw;--dur:6.0s;--del:-0.9s;--x:104cqw;--y:-50cqw;--w:42cqw;--d:70cqw;--h:24cqw;--z:-27cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--white" style="--amp:-9cqw;--dur:7.9s;--del:-0.8s;--x:-132cqw;--y:6cqw;--w:58cqw;--d:50cqw;--h:24cqw;--z:-29cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--grey" style="--amp:6cqw;--dur:6.8s;--del:-4.4s;--x:-72cqw;--y:48cqw;--w:48cqw;--d:56cqw;--h:24cqw;--z:-35cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--ice" style="--amp:11cqw;--dur:7.7s;--del:-4.0s;--x:-22cqw;--y:48cqw;--w:62cqw;--d:40cqw;--h:24cqw;--z:-40cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--white" style="--amp:10cqw;--dur:6.6s;--del:-4.7s;--x:44cqw;--y:40cqw;--w:58cqw;--d:54cqw;--h:24cqw;--z:-30cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--sand" style="--amp:9cqw;--dur:6.4s;--del:-1.4s;--x:104cqw;--y:22cqw;--w:46cqw;--d:58cqw;--h:24cqw;--z:-37cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--grey" style="--amp:10cqw;--dur:6.6s;--del:-4.0s;--x:-120cqw;--y:62cqw;--w:46cqw;--d:62cqw;--h:24cqw;--z:-26cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--white" style="--amp:-10cqw;--dur:6.5s;--del:-7.8s;--x:-30cqw;--y:92cqw;--w:60cqw;--d:50cqw;--h:24cqw;--z:-33cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--ice" style="--amp:-10cqw;--dur:6.1s;--del:-2.7s;--x:32cqw;--y:98cqw;--w:62cqw;--d:44cqw;--h:24cqw;--z:-27cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--grey" style="--amp:-6cqw;--dur:8.9s;--del:-0.6s;--x:96cqw;--y:82cqw;--w:54cqw;--d:60cqw;--h:24cqw;--z:-34cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--dark" style="--amp:7cqw;--dur:8.6s;--del:-2.5s;--x:-60cqw;--y:-100cqw;--w:40cqw;--d:30cqw;--h:24cqw;--z:-26cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--tile box--ice" style="--amp:12cqw;--dur:7.2s;--del:-6.4s;--x:60cqw;--y:-80cqw;--w:30cqw;--d:26cqw;--h:24cqw;--z:-39cqw"><i class="box__top"></i><i class="box__cast"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--base" style="--x:-43cqw;--y:-36cqw;--w:86cqw;--d:72cqw;--h:24cqw;--z:-24cqw"><i class="box__top"></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--slab" style="--x:-37cqw;--y:-30cqw;--w:74cqw;--d:58cqw;--h:6cqw;--z:0cqw"><i class="box__top"><span class="slab__shadow"></span></i><i class="box__front"></i><i class="box__side"></i></div>
-            <div class="box box--ipad" style="--x:-25cqw;--y:-20cqw;--w:50cqw;--d:35cqw;--h:1.2cqw;--z:6cqw"><i class="box__top"><span class="ipad__screen"><iframe class="ipad__live" data-src="../referenzen/schlotz/" tabindex="-1" aria-hidden="true" title="SCHLOTZ Vorschau"></iframe><img class="ipad__page" src="../Bilder%20Webgipfel/projekt-schlotz-seite-900.webp" width="900" height="2441" loading="lazy" decoding="async" alt="Startseite von SCHLOTZ auf einem iPad"></span></i><i class="box__front"></i><i class="box__side"></i></div>
-          </div></div>
-        </div></div>
-        <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Food &amp; drink</span><span class="tag tag--secondary">One-pager</span></div>
-          <h3 class="card__title">SCHLOTZ</h3>
-          <p class="card__sub">Fruit slush from Obergiesing · a one-pager that shows flavors, stands and partners – so Munich can find its next slush.</p>
-        </div>
-      </a>
-      <!-- Referenzprojekt 1: Isarwave  unter referenzen/isarwave/.
-           Vorschau 1:1 nach dem Anfang des Cuberto-Videos „Sweeping Corp of America“: Monitor groß
-           angeschnitten, Kamera fährt in 1,85 s zurück und nach links (Monitor auf 80 %, wandert nach
-           rechts, Raum geht links auf). Darauf läuft die Website als Video. -->
-      <a class="card fade-up" href="../referenzen/isarwave/" data-cursor="opaque">
-        <div class="card__preview"><div class="card__media card__media--mac" data-sca>
-          <!-- Szene in Einheiten des Originalvideos (600 × 800, --u = Kartenbreite / 600), Endbild der Kamerafahrt -->
-          <div class="sca" aria-hidden="true">
-            <svg class="sca__bg" viewBox="-300 -300 1600 1400" preserveAspectRatio="none" style="--x:-300;--y:-300;--w:1600;--h:1400">
-              <defs><linearGradient id="sca-wall" gradientUnits="userSpaceOnUse" x1="-300" x2="1300" y1="0" y2="0"><stop offset="0" stop-color="#fefefe"/><stop offset="0.1875" stop-color="#fefefe"/><stop offset="0.1913" stop-color="#fefefe"/><stop offset="0.1950" stop-color="#fdfdfd"/><stop offset="0.1988" stop-color="#fcfcfc"/><stop offset="0.2025" stop-color="#fafafa"/><stop offset="0.2062" stop-color="#fdfdfd"/><stop offset="0.2100" stop-color="#fefefe"/><stop offset="0.2137" stop-color="#fefefe"/><stop offset="0.2175" stop-color="#fdfdfd"/><stop offset="0.2213" stop-color="#fefefe"/><stop offset="0.2250" stop-color="#fefefe"/><stop offset="0.2288" stop-color="#fefefe"/><stop offset="0.2325" stop-color="#fefefe"/><stop offset="0.2362" stop-color="#fdfdfd"/><stop offset="0.2400" stop-color="#e0e0e0"/><stop offset="0.2437" stop-color="#fdfdfd"/><stop offset="0.2475" stop-color="#fefefe"/><stop offset="0.2512" stop-color="#fefefe"/><stop offset="0.2550" stop-color="#fefefe"/><stop offset="0.2587" stop-color="#fefefe"/><stop offset="0.2625" stop-color="#fefefe"/><stop offset="0.2662" stop-color="#fefefe"/><stop offset="0.2700" stop-color="#fefefe"/><stop offset="0.2737" stop-color="#fefefe"/><stop offset="0.2775" stop-color="#fefefe"/><stop offset="0.2812" stop-color="#fefefe"/><stop offset="0.2850" stop-color="#fefefe"/><stop offset="0.2888" stop-color="#fefefe"/><stop offset="0.2925" stop-color="#fefefe"/><stop offset="0.2963" stop-color="#fefefe"/><stop offset="0.3000" stop-color="#fefefe"/><stop offset="0.3038" stop-color="#fefefe"/><stop offset="0.3075" stop-color="#eeeeee"/><stop offset="0.3113" stop-color="#d2d2d2"/><stop offset="0.3150" stop-color="#fefefe"/><stop offset="0.3187" stop-color="#fefefe"/><stop offset="0.3225" stop-color="#fefefe"/><stop offset="0.3262" stop-color="#fefefe"/><stop offset="0.3300" stop-color="#fefefe"/><stop offset="0.3337" stop-color="#fefefe"/><stop offset="0.3375" stop-color="#fefefe"/><stop offset="0.3412" stop-color="#fefefe"/><stop offset="0.3450" stop-color="#fefefe"/><stop offset="0.3488" stop-color="#fefefe"/><stop offset="0.3525" stop-color="#fdfdfd"/><stop offset="0.3563" stop-color="#f5f5f5"/><stop offset="0.3600" stop-color="#dcdcdc"/><stop offset="0.3638" stop-color="#c4c4c4"/><stop offset="0.3675" stop-color="#b9b9b9"/><stop offset="0.3713" stop-color="#e7e7e7"/><stop offset="0.3750" stop-color="#fefefe"/><stop offset="0.3787" stop-color="#fefefe"/><stop offset="0.3825" stop-color="#fefefe"/><stop offset="0.3862" stop-color="#fefefe"/><stop offset="0.3900" stop-color="#fefefe"/><stop offset="0.3937" stop-color="#fefefe"/><stop offset="0.3975" stop-color="#fefefe"/><stop offset="0.4012" stop-color="#ececec"/><stop offset="0.4050" stop-color="#fefefe"/><stop offset="0.4088" stop-color="#f5f5f5"/><stop offset="0.4125" stop-color="#ededed"/><stop offset="0.4163" stop-color="#ececec"/><stop offset="0.4200" stop-color="#ececec"/><stop offset="0.4238" stop-color="#eeeeee"/><stop offset="0.4275" stop-color="#f0f0f0"/><stop offset="0.4313" stop-color="#f2f2f2"/><stop offset="0.4350" stop-color="#f6f6f6"/><stop offset="0.4387" stop-color="#f9f9f9"/><stop offset="0.4425" stop-color="#f9f9f9"/><stop offset="0.4462" stop-color="#f6f6f6"/><stop offset="0.4500" stop-color="#f3f3f3"/><stop offset="0.4537" stop-color="#eeeeee"/><stop offset="0.4575" stop-color="#e8e8e8"/><stop offset="0.4612" stop-color="#e4e4e4"/><stop offset="0.4650" stop-color="#dcdcdc"/><stop offset="0.4688" stop-color="#d7d7d7"/><stop offset="0.4725" stop-color="#d6d6d6"/><stop offset="0.4763" stop-color="#d6d6d6"/><stop offset="0.4800" stop-color="#e0e0e0"/><stop offset="0.4838" stop-color="#e2e2e2"/><stop offset="0.4875" stop-color="#dcdcdc"/><stop offset="0.4913" stop-color="#cecece"/><stop offset="0.4950" stop-color="#cecece"/><stop offset="0.4988" stop-color="#dcdcdc"/><stop offset="0.5025" stop-color="#dddddd"/><stop offset="0.5062" stop-color="#d8d8d8"/><stop offset="0.5100" stop-color="#d7d7d7"/><stop offset="0.5138" stop-color="#d7d7d7"/><stop offset="0.5175" stop-color="#d8d8d8"/><stop offset="0.5212" stop-color="#d8d8d8"/><stop offset="0.5250" stop-color="#d8d8d8"/><stop offset="0.5288" stop-color="#d6d6d6"/><stop offset="0.5325" stop-color="#d5d5d5"/><stop offset="0.5363" stop-color="#d2d2d2"/><stop offset="0.5400" stop-color="#cfcfcf"/><stop offset="0.5437" stop-color="#c7c7c7"/><stop offset="0.5475" stop-color="#c1c1c1"/><stop offset="0.5513" stop-color="#c3c3c3"/><stop offset="0.5550" stop-color="#c4c4c4"/><stop offset="0.5587" stop-color="#c6c6c6"/><stop offset="0.5644" stop-color="#c8c8c8"/><stop offset="0.5675" stop-color="#c8c8c8"/><stop offset="0.5706" stop-color="#c9c9c9"/><stop offset="0.5744" stop-color="#cacaca"/><stop offset="0.5775" stop-color="#cbcbcb"/><stop offset="0.5806" stop-color="#cbcbcb"/><stop offset="0.5844" stop-color="#cbcbcb"/><stop offset="0.5875" stop-color="#cccccc"/><stop offset="0.5906" stop-color="#cecece"/><stop offset="0.5938" stop-color="#cecece"/><stop offset="0.5975" stop-color="#cecece"/><stop offset="0.6006" stop-color="#cecece"/><stop offset="0.6038" stop-color="#cecece"/><stop offset="0.6075" stop-color="#cecece"/><stop offset="0.6106" stop-color="#cecece"/><stop offset="0.6138" stop-color="#cecece"/><stop offset="0.6175" stop-color="#cecece"/><stop offset="0.6206" stop-color="#cecece"/><stop offset="0.6238" stop-color="#cecece"/><stop offset="0.6269" stop-color="#cdcdcd"/><stop offset="0.6306" stop-color="#cdcdcd"/><stop offset="0.6338" stop-color="#cdcdcd"/><stop offset="0.6369" stop-color="#cccccc"/><stop offset="0.6406" stop-color="#cbcbcb"/><stop offset="0.6438" stop-color="#cacaca"/><stop offset="0.6469" stop-color="#cacaca"/><stop offset="0.6506" stop-color="#cacaca"/><stop offset="0.6538" stop-color="#cacaca"/><stop offset="0.6569" stop-color="#c9c9c9"/><stop offset="0.6600" stop-color="#c9c9c9"/><stop offset="0.6637" stop-color="#c8c8c8"/><stop offset="0.6669" stop-color="#c8c8c8"/><stop offset="0.6700" stop-color="#c8c8c8"/><stop offset="0.6737" stop-color="#c8c8c8"/><stop offset="0.6769" stop-color="#c7c7c7"/><stop offset="0.6800" stop-color="#c7c7c7"/><stop offset="0.6831" stop-color="#c4c4c4"/><stop offset="0.6869" stop-color="#c4c4c4"/><stop offset="0.6900" stop-color="#c4c4c4"/><stop offset="1.0000" stop-color="#c4c4c4"/></linearGradient></defs>
-              <rect x="-300" y="-300" width="1600" height="1400" fill="url(#sca-wall)"/>
-              <rect x="10" y="420" width="34" height="260" fill="#000" opacity=".045" filter="url(#sca-soft)"/>
-              <linearGradient id="sca-low" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="200" y2="560"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#d9d9d9" stop-opacity="1"/></linearGradient>
-              <rect x="562" y="200" width="28" height="460" fill="url(#sca-low)"/>
-              <filter id="sca-soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter>
-            </svg>
-            <div class="sca__rig">
-              <svg class="sca__set" viewBox="-400 480 1400 570" preserveAspectRatio="none" style="--x:-400;--y:480;--w:1400;--h:570">
-                <defs>
-                  <linearGradient id="sca-top" gradientUnits="userSpaceOnUse" x1="-81" x2="1000" y1="0" y2="0"><stop offset="0.0000" stop-color="#d4d4d4"/><stop offset="0.0749" stop-color="#cdcdcd"/><stop offset="0.0971" stop-color="#d5d5d5"/><stop offset="0.1193" stop-color="#dadada"/><stop offset="0.1637" stop-color="#e0e0e0"/><stop offset="0.2137" stop-color="#e6e6e6"/><stop offset="0.2303" stop-color="#e8e8e8"/><stop offset="0.2599" stop-color="#e2e2e2"/><stop offset="0.2969" stop-color="#dfdfdf"/><stop offset="0.3414" stop-color="#dbdbdb"/><stop offset="0.3710" stop-color="#d9d9d9"/><stop offset="0.5375" stop-color="#bcbcbc"/><stop offset="0.5930" stop-color="#bbbbbb"/><stop offset="0.7225" stop-color="#bababa"/><stop offset="1.0000" stop-color="#b4b4b4"/></linearGradient>
-                  <linearGradient id="sca-topv" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="652" y2="718"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>
-                  <linearGradient id="sca-face" gradientUnits="userSpaceOnUse" x1="222" x2="1000" y1="0" y2="0"><stop offset="0" stop-color="#727272"/><stop offset=".45" stop-color="#6d6d6d"/><stop offset="1" stop-color="#686868"/></linearGradient>
-                  <linearGradient id="sca-lface" gradientUnits="userSpaceOnUse" x1="-400" x2="222" y1="0" y2="0"><stop offset="0" stop-color="#c8c8c8"/><stop offset=".65" stop-color="#c3c3c3"/><stop offset="1" stop-color="#bcbcbc"/></linearGradient>
-                  <linearGradient id="sca-neck" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="505" y2="652"><stop offset="0" stop-color="#3a3d44"/><stop offset=".06" stop-color="#6c6c6c"/><stop offset=".12" stop-color="#717171"/><stop offset=".7" stop-color="#626262"/><stop offset="1" stop-color="#585858"/></linearGradient>
-                  <linearGradient id="sca-neckh" gradientUnits="userSpaceOnUse" x1="334" x2="492" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".02" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
-                  <filter id="sca-blur" x="-.5" y="-2" width="2" height="5"><feGaussianBlur stdDeviation="9"/></filter>
-                </defs>
-                <polygon points="-81,652 1000,652 1000,676 760,694 600,708 420,716 228,721 228,713" fill="url(#sca-top)"/>
-                <polygon points="-81,652 1000,652 1000,676 760,694 600,708 420,716 228,721 228,713" fill="url(#sca-topv)"/>
-                <ellipse cx="416" cy="688" rx="110" ry="16" fill="#000" opacity=".1" filter="url(#sca-blur)"/>
-                <polygon points="-400,590 228,713 228,1050 -400,1050" fill="url(#sca-lface)"/>
-                <polygon points="228,721 420,716 600,708 760,694 1000,676 1000,1050 228,1050" fill="url(#sca-face)"/>
-                <polyline points="228,721 420,716 600,708 760,694 1000,676" fill="none" stroke="#b0b0b0" stroke-width="1.5" transform="translate(0 -.5)"/>
-                <rect x="334" y="505" width="158" height="148" fill="url(#sca-neck)"/>
-                <rect x="334" y="505" width="158" height="148" fill="url(#sca-neckh)"/>
-                <rect x="333" y="649" width="164" height="31" rx="3" fill="#7c7c7c"/>
-                <rect x="333" y="649" width="164" height="4" rx="2" fill="#9a9a9a"/>
-                <rect x="333" y="674" width="164" height="6" rx="3" fill="#666"/>
-              </svg>
-              <div class="sca__screen">
-                <video muted playsinline preload="none" data-poster="../Bilder%20Webgipfel/projekt-isarwave-960.webp" data-card-video>
-                  <source src="../Bilder%20Webgipfel/projekt-isarwave.mp4?v=3" type="video/mp4">
-                </video>
-              </div>
+      <a class="card s-stapel__karte" style="--i:1" href="../referenzen/schlotz/" data-cursor="opaque">
+        <div class="card__preview"><div class="card__media card__media--reel">
+          <div class="rv rv--sz" data-reel aria-hidden="true">
+            <div class="rv-szene rv-sz-s1">
+              <svg class="rv-sz__schlauch" viewBox="0 0 400 460" fill="none" preserveAspectRatio="none"><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#2e7be8" stroke-width="64" stroke-linecap="round"/><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#8ec0ff" stroke-width="40" stroke-linecap="round"/><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#b9d8ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
+              <div class="rv-sz__wort"><span style="--i:0">S</span><span style="--i:1">C</span><span style="--i:2">H</span><span style="--i:3">L</span><span style="--i:4">O</span><span style="--i:5">T</span><span style="--i:6">Z</span></div>
+              <p class="rv-sz__claim">Schlotz di glücklich.</p>
+              <span class="rv-sz__st rv-sz__st--zitrone" style="--i:0"><svg viewBox="0 0 100 90"><ellipse cx="46" cy="52" rx="38" ry="30" fill="#ffd43b" stroke="#111" stroke-width="4"/><path d="M66 26c4-12 16-18 28-15-4 11-15 17-28 15z" fill="#57d38c" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="48" r="4"/><circle cx="58" cy="48" r="4"/><path d="M36 62c6 6 16 6 22 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="58" r="5" fill="#ff9a8a" opacity=".7"/><circle cx="68" cy="58" r="5" fill="#ff9a8a" opacity=".7"/></svg></span>
+              <span class="rv-sz__st rv-sz__st--krug" style="--i:1"><svg viewBox="0 0 90 100"><rect x="14" y="30" width="48" height="62" rx="8" fill="#ffd43b" stroke="#111" stroke-width="4"/><path d="M62 44h10a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H62" fill="none" stroke="#111" stroke-width="4"/><path d="M10 34c0-12 8-20 18-18 4-8 16-10 22-2 10-4 20 2 18 14 0 6-6 8-6 8H16s-6-1-6-2z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><g fill="#fff" opacity=".9"><circle cx="28" cy="54" r="4"/><circle cx="44" cy="54" r="4"/><circle cx="28" cy="70" r="4"/><circle cx="44" cy="70" r="4"/></g></svg></span>
+              <span class="rv-sz__st rv-sz__st--abzeichen" style="--i:2"><svg viewBox="0 0 24 24"><polygon points="23,12 20.6,13.5 22.2,16 19.4,16.5 19.8,19.4 17,18.6 16.2,21.4 13.9,19.6 12,22 10.1,19.6 7.8,21.4 7,18.6 4.2,19.4 4.6,16.5 1.8,16 3.4,13.5 1,12 3.4,10.5 1.8,8 4.6,7.5 4.2,4.6 7,5.4 7.8,2.6 10.1,4.4 12,2 13.9,4.4 16.2,2.6 17,5.4 19.8,4.6 19.4,7.5 22.2,8 20.6,10.5" fill="#ff5a1f" stroke="#111" stroke-width=".6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.2" fill="#fff" stroke="#111" stroke-width=".6"/><text x="12" y="15.3" text-anchor="middle" font-family="SZ Display, Impact, sans-serif" font-size="9.5" fill="#ff5a1f" stroke="#111" stroke-width=".3">S</text></svg></span>
+              <span class="rv-sz__st rv-sz__st--brezn" style="--i:3"><svg viewBox="0 0 110 90"><path d="M55 80c-30 0-46-16-46-34S22 12 38 12s20 16 17 32c-3 16 6 30 22 30s24-12 24-28S88 12 72 12s-20 16-17 32" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/><path d="M55 80c-30 0-46-16-46-34S22 12 38 12s20 16 17 32c-3 16 6 30 22 30s24-12 24-28S88 12 72 12s-20 16-17 32" fill="none" stroke="#c46a26" stroke-width="9" stroke-linecap="round"/><g fill="#fff"><rect x="24" y="30" width="5" height="5" rx="1"/><rect x="80" y="28" width="5" height="5" rx="1"/><rect x="50" y="66" width="5" height="5" rx="1"/></g></svg></span>
+              <span class="rv-sz__st rv-sz__st--wuerfel" style="--i:4"><svg viewBox="0 0 80 80"><path d="M40 8l30 15v32L40 72 10 55V23z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M40 38l30-15M40 38L10 23M40 38v34" stroke="#111" stroke-width="4"/><path d="M40 38l30-15v32L40 72z" fill="#4f9bff"/><path d="M40 38l30-15v32L40 72z" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="rv-szene rv-sz-s2">
+              <p class="rv-sz__titel">Eight flavours.<br>Zero dye.</p>
+              <div class="rv-sz__faecher"><div class="rv-sz__sorte" style="--i:0;--farbe:#4f9bff"><span class="rv-sz__rund"><img src="../referenzen/schlotz/assets/img/sorte-eisbachblau.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span><b>Eisbachblau</b></div><div class="rv-sz__sorte" style="--i:1;--farbe:#ffd43b"><span class="rv-sz__rund"><img src="../referenzen/schlotz/assets/img/sorte-zitrone.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span><b>Isar-Zitrone</b></div><div class="rv-sz__sorte" style="--i:2;--farbe:#57d38c"><span class="rv-sz__rund"><img src="../referenzen/schlotz/assets/img/sorte-holler.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span><b>Holler-Minz</b></div><div class="rv-sz__sorte" style="--i:3;--farbe:#ff5a1f"><span class="rv-sz__rund"><img src="../referenzen/schlotz/assets/img/sorte-kirsch.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></span><b>Kirsch Royal</b></div></div>
+            </div>
+            <div class="rv-szene rv-sz-s3">
+              <svg class="rv-sz__schlauch" viewBox="0 0 400 460" fill="none" preserveAspectRatio="none"><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#2e7be8" stroke-width="64" stroke-linecap="round"/><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#8ec0ff" stroke-width="40" stroke-linecap="round"/><path d="M-40 120C120 40 360 60 380 150S180 260 120 330 260 470 460 420" stroke="#b9d8ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
+              <div class="rv-sz__handy"><div class="s-iphone"><i class="s-iphone__knopf s-iphone__knopf--1"></i><i class="s-iphone__knopf s-iphone__knopf--2"></i><i class="s-iphone__knopf s-iphone__knopf--3"></i><i class="s-iphone__knopf s-iphone__knopf--4"></i><div class="s-iphone__rand"><div class="s-iphone__schirm"><span class="s-iphone__status"><b>9:41</b><i></i></span><img class="rv-handy-bild" src="../assets/bild/projekte/reel/schlotz-1.webp" width="460" height="997" alt="" loading="lazy" decoding="async"><span class="s-iphone__insel"></span><span class="s-iphone__glanz"></span></div></div></div></div>
+              <span class="rv-sz__st rv-sz__st--abzeichen rv-sz__st--klein"><svg viewBox="0 0 24 24"><polygon points="23,12 20.6,13.5 22.2,16 19.4,16.5 19.8,19.4 17,18.6 16.2,21.4 13.9,19.6 12,22 10.1,19.6 7.8,21.4 7,18.6 4.2,19.4 4.6,16.5 1.8,16 3.4,13.5 1,12 3.4,10.5 1.8,8 4.6,7.5 4.2,4.6 7,5.4 7.8,2.6 10.1,4.4 12,2 13.9,4.4 16.2,2.6 17,5.4 19.8,4.6 19.4,7.5 22.2,8 20.6,10.5" fill="#ff5a1f" stroke="#111" stroke-width=".6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.2" fill="#fff" stroke="#111" stroke-width=".6"/><text x="12" y="15.3" text-anchor="middle" font-family="SZ Display, Impact, sans-serif" font-size="9.5" fill="#ff5a1f" stroke="#111" stroke-width=".3">S</text></svg></span>
             </div>
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">Medical technology</span><span class="tag tag--secondary">Website</span></div>
-          <h3 class="card__title">Isarwave</h3>
-          <p class="card__sub">Neurotechnology from Garching · a website that explains complex technology clearly and wins pilot partners – in German and English.</p>
+          <span class="s-stapel__nr" aria-hidden="true">02<i>/04</i></span>
+          <div class="tags"><span class="tag s-tag-design">Design project</span><span class="tag tag--secondary">Hospitality</span><span class="tag tag--secondary">One-pager</span></div>
+          <h3 class="card__title">SCHLOTZ</h3>
+          <span class="s-btn s-btn--hell s-karte__knopf">View project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
-      <!-- Referenzprojekt 2: Ladehof  unter referenzen/ladehof/.
-           Vorschau nach dem Cuberto-Video „Qvino“ (5,47 s, neun Szenen, Schnitte gemessen):
-           Handy schräg auf hellem Grund, gläsernes App-Icon, Seidenband im Dunkeln, QR-Scan an der Säule.
-           Inhalt, Farben, Schrift und Marke von Ladehof. Läuft beim Überfahren bzw. sobald sichtbar. -->
-      <a class="card fade-up" href="../referenzen/ladehof/" data-cursor="opaque">
-        <div class="card__preview"><div class="card__media card__media--reel card__media--lq">
-          <div class="lq" data-reel aria-hidden="true">
-            <div class="lq-scene lq-a lq-light"><div class="lq-bg"></div>
-              <div class="lq-shadow lq-shadow--a"></div>
-              <div class="lq-ph lq-ph--a"><div class="lq-ph__side lq-ph__side--r"></div><div class="lq-ph__side lq-ph__side--l"></div><div class="lq-ph__cap lq-ph__cap--b"></div><div class="lq-ph__cap lq-ph__cap--t"></div>
-        <div class="lq-ph__back"><i class="lq-lens"><b></b><b></b><b></b></i></div>
-        <div class="lq-ph__front"><div class="lq-scr"><div class="lq-sw lq-sw--1"><div class="lq-s lq-s--home"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <div class="lq-head"><b class="lq-word">Ladehof</b><span class="lq-av">J</span></div>
-  <p class="lq-hi">Hallo Jana,</p><h4 class="lq-h">Wo lädst du heute?</h4>
-  <div class="lq-search"><i></i>Adresse oder Säule suchen</div>
-  <div class="lq-near"><small>In der Nähe · 350 m</small><b>Leopoldstraße 12</b>
-    <div class="lq-chips"><span>150 kW</span><span>CCS</span><span class="ok">2 frei</span></div>
-    <div class="lq-from"><small>ab</small><strong>22,05 €</strong><small>für 45 kWh</small></div></div>
-  <div class="lq-steps"><span><i>1</i>Finden</span><span><i>2</i>Rechnen</span><span><i>3</i>Laden</span></div>
-  <div class="lq-cta">Preise vergleichen<i>→</i></div><div class="lq-tabs"><i class="on"></i><i></i><i></i><i></i></div></div></div><div class="lq-sw lq-sw--2"><div class="lq-s lq-s--list"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <div class="lq-bar"><i class="lq-back"></i><span>Leopoldstraße 12</span><i class="lq-dots"></i></div>
-  <h4 class="lq-h lq-h--xl">Dieselbe Säule.<br>Vier Preise.</h4><p class="lq-sub">45 kWh · Schnellladen · CCS</p>
-  <div class="lq-row best"><span class="lq-mk" style="background:#163300">N</span><span><b>Nordpol</b><small>direkt in der App · 0,49 € je kWh</small></span><strong>22,05 €</strong><em>Günstigster</em></div><div class="lq-row"><span class="lq-mk" style="background:#0b4c72">L</span><span><b>Ladebund</b><small>über Roaming · 0,59 € je kWh</small></span><strong>26,55 €</strong></div><div class="lq-row"><span class="lq-mk" style="background:#054d28">KS</span><span><b>Kilowatt Süd</b><small>mit Ladekarte · 0,69 € je kWh</small></span><strong>31,05 €</strong></div><div class="lq-row"><span class="lq-mk" style="background:#cb272f">V</span><span><b>Voltaris</b><small>ad hoc ohne Vertrag · 0,89 € je kWh</small></span><strong>40,05 €</strong></div>
-  <div class="lq-save"><small>Unterschied</small><b>18,00 €</b><span>bei einem Ladevorgang</span></div><div class="lq-tabs"><i class="on"></i><i></i><i></i><i></i></div></div></div></div><i class="lq-island"></i></div></div>
-              <i class="lq-ball" style="--x:78;--y:82;--s:9;--dx:-3;--dy:-4"></i><i class="lq-ball" style="--x:88;--y:10;--s:6;--dx:-2;--dy:3"></i><i class="lq-ball" style="--x:6;--y:60;--s:4;--dx:2;--dy:-3"></i>
-              <i class="lq-bigball"></i><i class="lq-disc"></i></div>
-            <div class="lq-scene lq-b lq-light"><div class="lq-bg"></div><div class="lq-icon lq-icon--b"><div class="lq-icon__shadow"></div><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><div class="lq-icon__top"></div><b style="--k:0">L</b><b style="--k:1">L</b><b style="--k:2">L</b><b style="--k:3">L</b><b style="--k:4">L</b><b style="--k:5">L</b></div>
-              <i class="lq-ball" style="--x:62;--y:6;--s:9;--dx:-2;--dy:5"></i><i class="lq-ball" style="--x:78;--y:14;--s:7;--dx:-3;--dy:4"></i><i class="lq-ball" style="--x:88;--y:30;--s:10;--dx:-2;--dy:6"></i><i class="lq-ball" style="--x:54;--y:18;--s:5;--dx:-1;--dy:4"></i><i class="lq-ball" style="--x:12;--y:62;--s:6;--dx:2;--dy:4"></i><i class="lq-ball" style="--x:24;--y:86;--s:8;--dx:2;--dy:3"></i><i class="lq-ball" style="--x:82;--y:70;--s:7;--dx:-2;--dy:3"></i><i class="lq-ball" style="--x:70;--y:92;--s:5;--dx:-1;--dy:2"></i><i class="lq-ball" style="--x:4;--y:40;--s:5;--dx:2;--dy:5"></i></div>
-            <div class="lq-scene lq-c lq-light"><div class="lq-bg"></div><div class="lq-shadow lq-shadow--c"></div>
-              <div class="lq-ph lq-ph--c"><div class="lq-ph__side lq-ph__side--r"></div><div class="lq-ph__side lq-ph__side--l"></div><div class="lq-ph__cap lq-ph__cap--b"></div><div class="lq-ph__cap lq-ph__cap--t"></div>
-        <div class="lq-ph__back"><i class="lq-lens"><b></b><b></b><b></b></i></div>
-        <div class="lq-ph__front"><div class="lq-scr"><div class="lq-sw"><div class="lq-s lq-s--map"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <svg class="lq-mapbg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><rect width="390" height="844" fill="#eef5e8"/>
-    <path d="M-20 520 C 90 470 170 560 410 430" stroke="#cfe3f0" stroke-width="34" fill="none"/>
-    <rect x="30" y="120" width="140" height="120" rx="14" fill="#d6ecc5"/><rect x="230" y="600" width="130" height="150" rx="14" fill="#d6ecc5"/>
-    <g stroke="#fff" stroke-width="14" fill="none"><path d="M0 300 H390"/><path d="M200 0 V844"/><path d="M0 700 L390 610"/><path d="M90 0 L140 844"/></g>
-    <g stroke="#fff" stroke-width="6" fill="none"><path d="M0 200 H390"/><path d="M0 420 H390"/><path d="M300 0 V844"/><path d="M30 844 L390 380"/></g></svg>
-  <span class="lq-pin" style="--x:58%;--y:34%">22 €</span><span class="lq-pin lq-pin--d" style="--x:22%;--y:48%">31 €</span>
-  <span class="lq-pin lq-pin--d" style="--x:74%;--y:57%">27 €</span><span class="lq-pin lq-pin--d" style="--x:36%;--y:22%">40 €</span>
-  <div class="lq-sheet"><b>Leopoldstraße 12</b><small>150 kW · CCS · 2 frei</small><strong>ab 22,05 €</strong></div></div></div></div><i class="lq-island"></i></div></div><i class="lq-ball" style="--x:70;--y:66;--s:9;--dx:-3;--dy:-2"></i><i class="lq-ball" style="--x:12;--y:12;--s:3;--dx:2;--dy:2"></i></div>
-            <div class="lq-scene lq-d lq-dark">
-              <div class="lq-ph lq-ph--d"><div class="lq-ph__side lq-ph__side--r"></div><div class="lq-ph__side lq-ph__side--l"></div><div class="lq-ph__cap lq-ph__cap--b"></div><div class="lq-ph__cap lq-ph__cap--t"></div>
-        <div class="lq-ph__back"><i class="lq-lens"><b></b><b></b><b></b></i></div>
-        <div class="lq-ph__front"><div class="lq-scr"><div class="lq-sw"><div class="lq-s lq-s--filter"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <div class="lq-bar"><i class="lq-x"></i><span>Filter</span><i></i></div>
-  <p class="lq-lbl">Stecker</p>
-  <div class="lq-tiles"><span class="on"><i>⚡</i>CCS</span><span><i>◎</i>Typ 2</span><span><i>◍</i>CHAdeMO</span></div>
-  <div class="lq-tog"><span><i class="lq-mk2">N</i>Nur freie Säulen</span><b class="on"></b></div>
-  <div class="lq-tog"><span><i class="lq-mk2">V</i>Ohne Vertrag</span><b></b></div>
-  <p class="lq-lbl">Ladeleistung</p>
-  <div class="lq-slide"><i></i><b style="left:22%"></b><b style="left:96%"></b></div>
-  <div class="lq-ends"><span>50 kW</span><span>350 kW</span></div>
-  <div class="lq-foot"><span>128 Ladepunkte</span><b>Zeigen</b></div></div></div></div><i class="lq-island"></i></div></div>
-              <div class="lq-silkwrap lq-silkwrap--d"><svg class="lq-silk" viewBox="0 0 800 300" preserveAspectRatio="none">
-            <defs><linearGradient id="lq-silk-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0e0f0c"/><stop offset=".18" stop-color="#3d5a2a"/><stop offset=".32" stop-color="#e9f9dd"/><stop offset=".42" stop-color="#9fe870"/><stop offset=".55" stop-color="#20330f"/><stop offset=".7" stop-color="#cfe9bd"/><stop offset=".84" stop-color="#6c8f55"/><stop offset="1" stop-color="#0e0f0c"/></linearGradient>
-            <linearGradient id="lq-silk-v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120 L 800 210 C 640 150 520 290 360 230 S 120 170 0 240 Z" fill="url(#lq-silk-g)"/>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120 L 800 210 C 640 150 520 290 360 230 S 120 170 0 240 Z" fill="url(#lq-silk-v)"/>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none"/>
-          </svg></div></div>
-            <div class="lq-scene lq-e lq-light"><div class="lq-bg"></div><div class="lq-shadow lq-shadow--e"></div>
-              <div class="lq-ph lq-ph--e"><div class="lq-ph__side lq-ph__side--r"></div><div class="lq-ph__side lq-ph__side--l"></div><div class="lq-ph__cap lq-ph__cap--b"></div><div class="lq-ph__cap lq-ph__cap--t"></div>
-        <div class="lq-ph__back"><i class="lq-lens"><b></b><b></b><b></b></i></div>
-        <div class="lq-ph__front"><div class="lq-scr"><div class="lq-sw lq-sw--e"><div class="lq-s lq-s--detail"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <div class="lq-bar"><i class="lq-back"></i><span></span><i class="lq-dots"></i></div>
-  <div class="lq-video"><em>−18 €</em><i class="lq-play"></i><b>So rechnet Ladehof</b><small>Grundgebühr, Blockiergebühr, Roaming</small></div>
-  <p class="lq-lbl">Dein Preis bei Nordpol</p>
-  <div class="lq-price"><strong>22,05 €</strong><span>4,9 ★</span></div>
-  <div class="lq-cost"><span>Energie 45 kWh</span><i style="--w:92%"></i><b>22,05 €</b></div><div class="lq-cost"><span>Grundgebühr</span><i style="--w:4%"></i><b>0,00 €</b></div><div class="lq-cost"><span>Blockiergebühr</span><i style="--w:4%"></i><b>ab 4 h</b></div><div class="lq-cost"><span>Roaming</span><i style="--w:4%"></i><b>0,00 €</b></div>
-  <div class="lq-cta lq-cta--dark">Laden starten<i>→</i></div></div></div><div class="lq-sw lq-sw--f"><div class="lq-s lq-s--scan">
-  <div class="lq-cam lq-cam--blur"></div>
-  <div class="lq-sticker"><small>Ladepunkt</small><b>DE*LHF*E00412</b><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><g fill="#163300"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="1" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg><span>Nordpol · 150 kW</span></div>
-  <i class="lq-close"></i><i class="lq-torch"></i>
-  <p class="lq-hint">Richte die Kamera auf den QR-Code der Säule</p>
-  <i class="lq-br lq-br--tl"></i><i class="lq-br lq-br--tr"></i><i class="lq-br lq-br--bl"></i><i class="lq-br lq-br--br"></i></div></div><div class="lq-sw lq-sw--g"><div class="lq-s lq-s--camera">
-  <div class="lq-cam"></div>
-  <i class="lq-close"></i><i class="lq-torch"></i>
-  <p class="lq-hint">Säule erkannt</p>
-  <i class="lq-br lq-br--tl"></i><i class="lq-br lq-br--tr"></i><i class="lq-br lq-br--bl"></i><i class="lq-br lq-br--br"></i>
-  <div class="lq-found"><span class="lq-mk" style="background:#163300">N</span><span><b>Nordpol</b><small>günstigster Weg</small></span><strong>22,05 €</strong></div></div></div></div><i class="lq-island"></i></div></div>
-              <i class="lq-ball" style="--x:76;--y:18;--s:10;--dx:-2;--dy:3"></i><i class="lq-ball" style="--x:92;--y:8;--s:7;--dx:-1;--dy:2"></i><i class="lq-ball" style="--x:4;--y:4;--s:5;--dx:2;--dy:3"></i></div>
-            <div class="lq-scene lq-h lq-light"><div class="lq-bg"></div><div class="lq-icon lq-icon--h"><div class="lq-icon__shadow"></div><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><div class="lq-icon__top"></div><b style="--k:0">L</b><b style="--k:1">L</b><b style="--k:2">L</b><b style="--k:3">L</b><b style="--k:4">L</b><b style="--k:5">L</b></div>
-              <i class="lq-ball" style="--x:66;--y:4;--s:9;--dx:-2;--dy:3"></i><i class="lq-ball" style="--x:84;--y:10;--s:8;--dx:-2;--dy:3"></i><i class="lq-ball" style="--x:80;--y:28;--s:9;--dx:-1;--dy:4"></i><i class="lq-ball" style="--x:6;--y:80;--s:7;--dx:2;--dy:2"></i><i class="lq-ball" style="--x:22;--y:92;--s:8;--dx:2;--dy:2"></i><i class="lq-ball" style="--x:60;--y:96;--s:6;--dx:1;--dy:2"></i><i class="lq-ball" style="--x:2;--y:52;--s:5;--dx:2;--dy:3"></i></div>
-            <div class="lq-scene lq-i lq-dark">
-              <div class="lq-ph lq-ph--i"><div class="lq-ph__side lq-ph__side--r"></div><div class="lq-ph__side lq-ph__side--l"></div><div class="lq-ph__cap lq-ph__cap--b"></div><div class="lq-ph__cap lq-ph__cap--t"></div>
-        <div class="lq-ph__back"><i class="lq-lens"><b></b><b></b><b></b></i></div>
-        <div class="lq-ph__front"><div class="lq-scr"><div class="lq-sw"><div class="lq-s lq-s--filter"><div class="lq-st"><b>9:41</b><span><i></i><i></i><i></i></span></div>
-  <div class="lq-bar"><i class="lq-x"></i><span>Filter</span><i></i></div>
-  <p class="lq-lbl">Stecker</p>
-  <div class="lq-tiles"><span class="on"><i>⚡</i>CCS</span><span><i>◎</i>Typ 2</span><span><i>◍</i>CHAdeMO</span></div>
-  <div class="lq-tog"><span><i class="lq-mk2">N</i>Nur freie Säulen</span><b class="on"></b></div>
-  <div class="lq-tog"><span><i class="lq-mk2">V</i>Ohne Vertrag</span><b></b></div>
-  <p class="lq-lbl">Ladeleistung</p>
-  <div class="lq-slide"><i></i><b style="left:22%"></b><b style="left:96%"></b></div>
-  <div class="lq-ends"><span>50 kW</span><span>350 kW</span></div>
-  <div class="lq-foot"><span>128 Ladepunkte</span><b>Zeigen</b></div></div></div></div><i class="lq-island"></i></div></div>
-              <i class="lq-shard lq-shard--a"></i><i class="lq-shard lq-shard--b"></i>
-              <div class="lq-silkwrap lq-silkwrap--i"><svg class="lq-silk" viewBox="0 0 800 300" preserveAspectRatio="none">
-            <defs><linearGradient id="lq-silk-g2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0e0f0c"/><stop offset=".18" stop-color="#3d5a2a"/><stop offset=".32" stop-color="#e9f9dd"/><stop offset=".42" stop-color="#9fe870"/><stop offset=".55" stop-color="#20330f"/><stop offset=".7" stop-color="#cfe9bd"/><stop offset=".84" stop-color="#6c8f55"/><stop offset="1" stop-color="#0e0f0c"/></linearGradient>
-            <linearGradient id="lq-silk-v2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120 L 800 210 C 640 150 520 290 360 230 S 120 170 0 240 Z" fill="url(#lq-silk-g2)"/>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120 L 800 210 C 640 150 520 290 360 230 S 120 170 0 240 Z" fill="url(#lq-silk-v2)"/>
-            <path d="M0 150 C 120 60 220 230 360 140 S 600 40 800 120" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none"/>
-          </svg></div></div>
+      <!-- Referenzprojekt 1: Isarwave  unter ../referenzen/isarwave/.
+           Vorschau 1:1 nach dem Anfang des Cuberto-Videos „Sweeping Corp of America“: Monitor groß
+           angeschnitten, Kamera fährt in 1,85 s zurück und nach links (Monitor auf 80 %, wandert nach
+           rechts, Raum geht links auf). Darauf läuft die Website als Video. -->
+      <a class="card s-stapel__karte" style="--i:2" href="../referenzen/isarwave/" data-cursor="opaque">
+        <div class="card__preview"><div class="card__media card__media--reel">
+          <div class="rv rv--iw" data-reel aria-hidden="true">
+            <div class="rv-szene rv-iw-s1" data-live>
+              <img class="rv-iw__bild" src="../assets/bild/projekte/reel/isarwave-live.webp" width="600" height="690" alt="" loading="lazy" decoding="async">
+              <iframe class="rv-iw__rahmen" data-src="../referenzen/isarwave/" title="Isarwave, home page" tabindex="-1" width="600" height="690"></iframe>
+            </div>
+            <div class="rv-szene rv-iw-s2"><div class="rv-iw__funken"><i style="--x:-15.7cqw;--y:31.4cqw;--r:306deg;--f:#f5b83d;--g:1.3cqw;--v:0.06s"></i><i style="--x:-20.4cqw;--y:23.0cqw;--r:159deg;--f:#f5b83d;--g:1.3cqw;--v:0.05s"></i><i style="--x:29.2cqw;--y:13.7cqw;--r:74deg;--f:#f5b83d;--g:2.7cqw;--v:0.01s"></i><i style="--x:9.6cqw;--y:56.7cqw;--r:-297deg;--f:#3fb6c8;--g:2.3cqw;--v:0.01s"></i><i style="--x:9.8cqw;--y:53.3cqw;--r:-224deg;--f:#8b7bff;--g:2.0cqw;--v:0.06s"></i><i style="--x:-49.0cqw;--y:-23.4cqw;--r:338deg;--f:#f5b83d;--g:1.4cqw;--v:0.07s"></i><i style="--x:12.4cqw;--y:30.1cqw;--r:-296deg;--f:#3fb6c8;--g:1.3cqw;--v:0.02s"></i><i style="--x:-20.4cqw;--y:-43.6cqw;--r:-39deg;--f:#ffffff;--g:2.3cqw;--v:0.05s"></i><i style="--x:-20.1cqw;--y:62.2cqw;--r:355deg;--f:#f5b83d;--g:1.3cqw;--v:0.04s"></i><i style="--x:-44.1cqw;--y:1.4cqw;--r:99deg;--f:#8b7bff;--g:2.3cqw;--v:0.01s"></i><i style="--x:-35.7cqw;--y:-2.7cqw;--r:-10deg;--f:#f5b83d;--g:2.9cqw;--v:0.05s"></i><i style="--x:30.8cqw;--y:-7.5cqw;--r:211deg;--f:#3fb6c8;--g:2.6cqw;--v:0.10s"></i><i style="--x:-23.9cqw;--y:37.5cqw;--r:148deg;--f:#3fb6c8;--g:2.6cqw;--v:0.01s"></i><i style="--x:33.9cqw;--y:22.6cqw;--r:353deg;--f:#ffd27a;--g:1.3cqw;--v:0.09s"></i><i style="--x:-20.2cqw;--y:51.3cqw;--r:337deg;--f:#ffffff;--g:1.7cqw;--v:0.05s"></i><i style="--x:-14.2cqw;--y:-25.3cqw;--r:112deg;--f:#8b7bff;--g:1.5cqw;--v:0.01s"></i><i style="--x:59.8cqw;--y:23.2cqw;--r:-228deg;--f:#ffd27a;--g:1.6cqw;--v:0.05s"></i><i style="--x:22.0cqw;--y:-23.0cqw;--r:99deg;--f:#ffffff;--g:2.2cqw;--v:0.11s"></i><i style="--x:28.9cqw;--y:-62.2cqw;--r:-75deg;--f:#ffd27a;--g:1.9cqw;--v:0.04s"></i><i style="--x:54.5cqw;--y:-48.6cqw;--r:-206deg;--f:#f5b83d;--g:1.5cqw;--v:0.03s"></i><i style="--x:5.3cqw;--y:50.5cqw;--r:243deg;--f:#f5b83d;--g:1.7cqw;--v:0.00s"></i><i style="--x:-39.6cqw;--y:22.1cqw;--r:219deg;--f:#8b7bff;--g:2.9cqw;--v:0.08s"></i><i style="--x:-56.8cqw;--y:-5.5cqw;--r:332deg;--f:#ffd27a;--g:1.3cqw;--v:0.11s"></i><i style="--x:12.9cqw;--y:-67.9cqw;--r:212deg;--f:#ffffff;--g:1.9cqw;--v:0.05s"></i><i style="--x:-46.5cqw;--y:5.4cqw;--r:-165deg;--f:#f5b83d;--g:3.0cqw;--v:0.05s"></i><i style="--x:43.3cqw;--y:35.8cqw;--r:-256deg;--f:#f5b83d;--g:2.2cqw;--v:0.06s"></i><i style="--x:53.9cqw;--y:-17.9cqw;--r:-288deg;--f:#f5b83d;--g:2.3cqw;--v:0.02s"></i><i style="--x:-0.6cqw;--y:44.3cqw;--r:12deg;--f:#ffffff;--g:1.4cqw;--v:0.10s"></i><i style="--x:49.9cqw;--y:-2.2cqw;--r:135deg;--f:#8b7bff;--g:1.4cqw;--v:0.01s"></i><i style="--x:-22.2cqw;--y:33.8cqw;--r:348deg;--f:#f5b83d;--g:2.1cqw;--v:0.02s"></i><i style="--x:43.0cqw;--y:-13.4cqw;--r:346deg;--f:#3fb6c8;--g:2.8cqw;--v:0.09s"></i><i style="--x:-17.3cqw;--y:55.6cqw;--r:-267deg;--f:#ffd27a;--g:2.7cqw;--v:0.06s"></i><i style="--x:37.5cqw;--y:-24.4cqw;--r:-132deg;--f:#3fb6c8;--g:2.2cqw;--v:0.06s"></i><i style="--x:-37.2cqw;--y:-43.0cqw;--r:-161deg;--f:#f5b83d;--g:2.7cqw;--v:0.09s"></i><i style="--x:7.6cqw;--y:51.8cqw;--r:4deg;--f:#ffd27a;--g:1.3cqw;--v:0.00s"></i><i style="--x:-7.4cqw;--y:39.5cqw;--r:349deg;--f:#3fb6c8;--g:2.9cqw;--v:0.05s"></i><i style="--x:68.7cqw;--y:-28.7cqw;--r:13deg;--f:#f5b83d;--g:1.6cqw;--v:0.03s"></i><i style="--x:12.4cqw;--y:35.5cqw;--r:279deg;--f:#3fb6c8;--g:2.7cqw;--v:0.06s"></i><i style="--x:-37.5cqw;--y:-53.8cqw;--r:-274deg;--f:#ffd27a;--g:1.4cqw;--v:0.05s"></i><i style="--x:-9.0cqw;--y:-36.3cqw;--r:-178deg;--f:#ffffff;--g:2.6cqw;--v:0.04s"></i><i style="--x:23.1cqw;--y:-69.9cqw;--r:45deg;--f:#ffffff;--g:1.9cqw;--v:0.11s"></i><i style="--x:-5.7cqw;--y:-35.5cqw;--r:-230deg;--f:#f5b83d;--g:1.5cqw;--v:0.11s"></i><i style="--x:12.1cqw;--y:-32.7cqw;--r:250deg;--f:#ffffff;--g:2.4cqw;--v:0.04s"></i><i style="--x:-32.6cqw;--y:-10.3cqw;--r:-346deg;--f:#ffd27a;--g:2.4cqw;--v:0.06s"></i></div></div>
+            <div class="rv-szene rv-iw-s3">
+              <svg class="rv-iw__eeg" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none">
+                <path pathLength="1" d="M0 90h40l12-30 16 60 14-80 16 70 12-20h60l10-16 14 32 10-16h60l12-40 16 80 12-40h66" stroke="#f5b83d" stroke-width="3"/>
+                <path pathLength="1" d="M0 150h60l10-14 14 28 12-24 18 16h70l8-10 12 20 8-10h70l14-30 12 60 10-30h62" stroke="#8b7bff" stroke-width="2.4"/>
+                <path pathLength="1" d="M0 205h90l8-8 10 16 8-8h110l6-6 8 12 6-6h154" stroke="#3fb6c8" stroke-width="2"/>
+              </svg>
+              <p class="rv-iw__gross">72&thinsp;h</p>
+            </div>
+            <div class="rv-szene rv-iw-s4"><div class="rv-iw__band"><div class="rv-iw__ring"><i style="--a:0.0deg;--f:#f5b83d"></i><i style="--a:6.7deg;--f:#f5b83d"></i><i style="--a:13.3deg;--f:#8b7bff"></i><i style="--a:20.0deg;--f:#ffffff"></i><i style="--a:26.7deg;--f:#3fb6c8"></i><i style="--a:33.3deg;--f:#ffd27a"></i><i style="--a:40.0deg;--f:#f5b83d"></i><i style="--a:46.7deg;--f:#f5b83d"></i><i style="--a:53.3deg;--f:#8b7bff"></i><i style="--a:60.0deg;--f:#ffffff"></i><i style="--a:66.7deg;--f:#3fb6c8"></i><i style="--a:73.3deg;--f:#ffd27a"></i><i style="--a:80.0deg;--f:#f5b83d"></i><i style="--a:86.7deg;--f:#f5b83d"></i><i style="--a:93.3deg;--f:#8b7bff"></i><i style="--a:100.0deg;--f:#ffffff"></i><i style="--a:106.7deg;--f:#3fb6c8"></i><i style="--a:113.3deg;--f:#ffd27a"></i><i style="--a:120.0deg;--f:#f5b83d"></i><i style="--a:126.7deg;--f:#f5b83d"></i><i style="--a:133.3deg;--f:#8b7bff"></i><i style="--a:140.0deg;--f:#ffffff"></i><i style="--a:146.7deg;--f:#3fb6c8"></i><i style="--a:153.3deg;--f:#ffd27a"></i><i style="--a:160.0deg;--f:#f5b83d"></i><i style="--a:166.7deg;--f:#f5b83d"></i><i style="--a:173.3deg;--f:#8b7bff"></i><i style="--a:180.0deg;--f:#ffffff"></i><i style="--a:186.7deg;--f:#3fb6c8"></i><i style="--a:193.3deg;--f:#ffd27a"></i><i style="--a:200.0deg;--f:#f5b83d"></i><i style="--a:206.7deg;--f:#f5b83d"></i><i style="--a:213.3deg;--f:#8b7bff"></i><i style="--a:220.0deg;--f:#ffffff"></i><i style="--a:226.7deg;--f:#3fb6c8"></i><i style="--a:233.3deg;--f:#ffd27a"></i><i style="--a:240.0deg;--f:#f5b83d"></i><i style="--a:246.7deg;--f:#f5b83d"></i><i style="--a:253.3deg;--f:#8b7bff"></i><i style="--a:260.0deg;--f:#ffffff"></i><i style="--a:266.7deg;--f:#3fb6c8"></i><i style="--a:273.3deg;--f:#ffd27a"></i><i style="--a:280.0deg;--f:#f5b83d"></i><i style="--a:286.7deg;--f:#f5b83d"></i><i style="--a:293.3deg;--f:#8b7bff"></i><i style="--a:300.0deg;--f:#ffffff"></i><i style="--a:306.7deg;--f:#3fb6c8"></i><i style="--a:313.3deg;--f:#ffd27a"></i><i style="--a:320.0deg;--f:#f5b83d"></i><i style="--a:326.7deg;--f:#f5b83d"></i><i style="--a:333.3deg;--f:#8b7bff"></i><i style="--a:340.0deg;--f:#ffffff"></i><i style="--a:346.7deg;--f:#3fb6c8"></i><i style="--a:353.3deg;--f:#ffd27a"></i></div></div><p class="rv-iw__klein">8 electrodes · no gel</p></div>
+            <div class="rv-szene rv-iw-s5">
+              <p class="rv-iw__zahl" style="--n:0"><b>8</b><span>Channels</span></p>
+              <p class="rv-iw__zahl" style="--n:1"><b>68&thinsp;g</b><span>Weight</span></p>
+              <p class="rv-iw__zahl" style="--n:2"><b>500&thinsp;Hz</b><span>Sampling rate</span></p>
+            </div>
+            <div class="rv-szene rv-iw-s6">
+              <div class="rv-iw__marke"><svg viewBox="0 0 24 24"><defs><linearGradient id="rv-iw-dreieck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3fb6c8"/></linearGradient></defs><path d="M12 2.5L22 20.5H2z" fill="url(#rv-iw-dreieck)"/><path d="M5.5 16.5c1.6-1.8 3-1.8 4.4 0s3 1.8 4.4 0 3-1.8 4.4 0" stroke="#0b0b12" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span>Isarwave</span></div>
+            </div>
           </div>
         </div></div>
         <div class="card__meta">
-          <div class="tags"><span class="tag tag--secondary">E-mobility</span><span class="tag tag--secondary">Website</span></div>
-          <h3 class="card__title">Ladehof</h3>
-          <p class="card__sub">Price comparison for EV charging · a website that shows in seconds what charging really costs and guides visitors to a free sign-up.</p>
+          <span class="s-stapel__nr" aria-hidden="true">03<i>/04</i></span>
+          <div class="tags"><span class="tag s-tag-design">Design project</span><span class="tag tag--secondary">Medical technology</span><span class="tag tag--secondary">Website</span></div>
+          <h3 class="card__title">Isarwave</h3>
+          <span class="s-btn s-btn--hell s-karte__knopf">View project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
+      <!-- Referenzprojekt 2: Ladehof  unter ../referenzen/ladehof/.
+           Vorschau nach dem Cuberto-Video „Qvino“ (5,47 s, neun Szenen, Schnitte gemessen):
+           Handy schräg auf hellem Grund, gläsernes App-Icon, Seidenband im Dunkeln, QR-Scan an der Säule.
+           Inhalt, Farben, Schrift und Marke von Ladehof. Läuft beim Überfahren bzw. sobald sichtbar. -->
+      <a class="card s-stapel__karte" style="--i:3" href="../referenzen/ladehof/" data-cursor="opaque">
+        <div class="card__preview"><div class="card__media card__media--reel">
+          <div class="rv rv--lh" data-reel aria-hidden="true">
+            <div class="rv-szene rv-lh-s1"><p class="rv-lh__titel"><span class="rv-lh__w" style="--w:0"><span>You</span></span> <span class="rv-lh__w" style="--w:1"><span>pay</span></span> <span class="rv-lh__w" style="--w:2"><span>too</span></span> <span class="rv-lh__w" style="--w:3"><span>much</span></span> <span class="rv-lh__w" style="--w:4"><span>to</span></span> <span class="rv-lh__w" style="--w:5"><span>charge.</span></span></p></div>
+            <div class="rv-szene rv-lh-s2">
+              <div class="rv-lh__karte"><div class="rv-lh__zeile" style="--i:0;--b:100%;--farbe:#cb272f"><span>Voltaris</span><b>40,05 €</b><i></i></div><div class="rv-lh__zeile" style="--i:1;--b:77.5%;--farbe:#0b4c72"><span>Kilowatt Süd</span><b>31,05 €</b><i></i></div><div class="rv-lh__zeile" style="--i:2;--b:66.3%;--farbe:#0b4c72"><span>Ladebund</span><b>26,55 €</b><i></i></div><div class="rv-lh__zeile" style="--i:3;--b:55%;--farbe:#163300"><span>Nordpol</span><b>22,05 €</b><i></i></div></div>
+            </div>
+            <div class="rv-szene rv-lh-s3"><div class="rv-lh__stecker"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="url(#rv-lh-glanz)"/><circle cx="100" cy="100" r="62" fill="#163300"/><circle cx="100" cy="100" r="48" fill="#0c1c02"/><g fill="#e9efe4"><circle cx="86" cy="80" r="9"/><circle cx="114" cy="80" r="9"/><circle cx="74" cy="104" r="7"/><circle cx="100" cy="102" r="7"/><circle cx="126" cy="104" r="7"/><circle cx="88" cy="124" r="7"/><circle cx="112" cy="124" r="7"/></g><defs><radialGradient id="rv-lh-glanz"><stop offset=".5" stop-color="#9fe870" stop-opacity=".55"/><stop offset="1" stop-color="#9fe870" stop-opacity="0"/></radialGradient></defs></svg></div></div>
+            <div class="rv-szene rv-lh-s4">
+              <div class="rv-lh__tempo"><i style="--t:90%;--l:36cqw;--v:0.44s;--h:1.2cqw"></i><i style="--t:23%;--l:29cqw;--v:0.15s;--h:0.6cqw"></i><i style="--t:58%;--l:29cqw;--v:0.21s;--h:0.5cqw"></i><i style="--t:88%;--l:33cqw;--v:0.23s;--h:1.0cqw"></i><i style="--t:87%;--l:36cqw;--v:0.46s;--h:0.9cqw"></i><i style="--t:53%;--l:40cqw;--v:0.01s;--h:0.8cqw"></i><i style="--t:21%;--l:18cqw;--v:0.40s;--h:0.6cqw"></i><i style="--t:48%;--l:48cqw;--v:0.28s;--h:0.7cqw"></i><i style="--t:52%;--l:41cqw;--v:0.39s;--h:0.5cqw"></i><i style="--t:56%;--l:28cqw;--v:0.14s;--h:1.2cqw"></i><i style="--t:51%;--l:42cqw;--v:0.38s;--h:1.3cqw"></i><i style="--t:45%;--l:44cqw;--v:0.25s;--h:0.9cqw"></i><i style="--t:68%;--l:37cqw;--v:0.27s;--h:0.9cqw"></i><i style="--t:91%;--l:47cqw;--v:0.44s;--h:1.3cqw"></i><i style="--t:28%;--l:41cqw;--v:0.47s;--h:1.2cqw"></i><i style="--t:17%;--l:23cqw;--v:0.22s;--h:0.5cqw"></i></div>
+              <div class="rv-lh__akku"><i></i><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#163300"/></svg></div>
+              <p class="rv-lh__kwh">45&thinsp;kWh</p>
+            </div>
+            <div class="rv-szene rv-lh-s5">
+              <div class="rv-lh__band rv-lh__band--a"><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span></div>
+              <div class="rv-lh__band rv-lh__band--b"><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span></div>
+              <div class="rv-lh__band rv-lh__band--a rv-lh__band--c"><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span><span class="rv-lh__chip"><i style="background:#7a3516">S</i>Stromkreis</span><span class="rv-lh__chip"><i style="background:#5b3fc4">A</i>Ampera</span><span class="rv-lh__chip"><i style="background:#1f6b2b">F</i>Flussnetz</span><span class="rv-lh__chip"><i style="background:#b8322a">T</i>Taktstrom</span><span class="rv-lh__chip"><i style="background:#4d5a12">W</i>Weidezaun</span><span class="rv-lh__chip"><i style="background:#1c2f5a">H</i>Hochspann</span><span class="rv-lh__chip"><i style="background:#cb272f">KS</i>Kilowatt Süd</span><span class="rv-lh__chip"><i style="background:#2448c9">B</i>Blauwerk</span><span class="rv-lh__chip"><i style="background:#0f6b5c">N</i>Nordpol</span></div>
+              <p class="rv-lh__mitte">Every provider.<br>One price.</p>
+            </div>
+            <div class="rv-szene rv-lh-s6">
+              <img class="rv-lh__foto" src="../referenzen/ladehof/bilder/laden-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+              <p class="rv-lh__foto-titel">Before you plug in.</p>
+              <div class="rv-lh__handy"><div class="s-iphone"><i class="s-iphone__knopf s-iphone__knopf--1"></i><i class="s-iphone__knopf s-iphone__knopf--2"></i><i class="s-iphone__knopf s-iphone__knopf--3"></i><i class="s-iphone__knopf s-iphone__knopf--4"></i><div class="s-iphone__rand"><div class="s-iphone__schirm"><span class="s-iphone__status"><b>9:41</b><i></i></span><img class="rv-handy-bild" src="../assets/bild/projekte/reel/ladehof-1.webp" width="460" height="997" alt="" loading="lazy" decoding="async"><span class="s-iphone__insel"></span><span class="s-iphone__glanz"></span></div></div></div></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="card__meta">
+          <span class="s-stapel__nr" aria-hidden="true">04<i>/04</i></span>
+          <div class="tags"><span class="tag s-tag-design">Design project</span><span class="tag tag--secondary">E-mobility</span><span class="tag tag--secondary">Website</span></div>
+          <h3 class="card__title">Ladehof</h3>
+          <span class="s-btn s-btn--hell s-karte__knopf">View project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
+        </div>
+      </a>
+      </div>
       <!-- Anfrage mitten auf der Seite: schließt das Raster als sechste Kachel ab (Handy: direkt nach den Projekten) -->
       <div class="work-cta fade-up">
         <div class="work-cta__faces"><img src="../Bilder%20Webgipfel/maximilian-av.webp?v=3" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="../Bilder%20Webgipfel/alexander-av.webp?v=3" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Maximilian &amp; Aleksandar</span></div>
         <div class="work-cta__body">
         <h3 class="work-cta__title">Could your business be our next project?</h3>
         <p class="work-cta__text">Tell us briefly what your website should achieve. We will get back to you within 24 hours – personally, with no sales pitch.</p>
-        <a class="btn btn--inverse" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
+        <a class="s-btn s-btn--weiss" href="kontakt.html">Start a project <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
         </div>
       </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ===================== LEISTUNGEN: zehn Leistungen in fünf Bereichen ===================== -->
+  <section class="s-abschnitt s-leistungen" id="leistungen" aria-labelledby="s-leistungen-titel">
+    <div class="s-wrap">
+      <div class="s-kopf">
+        <div>
+          <div class="tag-wrap"><span class="tag">02 — Services</span></div>
+          <h2 class="s-titel" id="s-leistungen-titel">Ten services, <em>one point of contact.</em></h2>
+        </div>
+        <div class="s-kopf__rechts">
+          <p class="s-text">From your website to ads, AI and support after launch. You take what your business needs right now.</p>
+          <a class="s-btn s-btn--hell" href="leistungen.html">All services <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+        </div>
+      </div>
+      <ul class="s-bento">
+        <li class="s-bereich-zelle s-bereich-zelle--web fade-up">
+          <article class="s-bereich" data-kipp>
+            <div class="s-bereich__bild"><div class="s-mini" aria-hidden="true"><div class="s-mini__rechner"><img src="../assets/bild/projekte/szene-kontorhaus-rechner-640.webp" srcset="../assets/bild/projekte/szene-kontorhaus-rechner-640.webp 640w, ../assets/bild/projekte/szene-kontorhaus-rechner-1120.webp 1120w" sizes="(max-width: 1023px) 70vw, 26vw" width="1120" height="700" alt="" decoding="async"></div><div class="s-mini__handy"><img src="../assets/bild/projekte/szene-isarwave-handy-240.webp" srcset="../assets/bild/projekte/szene-isarwave-handy-240.webp 240w, ../assets/bild/projekte/szene-isarwave-handy-360.webp 360w" sizes="(max-width: 1023px) 18vw, 7vw" width="360" height="780" alt="" decoding="async"></div></div><svg class="s-sym s-bereich__sym" aria-hidden="true"><use href="#s-browser"/></svg></div>
+            <div class="s-bereich__inhalt">
+              <h3 class="s-bereich__titel"><span class="s-bereich__nr">01</span>Web</h3>
+              <p class="s-bereich__text">Websites, landing pages and online shops with our own code, for every device.</p>
+              <ul class="s-bereich__links"><li><a href="webdesign.html">Web design<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="landing-pages.html">Landing pages<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="../onlineshops.html" hreflang="de" title="Page in German">Online shops (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li class="s-bereich-zelle s-bereich-zelle--sicht fade-up">
+          <article class="s-bereich" data-kipp>
+            <div class="s-bereich__bild"><picture><source type="image/avif" srcset="../assets/bild/foto/ueber-uns-muenchen-alpen-480.avif 480w, ../assets/bild/foto/ueber-uns-muenchen-alpen-960.avif 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"><img src="../assets/bild/foto/ueber-uns-muenchen-alpen-480.webp" srcset="../assets/bild/foto/ueber-uns-muenchen-alpen-480.webp 480w, ../assets/bild/foto/ueber-uns-muenchen-alpen-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" width="960" height="1200" alt="View over Munich with the Frauenkirche and the Alps" loading="lazy" decoding="async"></picture><svg class="s-sym s-bereich__sym" aria-hidden="true"><use href="#s-lupe"/></svg></div>
+            <div class="s-bereich__inhalt">
+              <h3 class="s-bereich__titel"><span class="s-bereich__nr">02</span>Visibility</h3>
+              <p class="s-bereich__text">So your customers find you: on Google and through ads.</p>
+              <ul class="s-bereich__links"><li><a href="seo.html">SEO<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="../werbeanzeigen.html" hreflang="de" title="Page in German">Ads (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li class="s-bereich-zelle s-bereich-zelle--ki fade-up">
+          <article class="s-bereich" data-kipp>
+            <div class="s-bereich__bild"><picture><source type="image/avif" srcset="../assets/bild/foto/3d-relief-480.avif 480w, ../assets/bild/foto/3d-relief-960.avif 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"><img src="../assets/bild/foto/3d-relief-480.webp" srcset="../assets/bild/foto/3d-relief-480.webp 480w, ../assets/bild/foto/3d-relief-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" width="960" height="640" alt="Snow-covered mountain relief in low light" loading="lazy" decoding="async"></picture><svg class="s-sym s-bereich__sym" aria-hidden="true"><use href="#s-chat"/></svg></div>
+            <div class="s-bereich__inhalt">
+              <h3 class="s-bereich__titel"><span class="s-bereich__nr">03</span>AI and 3D</h3>
+              <p class="s-bereich__text">AI assistant, automation and 3D for your website.</p>
+              <ul class="s-bereich__links"><li><a href="../ki-loesungen.html" hreflang="de" title="Page in German">AI solutions (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="../3d.html" hreflang="de" title="Page in German">3D (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li class="s-bereich-zelle s-bereich-zelle--marke fade-up">
+          <article class="s-bereich" data-kipp>
+            <div class="s-bereich__bild"><picture><source type="image/avif" srcset="../assets/bild/foto/inhalte-objektiv-480.avif 480w, ../assets/bild/foto/inhalte-objektiv-960.avif 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"><img src="../assets/bild/foto/inhalte-objektiv-480.webp" srcset="../assets/bild/foto/inhalte-objektiv-480.webp 480w, ../assets/bild/foto/inhalte-objektiv-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" width="960" height="640" alt="Close-up of a camera lens" loading="lazy" decoding="async"></picture><svg class="s-sym s-bereich__sym" aria-hidden="true"><use href="#s-baustein"/></svg></div>
+            <div class="s-bereich__inhalt">
+              <h3 class="s-bereich__titel"><span class="s-bereich__nr">04</span>Brand and content</h3>
+              <p class="s-bereich__text">Logo, visual identity, copy, photos and videos.</p>
+              <ul class="s-bereich__links"><li><a href="../logo.html" hreflang="de" title="Page in German">Logo and identity (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="../inhalte.html" hreflang="de" title="Page in German">Copy, photos, videos (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+          </article>
+        </li>
+        <li class="s-bereich-zelle s-bereich-zelle--betreuung fade-up">
+          <article class="s-bereich" data-kipp>
+            <div class="s-bereich__bild"><picture><source type="image/avif" srcset="../assets/bild/foto/ueber-uns-isar-480.avif 480w, ../assets/bild/foto/ueber-uns-isar-960.avif 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"><img src="../assets/bild/foto/ueber-uns-isar-480.webp" srcset="../assets/bild/foto/ueber-uns-isar-480.webp 480w, ../assets/bild/foto/ueber-uns-isar-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" width="960" height="640" alt="The Isar in Munich with St. Maximilian" loading="lazy" decoding="async"></picture><svg class="s-sym s-bereich__sym" aria-hidden="true"><use href="#s-rakete"/></svg></div>
+            <div class="s-bereich__inhalt">
+              <h3 class="s-bereich__titel"><span class="s-bereich__nr">05</span>Support</h3>
+              <p class="s-bereich__text">Monthly plans with hosting, security and changes, with no minimum term.</p>
+              <ul class="s-bereich__links"><li><a href="../betreuung.html" hreflang="de" title="Page in German">Support and hosting (German)<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+          </article>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===================== ABOUT-ZITAT (getippt per Scroll) ===================== -->
-  <section class="section wrap" id="agentur">
-    <!-- Scroll-Pin: Abschnitt bleibt stehen, Scrollen tippt das Zitat; danach geht es weiter -->
-    <div class="pin" data-pin>
-    <div class="pin__sticky">
-    <div class="grid12">
-      <div class="span-3 intro__label"><span class="tag">01 — About us</span></div>
-      <p class="intro__text col-intro" data-typewriter>“Good websites don't have to be loud to be seen. They need a clear idea, <em>a sure path to the top</em> – and a team that takes every step with you.”</p>
-    </div>
-    <div class="grid12">
-      <div class="intro__aside col-aside">
-        <a class="link" href="about.html">Learn more about us</a>
-      </div>
-    </div>
-    </div>
-    </div>
-  </section>
-
-  <!-- ===================== LEISTUNGEN ===================== -->
-  <section class="section wrap section--after-quote" id="leistungen">
-    <h2 class="sr-only" id="leistungen-titel">Services</h2>
-    <div class="svc-head">
-      <div class="tag-wrap"><span class="tag">02 — Services</span></div>
-      <div><p data-split data-split-step="18">We focus on three services – and do each of them properly. From the first sketch to a website that is found on Google.</p><a class="link svc-more" href="leistungen.html">All services in detail</a></div>
-    </div>
-    <div class="svc">
-      <article class="svc__item">
-        <div class="svc__fill"></div>
-        <div class="svc__art" aria-hidden="true" style="--glow:rgba(74,140,255,.55)"><div class="svc__glow"></div><svg viewBox="0 0 600 340" fill="none" stroke="url(#svc-grad-1)" stroke-width="1.4" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="svc-grad-1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3b6dff"/><stop offset=".5" stop-color="#6aa8ff"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient></defs><rect x="250" y="70" width="300" height="200" rx="14"/><path d="M250 100h300"/><circle cx="270" cy="85" r="4"/><circle cx="286" cy="85" r="4"/><circle cx="302" cy="85" r="4"/><rect x="275" y="125" width="130" height="80" rx="6"/><path d="M425 130h100M425 150h80M425 170h90M275 230h250M275 248h180"/><rect x="190" y="130" width="300" height="200" rx="14"/><path d="M190 160h300"/><rect x="130" y="190" width="300" height="200" rx="14"/></svg></div>
-        <div class="svc__head"><div class="svc__num"></div><h3 class="svc__title">Web design</h3></div>
-        <div class="svc__acc"><div class="svc__body">
-          <p class="svc__text">We design and build websites that suit your brand – clearly structured, fast to load and clean on every device. From structure and design to the finished website, all from a single source.</p>
-          <a class="svc__action" href="webdesign.html"><span class="round" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Learn more</a>
-        </div></div>
-      </article>
-      <article class="svc__item">
-        <div class="svc__fill"></div>
-        <div class="svc__art" aria-hidden="true" style="--glow:rgba(40,180,230,.5)"><div class="svc__glow"></div><svg viewBox="0 0 600 340" fill="none" stroke="url(#svc-grad-2)" stroke-width="1.4" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="svc-grad-2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1f86d6"/><stop offset=".5" stop-color="#4cc4f2"/><stop offset="1" stop-color="#a8f0ff"/></linearGradient></defs><path d="M140 40h420L400 200v100l-80 40V200z"/><path d="M190 80h320M240 120h220M290 160h120"/><circle cx="360" cy="300" r="70"/><circle cx="360" cy="300" r="40"/><circle cx="360" cy="300" r="10"/><path d="M500 180 372 292"/><path d="M500 180l-4 22 22-4"/></svg></div>
-        <div class="svc__head"><div class="svc__num"></div><h3 class="svc__title">Landing pages</h3></div>
-        <div class="svc__acc"><div class="svc__body">
-          <p class="svc__text">One page, one goal: we build landing pages that lead visitors directly to an enquiry, a booking or a purchase – with a clear message, strong arguments and a structure that convinces.</p>
-          <a class="svc__action" href="landing-pages.html"><span class="round" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Learn more</a>
-        </div></div>
-      </article>
-      <article class="svc__item">
-        <div class="svc__fill"></div>
-        <div class="svc__art" aria-hidden="true" style="--glow:rgba(110,110,255,.5)"><div class="svc__glow"></div><svg viewBox="0 0 600 340" fill="none" stroke="url(#svc-grad-3)" stroke-width="1.4" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="svc-grad-3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a5cf0"/><stop offset=".5" stop-color="#8f9cff"/><stop offset="1" stop-color="#d4d9ff"/></linearGradient></defs><path d="M60 340 250 140l70 80 70-120 190 240"/><path d="M110 340 250 190l70 75 70-115 150 190"/><path d="M160 340l90-100 70 70 70-110 110 140"/><path d="M390 100V30"/><path d="M390 30h44l-12 12 12 12h-44"/><path d="M180 300l60-40 60 20 70-60 80-30"/><circle cx="450" cy="190" r="4"/></svg></div>
-        <div class="svc__head"><div class="svc__num"></div><h3 class="svc__title">Search engine optimization (SEO)</h3></div>
-        <div class="svc__acc"><div class="svc__body">
-          <p class="svc__text">The best website is of no use if nobody can find it. We optimize technology, content and structure so that you appear on Google where your customers are searching – right at the top.</p>
-          <a class="svc__action" href="seo.html"><span class="round" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>Learn more</a>
-        </div></div>
-      </article>
-    </div>
-  </section>
-
-
-  <!-- ===================== WIE WIR ARBEITEN =====================
-       Aufbau nach linksderisar.com („Arbeit, die man messen kann.“): Abschnitt bleibt stehen,
-       die vier großen Kacheln laufen beim Scrollen nach links weiter. Rechts in jeder Kachel
-       eine kleine Animation zum Schritt. Die frühere Seilbahn liegt in archiv/gondel-ablauf.html. -->
-  <section class="hw" id="ablauf" aria-labelledby="hw-title">
-    <div class="wrap hw__head">
-      <div><span class="tag">03 — Process</span><h2 class="hw__title" id="hw-title" data-split>How we work.</h2></div>
-      <p class="hw__lead">Four steps from the first conversation to the finished website – with dedicated contacts and clear progress updates.</p>
-    </div>
-    <div class="hw__wrap" data-hw>
-      <div class="hw__sticky">
-        <div class="hw__track">
-        <article class="hw-panel" data-hw-panel>
-          <div class="hw-panel__copy">
-            <p class="hw-panel__cap">Step 01 · Valley station</p>
-            <h3 class="hw-panel__title">Initial consultation &amp; analysis</h3>
-            <p class="hw-panel__text">We get to know you, your business and your goals – and look at where your online presence stands today.</p>
-            <ul class="hw-panel__tags"><li>Goals</li><li>Target audience</li><li>Current state</li></ul>
+  <!-- ===================== KI-ASSISTENT =====================
+       Das Fragefeld kommt aus dem bisherigen FAQ-Abschnitt (gleiches Markup, gleiche
+       Funktion aus ../assets/site.js): Die Frage wandert nach assistent.html und wird dort
+       sofort beantwortet. Links schweben glänzende Symbole in einer leichten 3D-Umlaufbahn. -->
+  <section class="s-abschnitt s-ki" id="ki-assistent" aria-label="AI assistant">
+    <div class="s-wrap">
+      <div class="s-ki__flaeche">
+        <div class="s-ki__bild" aria-hidden="true">
+          <div class="s-orbit">
+            <div class="s-orbit__mitte"><svg class="s-sym"><use href="#s-chat"/></svg></div>
+            <div class="s-orbit__ring">
+              <span style="--a:0deg"><svg class="s-sym"><use href="#s-lupe"/></svg></span>
+              <span style="--a:120deg"><svg class="s-sym"><use href="#s-gipfel"/></svg></span>
+              <span style="--a:240deg"><svg class="s-sym"><use href="#s-browser"/></svg></span>
+            </div>
           </div>
-          <div class="hw-panel__media" aria-hidden="true"><div class="hw-ui hw-call"><div class="hw-ui__bar"><i></i><i></i><i></i><span>Initial consultation · Video call</span></div>
-      <div class="hw-call__tiles">
-        <div class="hw-call__tile hw-call__tile--a"><span class="hw-call__av">wg</span><span class="hw-call__name">webgipfel</span><span class="hw-wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="hw-call__tile hw-call__tile--b"><span class="hw-call__av hw-call__av--you">You</span><span class="hw-call__name">Your company</span><span class="hw-wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-      </div>
-      <div class="hw-call__notes"><p>Notes</p>
-        <div class="hw-note" style="--i:0"><b></b><span>Goal: more enquiries via the website</span></div>
-        <div class="hw-note" style="--i:1"><b></b><span>Target audience: businesses in the region</span></div>
-        <div class="hw-note" style="--i:2"><b></b><span>Current state: website slow, hard to find</span></div>
-      </div>
-      <span class="hw-call__live"><i></i>live</span>
-    </div></div>
-        </article>
-        <article class="hw-panel hw-panel--dark" data-hw-panel>
-          <div class="hw-panel__copy">
-            <p class="hw-panel__cap">Step 02 · Middle station</p>
-            <h3 class="hw-panel__title">Concept &amp; design</h3>
-            <p class="hw-panel__text">We develop the structure, content and design of your website – tailored to your brand and your customers.</p>
-            <ul class="hw-panel__tags"><li>Structure</li><li>Content</li><li>Design</li></ul>
-          </div>
-          <div class="hw-panel__media" aria-hidden="true"><div class="hw-ui hw-design"><div class="hw-ui__bar"><i></i><i></i><i></i><span>Concept · Home page</span></div>
-      <div class="hw-design__canvas">
-        <i class="hw-wf hw-wf--nav"></i>
-        <div class="hw-wf hw-wf--hero"><i></i><i></i><i></i></div>
-        <div class="hw-design__cards"><i class="hw-wf" style="--i:0"></i><i class="hw-wf" style="--i:1"></i><i class="hw-wf" style="--i:2"></i></div>
-        <svg class="hw-cursor" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L9 21 Z" fill="#0e1a2b" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="hw-design__tools">
-        <span class="hw-sw" style="--c:#0f3466;--i:0"></span><span class="hw-sw" style="--c:#1f5aa6;--i:1"></span><span class="hw-sw" style="--c:#9fc4ff;--i:2"></span><span class="hw-sw" style="--c:#e9f0f9;--i:3"></span>
-        <span class="hw-aa">Aa</span>
-      </div>
-    </div></div>
-        </article>
-        <article class="hw-panel" data-hw-panel>
-          <div class="hw-panel__copy">
-            <p class="hw-panel__cap">Step 03 · Mountain station</p>
-            <h3 class="hw-panel__title">Development</h3>
-            <p class="hw-panel__text">We code your website cleanly and efficiently, optimize it for Google and test it on every device.</p>
-            <ul class="hw-panel__tags"><li>Our own code</li><li>Built for Google</li><li>Every device</li></ul>
-          </div>
-          <div class="hw-panel__media" aria-hidden="true"><div class="hw-ui hw-code"><div class="hw-ui__bar"><i></i><i></i><i></i><span>index.html</span></div>
-      <div class="hw-code__body">
-        <div class="hw-code__lines">
-          <i style="--i:0;--w:52%;--c:#1f5aa6;--x:0"></i><i style="--i:1;--w:70%;--c:#9aa6b8;--x:1"></i><i style="--i:2;--w:46%;--c:#2c8a6a;--x:1"></i><i style="--i:3;--w:64%;--c:#9aa6b8;--x:2"></i><i style="--i:4;--w:38%;--c:#c2723a;--x:2"></i><i style="--i:5;--w:58%;--c:#9aa6b8;--x:1"></i><i style="--i:6;--w:30%;--c:#1f5aa6;--x:0"></i><i style="--i:7;--w:66%;--c:#9aa6b8;--x:1"></i><i style="--i:8;--w:44%;--c:#2c8a6a;--x:1"></i>
         </div>
-        <div class="hw-code__side">
-          <div class="hw-ring-wrap"><svg class="hw-ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#e9f0f9" stroke-width="7"/><circle class="hw-ring__v" cx="40" cy="40" r="32" fill="none" stroke="#2c8a6a" stroke-width="7" stroke-linecap="round" pathLength="100" transform="rotate(-90 40 40)"/></svg>
-<b class="hw-ring__n">100</b></div><span class="hw-ring__l">Load time</span>
-          <div class="hw-dev"><i class="hw-dev__d"></i><i class="hw-dev__t"></i><i class="hw-dev__p"></i></div>
-        </div>
-      </div>
-    </div></div>
-        </article>
-        <article class="hw-panel hw-panel--dark" data-hw-panel>
-          <div class="hw-panel__copy">
-            <p class="hw-panel__cap">Step 04 · Summit</p>
-            <h3 class="hw-panel__title">Launch</h3>
-            <p class="hw-panel__text">Your website goes live – and we remain available for updates, analysis and the next summit.</p>
-            <ul class="hw-panel__tags"><li>Go-live</li><li>Analysis</li><li>Updates</li></ul>
-          </div>
-          <div class="hw-panel__media" aria-hidden="true"><div class="hw-ui hw-launch"><div class="hw-ui__bar"><i></i><i></i><i></i><span>Publish</span></div>
-      <div class="hw-launch__url"><span class="hw-lock"></span><span class="hw-launch__type">www.your-site.com</span><span class="hw-launch__go">Live</span></div>
-      <div class="hw-launch__prog"><i></i></div>
-      <div class="hw-launch__chart"><p>Visitors · first week</p>
-        <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path class="hw-launch__area" d="M0 112 L40 104 L80 98 L120 84 L160 78 L200 58 L240 46 L300 20 L300 120 L0 120Z"/><path class="hw-launch__line" pathLength="100" d="M0 112 L40 104 L80 98 L120 84 L160 78 L200 58 L240 46 L300 20"/></svg>
-        <span class="hw-launch__dot"></span>
-      </div>
-    </div></div>
-        </article>
-        </div>
-        <div class="wrap hw__foot" aria-hidden="true"><span class="hw__count">01 / 04</span><span class="hw__bar"><i></i></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FAQ ===================== -->
-  <section class="section wrap faq-section" id="faq">
-      <!-- FAQ nach dem Vorbild von cuberto.com: große Überschrift, Linien zeichnen sich
-           und federn wie Saiten unter der Maus, Antworten klappen weich auf -->
-      <div class="faq">
-        <div class="faq__head">
-          <span class="tag">04 — FAQ</span>
-          <h2 class="faq__title" data-split>Frequently asked questions</h2>
-        </div>
-        <!-- KI-Assistent: Besucher stellen eine eigene Frage. Die Antwort kommt von
-             api/frage.js (Claude) und wird in assets/site.js Stück für Stück eingesetzt.
-             Die festen Fragen darunter bleiben, an ihnen hängt das FAQPage-Markup.
-             Der Block ist zunächst hidden und wird vom Skript eingeblendet: Ohne JavaScript
-             würde das Formular die Frage sonst in die Adresse schreiben. Kommt er ins Bild,
-             setzt das Skript die Klasse „in“: Die Kachel baut sich gestaffelt auf, und ein
-             blauer Schein wischt einmal über die Umrandung des Feldes. Solange das Feld
-             leer ist, tippen sich darin Beispielfragen von selbst: Sie stehen an .ask__demo,
-             mit „|“ getrennt. Kurz halten (höchstens rund 35 Zeichen), sonst werden sie
-             auf schmalen Bildschirmen abgeschnitten. -->
+        <div class="s-ki__feld">
         <div class="ask" data-ask data-state="leer" hidden>
           <div class="ask__intro">
-            <span class="tag ask__tag">AI assistant</span>
+            <span class="tag ask__tag">03 — AI assistant</span>
             <h3 class="ask__title"><span class="line"><span>Your question.</span></span> <span class="line"><span>Answered instantly.</span></span></h3>
           </div>
           <div class="ask__main">
@@ -567,6 +450,24 @@
             </div>
           </div>
           <p class="ask__hint" id="ask-hinweis">Please do not enter personal data. <a href="datenschutz.html#ki-assistent">Privacy policy</a></p>
+        </div>
+          <div class="s-ki__mehr">
+            <a class="s-ki__faq" href="#faq">Read frequently asked questions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="s-abschnitt s-faq" id="faq" aria-labelledby="s-faq-titel">
+    <div class="s-wrap">
+      <!-- FAQ nach dem Vorbild von cuberto.com: große Überschrift, Linien zeichnen sich
+           und federn wie Saiten unter der Maus, Antworten klappen weich auf -->
+      <div class="faq">
+        <div class="faq__head">
+          <span class="tag">04 — FAQ</span>
+          <h2 class="s-titel" id="s-faq-titel">Frequently asked <em>questions.</em></h2>
         </div>
         <div class="faq__items">
         <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
@@ -597,10 +498,10 @@
         <div class="faq__divider" aria-hidden="true"><svg preserveAspectRatio="none"><path d="M0,100 Q500,100 1000,100"/></svg></div>
         </div>
       </div>
+    </div>
   </section>
 
-
-  <!-- ===================== PANEL: FOOTER ===================== -->
+  <!-- ===================== FOOTER ===================== -->
   <section class="panel panel--footer" id="kontakt">
     <div class="wrap">
       <!-- Abschluss wie auf About und Leistungen: mittig auf Blau, darunter direkt das Panorama -->
@@ -640,7 +541,9 @@
   </section>
 </main>
 
-<script src="../assets/consent.js?v=2"></script>
+<script src="../assets/consent.js?v=4"></script>
 <script src="../assets/site.js?v=202612091"></script>
+<script src="../assets/start.js?v=6" defer></script>
+<script type="module" src="../assets/logo3d.js?v=3"></script>
 </body>
 </html>

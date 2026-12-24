@@ -550,3 +550,7 @@
 }
 @media (min-width: 900px) and (min-height: 640px) { .s-projekte .s-stapel__karte { top: calc(9.6rem + var(--i) * var(--stufe)); } }
 @media (prefers-reduced-motion: reduce) { .s-projekte .s-stapel__karte { transform: none; } }
+
+/* FAQ auf der englischen Startseite (deutsch: eigene Seite faq.html) */
+.s-faq .faq__head { margin-bottom: 4rem; }
+.s-faq .s-titel { margin-top: 2rem; }
