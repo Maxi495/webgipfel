@@ -105,38 +105,40 @@
     // Filme in den Karten „3D“ und „Logo & Inhalte“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
     const clips = [...liste.querySelectorAll('[data-clip]')].map((film) => ({ film, karte: film.closest('.s-stapel__karte'), da: false }));
     const abspielen = () => clips.forEach(({ film, karte, da }) => {
-      // der ganze Film (data-ganz) beginnt erst, wenn die Karte da ist, und jedes Mal von vorne
+      const p = +(karte.style.getPropertyValue('--p') || 1), q = +(karte.style.getPropertyValue('--q') || 0);
+      // der ganze Film (data-ganz) beginnt erst, wenn die Karte da ist, und jedes Mal von vorne; der Ton blendet beim Scrollen ein und aus
       const ganz = 'ganz' in film.dataset;
-      const an = film === document.fullscreenElement || (da && +(karte.style.getPropertyValue('--q') || 0) < .9 && (!ganz || +(karte.style.getPropertyValue('--p') || 1) > .7));
+      const an = da && q < .9 && (!ganz || p > .7);
+      if (ganz) film.volume = Math.min(1, Math.max(0, (p - .7) / .3)) * (1 - q);
       if (an === !film.paused) return;
       if (!an) { film.pause(); if (ganz) film.currentTime = 0; return; }
-      starten(film);
+      if (!film.src) film.src = (film.clientWidth < film.clientHeight * 1.45 && film.dataset.clipKlein) || film.dataset.clip;
+      if (ganz) return laut(film);
+      film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
     });
-    const starten = (film) => {
-      if (!film.src) film.src = (film.clientWidth < 500 && film.dataset.clipKlein) || film.dataset.clip;
-      return film.play().then(() => film.parentElement.classList.add('ist-film')).catch(() => {});
-    };
-    // Orbit-Film: Ton und Großansicht. Mit Ton läuft er einmal ganz durch, danach stumm weiter
-    const kino = liste.querySelector('.s-stapel__kino');
-    if (kino) {
-      const film = kino.querySelector('video'), knopf = kino.querySelector('[data-ton]'), text = knopf.querySelector('span');
-      const ton = (an) => {
-        film.muted = !an;
-        film.loop = !an;
-        knopf.setAttribute('aria-pressed', an);
-        text.textContent = an ? text.dataset.aus : text.dataset.an;
-        if (an) film.currentTime = 0;
-        return starten(film);
-      };
-      knopf.addEventListener('click', () => ton(film.muted));
-      film.addEventListener('click', () => { if (!film.controls) ton(film.muted); });
-      film.addEventListener('ended', () => { ton(false); });
-      kino.querySelector('[data-gross]').addEventListener('click', () => {
-        if (film.muted) ton(true);
-        if (film.requestFullscreen) film.requestFullscreen().catch(() => {});
-        else if (film.webkitEnterFullscreen) film.readyState ? film.webkitEnterFullscreen() : film.addEventListener('loadedmetadata', () => film.webkitEnterFullscreen(), { once: true });
+    // Ton: Browser erlauben ihn erst, wenn auf der Seite einmal geklickt oder getippt wurde (auch im Cookie-Fenster).
+    // Bis dahin läuft der Film stumm, beim ersten Klick irgendwo kommt der Ton dazu. Klick auf den Film schaltet ihn aus und an.
+    let stumm = false;
+    const laut = (film) => {
+      const zeigen = () => film.parentElement.classList.add('ist-film');
+      film.muted = stumm;
+      return film.play().then(zeigen).catch((f) => {
+        if (f.name !== 'NotAllowedError') return;
+        film.muted = true;
+        return film.play().then(zeigen).catch(() => {});
       });
-      document.addEventListener('fullscreenchange', () => { film.controls = document.fullscreenElement === film; abspielen(); });
+    };
+    const orbit = liste.querySelector('[data-ganz]');
+    if (orbit) {
+      const umschalten = () => { stumm = !orbit.muted; laut(orbit); };
+      orbit.addEventListener('click', umschalten);
+      orbit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(); } });
+      const geste = (e) => {
+        if (e.target === orbit || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+        if (!orbit.src) orbit.load(); // Safari merkt sich die Erlaubnis je Film
+        else if (!orbit.paused && orbit.muted && !stumm) laut(orbit);
+      };
+      ['click', 'touchend', 'keydown'].forEach((n) => document.addEventListener(n, geste, { capture: true, passive: true }));
     }
     const wache = new IntersectionObserver((es) => {
       es.forEach((e) => { clips.find((c) => c.film === e.target).da = e.isIntersecting; });
