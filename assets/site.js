@@ -412,7 +412,7 @@ if (matchMedia('(pointer: fine)').matches) {
   addEventListener('mousedown', () => cur.classList.add('-active'));
   addEventListener('mouseup', () => cur.classList.remove('-active'));
   (function loop(){ cx += (x-cx)*.18; cy += (y-cy)*.18; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); })();
-  const set = s => { cur.classList.remove('-pointer','-opaque','-hidden'); if (s) cur.classList.add('-'+s); };
+  const set = s => { cur.classList.remove('-pointer','-opaque','-hidden','-ansehen'); if (s) cur.classList.add('-'+s); };
   document.addEventListener('mouseover', e => {
     const t = e.target.closest('[data-cursor], a, button, label');
     set(t ? (t.dataset.cursor || 'pointer') : null);

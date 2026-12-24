@@ -522,34 +522,62 @@
 @keyframes rv-lh-ftitel { 0%, 86% { opacity: 0; transform: translateY(5cqw); } 90%, 100% { opacity: 1; transform: none; } }
 
 /* =====================================================================
-   Stapel der Designprojekte: immer eine Karte im Mittelpunkt. Jede Karte
-   bleibt oben stehen, die nächste schiebt sich darüber; ihre Oberkante
-   sitzt je eine Stufe tiefer. start.js lässt verdeckte Karten zurücktreten.
+   Designprojekte im versetzten Raster, nach exoape.com: vier Kachelgrößen
+   auf zwölf Spalten, viel Weiß, darüber ein großes Wort. Alle Maße in --e
+   (1 % der Fensterbreite, ab 1920 px fest). start.js lässt die Kacheln beim
+   Scrollen von rechts hereingleiten; 2 und 4 laufen in eigenem Tempo.
    ===================================================================== */
-.s-stapel { --stufe: 1.2rem; grid-column: 1 / -1; min-width: 0; display: flex; flex-direction: column; gap: 3.2rem; }
-.s-projekte .s-stapel__karte { position: relative; padding: 2rem; border-radius: 3.2rem; background: #F4F6F9;
-  box-shadow: 0 0 0 1px #E4E8EE, 0 -1.2rem 3rem -2.2rem rgba(26,35,51,.14); }
-.s-projekte .s-stapel__karte .card__preview { border-radius: 2.2rem; }
-.s-projekte .s-stapel__karte .card__meta { margin-top: 2rem; padding: 0 .8rem .8rem; }
-.s-stapel__nr { font-size: 1.4rem; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--s-dunkel); }
-.s-stapel__nr i { font-style: normal; color: var(--s-text-leise); }
-.s-stapel__karte::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: #fff; opacity: calc(var(--weg, 0) * .55); pointer-events: none; }
-/* genug Höhe: Karten bleiben stehen und werden überdeckt */
-@media (min-height: 640px) {
-  .s-projekte .s-stapel__karte { position: sticky; top: calc(8rem + var(--i) * var(--stufe)); margin-bottom: calc((3 - var(--i)) * var(--stufe)); /* hält die Stufen auch am Ende des Stapels */
-    transform: scale(calc(1 - var(--weg, 0) * .05)); transform-origin: 50% 0; }
+.s-projekte { overflow-x: clip; }
+.s-projekte .work-grid > .s-raster { --e: 1vw; grid-column: 1 / -1; min-width: 0; position: relative; margin: 4rem 0 2.4rem; }
+.s-raster__wort { margin: 0 0 2.4rem; padding-bottom: .18em; overflow: clip; font-size: 12vw; font-weight: 500; line-height: 1; letter-spacing: -.055em; white-space: nowrap; color: var(--s-dunkel); }
+.s-raster__wort > span { display: block; transform-origin: 0 0; }
+.s-raster.ist-bereit .s-raster__wort > span { opacity: 0; transform: translateY(100%) rotate(7deg); }
+.s-raster.ist-da .s-raster__wort > span { opacity: 1; transform: none; transition: transform 1.5s var(--s-weich), opacity 1.5s var(--s-weich); }
+.s-raster__gitter { display: grid; gap: 4.8rem; }
+.s-raster__label { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.6rem; font-size: 1.4rem; font-weight: 500; color: var(--s-dunkel); }
+.s-raster__label::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--s-blau); }
+.s-raster__text { margin: 0; max-width: 34rem; font-size: 1.9rem; line-height: 1.35; letter-spacing: -.01em; color: var(--s-dunkel); }
+.s-projekte .s-kachel { min-width: 0; will-change: transform; }
+.s-projekte .s-kachel .card__preview, .s-projekte .s-kachel:hover .card__preview { border-radius: 0; transform: translateZ(0); }
+/* Ladehof: Die weißen Bilder des Showreels verschwänden auf der weißen Seite, hier im Hellgrau des Projekts */
+.s-kachel .rv-lh-s1, .s-kachel .rv-lh-s5 { background: #e7ece6; }
+.s-kachel__zeile { margin: 0; padding-top: 1.3rem; overflow: clip; font-size: 1.4rem; font-weight: 400; line-height: 1.5; color: var(--s-text-leise); }
+.s-kachel__zeile > span { display: block; transform-origin: 0 0; }
+.s-kachel__zeile strong { font-weight: 600; color: var(--s-dunkel); }
+/* Mit der Maus: Die Zeile erscheint erst beim Überfahren, am Handy steht sie immer da */
+@media (hover: hover) and (pointer: fine) {
+  .s-kachel__zeile > span { opacity: 0; transform: translateY(100%) rotate(5deg); transition: transform .8s var(--s-weich), opacity .5s; }
+  .s-kachel:hover .s-kachel__zeile > span, .s-kachel:focus-visible .s-kachel__zeile > span { opacity: 1; transform: none; }
 }
-@media (min-width: 900px) {
-  .s-stapel { --stufe: 1.6rem; gap: 6.4rem; }
-  .s-projekte .s-stapel__karte { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6rem; padding: 3.2rem 3.2rem 3.2rem 6.4rem; border-radius: 4rem; }
-  .s-projekte .s-stapel__karte .card__preview { order: 2; width: min(52rem, 44vw, calc((100vh - 21rem) * .869)); min-width: 32rem; border-radius: 2.8rem; }
-  .s-projekte .s-stapel__karte .card__meta { order: 1; margin: 0; padding: 0; gap: 2rem; }
-  .s-projekte .s-stapel__karte .card__title { font-size: clamp(4.4rem, 5vw, 7.6rem); line-height: 1; letter-spacing: -.045em; }
-  .s-stapel__nr { font-size: 1.8rem; }
-  .s-stapel__karte .s-karte__knopf { min-height: 5.6rem; padding: 0 2.4rem; font-size: 1.6rem; margin-top: 1.2rem; }
+@media (min-width: 768px) {
+  .s-projekte .work-grid > .s-raster { --e: min(1vw, 19.2px); width: calc(var(--e) * 83.333); margin: calc(var(--e) * 9) 0 calc(var(--e) * 8) calc(50% - var(--e) * 41.667); }
+  .s-raster__wort { margin: 0 0 calc(var(--e) * 5) calc(var(--e) * 6.6); font-size: calc(var(--e) * 10); }
+  .s-raster__gitter { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 calc(var(--e) * 2.222); align-items: start; }
+  .s-raster__seite { grid-area: 1 / 9 / 2 / 13; }
+  .s-raster__label { font-size: max(1.4rem, var(--e) * .972); margin-bottom: calc(var(--e) * 2.4); }
+  .s-raster__text { max-width: none; font-size: max(1.7rem, var(--e) * 1.667); line-height: 1.333; }
+  .s-kachel__zeile { padding-top: calc(var(--e) * .9); font-size: max(1.3rem, var(--e) * .972); white-space: nowrap; }
+  .s-kachel:nth-of-type(1) { grid-area: 1 / 2 / 2 / 8; }
+  .s-kachel:nth-of-type(2) { grid-area: 1 / 9 / 2 / 13; margin-top: calc(var(--e) * 25); }
+  .s-kachel:nth-of-type(3) { grid-area: 2 / 6 / 3 / 11; margin-top: calc(var(--e) * 10.7); }
+  .s-kachel:nth-of-type(4) { grid-area: 3 / 2 / 4 / 5; margin-top: calc(var(--e) * -9.3); }
+  .s-kachel:nth-of-type(4) .s-kachel__zeile { width: calc(var(--e) * 32); } /* kleinste Kachel: Zeile darf breiter sein */
 }
-@media (min-width: 900px) and (min-height: 640px) { .s-projekte .s-stapel__karte { top: calc(9.6rem + var(--i) * var(--stufe)); } }
-@media (prefers-reduced-motion: reduce) { .s-projekte .s-stapel__karte { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .s-kachel__zeile > span { transition: none; } }
+
+/* Mauszeiger über einer Designprojekt-Kachel: Kreis mit Wort statt Punkt */
+.cursor::after { content: "Ansehen"; position: absolute; top: 0; left: 0; translate: -50% -50%; font-size: 1.4rem; font-weight: 500; color: #fff; opacity: 0; transition: opacity .2s; }
+.cursor:lang(en)::after { content: "View"; }
+.cursor.-ansehen { mix-blend-mode: normal; }
+.cursor.-ansehen::before { transform: scale(.94); background: rgba(26, 35, 51, .78); }
+.cursor.-ansehen::after { opacity: 1; }
+
+/* Klick auf ein Designprojekt: Die Startseite gibt sich für den Übergang frei,
+   den Ablauf beschreibt assets/uebergang.css auf der Projektseite */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { view-transition-name: startseite; }
+}
 
 /* FAQ auf der englischen Startseite (deutsch: eigene Seite faq.html) */
 .s-faq .faq__head { margin-bottom: 4rem; }

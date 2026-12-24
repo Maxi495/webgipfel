@@ -1,0 +1,18 @@
+/* =====================================================================
+   Übergang von der webgipfel-Startseite zu einem Designprojekt, nach exoape.com:
+   Die Projektseite schiebt sich schräg von unten herein und dreht sich gerade,
+   die Startseite kippt nach oben weg und wird dunkel.
+   Eingebunden nur auf den Projektseiten. Browser ohne seitenübergreifende
+   View Transitions laden die Seite ganz normal.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { view-transition-name: projekt; }
+  ::view-transition { background: #0D0E13; }
+  ::view-transition-group(projekt) { animation: wg-kante .96s cubic-bezier(.5, 0, 0, 1) both; }
+  ::view-transition-new(projekt) { animation: wg-herein .96s cubic-bezier(.5, 0, 0, 1) both; }
+  ::view-transition-old(startseite) { animation: wg-weg .96s cubic-bezier(.5, 0, 0, 1) both; }
+}
+@keyframes wg-kante { from { clip-path: polygon(0 100%, 100% 110%, 100% 110%, 0 110%); } to { clip-path: polygon(0 0, 100% 0, 100% 110%, 0 110%); } }
+@keyframes wg-herein { from { transform: translateY(50vh) rotate(7deg) scale(1.3); } to { transform: none; } }
+@keyframes wg-weg { from { transform: none; opacity: 1; } to { transform: translateY(-50vh) rotate(-7deg) scale(1.3); opacity: 0; } }

@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
-<link rel="stylesheet" href="assets/start.css?v=25">
+<link rel="stylesheet" href="assets/start.css?v=26">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -31,6 +31,9 @@
   <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/">
   <!-- /Teilen-Vorschau -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "webgipfel", "url": "https://www.webgipfel.com/", "description": "Webdesign München: webgipfel gestaltet individuelle Webseiten, Landing Pages und SEO für Handwerk, Gastro und Mittelstand – mit eigenem Code.", "email": "webgipfel51@gmail.com", "image": "https://www.webgipfel.com/assets/og-webgipfel.jpg", "areaServed": {"@type": "City", "name": "München"}, "foundingDate": "2024", "founder": [{"@type": "Person", "name": "Maximilian Pfeiffer"}, {"@type": "Person", "name": "Aleksandar Djukic"}], "knowsAbout": ["Webdesign", "Landing Pages", "Suchmaschinenoptimierung"], "address": {"@type": "PostalAddress", "streetAddress": "Seitzstraße 23", "postalCode": "80538", "addressLocality": "München", "addressCountry": "DE"}}</script>
+<!-- Klick auf ein Designprojekt: Projektseite schiebt sich herein (assets/uebergang.css). Auf dem Rückweg kein Effekt. -->
+<script>addEventListener('pagereveal', (e) => { if (e.viewTransition) e.viewTransition.skipTransition(); });</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".s-kachel"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="nav-menu">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
@@ -173,14 +176,21 @@
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
-      <!-- Die vier Designprojekte als Stapel: je eine große Karte, die nächste schiebt sich beim
-           Scrollen über die vorige (start.css .s-stapel, start.js) -->
-      <div class="s-stapel">
+      <!-- Die vier Designprojekte im versetzten Raster nach exoape.com: vier Größen, viel Weiß. Die Kacheln
+           gleiten beim Scrollen von rechts an ihren Platz (start.css .s-raster, start.js). Beim Klick schiebt
+           sich die Projektseite schräg von unten herein (assets/uebergang.css) -->
+      <div class="s-raster">
+      <h3 class="s-raster__wort"><span>Designprojekte</span></h3>
+      <div class="s-raster__gitter">
+      <div class="s-raster__seite">
+        <p class="s-raster__label">Eigene Entwürfe</p>
+        <p class="s-raster__text">Vier Branchen, vier eigene Auftritte: frei entworfen, vollständig gebaut und zum Durchklicken.</p>
+      </div>
       <!-- Referenzprojekt 4: Kontorhaus  unter
            referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
            aus sechs Szenen mit denselben Schnitten und Übergängen, nur mit Kontorhaus-Bildern, -Farben
            und -Schrift. Läuft beim Überfahren (Maus) bzw. sobald sichtbar (Touch). -->
-      <a class="card s-stapel__karte" style="--i:0" href="referenzen/kontorhaus/" data-cursor="opaque">
+      <a class="card s-kachel" href="referenzen/kontorhaus/" data-cursor="ansehen">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="kr" data-reel aria-hidden="true">
             <div class="kr-scene kr-s1"><div class="kr-cam1">
@@ -223,18 +233,13 @@
             </div></div>
           </div>
         </div></div>
-        <div class="card__meta">
-          <span class="s-stapel__nr" aria-hidden="true">01<i>/04</i></span>
-          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Finanzen &amp; Steuer</span><span class="tag tag--secondary">Website</span></div>
-          <h3 class="card__title">Kontorhaus</h3>
-          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
-        </div>
+        <h4 class="s-kachel__zeile"><span><strong>Kontorhaus</strong> — Designprojekt, Finanzen &amp; Steuer</span></h4>
       </a>
       <!-- Referenzprojekt 3: SCHLOTZ  unter referenzen/schlotz/.
            Vorschau nach cuberto.com „Selected Work“ (PuntoPago): isometrisches Feld aus weißen Platten,
            darauf eine blaue Platte mit liegendem iPad. Alles CSS-3D; auf dem Bildschirm gleitet ein langer
            Screenshot der Website (GPU, flüssig) beim Überfahren hinunter und hinauf, die Kamera schwenkt leicht. -->
-      <a class="card s-stapel__karte" style="--i:1" href="referenzen/schlotz/" data-cursor="opaque">
+      <a class="card s-kachel" href="referenzen/schlotz/" data-cursor="ansehen">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--sz" data-reel aria-hidden="true">
             <div class="rv-szene rv-sz-s1">
@@ -258,18 +263,13 @@
             </div>
           </div>
         </div></div>
-        <div class="card__meta">
-          <span class="s-stapel__nr" aria-hidden="true">02<i>/04</i></span>
-          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Gastronomie</span><span class="tag tag--secondary">Onepager</span></div>
-          <h3 class="card__title">SCHLOTZ</h3>
-          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
-        </div>
+        <h4 class="s-kachel__zeile"><span><strong>SCHLOTZ</strong> — Designprojekt, Gastronomie</span></h4>
       </a>
       <!-- Referenzprojekt 1: Isarwave  unter referenzen/isarwave/.
            Vorschau 1:1 nach dem Anfang des Cuberto-Videos „Sweeping Corp of America“: Monitor groß
            angeschnitten, Kamera fährt in 1,85 s zurück und nach links (Monitor auf 80 %, wandert nach
            rechts, Raum geht links auf). Darauf läuft die Website als Video. -->
-      <a class="card s-stapel__karte" style="--i:2" href="referenzen/isarwave/" data-cursor="opaque">
+      <a class="card s-kachel" href="referenzen/isarwave/" data-cursor="ansehen">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--iw" data-reel aria-hidden="true">
             <div class="rv-szene rv-iw-s1" data-live>
@@ -296,18 +296,13 @@
             </div>
           </div>
         </div></div>
-        <div class="card__meta">
-          <span class="s-stapel__nr" aria-hidden="true">03<i>/04</i></span>
-          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Medizintechnik</span><span class="tag tag--secondary">Website</span></div>
-          <h3 class="card__title">Isarwave</h3>
-          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
-        </div>
+        <h4 class="s-kachel__zeile"><span><strong>Isarwave</strong> — Designprojekt, Medizintechnik</span></h4>
       </a>
       <!-- Referenzprojekt 2: Ladehof  unter referenzen/ladehof/.
            Vorschau nach dem Cuberto-Video „Qvino“ (5,47 s, neun Szenen, Schnitte gemessen):
            Handy schräg auf hellem Grund, gläsernes App-Icon, Seidenband im Dunkeln, QR-Scan an der Säule.
            Inhalt, Farben, Schrift und Marke von Ladehof. Läuft beim Überfahren bzw. sobald sichtbar. -->
-      <a class="card s-stapel__karte" style="--i:3" href="referenzen/ladehof/" data-cursor="opaque">
+      <a class="card s-kachel" href="referenzen/ladehof/" data-cursor="ansehen">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--lh" data-reel aria-hidden="true">
             <div class="rv-szene rv-lh-s1"><p class="rv-lh__titel"><span class="rv-lh__w" style="--w:0"><span>Du</span></span> <span class="rv-lh__w" style="--w:1"><span>zahlst</span></span> <span class="rv-lh__w" style="--w:2"><span>zu</span></span> <span class="rv-lh__w" style="--w:3"><span>viel</span></span> <span class="rv-lh__w" style="--w:4"><span>fürs</span></span> <span class="rv-lh__w" style="--w:5"><span>Laden.</span></span></p></div>
@@ -333,13 +328,9 @@
             </div>
           </div>
         </div></div>
-        <div class="card__meta">
-          <span class="s-stapel__nr" aria-hidden="true">04<i>/04</i></span>
-          <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">E-Mobilität</span><span class="tag tag--secondary">Website</span></div>
-          <h3 class="card__title">Ladehof</h3>
-          <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
-        </div>
+        <h4 class="s-kachel__zeile"><span><strong>Ladehof</strong> — Designprojekt, E-Mobilität</span></h4>
       </a>
+      </div>
       </div>
       <!-- Anfrage mitten auf der Seite: schließt das Raster als sechste Kachel ab (Handy: direkt nach den Projekten) -->
       <div class="work-cta fade-up">
@@ -519,9 +510,9 @@
 </main>
 
 <script src="assets/consent.js?v=4"></script>
-<script src="assets/site.js?v=202612091"></script>
+<script src="assets/site.js?v=202612241"></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
-<script src="assets/start.js?v=6" defer></script>
+<script src="assets/start.js?v=7" defer></script>
 <script type="module" src="assets/logo3d.js?v=3"></script>
 </body>
 </html>
