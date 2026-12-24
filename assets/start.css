@@ -274,7 +274,7 @@
 .rv .rv-szene:first-child { opacity: 1; }
 .rv p { margin: 0; }
 .rv-handy-bild { position: absolute; left: 0; top: 13cqw; width: 100%; height: auto; }
-@media (prefers-reduced-motion: reduce) { .rv.is-playing * { animation: none !important; } .rv-iw__rahmen { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rv.is-playing * { animation: none !important; } }
 
 /* ---- SCHLOTZ: Sticker, Schlauch, fette Anton-Schrift, die Sorten als Kartenfächer ---- */
 .rv--sz { background: #dcebff; font-family: "KR Sans", var(--ds-font); color: #111; }
@@ -331,60 +331,11 @@
   background: linear-gradient(180deg, #eef0f3 0%, #c3c7cd 45%, #8e9299 100%); box-shadow: 0 2.4cqw 5cqw rgba(0,0,0,.5); }
 .kr .kr-laptop__keys::after { content: ""; position: absolute; left: 41%; right: 41%; top: 0; height: 45%; border-radius: 0 0 1.2cqw 1.2cqw; background: linear-gradient(#9ea2a8, #c9ccd1); }
 
-/* ---- Isarwave: schnelles Showreel, sechs Szenen in 6 s mit harten Schnitten.
-   1 echtes Partikel-Gehirn mit schnellem Heranzoomen · 2 Partikel-Explosion ·
-   3 EEG-Linien und „72 h“ · 4 Partikel-Ring als 3D-Band · 5 Zahlen im Schnitt · 6 Logo ---- */
-.rv--iw { background: #000; color: #fff; font-family: "KR Sans", var(--ds-font); }
-.rv-iw-s1 { background: #000; transform-origin: 50% 32%; }
-.rv-iw__bild { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
-.rv-iw__rahmen { position: absolute; left: 0; top: 0; width: 600px; height: 690px; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; background: #000; }
-[data-live].ist-geladen .rv-iw__rahmen { opacity: 1; }
-.rv-iw-s2 { background: radial-gradient(40% 40% at 50% 45%, #2a1f6b 0%, #000 70%); }
-.rv-iw__funken i { position: absolute; left: 50%; top: 45%; width: var(--g); aspect-ratio: 1; margin: calc(var(--g) / -2); background: var(--f); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 0; }
-.rv-iw-s3 { background: radial-gradient(90% 70% at 30% 40%, #1d1546 0%, #07050f 70%); }
-.rv-iw__eeg { position: absolute; left: 0; top: 10%; width: 100%; height: 50%; }
-.rv-iw__eeg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.rv-iw__gross { position: absolute; left: 6%; bottom: 4%; font-size: 34cqw; font-weight: 300; line-height: 1; letter-spacing: -.06em; }
-.rv-iw-s4 { background: radial-gradient(70% 60% at 50% 50%, #17123a 0%, #000 75%); perspective: 220cqw; }
-.rv-iw__band { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(70deg); }
-.rv-iw__ring { position: absolute; transform-style: preserve-3d; }
-.rv-iw__ring i { position: absolute; left: -1.4cqw; top: -1.4cqw; width: 2.8cqw; height: 2.8cqw; background: var(--f); clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: rotate(var(--a)) translateX(34cqw) rotate(calc(-1 * var(--a))) rotateX(-70deg); }
-.rv-iw__klein { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-size: 4cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f5b83d; }
-.rv-iw-s5 { background: #000; }
-.rv-iw__zahl { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2cqw; opacity: 0; }
-.rv-iw__zahl b { font-size: 30cqw; font-weight: 300; line-height: .9; letter-spacing: -.06em; }
-.rv-iw__zahl span { font-size: 4cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #f5b83d; }
-.rv .rv-iw__zahl:first-child { opacity: 1; }
-.rv-iw-s6 { background: radial-gradient(60% 50% at 50% 50%, #2a1f6b 0%, #000 70%); }
-.rv-iw__marke { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 5cqw; font-size: 11cqw; font-weight: 400; letter-spacing: -.03em; }
-.rv-iw__marke svg { width: 30cqw; height: 30cqw; }
-.rv--iw.is-playing .rv-szene { animation: 6s infinite both; animation-timing-function: linear; }
-.rv--iw.is-playing .rv-iw-s1 { animation-name: rv-iw-1; } .rv--iw.is-playing .rv-iw-s2 { animation-name: rv-iw-2; } .rv--iw.is-playing .rv-iw-s3 { animation-name: rv-iw-3; }
-.rv--iw.is-playing .rv-iw-s4 { animation-name: rv-iw-4; } .rv--iw.is-playing .rv-iw-s5 { animation-name: rv-iw-5; } .rv--iw.is-playing .rv-iw-s6 { animation-name: rv-iw-6; }
-@keyframes rv-iw-1 { 0% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.5,0,.9,.6); } 21.9% { opacity: 1; transform: scale(1.5); } 22%, 99.9% { opacity: 0; } 100% { opacity: 1; transform: scale(1); } }
-@keyframes rv-iw-2 { 0%, 21.9% { opacity: 0; } 22%, 35.9% { opacity: 1; } 36%, 100% { opacity: 0; } }
-@keyframes rv-iw-3 { 0%, 35.9% { opacity: 0; } 36%, 53.9% { opacity: 1; } 54%, 100% { opacity: 0; } }
-@keyframes rv-iw-4 { 0%, 53.9% { opacity: 0; } 54%, 69.9% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes rv-iw-5 { 0%, 69.9% { opacity: 0; } 70%, 84.9% { opacity: 1; } 85%, 100% { opacity: 0; } }
-@keyframes rv-iw-6 { 0%, 84.9% { opacity: 0; } 85%, 99.8% { opacity: 1; } 100% { opacity: 0; } }
-.rv--iw.is-playing .rv-iw__funken i { animation: rv-iw-funke 6s infinite both; animation-delay: var(--v); }
-@keyframes rv-iw-funke { 0%, 22% { opacity: 1; transform: translate(0, 0) scale(.2); animation-timing-function: cubic-bezier(.1,.8,.2,1); } 34% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } 36%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
-.rv--iw.is-playing .rv-iw__eeg path { animation: rv-iw-linie 6s infinite both; }
-.rv--iw.is-playing .rv-iw__eeg path:nth-child(2) { animation-delay: .08s; } .rv--iw.is-playing .rv-iw__eeg path:nth-child(3) { animation-delay: .16s; }
-@keyframes rv-iw-linie { 0%, 36% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.3,0,.2,1); } 45%, 100% { stroke-dashoffset: 0; } }
-.rv--iw.is-playing .rv-iw__gross { animation: rv-iw-knall 6s infinite both; }
-@keyframes rv-iw-knall { 0%, 39% { opacity: 0; transform: scale(1.8); filter: blur(2cqw); animation-timing-function: cubic-bezier(.2,.9,.3,1); } 44% { opacity: 1; transform: scale(1); filter: blur(0); } 45% { transform: translate(-.8cqw, .6cqw); } 46% { transform: translate(.6cqw, -.4cqw); } 47%, 100% { opacity: 1; transform: none; } }
-.rv--iw.is-playing .rv-iw__ring { animation: rv-iw-drehen 6s infinite both; }
-@keyframes rv-iw-drehen { 0%, 54% { transform: rotateZ(0) scale(.4); animation-timing-function: cubic-bezier(.2,.8,.2,1); } 60% { transform: rotateZ(120deg) scale(1); animation-timing-function: linear; } 70%, 100% { transform: rotateZ(260deg) scale(1.05); } }
-.rv--iw.is-playing .rv-iw__zahl { animation: 6s infinite both; animation-timing-function: linear; }
-.rv--iw.is-playing .rv-iw__zahl:nth-child(1) { animation-name: rv-iw-z1; } .rv--iw.is-playing .rv-iw__zahl:nth-child(2) { animation-name: rv-iw-z2; } .rv--iw.is-playing .rv-iw__zahl:nth-child(3) { animation-name: rv-iw-z3; }
-@keyframes rv-iw-z1 { 0%, 69.9% { opacity: 0; } 70% { opacity: 1; transform: scale(1.25); } 74.9% { opacity: 1; transform: scale(1); } 75%, 100% { opacity: 0; } }
-@keyframes rv-iw-z2 { 0%, 74.9% { opacity: 0; } 75% { opacity: 1; transform: scale(1.25); } 79.9% { opacity: 1; transform: scale(1); } 80%, 100% { opacity: 0; } }
-@keyframes rv-iw-z3 { 0%, 79.9% { opacity: 0; } 80% { opacity: 1; transform: scale(1.25); } 84.9% { opacity: 1; transform: scale(1); } 85%, 100% { opacity: 0; } }
-.rv--iw.is-playing .rv-iw__marke svg { animation: rv-iw-logo 6s infinite both; }
-@keyframes rv-iw-logo { 0%, 85% { transform: scale(3) rotate(-60deg); opacity: 0; animation-timing-function: cubic-bezier(.2,.9,.3,1.2); } 91%, 100% { transform: none; opacity: 1; } }
-.rv--iw.is-playing .rv-iw__marke span { animation: rv-iw-name 6s infinite both; }
-@keyframes rv-iw-name { 0%, 88% { opacity: 0; letter-spacing: .4em; } 94%, 100% { opacity: 1; letter-spacing: -.03em; } }
+/* ---- Isarwave: Film aus der echten Seite. Darunter liegt sein erstes Bild, der Film blendet beim Start ein ---- */
+.rv--iw { background: #030206; }
+.rv--iw img, .rv--iw video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rv--iw video { opacity: 0; transition: opacity .5s ease; }
+.rv--iw.ist-film video { opacity: 1; transition-duration: .15s; }
 
 /* ---- Ladehof: schnelles Showreel, sechs Szenen in 6 s mit harten Schnitten.
    1 Überschrift knallt herein · 2 Preisbalken rasen · 3 Kamerafahrt in den Stecker ·
@@ -486,8 +437,6 @@
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 }
-/* Isarwave: Die echte Seite in der Kachel rückt unter dem Rand ein, damit keine Schrift darunter verschwindet */
-.s-kachel .rv--iw > [data-live] { inset: var(--p); }
 /* Ladehof: Die weißen Bilder des Showreels verschwänden auf der weißen Seite, hier im Hellgrau des Projekts */
 .s-kachel .rv-lh-s1, .s-kachel .rv-lh-s5 { background: #e7ece6; }
 .s-kachel__zeile { margin: 0; padding-top: 1.3rem; overflow: clip; font-size: 1.4rem; font-weight: 400; line-height: 1.5; color: var(--s-text-leise); }

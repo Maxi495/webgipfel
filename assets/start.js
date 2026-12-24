@@ -6,27 +6,29 @@
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (ruhig) return;
 
-  // Isarwave: die echte Seite läuft als Rahmen in der Karte, damit man das sich drehende
-  // Partikel-Gehirn sieht. Lädt erst, wenn die Karte in die Nähe kommt; skaliert auf die Kartenbreite.
-  document.querySelectorAll('[data-live]').forEach((box) => {
-    const rahmen = box.querySelector('iframe');
-    if (!rahmen) return;
-    const skalieren = () => { rahmen.style.transform = `scale(${box.clientWidth / 600})`; };
-    new ResizeObserver(skalieren).observe(box);
-    skalieren();
-    rahmen.addEventListener('load', () => {
-      try {
-        const st = rahmen.contentDocument.createElement('style');
-        st.textContent = 'html{scrollbar-width:none;overflow:hidden!important}::-webkit-scrollbar{display:none}';
-        rahmen.contentDocument.head.appendChild(st);
-      } catch (_) {}
-      setTimeout(() => box.classList.add('ist-geladen'), 600);
+  // Isarwave: Film in der Kachel. Lädt erst, wenn die Kachel in die Nähe kommt (am Handy die kleine Fassung),
+  // startet beim Überfahren von vorn und blendet danach zurück auf sein erstes Bild.
+  document.querySelectorAll('[data-film]').forEach((film) => {
+    const kachel = film.closest('.card'), rahmen = film.parentElement;
+    let drauf = false, halt = 0;
+    const laden = () => {
+      if (film.src) return;
+      film.src = matchMedia('(max-width: 767px)').matches ? film.dataset.filmKlein : film.dataset.film;
+      film.preload = 'auto';
+    };
+    kachel.addEventListener('mouseenter', () => {
+      drauf = true; clearTimeout(halt); laden();
+      film.currentTime = 0;
+      film.play().then(() => { if (drauf) rahmen.classList.add('ist-film'); }).catch(() => {});
+    });
+    kachel.addEventListener('mouseleave', () => {
+      drauf = false; rahmen.classList.remove('ist-film');
+      halt = setTimeout(() => film.pause(), 500);
     });
     new IntersectionObserver(([e], beobachter) => {
       if (!e.isIntersecting) return;
-      rahmen.src = rahmen.dataset.src;
-      beobachter.disconnect();
-    }, { rootMargin: '300px' }).observe(box);
+      laden(); beobachter.disconnect();
+    }, { rootMargin: '300px' }).observe(kachel);
   });
 
   // Raster der Designprojekte: Jede Kachel startet etwas weiter rechts und gleitet beim Scrollen an
