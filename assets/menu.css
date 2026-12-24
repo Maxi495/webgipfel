@@ -87,3 +87,10 @@
   .menu-unter ul { grid-template-columns: repeat(3, minmax(0, 30rem)); column-gap: 3.2rem; margin: 1.2rem 0 2rem; }
   .nav-menu .mobile-menu nav .menu-unter a.menu-unter__link { min-height: 4.4rem; font-size: 2.2rem; letter-spacing: -.01em; }
 }
+
+/* Sprachwechsel als Knopf in der Form der übrigen Knöpfe (runde Ecken, heller Rand) */
+.mobile-menu nav a.mobile-menu__lang { display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: .8rem; min-height: 4.8rem; margin-top: 2.4rem; padding: 0 2rem;
+  border: 1px solid rgba(26,35,51,.18); border-radius: 1.2rem; background: #fff; color: var(--ds-ink); font-size: 1.6rem !important; font-weight: 500; line-height: 1; letter-spacing: 0; transition: border-color .3s; }
+.mobile-menu__globus { width: 1.8rem; height: 1.8rem; flex: none; }
+@media (pointer: fine) { .mobile-menu nav a.mobile-menu__lang:hover { border-color: var(--ds-ink); } }
+.mobile-menu nav a.mobile-menu__lang:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 3px; }

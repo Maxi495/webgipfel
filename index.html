@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#1f5aa6">
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
-<link rel="stylesheet" href="assets/menu.css?v=202612192">
-<link rel="stylesheet" href="assets/start.css?v=22">
+<link rel="stylesheet" href="assets/menu.css?v=202612241">
+<link rel="stylesheet" href="assets/start.css?v=24">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -73,9 +73,8 @@
     <a href="assistent.html">KI-Assistent</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
-    <a class="mobile-menu__lang" href="en/index.html" hreflang="en" lang="en">English</a>
+    <a class="mobile-menu__lang" href="en/index.html" hreflang="en" lang="en"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>English</a>
   </nav>
-  <div class="eyebrow muted"><a href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a></div>
 </div>
 
 <!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
@@ -171,15 +170,17 @@
         <div class="card__meta">
           <div class="tags"><span class="tag s-tag-kunde">Kundenprojekt</span><span class="tag tag--secondary">Elektrotechnik</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">MAT Elektrotechnik</h3>
-          <p class="card__sub">Elektrofachbetrieb aus Germering · eine Website mit acht Leistungsbereichen, Referenzen und Karriereseite.</p>
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
+      <!-- Die vier Designprojekte als Stapel: je eine große Karte, die nächste schiebt sich beim
+           Scrollen über die vorige (start.css .s-stapel, start.js) -->
+      <div class="s-stapel">
       <!-- Referenzprojekt 4: Kontorhaus  unter
            referenzen/kontorhaus/. Vorschau 1:1 nach cuberto.com/projects/daoway: 7,5-Sekunden-Showreel
            aus sechs Szenen mit denselben Schnitten und Übergängen, nur mit Kontorhaus-Bildern, -Farben
            und -Schrift. Läuft beim Überfahren (Maus) bzw. sobald sichtbar (Touch). -->
-      <a class="card fade-up" href="referenzen/kontorhaus/" data-cursor="opaque">
+      <a class="card s-stapel__karte" style="--i:0" href="referenzen/kontorhaus/" data-cursor="opaque">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="kr" data-reel aria-hidden="true">
             <div class="kr-scene kr-s1"><div class="kr-cam1">
@@ -223,9 +224,9 @@
           </div>
         </div></div>
         <div class="card__meta">
+          <span class="s-stapel__nr" aria-hidden="true">01<i>/04</i></span>
           <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Finanzen &amp; Steuer</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Kontorhaus</h3>
-          <p class="card__sub">Finanz-App mit Steuerkanzlei für Handwerk und Gastro · eine Website, die zeigt, wie die App funktioniert, und direkt zum Erstgespräch führt.</p>
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
@@ -233,7 +234,7 @@
            Vorschau nach cuberto.com „Selected Work“ (PuntoPago): isometrisches Feld aus weißen Platten,
            darauf eine blaue Platte mit liegendem iPad. Alles CSS-3D; auf dem Bildschirm gleitet ein langer
            Screenshot der Website (GPU, flüssig) beim Überfahren hinunter und hinauf, die Kamera schwenkt leicht. -->
-      <a class="card fade-up" href="referenzen/schlotz/" data-cursor="opaque">
+      <a class="card s-stapel__karte" style="--i:1" href="referenzen/schlotz/" data-cursor="opaque">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--sz" data-reel aria-hidden="true">
             <div class="rv-szene rv-sz-s1">
@@ -258,9 +259,9 @@
           </div>
         </div></div>
         <div class="card__meta">
+          <span class="s-stapel__nr" aria-hidden="true">02<i>/04</i></span>
           <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Gastronomie</span><span class="tag tag--secondary">Onepager</span></div>
           <h3 class="card__title">SCHLOTZ</h3>
-          <p class="card__sub">Fruchtslush aus Obergiesing · ein Onepager, der Sorten, Standl und Partner zeigt – damit München den nächsten Slush findet.</p>
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
@@ -268,7 +269,7 @@
            Vorschau 1:1 nach dem Anfang des Cuberto-Videos „Sweeping Corp of America“: Monitor groß
            angeschnitten, Kamera fährt in 1,85 s zurück und nach links (Monitor auf 80 %, wandert nach
            rechts, Raum geht links auf). Darauf läuft die Website als Video. -->
-      <a class="card fade-up" href="referenzen/isarwave/" data-cursor="opaque">
+      <a class="card s-stapel__karte" style="--i:2" href="referenzen/isarwave/" data-cursor="opaque">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--iw" data-reel aria-hidden="true">
             <div class="rv-szene rv-iw-s1" data-live>
@@ -296,9 +297,9 @@
           </div>
         </div></div>
         <div class="card__meta">
+          <span class="s-stapel__nr" aria-hidden="true">03<i>/04</i></span>
           <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">Medizintechnik</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Isarwave</h3>
-          <p class="card__sub">Neurotechnologie aus Garching · eine Website, die eine komplexe Technik verständlich erklärt und Pilotpartner gewinnt – auf Deutsch und Englisch.</p>
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
@@ -306,7 +307,7 @@
            Vorschau nach dem Cuberto-Video „Qvino“ (5,47 s, neun Szenen, Schnitte gemessen):
            Handy schräg auf hellem Grund, gläsernes App-Icon, Seidenband im Dunkeln, QR-Scan an der Säule.
            Inhalt, Farben, Schrift und Marke von Ladehof. Läuft beim Überfahren bzw. sobald sichtbar. -->
-      <a class="card fade-up" href="referenzen/ladehof/" data-cursor="opaque">
+      <a class="card s-stapel__karte" style="--i:3" href="referenzen/ladehof/" data-cursor="opaque">
         <div class="card__preview"><div class="card__media card__media--reel">
           <div class="rv rv--lh" data-reel aria-hidden="true">
             <div class="rv-szene rv-lh-s1"><p class="rv-lh__titel"><span class="rv-lh__w" style="--w:0"><span>Du</span></span> <span class="rv-lh__w" style="--w:1"><span>zahlst</span></span> <span class="rv-lh__w" style="--w:2"><span>zu</span></span> <span class="rv-lh__w" style="--w:3"><span>viel</span></span> <span class="rv-lh__w" style="--w:4"><span>fürs</span></span> <span class="rv-lh__w" style="--w:5"><span>Laden.</span></span></p></div>
@@ -333,12 +334,13 @@
           </div>
         </div></div>
         <div class="card__meta">
+          <span class="s-stapel__nr" aria-hidden="true">04<i>/04</i></span>
           <div class="tags"><span class="tag s-tag-design">Designprojekt</span><span class="tag tag--secondary">E-Mobilität</span><span class="tag tag--secondary">Website</span></div>
           <h3 class="card__title">Ladehof</h3>
-          <p class="card__sub">Preisvergleich für Ladestrom · eine Website, die in Sekunden zeigt, was Laden wirklich kostet, und Besucher zur kostenlosen Anmeldung führt.</p>
           <span class="s-btn s-btn--hell s-karte__knopf">Projekt ansehen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></span>
         </div>
       </a>
+      </div>
       <!-- Anfrage mitten auf der Seite: schließt das Raster als sechste Kachel ab (Handy: direkt nach den Projekten) -->
       <div class="work-cta fade-up">
         <div class="work-cta__faces"><img src="Bilder%20Webgipfel/maximilian-av.webp?v=3" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="Bilder%20Webgipfel/alexander-av.webp?v=3" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Maximilian &amp; Aleksandar</span></div>
@@ -519,7 +521,7 @@
 <script src="assets/consent.js?v=4"></script>
 <script src="assets/site.js?v=202612091"></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
-<script src="assets/start.js?v=4" defer></script>
+<script src="assets/start.js?v=6" defer></script>
 <script type="module" src="assets/logo3d.js?v=3"></script>
 </body>
 </html>
