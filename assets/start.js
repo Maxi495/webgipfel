@@ -1,5 +1,5 @@
 /* Startseite: leichte 3D-Bewegung (siehe assets/start.css).
-   Bei den Leistungen holt der Tastatur-Fokus die passende Kachel ins Bild.
+   Die Karten der Leistungen schieben sich beim Scrollen übereinander.
    Das 3D-Logo im Einstieg steuert assets/logo3d.js.
    Nur, wenn „Bewegung reduzieren“ nicht eingestellt ist. */
 (() => {
@@ -94,15 +94,39 @@
     if (![...document.querySelectorAll('.s-kachel')].some((k) => new URL(k.href).pathname === pfad)) e.viewTransition.skipTransition();
   });
 
-  // Leistungen: Tastatur-Fokus holt die passende Kachel ins Bild. Ohne das würde der Browser
-  // den festgehaltenen Bereich selbst verschieben und die Kacheln stünden schief.
-  const lauf = document.querySelector('.s-lauf');
-  if (lauf) lauf.addEventListener('focusin', (e) => {
-    const wrap = lauf.querySelector('[data-hw]'), kacheln = [...lauf.querySelectorAll('[data-hw-panel]')];
-    const i = kacheln.indexOf(e.target.closest('[data-hw-panel]'));
-    if (i < 0 || !e.target.matches(':focus-visible') || !wrap.style.height) return;
-    lauf.querySelector('.hw__sticky').scrollLeft = 0;
-    const r = wrap.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (kacheln.length - 1), behavior: 'instant' });
-  });
+  // Leistungen: Karten schieben sich übereinander.
+  // --p: wie weit die Karte angekommen ist (Bilder rutschen nach), --q: wie weit die nächste sie verdeckt.
+  const liste = document.querySelector('.s-stapel__liste');
+  if (liste) {
+    const karten = [...liste.children];
+    let oben = 0, hoch = 1, abstand = 1, bild = 0;
+    const klebt = () => getComputedStyle(karten[0]).position === 'sticky';
+    const messen = () => {
+      oben = parseFloat(getComputedStyle(karten[0]).top) || 0;
+      hoch = karten[0].offsetHeight;
+      abstand = hoch + (parseFloat(getComputedStyle(liste).rowGap) || 0);
+      zeichnen();
+    };
+    // Lage ohne „sticky“ aus der Liste gerechnet, sonst stünden verdeckte Karten alle gleich
+    const zeichnen = () => {
+      bild = 0;
+      const start = liste.getBoundingClientRect().top;
+      if (start > innerHeight * 1.5 || start + abstand * karten.length < -innerHeight) return;
+      const fest = klebt();
+      const da = karten.map((_, i) => Math.min(1, Math.max(0, 1 - (start + i * abstand - oben) / hoch)));
+      karten.forEach((k, i) => {
+        k.style.setProperty('--p', da[i].toFixed(3));
+        k.style.setProperty('--q', (fest && i + 1 < da.length ? da[i + 1] : 0).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { bild = bild || requestAnimationFrame(zeichnen); }, { passive: true });
+    addEventListener('resize', messen);
+    messen();
+    // Tastatur: der Fokus holt die passende Karte nach vorn, sonst läge er unter einer anderen
+    liste.addEventListener('focusin', (e) => {
+      const i = karten.indexOf(e.target.closest('.s-stapel__karte'));
+      if (i < 0 || !klebt() || !e.target.matches(':focus-visible')) return;
+      scrollTo({ top: scrollY + liste.getBoundingClientRect().top + i * abstand - oben, behavior: 'instant' });
+    });
+  }
 })();

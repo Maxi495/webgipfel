@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
-<link rel="stylesheet" href="assets/start.css?v=29">
+<link rel="stylesheet" href="assets/start.css?v=32">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -326,47 +326,85 @@
    </div>
   </section>
 
-  <!-- ===================== LEISTUNGEN: fünf Kacheln, die beim Scrollen nach links laufen =====================
-       Dieselbe Bewegung wie früher „Wie wir arbeiten“ (data-hw in site.js). Bewusst ohne Fließtext. -->
-  <section class="s-lauf" id="leistungen" aria-labelledby="s-leistungen-titel">
-    <div class="hw__wrap" data-hw>
-      <div class="hw__sticky">
-        <div class="s-wrap hw__head">
-          <div>
-            <span class="tag">02 — Leistungen</span>
-            <h2 class="s-titel" id="s-leistungen-titel">Was wir <em>machen.</em></h2>
-          </div>
-          <a class="s-btn s-btn--hell" href="leistungen.html">Alle Leistungen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
+  <!-- ===================== LEISTUNGEN: große Karten, die sich beim Scrollen übereinander schieben =====================
+       Ablauf in start.js, Aussehen in start.css (.s-stapel). Bewusst ohne Fließtext. -->
+  <section class="s-stapel" id="leistungen" aria-labelledby="s-leistungen-titel">
+    <div class="s-stapel__licht" aria-hidden="true"></div>
+    <div class="s-stapel__innen">
+      <div class="s-stapel__kopf">
+        <div>
+          <span class="tag">02 — Leistungen</span>
+          <h2 class="s-titel" id="s-leistungen-titel">Was wir <em>machen.</em></h2>
         </div>
-        <ul class="hw__track">
-          <li class="s-lauf__kachel" data-hw-panel>
-            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><rect x="190" y="50" width="350" height="230" rx="14"/><path d="M190 86h350"/><circle cx="212" cy="68" r="4"/><circle cx="230" cy="68" r="4"/><circle cx="248" cy="68" r="4"/><rect x="216" y="112" width="150" height="96" rx="8"/><path d="M392 118h120M392 142h94M392 166h108M216 234h290M216 254h200"/><rect x="452" y="150" width="112" height="200" rx="18" fill="var(--grund)"/><path d="M494 166h28"/><rect x="468" y="186" width="80" height="62" rx="6"/><path d="M468 268h80M468 286h54"/></svg>
-            <h3 class="s-lauf__titel">Websites</h3>
-            <ul class="s-lauf__links"><li><a href="webdesign.html">Webdesign<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="landing-pages.html">Landing Pages<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="onlineshops.html">Onlineshops<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="3d.html">3D<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </li>
-          <li class="s-lauf__kachel s-lauf__kachel--hell" data-hw-panel>
-            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><circle cx="350" cy="160" r="112"/><circle cx="350" cy="160" r="94"/><path d="M431 241l104 104M445 227l104 104M535 345a10 10 0 0 0 14-14"/><path d="M300 204v-34M333 204v-62M366 204v-88M399 204v-50"/></svg>
-            <h3 class="s-lauf__titel">Google &amp; Werbung</h3>
-            <ul class="s-lauf__links"><li><a href="seo.html">SEO<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="werbeanzeigen.html">Werbeanzeigen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </li>
-          <li class="s-lauf__kachel" data-hw-panel>
-            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><path d="M220 80a30 30 0 0 1 30-30h230a30 30 0 0 1 30 30v120a30 30 0 0 1-30 30H330l-64 54v-54h-16a30 30 0 0 1-30-30z"/><path d="M350 88l14 38 38 14-38 14-14 38-14-38-38-14 38-14z"/><path d="M438 90l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/></svg>
-            <h3 class="s-lauf__titel">KI-Assistenten</h3>
-            <ul class="s-lauf__links"><li><a href="ki-loesungen.html">KI-Lösungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </li>
-          <li class="s-lauf__kachel s-lauf__kachel--hell" data-hw-panel>
-            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><rect x="200" y="96" width="330" height="214" rx="22"/><path d="M290 96l20-34h110l20 34"/><circle cx="365" cy="204" r="76"/><circle cx="365" cy="204" r="50"/><path d="M340 190a30 30 0 0 1 24-18"/><circle cx="492" cy="134" r="9"/><path d="M200 134h62"/></svg>
-            <h3 class="s-lauf__titel">Logo &amp; Inhalte</h3>
-            <ul class="s-lauf__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </li>
-          <li class="s-lauf__kachel" data-hw-panel>
-            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><path d="M365 40l130 48v90c0 84-56 140-130 168-74-28-130-84-130-168V88z"/><path d="M365 64l108 40v74c0 70-46 116-108 142-62-26-108-72-108-142v-74z"/><path d="M312 188l38 38 72-76"/></svg>
-            <h3 class="s-lauf__titel">Betreuung</h3>
-            <ul class="s-lauf__links"><li><a href="betreuung.html">Hosting und Änderungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </li>
-        </ul>
-        <div class="s-wrap hw__foot" aria-hidden="true"><span class="hw__count">01 / 05</span><span class="hw__bar"><i></i></span></div>
+        <a class="s-btn s-btn--hell" href="leistungen.html">Alle Leistungen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
       </div>
+      <ul class="s-stapel__liste">
+        <li class="s-stapel__karte">
+          <div class="s-stapel__flaeche">
+            <div class="s-stapel__text">
+              <h3 class="s-stapel__titel">Websites</h3>
+              <ul class="s-stapel__links"><li><a href="webdesign.html">Webdesign<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="landing-pages.html">Landing Pages<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="onlineshops.html">Onlineshops<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="3d.html">3D<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+            <div class="s-stapel__bild">
+              <img src="assets/bild/projekte/reel/isarwave-1.webp" width="1100" height="625" alt="" loading="lazy" decoding="async" style="--x:40%;--y:-6%;--b:72%;--t:6rem">
+              <img src="assets/bild/projekte/reel/schlotz-d1.webp" width="1200" height="682" alt="" loading="lazy" decoding="async" style="--x:-8%;--y:17%;--b:80%;--t:14rem">
+              <img src="assets/bild/projekte/szene-kontorhaus-rechner-1120.webp" width="1120" height="700" alt="" loading="lazy" decoding="async" style="--x:34%;--y:52%;--b:76%;--t:24rem">
+              <img class="ist-handy" src="assets/bild/projekte/reel/mat-1.webp" width="460" height="996" alt="" loading="lazy" decoding="async" style="--x:9%;--y:45%;--b:27%;--t:38rem">
+            </div>
+          </div>
+        </li>
+        <li class="s-stapel__karte">
+          <div class="s-stapel__flaeche">
+            <div class="s-stapel__text">
+              <h3 class="s-stapel__titel">Google &amp; Werbung</h3>
+              <ul class="s-stapel__links"><li><a href="seo.html">SEO<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="werbeanzeigen.html">Werbeanzeigen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+            <div class="s-stapel__bild">
+              <img src="Bilder%20Webgipfel/detail-seo.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--x:-10%;--y:9%;--b:94%;--t:8rem">
+              <img src="Bilder%20Webgipfel/detail-landingpage-trichter.jpg" width="960" height="960" alt="" loading="lazy" decoding="async" style="--x:50%;--y:40%;--b:44%;--t:22rem">
+              <img src="Bilder%20Webgipfel/detail-seo-treppe.jpg" width="960" height="960" alt="" loading="lazy" decoding="async" style="--x:9%;--y:56%;--b:37%;--t:36rem">
+            </div>
+          </div>
+        </li>
+        <li class="s-stapel__karte">
+          <div class="s-stapel__flaeche">
+            <div class="s-stapel__text">
+              <h3 class="s-stapel__titel">KI-Assistenten</h3>
+              <ul class="s-stapel__links"><li><a href="ki-loesungen.html">KI-Lösungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+            <div class="s-stapel__bild">
+              <img src="assets/bild/projekte/assistent-rechner.webp" width="1118" height="780" alt="" loading="lazy" decoding="async" style="--x:16%;--y:10%;--b:96%;--t:8rem">
+              <img class="ist-handy" src="assets/bild/projekte/reel/mat-4.webp" width="460" height="996" alt="" loading="lazy" decoding="async" style="--x:62%;--y:43%;--b:29%;--t:34rem">
+              <img class="ist-handy" src="assets/bild/projekte/assistent-handy.webp" width="488" height="1055" alt="" loading="lazy" decoding="async" style="--x:9%;--y:27%;--b:33%;--t:20rem">
+            </div>
+          </div>
+        </li>
+        <li class="s-stapel__karte">
+          <div class="s-stapel__flaeche">
+            <div class="s-stapel__text">
+              <h3 class="s-stapel__titel">Logo &amp; Inhalte</h3>
+              <ul class="s-stapel__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+            <div class="s-stapel__bild">
+              <img src="Bilder%20Webgipfel/leistungen-poster-1600.webp" width="1600" height="904" alt="" loading="lazy" decoding="async" style="--x:8%;--y:8%;--b:100%;--t:8rem">
+              <img src="assets/bild/foto/inhalte-objektiv-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="--x:-6%;--y:45%;--b:58%;--t:20rem">
+              <img src="assets/bild/projekte/reel/schlotz-d2.webp" width="1200" height="682" alt="" loading="lazy" decoding="async" style="--x:37%;--y:61%;--b:60%;--t:34rem">
+            </div>
+          </div>
+        </li>
+        <li class="s-stapel__karte">
+          <div class="s-stapel__flaeche">
+            <div class="s-stapel__text">
+              <h3 class="s-stapel__titel">Betreuung</h3>
+              <ul class="s-stapel__links"><li><a href="betreuung.html">Hosting und Änderungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+            </div>
+            <div class="s-stapel__bild">
+              <img src="Bilder%20Webgipfel/maximilian-portrait-900.webp" width="900" height="1116" alt="" loading="lazy" decoding="async" style="--x:7%;--y:9%;--b:50%;--t:10rem">
+              <img src="Bilder%20Webgipfel/alexander-portrait-900.webp" width="900" height="1116" alt="" loading="lazy" decoding="async" style="--x:44%;--y:32%;--b:50%;--t:28rem">
+            </div>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -414,7 +452,7 @@
 <script src="assets/consent.js?v=4"></script>
 <script src="assets/site.js?v=202612241"></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
-<script src="assets/start.js?v=8" defer></script>
+<script src="assets/start.js?v=9" defer></script>
 <script type="module" src="assets/logo3d.js?v=3"></script>
 </body>
 </html>
