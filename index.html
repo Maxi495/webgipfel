@@ -326,106 +326,47 @@
    </div>
   </section>
 
-  <!-- ===================== LEISTUNGEN: die Website groß, drei Ergänzungen, Betreuung als Streifen =====================
-       Die Bilder zeigen das Ergebnis, nicht eine Stimmung: überall derselbe erfundene Beispielbetrieb. -->
-  <section class="s-abschnitt s-leistungen" id="leistungen" aria-labelledby="s-leistungen-titel">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s-betrieb" viewBox="0 0 20 20"><path d="M0 0h10a10 10 0 0 1 10 10v10H10A10 10 0 0 1 0 10z"/></symbol></svg>
-    <div class="s-wrap">
-      <div class="s-kopf">
-        <div>
-          <div class="tag-wrap"><span class="tag">02 — Leistungen</span></div>
-          <h2 class="s-titel" id="s-leistungen-titel">Wir bauen Ihre Website. <em>Und kümmern uns um alles drumherum.</em></h2>
+  <!-- ===================== LEISTUNGEN: fünf Kacheln, die beim Scrollen nach links laufen =====================
+       Dieselbe Bewegung wie früher „Wie wir arbeiten“ (data-hw in site.js). Bewusst ohne Fließtext. -->
+  <section class="s-lauf" id="leistungen" aria-labelledby="s-leistungen-titel">
+    <div class="hw__wrap" data-hw>
+      <div class="hw__sticky">
+        <div class="s-wrap hw__head">
+          <div>
+            <span class="tag">02 — Leistungen</span>
+            <h2 class="s-titel" id="s-leistungen-titel">Was wir <em>machen.</em></h2>
+          </div>
+          <a class="s-btn s-btn--hell" href="leistungen.html">Alle Leistungen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
         </div>
-        <div class="s-kopf__rechts">
-          <p class="s-text">Ein Ansprechpartner für alles. Sie nehmen nur, was Ihr Betrieb gerade braucht.</p>
-          <a class="s-btn s-btn--hell" href="leistungen.html">Alle zehn Leistungen <svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a>
-        </div>
+        <ul class="hw__track">
+          <li class="s-lauf__kachel" data-hw-panel>
+            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><rect x="190" y="50" width="350" height="230" rx="14"/><path d="M190 86h350"/><circle cx="212" cy="68" r="4"/><circle cx="230" cy="68" r="4"/><circle cx="248" cy="68" r="4"/><rect x="216" y="112" width="150" height="96" rx="8"/><path d="M392 118h120M392 142h94M392 166h108M216 234h290M216 254h200"/><rect x="452" y="150" width="112" height="200" rx="18" fill="var(--grund)"/><path d="M494 166h28"/><rect x="468" y="186" width="80" height="62" rx="6"/><path d="M468 268h80M468 286h54"/></svg>
+            <h3 class="s-lauf__titel">Websites</h3>
+            <ul class="s-lauf__links"><li><a href="webdesign.html">Webdesign<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="landing-pages.html">Landing Pages<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="onlineshops.html">Onlineshops<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="3d.html">3D<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+          </li>
+          <li class="s-lauf__kachel s-lauf__kachel--hell" data-hw-panel>
+            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><circle cx="350" cy="160" r="112"/><circle cx="350" cy="160" r="94"/><path d="M431 241l104 104M445 227l104 104M535 345a10 10 0 0 0 14-14"/><path d="M300 204v-34M333 204v-62M366 204v-88M399 204v-50"/></svg>
+            <h3 class="s-lauf__titel">Google &amp; Werbung</h3>
+            <ul class="s-lauf__links"><li><a href="seo.html">SEO<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="werbeanzeigen.html">Werbeanzeigen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+          </li>
+          <li class="s-lauf__kachel" data-hw-panel>
+            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><path d="M220 80a30 30 0 0 1 30-30h230a30 30 0 0 1 30 30v120a30 30 0 0 1-30 30H330l-64 54v-54h-16a30 30 0 0 1-30-30z"/><path d="M350 88l14 38 38 14-38 14-14 38-14-38-38-14 38-14z"/><path d="M438 90l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/></svg>
+            <h3 class="s-lauf__titel">KI-Assistenten</h3>
+            <ul class="s-lauf__links"><li><a href="ki-loesungen.html">KI-Lösungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+          </li>
+          <li class="s-lauf__kachel s-lauf__kachel--hell" data-hw-panel>
+            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><rect x="200" y="96" width="330" height="214" rx="22"/><path d="M290 96l20-34h110l20 34"/><circle cx="365" cy="204" r="76"/><circle cx="365" cy="204" r="50"/><path d="M340 190a30 30 0 0 1 24-18"/><circle cx="492" cy="134" r="9"/><path d="M200 134h62"/></svg>
+            <h3 class="s-lauf__titel">Logo &amp; Inhalte</h3>
+            <ul class="s-lauf__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+          </li>
+          <li class="s-lauf__kachel" data-hw-panel>
+            <svg class="s-lauf__art" viewBox="180 20 400 340" aria-hidden="true"><path d="M365 40l130 48v90c0 84-56 140-130 168-74-28-130-84-130-168V88z"/><path d="M365 64l108 40v74c0 70-46 116-108 142-62-26-108-72-108-142v-74z"/><path d="M312 188l38 38 72-76"/></svg>
+            <h3 class="s-lauf__titel">Betreuung</h3>
+            <ul class="s-lauf__links"><li><a href="betreuung.html">Hosting und Änderungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
+          </li>
+        </ul>
+        <div class="s-wrap hw__foot" aria-hidden="true"><span class="hw__count">01 / 05</span><span class="hw__bar"><i></i></span></div>
       </div>
-      <ul class="s-lst">
-        <li class="s-lst__zelle s-lst__zelle--web fade-up">
-          <article class="s-lst__karte" data-kipp>
-            <div class="s-lst__inhalt">
-              <h3 class="s-lst__titel">Ihre neue Website</h3>
-              <p class="s-lst__text">Schnell und auf jedem Gerät gut lesbar, damit aus Besuchern Anfragen werden.</p>
-            </div>
-            <div class="s-lst__bild"><div class="s-mini" aria-hidden="true"><div class="s-mini__rechner"><img src="assets/bild/projekte/szene-kontorhaus-rechner-640.webp" srcset="assets/bild/projekte/szene-kontorhaus-rechner-640.webp 640w, assets/bild/projekte/szene-kontorhaus-rechner-1120.webp 1120w" sizes="(max-width: 1023px) 70vw, 26vw" width="1120" height="700" alt="" decoding="async"></div><div class="s-mini__handy"><img src="assets/bild/projekte/szene-isarwave-handy-240.webp" srcset="assets/bild/projekte/szene-isarwave-handy-240.webp 240w, assets/bild/projekte/szene-isarwave-handy-360.webp 360w" sizes="(max-width: 1023px) 18vw, 7vw" width="360" height="780" alt="" decoding="async"></div></div></div>
-            <ul class="s-lst__links"><li><a href="webdesign.html">Webdesign<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="landing-pages.html">Landing Pages<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="onlineshops.html">Onlineshops<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="3d.html">3D-Elemente<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-          </article>
-        </li>
-        <li class="s-lst__zelle fade-up">
-          <article class="s-lst__karte s-lst__karte--quer">
-            <div class="s-lst__inhalt">
-              <h3 class="s-lst__titel">Bei Google gefunden werden</h3>
-              <p class="s-lst__text">Wer in Ihrer Nähe sucht, soll bei Ihnen landen und nicht bei der Konkurrenz.</p>
-              <ul class="s-lst__links"><li><a href="seo.html">SEO<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="werbeanzeigen.html">Werbeanzeigen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-            </div>
-            <div class="s-lst__bild" aria-hidden="true">
-              <div class="s-suche">
-                <div class="s-suche__feld"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>schreiner münchen</div>
-                <div class="s-suche__treffer">
-                  <div class="s-suche__seite"><svg class="s-lst__marke" viewBox="0 0 20 20"><use href="#s-betrieb"/></svg><span>ihr-betrieb.de</span></div>
-                  <strong>Ihr Betrieb: Schreinerei in München</strong>
-                  <span>Möbel und Küchen nach Maß.</span>
-                </div>
-                <div class="s-suche__rest"><i></i><i></i></div>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="s-lst__zelle fade-up">
-          <article class="s-lst__karte s-lst__karte--quer">
-            <div class="s-lst__inhalt">
-              <h3 class="s-lst__titel">Anfragen automatisch beantworten</h3>
-              <p class="s-lst__text">Ein KI-Assistent antwortet Ihren Kunden sofort, auch am Wochenende.</p>
-              <ul class="s-lst__links"><li><a href="ki-loesungen.html">KI-Lösungen<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-            </div>
-            <div class="s-lst__bild" aria-hidden="true">
-              <div class="s-chat">
-                <span class="s-chat__zeit">Heute, 22:14</span>
-                <p class="s-chat__frage">Haben Sie am Samstag offen?</p>
-                <p class="s-chat__antwort"><svg class="s-lst__marke" viewBox="0 0 20 20"><use href="#s-betrieb"/></svg>Ja, von 9 bis 13 Uhr. Kommen Sie gern vorbei.</p>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="s-lst__zelle fade-up">
-          <article class="s-lst__karte s-lst__karte--quer">
-            <div class="s-lst__inhalt">
-              <h3 class="s-lst__titel">Logo, Texte und Fotos</h3>
-              <p class="s-lst__text">Ein Auftritt aus einem Guss, von der Website bis zum Firmenwagen.</p>
-              <ul class="s-lst__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-            </div>
-            <div class="s-lst__bild" aria-hidden="true">
-              <svg class="s-wagen" viewBox="16 -22 264 162">
-                <ellipse cx="136" cy="131" rx="112" ry="5" fill="rgba(26,35,51,.12)"/>
-                <path d="M28 120V40q0-11 11-11h127q9 0 14 8l21 33 28 8q13 4 13 17v25z" fill="#fff" stroke="rgba(26,35,51,.16)"/>
-                <path d="M165 41h3q5 0 8 5l15 24h-26z" fill="#c9d8ea"/>
-                <path d="M158 38v82M28 104h214" stroke="rgba(26,35,51,.1)" fill="none"/>
-                <g fill="#1a2333"><circle cx="70" cy="120" r="16"/><circle cx="202" cy="120" r="16"/></g><g fill="#c9d1dc"><circle cx="70" cy="120" r="7"/><circle cx="202" cy="120" r="7"/></g>
-                <use href="#s-betrieb" x="44" y="50" width="26" height="26" fill="#b9502b"/>
-                <text x="78" y="69" font-size="15" font-weight="700" letter-spacing="-.4" fill="#1a2333">Ihr Betrieb</text>
-                <g transform="translate(192 -14) rotate(7)"><rect width="84" height="50" rx="4" fill="#b9502b"/><use href="#s-betrieb" x="9" y="9" width="13" height="13" fill="#fff"/><text x="9" y="41" font-size="8.5" font-weight="600" fill="#fff">Ihr Betrieb</text></g>
-              </svg>
-            </div>
-          </article>
-        </li>
-        <li class="s-lst__zelle s-lst__zelle--streifen fade-up">
-          <article class="s-lst__karte s-lst__karte--quer">
-            <div class="s-lst__inhalt">
-              <h3 class="s-lst__titel">Wir kümmern uns nach dem Start</h3>
-              <p class="s-lst__text">Hosting, Sicherheit und Änderungen im monatlichen Paket, ohne Mindestlaufzeit.</p>
-              <ul class="s-lst__links"><li><a href="betreuung.html">Betreuung und Hosting<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
-            </div>
-            <div class="s-lst__bild" aria-hidden="true">
-              <ul class="s-erledigt">
-                <li>Öffnungszeiten geändert</li>
-                <li>Update eingespielt</li>
-                <li>Foto getauscht</li>
-              </ul>
-            </div>
-          </article>
-        </li>
-      </ul>
     </div>
   </section>
 

@@ -1,10 +1,9 @@
 /* Startseite: leichte 3D-Bewegung (siehe assets/start.css).
-   Die Karten der Leistungen ([data-kipp]) kippen leicht zur Maus hin.
+   Bei den Leistungen holt der Tastatur-Fokus die passende Kachel ins Bild.
    Das 3D-Logo im Einstieg steuert assets/logo3d.js.
-   Nur mit Maus und nur, wenn „Bewegung reduzieren“ nicht eingestellt ist. */
+   Nur, wenn „Bewegung reduzieren“ nicht eingestellt ist. */
 (() => {
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maus = matchMedia('(pointer: fine)').matches;
   if (ruhig) return;
 
   // Isarwave: die echte Seite läuft als Rahmen in der Karte, damit man das sich drehende
@@ -95,19 +94,15 @@
     if (![...document.querySelectorAll('.s-kachel')].some((k) => new URL(k.href).pathname === pfad)) e.viewTransition.skipTransition();
   });
 
-  // Karten
-  if (!maus) return;
-  document.querySelectorAll('[data-kipp]').forEach((karte) => {
-    karte.addEventListener('pointermove', (e) => {
-      const r = karte.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      karte.style.setProperty('--ky', `${(px * 7).toFixed(2)}deg`);
-      karte.style.setProperty('--kx', `${(-py * 6).toFixed(2)}deg`);
-    });
-    karte.addEventListener('pointerleave', () => {
-      karte.style.setProperty('--ky', '0deg');
-      karte.style.setProperty('--kx', '0deg');
-    });
+  // Leistungen: Tastatur-Fokus holt die passende Kachel ins Bild. Ohne das würde der Browser
+  // den festgehaltenen Bereich selbst verschieben und die Kacheln stünden schief.
+  const lauf = document.querySelector('.s-lauf');
+  if (lauf) lauf.addEventListener('focusin', (e) => {
+    const wrap = lauf.querySelector('[data-hw]'), kacheln = [...lauf.querySelectorAll('[data-hw-panel]')];
+    const i = kacheln.indexOf(e.target.closest('[data-hw-panel]'));
+    if (i < 0 || !e.target.matches(':focus-visible') || !wrap.style.height) return;
+    lauf.querySelector('.hw__sticky').scrollLeft = 0;
+    const r = wrap.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (kacheln.length - 1), behavior: 'instant' });
   });
 })();
