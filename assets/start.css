@@ -522,8 +522,8 @@
 @keyframes rv-lh-ftitel { 0%, 86% { opacity: 0; transform: translateY(5cqw); } 90%, 100% { opacity: 1; transform: none; } }
 
 /* =====================================================================
-   Designprojekte im versetzten Raster, nach exoape.com: vier Kachelgrößen
-   auf zwölf Spalten, viel Weiß, darüber ein großes Wort. Alle Maße in --e
+   Designprojekte im versetzten Raster, nach exoape.com: vier Kachelgrößen,
+   versetzt, viel Weiß, darüber ein großes Wort. Alle Maße in --e
    (1 % der Fensterbreite, ab 1920 px fest). start.js lässt die Kacheln beim
    Scrollen von rechts hereingleiten; 2 und 4 laufen in eigenem Tempo.
    ===================================================================== */
@@ -537,8 +537,24 @@
 .s-raster__label { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.6rem; font-size: 1.4rem; font-weight: 500; color: var(--s-dunkel); }
 .s-raster__label::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--s-blau); }
 .s-raster__text { margin: 0; max-width: 34rem; font-size: 1.9rem; line-height: 1.35; letter-spacing: -.01em; color: var(--s-dunkel); }
-.s-projekte .s-kachel { min-width: 0; will-change: transform; }
-.s-projekte .s-kachel .card__preview, .s-projekte .s-kachel:hover .card__preview { border-radius: 0; transform: translateZ(0); }
+.s-projekte .s-kachel { --r: 2.4rem; --p: 1rem; min-width: 0; will-change: transform; }
+.s-projekte .s-kachel .card__preview { border-radius: var(--r); transform: translateZ(0); box-shadow: 0 0 0 1px rgba(26, 35, 51, .08), 0 3rem 6rem -2.6rem rgba(26, 35, 51, .34); transition: box-shadow .6s var(--s-weich); }
+/* 1 px kleiner als die Kachel, sonst blitzt an den Rundungen ein dunkler Saum neben dem Glas auf */
+.s-projekte .s-kachel .card__media { inset: 1px; border-radius: calc(var(--r) - 1px); }
+/* Glasrand: liegt als Ring über dem Showreel, das unscharf durchscheint (gleiches Milchglas wie der Kopf
+   der Seite). ::after ist das Glas, die Maske lässt die Mitte frei; ::before ist die feine Innenkante. */
+.s-kachel .card__preview::before, .s-kachel .card__preview::after { content: ""; position: absolute; pointer-events: none; }
+.s-kachel .card__preview::before { z-index: 4; inset: var(--p); border-radius: calc(var(--r) - var(--p)); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .s-kachel .card__preview::after { z-index: 3; inset: 0; padding: var(--p); border-radius: inherit;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .22) 42%, rgba(255, 255, 255, .46));
+    -webkit-backdrop-filter: blur(12px) saturate(1.8); backdrop-filter: blur(12px) saturate(1.8);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+}
+/* Isarwave: Die echte Seite in der Kachel rückt unter dem Rand ein, damit keine Schrift darunter verschwindet */
+.s-kachel .rv--iw > [data-live] { inset: var(--p); }
 /* Ladehof: Die weißen Bilder des Showreels verschwänden auf der weißen Seite, hier im Hellgrau des Projekts */
 .s-kachel .rv-lh-s1, .s-kachel .rv-lh-s5 { background: #e7ece6; }
 .s-kachel__zeile { margin: 0; padding-top: 1.3rem; overflow: clip; font-size: 1.4rem; font-weight: 400; line-height: 1.5; color: var(--s-text-leise); }
@@ -551,17 +567,21 @@
 }
 @media (min-width: 768px) {
   .s-projekte .work-grid > .s-raster { --e: min(1vw, 19.2px); width: calc(var(--e) * 83.333); margin: calc(var(--e) * 9) 0 calc(var(--e) * 8) calc(50% - var(--e) * 41.667); }
-  .s-raster__wort { margin: 0 0 calc(var(--e) * 5) calc(var(--e) * 6.6); font-size: calc(var(--e) * 10); }
-  .s-raster__gitter { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 calc(var(--e) * 2.222); align-items: start; }
-  .s-raster__seite { grid-area: 1 / 9 / 2 / 13; }
+  .s-raster__wort { margin: 0 0 calc(var(--e) * 5) calc(var(--e) * 2.7); font-size: calc(var(--e) * 10); }
+  .s-raster__gitter { gap: 0; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: start; }
+  .s-raster__gitter > * { width: calc(var(--e) * var(--b)); margin-left: calc(var(--e) * var(--l)); margin-top: calc(var(--e) * var(--o, 0)); }
   .s-raster__label { font-size: max(1.4rem, var(--e) * .972); margin-bottom: calc(var(--e) * 2.4); }
   .s-raster__text { max-width: none; font-size: max(1.7rem, var(--e) * 1.667); line-height: 1.333; }
-  .s-kachel__zeile { padding-top: calc(var(--e) * .9); font-size: max(1.3rem, var(--e) * .972); white-space: nowrap; }
-  .s-kachel:nth-of-type(1) { grid-area: 1 / 2 / 2 / 8; }
-  .s-kachel:nth-of-type(2) { grid-area: 1 / 9 / 2 / 13; margin-top: calc(var(--e) * 25); }
-  .s-kachel:nth-of-type(3) { grid-area: 2 / 6 / 3 / 11; margin-top: calc(var(--e) * 10.7); }
-  .s-kachel:nth-of-type(4) { grid-area: 3 / 2 / 4 / 5; margin-top: calc(var(--e) * -9.3); }
-  .s-kachel:nth-of-type(4) .s-kachel__zeile { width: calc(var(--e) * 32); } /* kleinste Kachel: Zeile darf breiter sein */
+  .s-projekte .s-kachel { --r: 3.2rem; --p: 1.4rem; }
+  .s-projekte .s-kachel:hover .card__preview { transform: translateZ(0); box-shadow: 0 0 0 1px rgba(26, 35, 51, .08), 0 4rem 7rem -2.4rem rgba(26, 35, 51, .42); }
+  .s-kachel__zeile { padding-top: calc(var(--e) * 1.1); font-size: max(1.3rem, var(--e) * .972); white-space: nowrap; }
+  /* --b Breite, --l Abstand von links, --o Abstand nach oben, alles in --e. Links und rechts
+     schließen die Kacheln 1, 3 und 4 mit der MAT-Karte darüber ab */
+  .s-raster__seite { --b: 30; --l: 53.333; grid-area: 1 / 1; }
+  .s-kachel:nth-of-type(1) { --b: 44.5; --l: 3.2; grid-area: 1 / 1; }
+  .s-kachel:nth-of-type(2) { --b: 30; --l: 53.333; --o: 25; grid-area: 1 / 1; }
+  .s-kachel:nth-of-type(3) { --b: 38.5; --l: 41.6; --o: 10; grid-area: 2 / 1; }
+  .s-kachel:nth-of-type(4) { --b: 28.5; --l: 3.2; --o: -14; grid-area: 3 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { .s-kachel__zeile > span { transition: none; } }
 

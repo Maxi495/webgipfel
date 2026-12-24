@@ -36,6 +36,7 @@
   const raster = document.querySelector('.s-raster');
   if (raster) {
     const DRIFT = [[0, 0], [10, -10], [0, 0], [-20, 0]];
+    const ANLAUF = [16, 16, 16, 8]; // so weit rechts startet jede Kachel; 4 kürzer, sonst streift sie Kachel 3
     const kacheln = [...raster.querySelectorAll('.s-kachel')].map((el) => ({ el, x: null, y: null }));
     const breit = matchMedia('(min-width: 768px)');
     const zwischen = (v) => Math.min(1, Math.max(0, v));
@@ -64,7 +65,7 @@
         const [von, bis] = breit.matches ? DRIFT[i] : [0, 0];
         const y = (von + (bis - von) * lauf) * e;
         const da = zwischen((hoch - oben[i] - y) / (hoch * .7));
-        const x = (1 - da) ** 3 * (breit.matches ? 16 : 12) * e;
+        const x = (1 - da) ** 3 * (breit.matches ? ANLAUF[i] : 12) * e;
         k.x = k.x === null ? x : k.x + (x - k.x) * zug;
         k.y = k.y === null ? y : k.y + (y - k.y) * zug;
         k.el.style.transform = `translate3d(${k.x.toFixed(2)}px, ${k.y.toFixed(2)}px, 0)`;
