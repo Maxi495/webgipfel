@@ -1,15 +1,19 @@
-/* SEO-Seite: Suche tippen, Trefferliste, Rechner, SEO-Check. Gestaltung in seo.css. */
+/* SEO-Seite: Suche tippen, Trefferliste, Rechner, SEO-Check. Gestaltung in seo.css, T(de, en) aus site.js. */
 (() => {
   const bewegt = document.documentElement.classList.contains('se-bewegt');
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
   const grenze = v => Math.min(1, Math.max(0, v));
 
   /* ---- Beispiele: eine Wahl oben ändert Suche, Trefferliste und Beispielseite ---- */
-  const beispiele = {
+  const beispiele = T({
     ort: ['elektriker münchen', 'Elektriker in München', ['notdienst', 'schwabing', 'altbau']],
     land: ['steuerberater für ärzte', 'Steuerberater für Ärzte', ['online', 'kosten', 'wechseln']],
     shop: ['wanderschuhe damen', 'Wanderschuhe für Damen', ['wasserdicht', 'leicht', 'breit']]
-  };
+  }, {
+    ort: ['electrician munich', 'Electrician in Munich', ['emergency', 'schwabing', 'old building']],
+    land: ['tax advisor for doctors', 'Tax Advisor for Doctors', ['online', 'cost', 'near me']],
+    shop: ['women’s hiking shoes', 'Women’s Hiking Shoes', ['waterproof', 'lightweight', 'wide fit']]
+  });
   const feld = $('[data-tippen]'), suche = $('.se-suche'), liste = $('[data-vorschlaege]');
   let uhr;
   const zeige = (name, tippen) => {
@@ -78,11 +82,11 @@
 
   /* ---- Rechner ---- */
   const r = { suchen: $('#r-suchen'), heute: $('#r-heute'), besser: $('#r-besser'), anfrage: $('#r-anfrage') };
-  const zahl = n => n.toLocaleString('de-DE', { maximumFractionDigits: n < 10 ? 1 : 0 });
+  const zahl = n => n.toLocaleString(T('de-DE', 'en-GB'), { maximumFractionDigits: n < 10 ? 1 : 0 });
   const rechne = () => {
     Object.values(r).forEach(e => {
       e.style.setProperty('--voll', (e.value - e.min) / (e.max - e.min) * 100 + '%');
-      const text = zahl(+e.value) + (e === r.suchen ? '' : ' %');
+      const text = zahl(+e.value) + (e === r.suchen ? '' : T(' %', '%'));
       $('#' + e.id + '-wert').textContent = text; e.setAttribute('aria-valuetext', text);
     });
     const heute = r.suchen.value * r.heute.value * r.anfrage.value / 1e4, besser = r.suchen.value * r.besser.value * r.anfrage.value / 1e4;
@@ -97,6 +101,6 @@
 
   /* ---- SEO-Check: Die Webadresse steht in der Nachricht, damit /api/kontakt unverändert bleibt ---- */
   const adresse = $('#cf-adresse'), nachricht = $('.se-form [name="nachricht"]');
-  const schreibe = () => { nachricht.value = 'Kostenloser SEO-Check\nWebadresse: ' + adresse.value.trim(); };
+  const schreibe = () => { nachricht.value = 'Kostenloser SEO-Check' + T('', ' (Anfrage über die englische Seite)') + '\nWebadresse: ' + adresse.value.trim(); };
   adresse.addEventListener('input', schreibe); adresse.addEventListener('change', schreibe); schreibe();
 })();

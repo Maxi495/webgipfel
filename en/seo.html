@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search engine optimization (SEO) – webgipfel</title>
-<meta name="description" content="Search engine optimization (SEO) from Munich: optimizing technology, content and structure so your customers find you on Google – for new and existing websites.">
+<title>SEO from Munich: get found on Google | webgipfel</title>
+<meta name="description" content="We make your website easier to find on Google. SEO explained simply, with a calculator to try out and a free SEO check.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=202612091">
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
+<link rel="stylesheet" href="../assets/seo.css?v=3">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("se-bewegt");</script>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/seo">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="webgipfel">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.webgipfel.com/en/seo">
-  <meta property="og:title" content="Search engine optimization (SEO) – webgipfel">
-  <meta property="og:description" content="Search engine optimization (SEO) from Munich: optimizing technology, content and structure so your customers find you on Google – for new and existing websites.">
+  <meta property="og:title" content="SEO from Munich: get found on Google | webgipfel">
+  <meta property="og:description" content="We make your website easier to find on Google. SEO explained simply, with a calculator to try out and a free SEO check.">
   <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -77,93 +80,239 @@
   </div>
 </dialog>
 
-<main id="top" tabindex="-1">
-  <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <div class="eyebrow" data-split>Search engine optimization (SEO)</div>
+<main id="top" tabindex="-1" class="se">
+  <!-- Englische Fassung von seo.html. Aufbau und Texte: 06_Dokumentation/seo-informationsarchitektur.md. Gestaltung angelehnt an kota.co.uk, Bilder alle im Code (assets/seo.css, assets/seo.js) -->
+
+  <!-- ===================== 1. EINSTIEG ===================== -->
+  <section class="se-kopf wrap">
+    <p class="eyebrow" data-split>SEO</p>
     <h1 data-split data-split-delay="120">
       <span class="line">Get found</span>
       <span class="line">where people search.</span>
     </h1>
-  </section>
-
-  <!-- ===================== OPENER: 3D-ANIMATION (GPT Image 2.5 + Seedance 2.5) =====================
-       Gläserne Pastell-Objekte im Stil der Cuberto-Blogmotive; das Video läuft als Schleife. -->
-  <div class="wrap">
-    <div class="lp-video" data-opener style="background:#badcc5">
-      <div class="lp-video__media" data-parallax=".1">
-        <video muted loop playsinline preload="none" data-hover-video poster="../Bilder%20Webgipfel/detail-seo.jpg" aria-label="Animated magnifying glass over glass search results with a location pin and a trend arrow">
-          <source src="../Bilder%20Webgipfel/detail-seo.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== ÜBERBLICK ===================== -->
-  <section class="ld-overview wrap">
-    <h2 class="lp-title" data-split>Visible on Google</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <div class="ld-cols">
-      <div class="ld-cols__label">Why SEO matters</div>
-      <div class="ld-cols__text"><p class="fade-up">Today, most customers search online first. If you don’t show up there, you simply won’t be found – no matter how good your offer is.</p><p class="fade-up">We optimize your website’s technology, content and structure so that Google understands it and your customers find you. This applies to new websites just as much as to existing ones.</p></div>
+    <div class="se-kopf__rechts fade-up">
+      <p>We make your website easier to find on Google.</p>
+      <a class="btn" href="#seo-check"><span class="btn__fill"></span><span class="btn__label"><span data-text="Free SEO check">Free SEO check</span></span></a>
     </div>
   </section>
 
-  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
-  <section class="wrap">
-    <div class="ld-dark">
-      <div class="wrap">
-        <h2 class="lp-title" data-split>What you get</h2>
-        <div class="ld-grid">
-          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">Analysis</h3><p class="ld-card__text">We look at where your website stands today and what is holding it back.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">Technical optimization</h3><p class="ld-card__text">Loading time, structure and mobile display – the foundation for good rankings.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">Keywords</h3><p class="ld-card__text">We find out which terms your customers actually search for.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">04</span><div><h3 class="ld-card__title">Content optimization</h3><p class="ld-card__text">Titles, copy and descriptions that convince both people and search engines.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">05</span><div><h3 class="ld-card__title">Local visibility</h3><p class="ld-card__text">So you get found when someone in your area searches for what you offer.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">06</span><div><h3 class="ld-card__title">Clear reporting</h3><p class="ld-card__text">You learn, in plain terms, what we improved and why.</p></div></div>
+  <section class="se-buehne" data-buehne aria-label="Example of a search">
+    <div class="se-buehne__flaeche">
+      <div class="se-fluss" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="se-buehne__inhalt">
+        <div class="se-wahl" role="group" aria-label="Choose an example">
+          <button type="button" aria-pressed="true" data-beispiel="ort">Local</button>
+          <button type="button" aria-pressed="false" data-beispiel="land">Nationwide</button>
+          <button type="button" aria-pressed="false" data-beispiel="shop">Online shop</button>
+        </div>
+        <div class="se-suche" aria-hidden="true">
+          <div class="se-suche__feld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="se-suche__text" data-tippen>electrician munich</span></div>
+          <ul class="se-suche__liste" data-vorschlaege><li><b>electrician munich</b> emergency</li><li><b>electrician munich</b> schwabing</li><li><b>electrician munich</b> old building</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== KRITERIEN + KLEINE ANIMATION =====================
-       Desktop: Animation links als Karte, die beim Scrollen stehen bleibt; rechts die vier Punkte. -->
-  <section class="ld-criteria wrap">
-    <h2 class="lp-title" data-split>How we approach SEO</h2>
-    <div class="ld-crit-wrap">
-      <div class="ld-media" style="background:#badcc5">
-        <video muted loop playsinline preload="none" data-hover-video poster="../Bilder%20Webgipfel/detail-seo-treppe.jpg" aria-label="Animated blue ball bouncing up a glass staircase to a flag">
-          <source src="../Bilder%20Webgipfel/detail-seo-treppe.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="ld-crit">
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">01</span><h3 class="ld-crit__title">Technology first</h3><p class="ld-crit__text">A fast, clean website is the foundation – without it, even the best copy achieves little.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">02</span><h3 class="ld-crit__title">Content for people</h3><p class="ld-crit__text">We write for your customers, not for algorithms – and that is exactly what Google rewards.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">03</span><h3 class="ld-crit__title">Think local</h3><p class="ld-crit__text">For local businesses in particular, being found nearby is what counts.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">04</span><h3 class="ld-crit__title">Long-term</h3><p class="ld-crit__text">SEO doesn’t work overnight – it builds your visibility step by step.</p></div>
-      </div>
+  <!-- ===================== 2. WAS IST SEO? ===================== -->
+  <section class="se-was wrap">
+    <h2 class="se-titel" data-split>What is SEO?</h2>
+    <div class="se-was__text">
+      <p class="se-gross" data-woerter>SEO stands for search engine optimization. It covers everything that helps your website appear higher up on Google when someone searches for what you offer.</p>
+      <details class="se-falte"><summary><span>Is that the same as advertising?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>No. Ads cost money per click and disappear when the budget runs out. A place in Google’s regular results can’t be bought, it has to be earned.</p></div></details>
     </div>
   </section>
 
-  <!-- ===================== SCHRITTE ===================== -->
-  <section class="ld-stages wrap">
-    <h2 class="lp-title" data-split>How it works</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <ol class="ld-phases fade-up"><li><span class="ld-phases__num">01</span><h3 class="ld-phases__title">Initial consultation &amp; analysis</h3><ul><li>Analysis</li><li>Review the competition</li><li>Keywords</li></ul></li><li><span class="ld-phases__num">02</span><h3 class="ld-phases__title">Concept</h3><ul><li>Site structure</li><li>Content &amp; copy</li><li>Titles &amp; descriptions</li></ul></li><li><span class="ld-phases__num">03</span><h3 class="ld-phases__title">Implementation</h3><ul><li>Technical optimization</li><li>Load time</li></ul></li><li><span class="ld-phases__num">04</span><h3 class="ld-phases__title">Review</h3><ul><li>Analysis</li><li>Refine</li></ul></li></ol>
+  <!-- ===================== 3. WIE FUNKTIONIERT ES? ===================== -->
+  <section class="se-wie wrap">
+    <h2 class="se-titel" data-split>How does it work?</h2>
+    <div class="se-wie__raster">
+      <figure class="se-liste" data-liste data-stand="3">
+        <div class="se-liste__karte" aria-hidden="true">
+          <div class="se-liste__suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-begriff>electrician munich</span></div>
+          <ol class="se-liste__treffer"><li class="se-treffer" style="--platz:0"><i></i><b style="width:46%"></b><b style="width:82%"></b></li><li class="se-treffer" style="--platz:2"><i></i><b style="width:58%"></b><b style="width:74%"></b></li><li class="se-treffer" style="--platz:3"><i></i><b style="width:40%"></b><b style="width:86%"></b></li><li class="se-treffer" style="--platz:4"><i></i><b style="width:52%"></b><b style="width:66%"></b></li><li class="se-treffer" style="--platz:5"><i></i><b style="width:62%"></b><b style="width:80%"></b></li><li class="se-treffer" style="--platz:6"><i></i><b style="width:44%"></b><b style="width:72%"></b></li><li class="se-treffer" style="--platz:7"><i></i><b style="width:55%"></b><b style="width:60%"></b></li>
+            <li class="se-treffer se-treffer--ich" style="--platz:1"><i></i><span class="se-treffer__wer">Your website</span><span class="se-treffer__titel" data-seitentitel>Electrician in Munich</span><span class="se-treffer__stand"><em>found</em><em>understood</em><em>a match</em></span></li>
+          </ol>
+        </div>
+        <figcaption>Simplified illustration</figcaption>
+      </figure>
+      <ol class="se-schritte">
+        <li class="se-schritt" data-schritt="1">
+          <span class="se-schritt__nr">Step 1</span>
+          <h3 data-split>Finding</h3>
+          <p>Google visits websites automatically and follows links from page to page.</p>
+          <details class="se-falte"><summary><span>What keeps Google out</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Server errors, for example, a block set by mistake, or pages that no link points to.</p></div></details>
+        </li>
+        <li class="se-schritt" data-schritt="2">
+          <span class="se-schritt__nr">Step 2</span>
+          <h3 data-split>Understanding</h3>
+          <p>Google reads copy, titles and images and remembers what the page is about.</p>
+          <details class="se-falte"><summary><span>Why every service needs its own page</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>A page about everything is hard to place. A separate page with a clear title shows Google and your customers right away what it is about.</p></div></details>
+        </li>
+        <li class="se-schritt" data-schritt="3">
+          <span class="se-schritt__nr">Step 3</span>
+          <h3 data-split>Ranking</h3>
+          <p>For every search, Google picks the pages that fit best. Location and language count too.</p>
+          <details class="se-falte"><summary><span>Why two people see different results</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Google takes location, language and device into account, among other things. Someone searching in Munich gets different results from someone in Hamburg.</p></div></details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 4. WAS WIR DAFÜR TUN ===================== -->
+  <section class="se-tun wrap">
+    <h2 class="se-titel" data-split>What we do for you</h2>
+
+    <div class="se-reihe">
+      <div class="se-reihe__text">
+        <h3 data-split>Technology and loading time</h3>
+        <p class="fade-up">Your site loads fast and works on every device.</p>
+        <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Loading time</li><li>Mobile display</li><li>Clean structure</li><li>Fixing error pages</li></ul></div></details>
+      </div>
+      <figure class="se-bild se-bild--tempo" data-bild aria-hidden="true">
+        <div class="se-bild__rein">
+          <div class="se-fluss"><i></i><i></i><i></i><i></i></div>
+          <div class="se-handys">
+              <div class="se-handy se-handy--alt">
+                <div class="se-handy__schirm"><i class="se-h1"></i><i class="se-h2"></i><i class="se-h3"></i><i class="se-h4"></i><i class="se-h5"></i></div>
+                <div class="se-handy__balken"><i></i></div>
+                <span>before</span>
+              </div>
+              <div class="se-handy se-handy--neu">
+                <div class="se-handy__schirm"><i class="se-h1"></i><i class="se-h2"></i><i class="se-h3"></i><i class="se-h4"></i><i class="se-h5"></i></div>
+                <div class="se-handy__balken"><i></i></div>
+                <span>after</span>
+              </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="se-reihe se-reihe--links">
+      <div class="se-reihe__text">
+        <h3 data-split>Copy and keywords</h3>
+        <p class="fade-up">We find out what your customers search for and write pages to match.</p>
+        <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Finding keywords</li><li>Page titles</li><li>Descriptions</li><li>New subpages</li></ul></div></details>
+      </div>
+      <figure class="se-bild se-bild--worte" data-bild aria-hidden="true">
+        <div class="se-bild__rein">
+          <div class="se-pillen"><div class="se-pillen__band"><span>emergency electrician</span><span>smart home upgrade</span><span>ev charger cost</span><span>electrical safety check</span><span>fuse keeps blowing</span><span>emergency electrician</span><span>smart home upgrade</span><span>ev charger cost</span><span>electrical safety check</span><span>fuse keeps blowing</span></div><div class="se-pillen__band"><span>tax advisor for doctors</span><span>is solar worth it</span><span>dentist open saturday</span><span>women’s hiking shoes</span><span>kitchen planning</span><span>tax advisor for doctors</span><span>is solar worth it</span><span>dentist open saturday</span><span>women’s hiking shoes</span><span>kitchen planning</span></div></div>
+          <div class="se-begriff" data-begriff>electrician munich</div>
+          <div class="se-seite">
+            <div class="se-seite__leiste"><i></i><i></i><i></i><span data-seitentitel>Electrician in Munich</span></div>
+            <div class="se-seite__inhalt"><strong data-seitentitel>Electrician in Munich</strong><b></b><b></b><b></b><u></u></div>
+            <em class="se-marke se-marke--a">Page title</em><em class="se-marke se-marke--b">Heading</em><em class="se-marke se-marke--c">Copy</em>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="se-reihe">
+      <div class="se-reihe__text">
+        <h3 data-split>Google Maps and Business Profile</h3>
+        <p class="fade-up">People searching nearby see your address, opening hours and phone number right away.</p>
+        <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Setting up your profile</li><li>Keeping details complete</li><li>Photos</li><li>Replying to reviews</li></ul></div></details>
+      </div>
+      <figure class="se-bild se-bild--karte" data-bild aria-hidden="true">
+        <div class="se-bild__rein">
+          <svg class="se-stadt" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="600" fill="#e3ecf6"/>
+            <path d="M330 0h270v210c-60 40-130 30-180-10S340 80 330 0z" fill="#cfe3d6"/><path d="M0 430c60-30 120-10 150 40s20 100-10 130H0z" fill="#cfe3d6"/>
+            <g stroke="#fff" fill="none" stroke-linecap="round"><g stroke-width="16"><path d="M-20 250C120 230 260 260 620 190"/><path d="M210-20C200 160 250 330 230 620"/><path d="M-20 90C140 130 300 90 420 330S560 520 620 540"/></g><g stroke-width="7"><path d="M60-20C70 150 90 300 60 620M130-20l20 640M300 100l10 520M380 220l-10 400M-20 170l620-50M-20 330l620-20M-20 400l620 10M-20 480l620 30M-20 560l620-10M480 200l20 420"/></g></g>
+            <path d="M620 60C540 130 520 220 470 300S400 460 420 620" stroke="#8fb9e6" stroke-width="30" fill="none"/>
+          </svg>
+          <i class="se-punkt" style="left:24%;top:26%"></i><i class="se-punkt" style="left:72%;top:22%"></i><i class="se-punkt" style="left:80%;top:56%"></i><i class="se-punkt" style="left:14%;top:58%"></i>
+          <svg class="se-nadel" viewBox="0 0 48 64"><path d="M24 0a24 24 0 0 1 24 24c0 17-24 40-24 40S0 41 0 24A24 24 0 0 1 24 0z" fill="#1f5aa6"/><circle cx="24" cy="24" r="9" fill="#fff"/></svg>
+          <div class="se-profil"><strong>Your business</strong><span><i></i>Open now</span><div><em>Directions</em><em>Call</em><em>Website</em></div></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 5. WAS BRINGT ES? ===================== -->
+  <section class="se-rechner" data-rechner aria-labelledby="se-rechner-titel">
+    <div class="wrap">
+      <h2 class="se-titel" id="se-rechner-titel" data-split>Do the maths for yourself.</h2>
+      <div class="se-rechner__raster">
+        <div class="se-rechner__regler">
+          <div class="se-regler">
+            <label for="r-suchen">Searches per month</label><output for="r-suchen" id="r-suchen-wert">1,000</output>
+            <input type="range" id="r-suchen" min="100" max="5000" step="100" value="1000">
+          </div>
+          <div class="se-regler">
+            <label for="r-heute">Click on your site today</label><output for="r-heute" id="r-heute-wert">2%</output>
+            <input type="range" id="r-heute" min="1" max="40" step="1" value="2">
+          </div>
+          <div class="se-regler">
+            <label for="r-besser">Click with a better position</label><output for="r-besser" id="r-besser-wert">8%</output>
+            <input type="range" id="r-besser" min="1" max="40" step="1" value="8">
+          </div>
+          <div class="se-regler">
+            <label for="r-anfrage">Then get in touch</label><output for="r-anfrage" id="r-anfrage-wert">5%</output>
+            <input type="range" id="r-anfrage" min="1" max="20" step="1" value="5">
+          </div>
+          <p class="se-hinweis">Example calculation with freely chosen starting values, not a promise.</p>
+        </div>
+        <div class="se-saeulen" role="status" aria-live="polite">
+          <div class="se-saeule"><strong data-heute>1</strong><i></i><span>Enquiries per month<br>today</span></div>
+          <div class="se-saeule se-saeule--neu"><strong data-besser>4</strong><i></i><span>Enquiries per month<br>with a better position</span></div>
+        </div>
+      </div>
+      <ul class="se-vorteile">
+        <li class="fade-up">People who search already have a need.</li>
+        <li class="fade-up">Clicks on regular results cost nothing.</li>
+        <li class="fade-up">Good pages keep working, even when no ad is running.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 6. HÄUFIGE FRAGEN ===================== -->
+  <section class="se-fragen wrap">
+    <h2 class="se-titel" data-split>Common questions</h2>
+    <div class="se-fragen__liste">
+      <details class="se-falte"><summary><span>How long does it take?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>SEO doesn’t work overnight. It builds your visibility step by step.</p></div></details>
+      <details class="se-falte"><summary><span>Can you guarantee first place?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>No. Nobody can, and Google itself warns against such promises.</p></div></details>
+      <details class="se-falte"><summary><span>Do I need a new website for this?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Not necessarily. We improve existing sites too.</p></div></details>
+      <details class="se-falte"><summary><span>SEO or ads?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Ads bring visitors right away, SEO takes longer. The two work well together.</p></div></details>
+    </div>
+  </section>
+
+  <!-- ===================== 7. SEO-CHECK =====================
+       Nutzt die Formular-Logik aus site.js und /api/kontakt. Die Webadresse wandert per seo.js in die Nachricht.
+       Das Feld darf nicht „webseite“ heißen: So heißt die Falle gegen Bots. -->
+  <section class="se-check" id="seo-check">
+    <div class="wrap se-check__raster">
+      <div class="se-check__text">
+        <h2 class="se-titel" data-split>How easy is your website to find?</h2>
+        <p class="fade-up">Send us your address. We’ll look at it personally and tell you where the most potential lies. Free and without obligation.</p>
+      </div>
+      <form class="cf se-form" data-contact-form novalidate>
+        <div class="cf__body">
+          <div class="cf__hp" aria-hidden="true"><label for="cf-web">Website</label><input id="cf-web" name="webseite" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="nachricht" value="Kostenloser SEO-Check"><input type="checkbox" name="thema" value="SEO-Check" checked hidden>
+          <div class="cf__field"><label for="cf-adresse" class="cf__label">Your web address *</label><input id="cf-adresse" name="adresse" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="your-website.com" maxlength="300" required><span class="cf__err">Please enter your web address.</span></div>
+          <div class="cf__row">
+            <div class="cf__field"><label for="cf-name" class="cf__label">Name *</label><input id="cf-name" name="name" autocomplete="name" required><span class="cf__err">Please enter your name.</span></div>
+            <div class="cf__field"><label for="cf-mail" class="cf__label">Email *</label><input id="cf-mail" name="email" type="email" autocomplete="email" required><span class="cf__err">Please enter a valid email address.</span></div>
+          </div>
+          <label class="cf__consent"><input type="checkbox" name="datenschutz" required><span class="cf__box" aria-hidden="true"></span><span>I have read the <a href="datenschutz.html" target="_blank" rel="noopener">privacy policy</a> and agree that my details will be used to process my enquiry. *</span></label>
+          <span class="cf__err cf__err--consent">Please confirm that you have read the privacy policy.</span>
+          <div class="cf__actions">
+            <button class="btn cf__submit" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Request SEO check">Request SEO check</span></span></button>
+            <p class="cf__msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="cf__done" aria-live="polite">
+          <p class="cf__done-title">Thank you! Your enquiry has been received.</p>
+          <p class="cf__done-text">We’ll look at your site and get back to you personally.</p>
+        </div>
+      </form>
+    </div>
   </section>
 
   <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
-  <section class="lp-stage">
+  <section class="lp-stage se-ende">
     <div class="wrap">
-      <div class="lp-outro">
-        <h2 data-split>
-          <span class="line">Would you like to be</span>
-          <span class="line">found more easily?</span>
-        </h2>
-        <p class="body-lg muted-inv fade-up">We will review your website and tell you honestly where the greatest potential lies.</p>
-        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
-        <div class="ld-more fade-up"><a href="webdesign.html"><div><span>Another service</span>Web design</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="landing-pages.html"><div><span>Another service</span>Landing pages</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-      </div>
+      <div class="ld-more fade-up"><a href="webdesign.html"><div><span>Another service</span>Web design</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="landing-pages.html"><div><span>Another service</span>Landing pages</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
       <footer class="footer">
         <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
         <div class="footer__pano" data-sky="../assets/footer-lichter.json"><img src="../Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="../Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, ../Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, ../Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustrated panorama of Munich on a winter night with the Siegestor, Friedensengel, New Town Hall, Alter Peter, Frauenkirche, Olympiastadion and Olympiaturm, the Isar and the snow-covered Alps" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
@@ -185,14 +334,6 @@
 
 <script src="../assets/consent.js?v=2"></script>
 <script src="../assets/site.js?v=202612091"></script>
-<script>
-/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
-const opener = document.querySelector('[data-opener]');
-if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
-const ldIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
-}), { threshold: .2 });
-document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
-</script>
+<script src="../assets/seo.js?v=3" defer></script>
 </body>
 </html>

@@ -266,14 +266,17 @@
 .se-check { padding: 9rem 0 14rem; background: linear-gradient(180deg, #dcebfb, #b9d5f5 70%, #f3cfb8); border-radius: 0 var(--ecke) 0 0; scroll-margin-top: 0; }
 .se-check__raster { display: grid; gap: 4rem; }
 .se-check__text p { margin-top: 2.4rem; font-size: 2rem; line-height: 1.4; }
-.cf.se-form { background: #fff; border-radius: 2rem; }
+.cf.se-form { background: #fff; border-radius: 2rem; min-width: 0; }
+.se-form .cf__field, .se-form .cf__field input { min-width: 0; }
+.se-form .cf__field input { width: 100%; }
 .se-form .cf__label { opacity: .8; } .se-form .cf__done-title { text-wrap: balance; }
 @media (min-width: 768px) {
   .se-check { padding: 18rem 0 28rem; }
-  .se-check__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10rem; align-items: center; }
   .se-check .se-titel { font-size: min(8rem, 5.2vw); } .se-check__text p { font-size: 2.4rem; max-width: 52rem; }
   .se-form #cf-adresse { font-size: 3.6rem; letter-spacing: -.02em; }
 }
+/* Zwei Spalten erst, wenn das Formular neben den Text passt; am Tablet hochkant steht es darunter */
+@media (min-width: 1000px) { .se-check__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10rem; align-items: center; } }
 .se-ende .ld-more { margin: 0 0 6rem; }
 
 /* ============ Seitenwechsel von der Startseite: Sie weicht zurück, diese Seite schiebt sich mit runder Ecke darüber ============ */

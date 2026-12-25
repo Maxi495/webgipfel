@@ -93,7 +93,7 @@
     if (!e.viewTransition) return;
     const ziel = e.activation && e.activation.entry && e.activation.entry.url;
     const pfad = ziel ? new URL(ziel).pathname.replace(/\/?$/, '/') : '';
-    if (/^\/seo(\.html)?\/$/.test(pfad)) return;
+    if (/^(\/en)?\/seo(\.html)?\/$/.test(pfad)) return;
     if (![...document.querySelectorAll('.s-kachel')].some((k) => new URL(k.href).pathname === pfad)) e.viewTransition.skipTransition();
   });
 
