@@ -1,0 +1,75 @@
+/* =====================================================================
+   Einheitliche Schrift und Kästen auf allen Seiten (seit 25.12.2026)
+   Vorbild ist der Kopf der Startseite (.s-held, .s-btn in start.css):
+   fette, enge Überschriften in Dunkelblau mit #2F5B95 als zweiter Farbe,
+   kleine gesperrte Beschriftungen, Text in Grau, Knöpfe als Kästen mit
+   1,2rem runden Ecken. Wird auf jeder Seite als LETZTES Stylesheet geladen.
+   Bewusst ausgenommen: Bilder und Szenen, die etwas anderes nachstellen
+   (Showreels, Markenstudien, ÉCHO, Google-Suchfelder).
+   ===================================================================== */
+:root {
+  --ds-ink: #1A2333;
+  --ds-alpine-500: #2F5B95;
+  --ds-hairline: rgba(26, 35, 51, .1);
+  --e-dunkel: #1A2333;
+  --e-blau: #2F5B95;
+  --e-grau: #5B6472;
+  --e-linie: rgba(26, 35, 51, .1);
+  --e-ecke: 1.2rem;
+  --e-held: clamp(4.6rem, 7.8vw, 11.6rem);   /* große Überschrift oben */
+  --e-schluss: clamp(3.8rem, 5.8vw, 8.4rem); /* Überschrift über dem Schluss-Knopf */
+  --e-titel: clamp(3.6rem, 4.6vw, 6.4rem);   /* Überschrift eines Abschnitts */
+  --e-pfeil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+/* ---- Überschriften ---- */
+html body :is(.lp-head h1, .ab-head h1, .lp-head.wg-studie h1, .s-held__titel, .kl-riesig) { font-weight: 700; line-height: .95; letter-spacing: -.05em; word-spacing: 0; text-transform: none; }
+html body :is(.lp-head h1, .ab-head h1, .kl-riesig) { font-size: var(--e-held); }
+html body :is(.cta-out__title, .lp-outro h2, .ab-outro h2) { font-size: var(--e-schluss); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+html body :is(.lp-title, .ov__title, .faq__title, .s-titel, .kl-gross, .kl-satz, .rt-head h1) { font-size: var(--e-titel); font-weight: 700; line-height: 1; letter-spacing: -.045em; word-spacing: 0; text-transform: none; }
+html body :is(.kb__title, .chat__title, .ask__title, .login__title, .ld-crit__title, .rt h2, .cf__done-title, .ld-card__title, .ld-phases__title, .person__name, .se-schritt h3, .kl h3, .kl-tun__text button, .kl-werk strong) { font-weight: 700; letter-spacing: -.035em; text-transform: none; }
+html body :is(.s-stapel__titel, .s-raster__wort) { font-weight: 700; letter-spacing: -.05em; }
+html body .work-cta__title { font-size: var(--e-titel); font-weight: 700; letter-spacing: -.045em; }
+html body .nav-menu .mobile-menu nav :is(a:not(.mobile-menu__lang):not(.menu-unter__link), button.menu-gruppe__kopf),
+html body.nav-menu .mobile-menu nav :is(a:not(.mobile-menu__lang):not(.menu-unter__link), button.menu-gruppe__kopf) { font-weight: 700; letter-spacing: -.045em; }
+
+/* ---- Kleine Beschriftungen, wie „Digitalagentur aus München“ ---- */
+html body :is(.eyebrow, .tag, .ov__label, .ld-cols__label, .kl-marke, .benefit__label, .lp-head.wg-studie .eyebrow) { font-size: 1.2rem; font-weight: 600; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; }
+html body :is(.eyebrow, .tag, .ov__label, .ld-cols__label, .kl-marke) { color: var(--e-blau); opacity: 1; }
+html body :is(.tag, .kl .kl-marke) { height: auto; padding: 0; border: 0; border-radius: 0; background: none; }
+html body :is(.tag--inverse, .kl-nacht .kl-marke, .kl-kopf .kl-marke, .kl-blau .kl-marke, .ld-dark .ld-cols__label, .ab-stage .ov__label) { color: rgba(255, 255, 255, .78); }
+html body :is(.kl-tag .kl-marke, .kl-nacht .kl-ende__karte .kl-marke) { color: var(--e-blau); }
+html body :is(.field label, .cf__label) { font-size: 1.3rem; font-weight: 600; letter-spacing: .08em; }
+
+html body .cf__chips { margin-top: 1rem; }
+
+/* ---- Fließtext ---- */
+html body :is(.ov__text, .ld-overview .ld-cols__text, .rt-head .lead) { font-size: 2.2rem; line-height: 1.5; letter-spacing: 0; color: var(--e-grau); }
+html body :is(.ld-crit__text, .ld-phases li, .faq__text p, .rt p, .rt li, .login__text, .kb__text, .cf__done-text) { line-height: 1.6; color: var(--e-grau); opacity: 1; }
+
+/* ---- Knöpfe ---- */
+html body .btn { gap: 1rem; height: auto; min-height: 5.6rem; padding: 0 2.6rem; border: 1px solid var(--e-dunkel); border-radius: var(--e-ecke); background: var(--e-dunkel); color: #fff; font-size: 1.5rem; font-weight: 500; letter-spacing: 0; text-transform: none; box-shadow: 0 .8rem 2rem rgba(26, 35, 51, .16); transition: background-color .3s, border-color .3s, color .3s; }
+html body .btn .btn__fill { display: none; }
+html body .btn:not(:has(svg))::after { content: ""; flex: none; width: 1.8rem; height: 1.8rem; background: currentColor; -webkit-mask: var(--e-pfeil) center / contain no-repeat; mask: var(--e-pfeil) center / contain no-repeat; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+html body .btn:is(.btn--inverse, .btn--outline, .btn--secondary, .btn--glass) { background: #fff; color: var(--e-dunkel); border-color: var(--e-linie); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html body .btn--xs { min-height: 4.4rem; padding: 0 1.8rem; font-size: 1.4rem; }
+html body .btn:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 3px; }
+@media (hover: hover) {
+  html body .btn:hover { transform: none; background: var(--e-blau); border-color: var(--e-blau); color: #fff; }
+  html body .btn:is(.btn--inverse, .btn--outline, .btn--secondary, .btn--glass):hover { background: #fff; border-color: var(--e-dunkel); color: var(--e-dunkel); }
+  html body .btn:hover .btn__label > span { transform: none; }
+  html body .btn:hover::after { transform: translateX(.3rem); }
+}
+
+/* ---- Alle übrigen Kästen: Auswahl, Vorschläge, Links, Eingabefelder ---- */
+html body :is(.chip span, .chip-l span, .chat__idea, .se-falte__text li, .lp-row__list li, .wg-studie__weiter, .s-stapel__links a, .kl-wahl button, .kl-passt u, .skip-link, .stat__pill) { border-radius: var(--e-ecke); }
+html body :is(.ask__field, .chat__field, .kl-wahl) { border-radius: 1.6rem; }
+html body :is(.ask__field, .chat__field) .round, html body :is(.ask__field, .chat__field) .round::before { border-radius: 1rem; }
+html body :is(.s-stapel__links a, .wg-studie__weiter, .chip-l span, .chat__idea) { font-size: 1.5rem; font-weight: 500; }
+html body .wg-studie { --st-blau: #2F5B95; --st-dunkel: #1A2333; --st-grau: #5B6472; }
+
+/* ---- Werbeanzeigen: der Kopf steht jetzt in derselben Größe wie überall ---- */
+html body .kl-kopf .line:nth-child(n) { margin-left: 0; }
+
+/* lange Adressen in Rechtstexten umbrechen */
+html body .rt a { overflow-wrap: anywhere; }
