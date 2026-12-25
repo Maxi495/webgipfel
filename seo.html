@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
-<link rel="stylesheet" href="assets/seo.css?v=4">
+<link rel="stylesheet" href="assets/seo.css?v=5">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("se-bewegt");</script>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/seo">
@@ -216,14 +216,22 @@
         <p class="fade-up">Wir finden heraus, wonach Ihre Kunden suchen, und schreiben passende Seiten.</p>
         <details class="se-falte"><summary><span>Was dazugehört</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Suchbegriffe finden</li><li>Seitentitel</li><li>Beschreibungen</li><li>Neue Unterseiten</li></ul></div></details>
       </div>
-      <figure class="se-bild se-bild--worte" data-bild aria-hidden="true">
+      <figure class="se-bild se-bild--worte" data-bild data-worte aria-hidden="true">
+        <!-- Ein Suchbegriff leuchtet auf, fliegt auf eine banale Seite und verwandelt sie. Der Stoff ist gerechnet (WebGL), das Standbild
+             assets/bild/seo/seide.webp ist sein Ersatz. Ablauf in seo.js -->
         <div class="se-bild__rein">
-          <div class="se-pillen"><div class="se-pillen__band"><span>elektriker notdienst</span><span>smart home nachrüsten</span><span>wallbox kosten</span><span>e-check betrieb</span><span>sicherung fliegt raus</span><span>elektriker notdienst</span><span>smart home nachrüsten</span><span>wallbox kosten</span><span>e-check betrieb</span><span>sicherung fliegt raus</span></div><div class="se-pillen__band"><span>steuerberater für ärzte</span><span>photovoltaik lohnt sich</span><span>zahnarzt samstag offen</span><span>wanderschuhe damen</span><span>küche planen lassen</span><span>steuerberater für ärzte</span><span>photovoltaik lohnt sich</span><span>zahnarzt samstag offen</span><span>wanderschuhe damen</span><span>küche planen lassen</span></div></div>
-          <div class="se-begriff" data-begriff>webdesign münchen</div>
+          <div class="se-strom"><span>smart home nachrüsten</span><span>wallbox kosten</span><span>zahnarzt samstag offen</span><span>küche planen lassen</span><span>smart home nachrüsten</span><span>wallbox kosten</span><span>zahnarzt samstag offen</span><span>küche planen lassen</span></div>
+          <div class="se-fund"><span>photovoltaik lohnt sich</span><b>modedesign münchen</b><span>umzug angebot</span><b class="se-fund__flug">modedesign münchen</b></div>
           <div class="se-seite">
-            <div class="se-seite__leiste"><i></i><i></i><i></i><span data-seitentitel>Webdesign in München</span></div>
-            <div class="se-seite__inhalt"><strong data-seitentitel>Webdesign in München</strong><b></b><b></b><b></b><u></u></div>
-            <em class="se-marke se-marke--a">Seitentitel</em><em class="se-marke se-marke--b">Überschrift</em><em class="se-marke se-marke--c">Text</em>
+            <div class="se-seite__leiste"><i></i><i></i><i></i><span data-w-tab data-alt="Startseite">Modedesign in München</span></div>
+            <div class="se-banal"><div class="se-banal__menue"><span>Kollektion</span><span>Atelier</span><span>Kontakt</span></div><strong>Herzlich willkommen auf unserer Website!</strong><p>Schön, dass Sie da sind. Wir wünschen Ihnen viel Spaß auf unseren Seiten.</p><p><u>Weiter zur nächsten Seite</u></p></div>
+            <div class="se-mode">
+              <canvas data-seide width="880" height="660"></canvas>
+              <div class="se-mode__menue"><b>Ihr Atelier</b><span>Kollektion</span><span>Atelier</span><span>Kontakt</span></div>
+              <strong><span class="se-mode__zeile"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">d</i><i style="--i:3">e</i><i style="--i:4">d</i><i style="--i:5">e</i><i style="--i:6">s</i><i style="--i:7">i</i><i style="--i:8">g</i><i style="--i:9">n</i></span><span class="se-mode__zeile se-mode__zeile--kursiv"><i style="--i:0">i</i><i style="--i:1">n</i><i style="--i:2">&nbsp;</i><i style="--i:3">M</i><i style="--i:4">ü</i><i style="--i:5">n</i><i style="--i:6">c</i><i style="--i:7">h</i><i style="--i:8">e</i><i style="--i:9">n</i></span></strong>
+              <div class="se-mode__fuss"><p>Kollektionen und Einzelstücke, <mark>entworfen in München</mark> und auf Maß genäht.</p><u>Termin im Atelier</u></div>
+            </div>
+            <i class="se-welle"></i>
           </div>
         </div>
       </figure>
@@ -357,7 +365,7 @@
 
 <script src="assets/consent.js?v=2"></script>
 <script src="assets/site.js?v=202612091"></script>
-<script src="assets/seo.js?v=4" defer></script>
+<script src="assets/seo.js?v=5" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>
