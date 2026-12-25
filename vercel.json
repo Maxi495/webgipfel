@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/betreuung", "destination": "/leistungen", "permanent": true },
+    { "source": "/en/betreuung", "destination": "/en/leistungen", "permanent": true }
+  ],
   "functions": {
     "api/frage.js": {
       "maxDuration": 30,

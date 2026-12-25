@@ -67,7 +67,7 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 
 ## Betreuung und Hosting (seit 25.12.2026)
 
-`assets/pflege/`, alle CC0 (gemeinfrei). Sie zeigen fremde Orte und stehen hier für das erfundene Café Wolkenmilch.
+`assets/pflege/`, alle CC0 (gemeinfrei). Seit dem 25.12.2026 nicht mehr auf der Website, die Seite liegt im Archiv. Sie zeigen fremde Orte und stehen hier für das erfundene Café Wolkenmilch.
 
 | Datei | Quelle |
 |---|---|
