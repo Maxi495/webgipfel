@@ -525,6 +525,33 @@
 .s-stapel__clip--voll { inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; transform: scale(calc(1 + .06 * (1 - var(--p, 1)))); }
 .s-stapel__clip--voll video { cursor: pointer; }
 .s-stapel__clip--voll video:focus-visible { outline: 3px solid #7FB0F0; outline-offset: -6px; }
+/* Karte „Google & Werbung“: Münchner Miniaturstadt direkt auf der weißen Karte (Konzept „München 3D“), alle Maße in Anteilen der Szene */
+.s-stapel__flaeche--stadt { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); gap: 1.6rem; }
+.s-stapel__links a.ist-dran { background: var(--s-dunkel); border-color: var(--s-dunkel); color: #fff; }
+.s-stadt { min-width: 0; min-height: 0; display: grid; place-items: center; container-type: size; }
+.s-stadt__szene { position: relative; width: min(100cqw, 113cqh); aspect-ratio: 1.13; margin: 0; container-type: inline-size; isolation: isolate; color: var(--s-dunkel); }
+.s-stadt__karte { position: absolute; inset: 1.5% 0 auto; aspect-ratio: 1280 / 1008; }
+.s-stadt__karte > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.s-stadt__karte video { opacity: 0; }
+.s-stadt.wartet .s-stadt__karte img, .s-stadt.laeuft .s-stadt__karte img { visibility: hidden; }
+.s-stadt.laeuft .s-stadt__karte video { opacity: 1; }
+.s-stadt__suche, .s-stadt__treffer { position: absolute; left: 50%; translate: -50% 0; box-sizing: border-box; border: 1px solid #DAE1EB; background: #fff; box-shadow: 0 .35cqw .9cqw rgba(35, 57, 96, .05), 0 1.1cqw 3.7cqw rgba(24, 57, 100, .1); }
+.s-stadt__suche { top: 5.5%; width: 66%; height: 10.1%; display: flex; align-items: center; gap: 2.1cqw; padding: 0 3cqw; border-radius: 99rem; font-size: 2.85cqw; font-weight: 480; letter-spacing: -.013em; white-space: nowrap; }
+.s-stadt__suche svg { flex: none; width: 3.85cqw; }
+.s-stadt__suche .s-stadt__lupe { width: 3.3cqw; margin-left: auto; color: var(--s-blau); }
+.s-stadt__suche .tippt::after { content: ""; display: inline-block; height: 1.06em; margin-left: 2px; border-left: 2px solid #4679C6; vertical-align: -.15em; }
+.s-stadt__treffer { top: 74%; width: 68%; padding: 2.25cqw 3.1cqw 2.55cqw; border-radius: 2.65cqw; letter-spacing: -.012em; transition: opacity .32s, transform .52s cubic-bezier(.16, 1, .3, 1); }
+.s-stadt.offen .s-stadt__treffer { opacity: 0; transform: translateY(3cqw) scale(.97); transition: none; }
+.s-stadt__quelle { display: flex; align-items: center; gap: 1.35cqw; font-size: 2.15cqw; font-weight: 550; line-height: 1.24; }
+.s-stadt__quelle small { display: block; margin-top: .17cqw; font-size: 1.7cqw; font-weight: 400; color: #54606E; }
+.s-stadt__tasse { flex: none; width: 4.85cqw; }
+.s-stadt__anzeige { margin-left: auto; font-size: 1.8cqw; font-weight: 600; opacity: 0; transition: opacity .25s; }
+.s-stadt[data-treffer="ad"] .s-stadt__anzeige { opacity: 1; }
+.s-stadt__treffer { display: grid; }
+.s-stadt__text { grid-area: 2 / 1; transition: opacity .25s, transform .35s var(--s-weich); }
+.s-stadt[data-treffer="seo"] .s-stadt__text--ad, .s-stadt[data-treffer="ad"] .s-stadt__text--seo { opacity: 0; transform: translateY(1cqw); }
+.s-stadt__text strong { display: block; margin-top: 1.32cqw; font-size: 3.2cqw; font-weight: 530; line-height: 1.14; letter-spacing: -.027em; color: #174EA6; }
+.s-stadt__text p { margin: .65cqw 0 0; font-size: 2.12cqw; font-weight: 420; line-height: 1.33; color: #455063; }
 /* Karte „KI-Assistenten“: fünf flache Minis laufen direkt auf der weißen Karte und reden. --x Mitte, --y Boden, beides in Prozent der Bühne */
 .s-buehne { --fig: min(12.5rem, 21cqw, 25cqh); position: relative; min-width: 0; container-type: size; }
 .s-fig { position: absolute; left: 0; top: 0; width: var(--fig); height: var(--fig); transform: translate(calc(var(--x) * 1cqw - 50%), calc(var(--y) * 1cqh - 96%)); transition: transform var(--dauer, 0s) linear; }
@@ -579,6 +606,20 @@
   .s-stapel__links { gap: .8rem; }
   .s-stapel__links a { min-height: 44px; padding: 0 1.6rem; font-size: 1.5rem; }
   .s-buehne { flex: 1 1 0; min-height: 0; }
+  .s-stadt { flex: 1 1 0; }
+  .s-stapel__flaeche--stadt { gap: 1.2rem; }
+  .s-stadt__szene { width: min(100cqw, 94.8cqh); aspect-ratio: 1 / 1.055; }
+  .s-stadt__karte { top: 5%; }
+  .s-stadt__suche { top: 3%; width: 83%; height: 10.9%; gap: 2.5cqw; padding: 0 4cqw; font-size: 3.8cqw; }
+  .s-stadt__suche svg { width: 5.3cqw; }
+  .s-stadt__suche .s-stadt__lupe { width: 4.4cqw; }
+  .s-stadt__treffer { top: 69%; width: 87%; padding: 3.4cqw 4cqw; border-radius: 4cqw; }
+  .s-stadt__quelle { gap: 2cqw; font-size: 3.1cqw; }
+  .s-stadt__quelle small { font-size: 2.44cqw; }
+  .s-stadt__tasse { width: 7cqw; }
+  .s-stadt__anzeige { font-size: 2.55cqw; }
+  .s-stadt__text strong { margin-top: 1.8cqw; font-size: 4.43cqw; }
+  .s-stadt__text p { font-size: 3cqw; }
   .s-stapel__bild { flex: 1 1 0; min-height: 0; border-radius: 2.2rem 11rem 2.2rem 2.2rem; }
   .s-stapel__bild img { border-radius: 1rem; }
   .s-stapel__flaeche--film .s-stapel__text { flex: 1; justify-content: center; }
@@ -598,3 +639,4 @@
   .s-stapel__karte { position: relative; top: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .s-fig, .s-fig * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .s-stadt * { transition: none !important; } }
