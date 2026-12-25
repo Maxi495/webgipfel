@@ -145,33 +145,95 @@
       abspielen();
     });
     clips.forEach((c) => wache.observe(c.film));
-    // KI-Karte: die Minis reden reihum. Erst Punkte, dann der Satz; die vorige Blase bleibt stehen, bis die Antwort da war
-    const runde = liste.querySelector('[data-runde]');
-    if (runde && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const blasen = [...runde.querySelectorAll('[data-blase]')];
-      const mini = (b) => runde.querySelector('.s-mini--' + b.dataset.blase);
-      const karte = runde.closest('.s-stapel__karte');
-      let da = false, dran = 0, uhr = 0;
-      const nach = (ms, f) => { uhr = setTimeout(f, ms); };
-      // Bewegung erst am Ende einer Runde anhalten, sonst springt die Figur
-      runde.addEventListener('animationiteration', (e) => { const m = e.target.closest('.s-mini'); if (m && m.dataset.still) { m.classList.remove('spricht'); delete m.dataset.still; } });
-      const reden = () => {
-        if (!da || document.hidden || +(karte.style.getPropertyValue('--q') || 0) > .8) return nach(500, reden);
-        const b = blasen[dran], m = mini(b);
-        blasen.forEach((x, i) => { if (dran === 0 || i !== dran - 1) x.classList.remove('ist-da', 'tippt'); });
-        b.classList.add('tippt');
-        nach(650, () => {
-          b.classList.replace('tippt', 'ist-da');
-          delete m.dataset.still;
-          m.classList.add('spricht');
-          nach(1500, () => {
-            m.dataset.still = 'ja';
-            dran = (dran + 1) % blasen.length;
-            nach(dran ? 700 : 2400, reden);
-          });
-        });
+    // KI-Karte: die Minis laufen auf der weißen Karte herum. Mal reden zwei, mal drei, mal zwei Paare zugleich;
+    // wer nicht mitredet, steht still oder geht spazieren (die Texte stehen im HTML in data-szenen)
+    const buehne = liste.querySelector('[data-buehne]');
+    if (buehne && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const figur = Object.fromEntries([...buehne.querySelectorAll('[data-fig]')].map((f) => [f.dataset.fig, f]));
+      const texte = JSON.parse(buehne.dataset.szenen);
+      const karte = buehne.closest('.s-stapel__karte');
+      // Standplätze je Szene (Mitte und Boden in Prozent der Bühne); „weg“ geht spazieren
+      const szenen = [
+        { platz: { kipp: [22, 45], byte: [54, 45], flocke: [87, 68], orbit: [60, 95] }, weg: 'bit', rand: [88, 95] },
+        { platz: { flocke: [17, 95], bit: [48, 95], orbit: [79, 95], byte: [76, 45] }, weg: 'kipp', rand: [20, 45] },
+        { platz: { kipp: [22, 45], byte: [54, 45], bit: [36, 95], orbit: [70, 95] }, weg: 'flocke', rand: [88, 45] },
+        { platz: { flocke: [18, 45], byte: [49, 45], kipp: [80, 45], bit: [52, 95] }, weg: 'orbit' },
+      ];
+      let da = false, los = false;
+      const wert = (f, n) => +f.style.getPropertyValue(n);
+      const wach = () => da && !document.hidden && +(karte.style.getPropertyValue('--q') || 0) < .8;
+      const warte = async (ms) => { do { await new Promise((r) => setTimeout(r, Math.min(ms, 200))); if (wach()) ms -= 200; } while (ms > 0); };
+      const blick = (f, x) => f.style.setProperty('--blick', Math.sign(x - wert(f, '--x')));
+      const gehe = async (f, ...orte) => {
+        for (const [x, y] of orte) {
+          const b = buehne.clientWidth, h = buehne.clientHeight;
+          const weit = Math.hypot((x - wert(f, '--x')) * b, (y - wert(f, '--y')) * h) / 100;
+          if (weit < 2) continue;
+          const dauer = Math.max(.5, weit / f.offsetWidth * 1.15);      // etwas unter einer Körperbreite je Sekunde
+          blick(f, x);
+          f.querySelector('.s-fig__blase').textContent = '';              // sonst ragt die unsichtbare Blase am Rand hinaus
+          f.style.setProperty('--dauer', dauer + 's');
+          f.style.setProperty('--x', x); f.style.setProperty('--y', y);
+          f.style.zIndex = Math.round(y);
+          f.classList.add('geht');
+          await warte(dauer * 1000);
+        }
+        f.classList.remove('geht');
+        f.style.setProperty('--dauer', '0s');
       };
-      new IntersectionObserver(([e]) => { da = e.isIntersecting; if (da && !uhr) reden(); }, { threshold: .4 }).observe(runde);
+      // Spaziergang: wenn unter dem Titel Platz ist, bis dorthin, sonst an den Rand der Bühne
+      const ziel = () => {
+        const r = buehne.getBoundingClientRect(), links = karte.querySelector('.s-stapel__text').getBoundingClientRect().left;
+        const knopf = karte.querySelector('.s-stapel__links').getBoundingClientRect().bottom, hoch = figur.bit.offsetHeight;
+        return r.left - links > hoch * 2 && r.top + r.height * .95 - hoch > knopf + 16 ? (links - r.left + hoch * 1.2) / r.width * 100 : 0;
+      };
+      const spaziere = async (f, rand = [88, 69]) => {
+        const x = ziel();
+        if (x < 0) await gehe(f, [Math.min(wert(f, '--x'), 8), 95], [x, 95], [x * .55, 95]);
+        else await gehe(f, rand);
+        f.style.setProperty('--blick', 0);
+      };
+      const sage = async (f, text) => {
+        const s = f.querySelector('.s-fig__blase'), b = buehne.clientWidth, mitte = wert(f, '--x') / 100 * b;
+        s.textContent = text;
+        const halb = s.offsetWidth / 2;                                  // Blase bleibt in der Bühne, die Spitze zeigt weiter auf die Figur
+        s.style.setProperty('--v', Math.min(0, b - mitte - halb) + Math.max(0, halb - mitte) + 'px');
+        f.classList.add('spricht');
+        await warte(1100 + text.length * 42);
+        f.classList.remove('spricht');
+      };
+      const rede = async (zeilen, pause) => {
+        const wer = [...new Set(zeilen.map((z) => z[0]))].map((n) => figur[n]);
+        await warte(pause);
+        for (const [name, text] of zeilen) {
+          const f = figur[name];
+          wer.forEach((w) => { if (w !== f) blick(w, wert(f, '--x')); });
+          blick(f, wert(wer.find((w) => w !== f), '--x'));
+          await sage(f, text);
+          await warte(250);
+        }
+      };
+      const spiele = async () => {
+        await warte(900);
+        for (let i = 0; ; i = (i + 1) % szenen.length) {
+          const { platz, weg, rand } = szenen[i];
+          Object.values(figur).forEach((f) => f.classList.remove('spricht'));
+          const gang = spaziere(figur[weg], rand);
+          await Promise.all(Object.entries(platz).map(async ([n, ort], k) => {
+            const f = figur[n];
+            await warte(k * 180);
+            if (wert(f, '--x') < 0) await gehe(f, [6, 95]);               // vom Spaziergang unten herum zurück
+            await gehe(f, ort);
+          }));
+          await Promise.all([gang, ...texte[i].map((z, k) => rede(z, k * 1300))]);
+          await warte(900);
+        }
+      };
+      new IntersectionObserver(([e]) => {
+        da = e.isIntersecting;
+        buehne.classList.toggle('ruht', !da);
+        if (da && !los) { los = true; spiele(); }
+      }, { threshold: .4 }).observe(buehne);
     }
     const klebt = () => getComputedStyle(karten[0]).position === 'sticky';
     const messen = () => {

@@ -7,8 +7,8 @@
    stehen in assets/chat.js.
 
    Bit, unsere Pixelfigur (.bit), begleitet das Gespräch: groß über der
-   Begrüßung, hüpfend unter der Antwort, solange sie entsteht, danach auf der
-   Eingabeleiste. Zu sehen ist immer nur einer.
+   Begrüßung, nach der ersten Frage auf der Eingabeleiste. Dort läuft er auf
+   und ab, solange die Antwort vorbereitet wird, und steht still, sobald sie kommt.
    ===================================================================== */
 
 /* Die Seite selbst scrollt nicht: Es scrollt nur der Verlauf */
@@ -57,7 +57,6 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 /* „Wir formulieren Ihre Antwort …" bleibt für Vorleseprogramme, zu sehen ist beim Warten nur Bit */
 .msg:is([data-state="wartet"], [data-state="laeuft"]) .msg__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .msg__text { max-width: 68rem; font-size: var(--ds-fs-body-lg); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
-.msg__text:not(:empty) + .msg__status + .bit { margin-top: var(--ds-space-3); }
 /* Solange der Text einläuft, steht dahinter eine Schreibmarke in Alpenblau */
 .msg[data-state="laeuft"] .msg__text::after { content: ""; margin-left: .1em; border-left: 2px solid var(--ds-contrast); animation: chat-marke 1s steps(1) infinite; }
 @keyframes chat-marke { 50% { opacity: 0; } }
@@ -92,21 +91,17 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 .chat__noscript a { color: var(--ds-contrast); font-weight: 500; }
 
 /* ---- Bit ----
-   Ein Bildstreifen mit 35 Bildern untereinander (aus Blender, Material/minis-website):
-   0–15 Hüpfer nach rechts, 16–31 Hüpfer nach links, 32–34 blinzeln. Die Hüpfer steuert chat.js,
-   in Ruhe blinzelt Bit ab und zu. */
-.bit { --size: 7.2rem; position: relative; flex: none; display: block; width: var(--size); aspect-ratio: 300 / 340; overflow: hidden; pointer-events: none; }
-.bit img { display: block; width: 100%; height: auto; max-width: none; animation: bit-ruhe 4.6s step-end infinite; }
-@keyframes bit-ruhe { 0% { transform: none; } 94% { transform: translateY(-91.42857%); } 95.5% { transform: translateY(-94.28571%); } 98.5% { transform: translateY(-91.42857%); } 100% { transform: none; } }
-.bit--gross { --size: 14rem; margin-top: -4rem; pointer-events: auto; cursor: pointer; }
-@media (min-width: 768px) { .bit--gross { --size: 18rem; margin-top: -6rem; } }
-.msg .bit { margin: -1.6rem 0 0 -.4rem; }
-/* auf der Leiste: erst nach der ersten Frage und nur, wenn gerade keine Antwort läuft */
-.bit--leiste { --size: 6.4rem; position: absolute; left: 2.4rem; bottom: calc(100% - .1rem); transition: opacity .2s; }
-.chat[data-leer="ja"] .bit--leiste, .chat[data-laeuft="ja"] .bit--leiste { opacity: 0; }
-.chat[data-leer="nein"] .chat__scroll > .chat__col { padding-bottom: 8.4rem; }
+   Flache Pixelfigur im Raster 24 x 24 (Vorlage: Material/minis-website/zwei_d.py). Er bewegt sich wie ein altes
+   Computerspiel in ganzen Pixeln und wenigen Bildern je Sekunde; die Bilder stellt chat.js. */
+.bit { --size: 7.2rem; position: relative; flex: none; display: block; width: var(--size); height: var(--size); pointer-events: none; }
+.bit svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bit--gross { --size: 12rem; margin-top: -4rem; pointer-events: auto; cursor: pointer; }
+@media (min-width: 768px) { .bit--gross { --size: 14.4rem; margin-top: -6rem; } }
+/* nach der ersten Frage steht er auf der Leiste und bleibt dort, die Antwort läuft ohne ihn ein */
+.bit--leiste { position: absolute; left: 2.4rem; bottom: calc(100% - var(--size) / 24); }
+.chat[data-leer="ja"] .bit--leiste { visibility: hidden; }
+.chat[data-leer="nein"] .chat__scroll > .chat__col { padding-bottom: 9.2rem; }
 /* Ohne Bewegung steht Bit still; dass gewartet wird, sagt dann der Text daneben */
 @media (prefers-reduced-motion: reduce) {
-  .bit img { animation: none; }
   .msg[data-state="wartet"] .msg__status { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
 }

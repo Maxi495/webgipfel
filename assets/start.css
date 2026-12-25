@@ -525,43 +525,40 @@
 .s-stapel__clip--voll { inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; transform: scale(calc(1 + .06 * (1 - var(--p, 1)))); }
 .s-stapel__clip--voll video { cursor: pointer; }
 .s-stapel__clip--voll video:focus-visible { outline: 3px solid #7FB0F0; outline-offset: -6px; }
-/* Karte „KI-Assistenten“: fünf Minis im Gespräch. Jede Figur ist ein Bildstreifen (Bilder untereinander), wer spricht, bewegt sich */
-.s-runde { background: radial-gradient(90% 34% at 50% 100%, rgba(47, 91, 149, .38), transparent 70%), linear-gradient(168deg, #DCEBFC 0, #A9CBF3 55%, #7FB0F0 100%); }
-.s-mini { position: absolute; overflow: hidden; aspect-ratio: 1; transform: translate3d(0, calc((1 - var(--p, 1)) * var(--t, 14rem)), 0); }
-.s-stapel__bild .s-mini img { position: static; display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; transform: none; }
-.s-mini--orbit { left: 2%; top: 1%; width: 40%; --t: 6rem; }
-.s-mini--flocke { right: 11%; top: 6%; width: 33%; --t: 9rem; }
-.s-mini--kipp { left: 1%; bottom: 3%; width: 34%; }
-.s-mini--byte { right: 1%; bottom: 2%; width: 36%; --t: 24rem; }
-.s-mini--bit { left: 33%; bottom: 2%; width: 34%; aspect-ratio: 300 / 340; --t: 30rem; }
-.s-stapel__bild .s-mini.spricht img { animation: s-mini 1s steps(16) infinite; }
-.s-stapel__bild .s-mini--bit.spricht img { animation: s-mini-bit 1.34s steps(32) infinite; }
-@keyframes s-mini { to { transform: translateY(-100%); } }
-@keyframes s-mini-bit { to { transform: translateY(-91.42857%); } }
-.s-blase { --ecke: 2.6rem; position: absolute; z-index: 1; max-width: 62%; padding: 1.1rem 1.7rem; border-radius: 1.8rem; background: #fff; font-size: 1.7rem; font-weight: 500; line-height: 1.25; color: var(--s-dunkel); box-shadow: 0 1.2rem 2.8rem -1rem rgba(26, 35, 51, .4); opacity: 0; transform: translateY(.8rem) scale(.9); transition: opacity .25s, transform .35s var(--s-weich); }
-.s-blase::after { content: ""; position: absolute; width: 1.4rem; height: 1.4rem; border-radius: .3rem; background: #fff; transform: rotate(45deg); }
-.s-blase.ist-da, .s-blase.tippt { opacity: 1; transform: none; }
-.s-blase i { display: none; width: .8rem; height: .8rem; margin: .65rem .25rem; border-radius: 50%; background: #7FB0F0; animation: s-punkt .9s ease-in-out infinite; }
-.s-blase i:nth-of-type(2) { animation-delay: .15s; }
-.s-blase i:nth-of-type(3) { animation-delay: .3s; }
-.s-blase.tippt span { display: none; }
-.s-blase.tippt i { display: inline-block; }
-@keyframes s-punkt { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.4rem); opacity: 1; } }
-/* obere Reihe spricht nach unten, untere Reihe nach oben: so stoßen zwei Blasen nie aneinander */
-.s-blase--orbit, .s-blase--flocke { top: 38.5%; transform-origin: 20% 0; }
-.s-blase--orbit::after, .s-blase--flocke::after { top: -.5rem; left: var(--ecke); }
-.s-blase--orbit { left: 9%; }
-.s-blase--flocke { right: 9%; transform-origin: 80% 0; }
-.s-blase--flocke::after { left: auto; right: 6rem; }
-.s-blase--kipp, .s-blase--byte, .s-blase--bit { bottom: 38%; transform-origin: 20% 100%; }
-.s-blase--kipp::after, .s-blase--byte::after, .s-blase--bit::after { bottom: -.5rem; left: 6rem; }
-.s-blase--kipp { left: 4%; }
-.s-blase--byte { right: 4%; transform-origin: 80% 100%; }
-.s-blase--byte::after { left: auto; right: 6rem; }
-.s-blase--bit { left: 38%; }
-.s-blase--bit::after { left: 4rem; }
-.s-blase--kipp.tippt::after, .s-blase--bit.tippt::after { left: 2.4rem; }
-.s-blase--byte.tippt::after, .s-blase--flocke.tippt::after { right: 2.4rem; }
+/* Karte „KI-Assistenten“: fünf flache Minis laufen direkt auf der weißen Karte und reden. --x Mitte, --y Boden, beides in Prozent der Bühne */
+.s-buehne { --fig: min(12.5rem, 21cqw, 25cqh); position: relative; min-width: 0; container-type: size; }
+.s-fig { position: absolute; left: 0; top: 0; width: var(--fig); height: var(--fig); transform: translate(calc(var(--x) * 1cqw - 50%), calc(var(--y) * 1cqh - 96%)); transition: transform var(--dauer, 0s) linear; }
+.s-fig > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.s-fig :is(.f-k, .f-a, .f-m, .f-w) { transform-box: fill-box; transform-origin: 50% 100%; }
+.s-fig .f-g { transform: translateX(calc(var(--blick, 0) * 3.5px)); transition: transform .3s; }
+.s-fig--bit .f-g { transform: translateX(calc(var(--blick, 0) * 1px)); }
+.s-fig .f-a { transform-origin: 50% 50%; animation: f-blinzeln 4.4s linear infinite; }
+.s-fig--byte .f-a { animation-delay: -1.6s; } .s-fig--orbit .f-a { animation-delay: -3s; } .s-fig--bit .f-a { animation-delay: -2.2s; }
+.s-fig .f-w { transform-origin: 0 100%; }
+/* gehen: Beine heben sich abwechselnd, der Körper wippt mit; Bit in ganzen Pixeln */
+.s-fig.geht { --hub: -5px; }
+.s-fig.geht .f-b1 { animation: f-bein .46s ease-in-out infinite; }
+.s-fig.geht .f-b2 { animation: f-bein .46s ease-in-out -.23s infinite; }
+.s-fig.geht .f-k { animation: f-gang .46s ease-in-out infinite; }
+.s-fig--bit.geht { --hub: -1px; }
+.s-fig--bit.geht :is(.f-b1, .f-b2) { animation-timing-function: step-end; }
+.s-fig--bit.geht .f-k { animation: f-gang-bit .46s step-end infinite; }
+.s-fig.spricht .f-k { animation: f-rede .7s ease-in-out infinite; }
+.s-fig.spricht .f-m { transform-origin: 50% 0; animation: f-mund .28s ease-in-out infinite alternate; }
+.s-fig--bit.spricht .f-k { animation: f-gang-bit .6s step-end infinite; }
+.s-fig--bit.spricht .f-m { animation: none; }
+.s-fig--kipp.spricht .f-w { animation: f-winken .5s ease-in-out infinite alternate; }
+.s-buehne.ruht .s-fig * { animation-play-state: paused; }
+@keyframes f-bein { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(var(--hub)); } }
+@keyframes f-gang { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-2px) rotate(-2deg); } 75% { transform: translateY(-2px) rotate(2deg); } }
+@keyframes f-gang-bit { 0%, 50% { transform: none; } 25%, 75% { transform: translateY(-1px); } }
+@keyframes f-rede { 0%, 100% { transform: none; } 50% { transform: scale(1.02, .97); } }
+@keyframes f-mund { to { transform: scaleY(1.9); } }
+@keyframes f-winken { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes f-blinzeln { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+.s-fig__blase { --v: 0px; position: absolute; margin-left: var(--v); left: 50%; bottom: calc(100% + .7rem); padding: .8rem 1.4rem; border-radius: 1.6rem; background: #E9F0FA; font-size: 1.6rem; font-weight: 500; line-height: 1.25; white-space: nowrap; color: var(--s-dunkel); opacity: 0; transform: translate(-50%, .6rem); transition: opacity .2s, transform .3s var(--s-weich); }
+.s-fig__blase::after { content: ""; position: absolute; left: calc(50% - var(--v)); bottom: -.4rem; width: 1.2rem; height: 1.2rem; margin-left: -.6rem; border-radius: .3rem; background: inherit; transform: rotate(45deg); }
+.s-fig.spricht .s-fig__blase { opacity: 1; transform: translate(-50%, 0); }
 .s-stapel__bild img.ist-handy { border: .6rem solid #05090F; border-radius: 3rem; background: #05090F; box-sizing: border-box; }
 
 @media (max-width: 1023px) {
@@ -569,10 +566,7 @@
   .s-stapel__flaeche { gap: 2.4rem; padding-left: 4rem; border-radius: 4rem; }
   .s-stapel__titel { font-size: 5.2rem; }
   .s-stapel__bild { border-top-right-radius: 16rem; }
-  .s-blase { max-width: 94%; padding: .8rem 1.3rem; border-radius: 1.5rem; font-size: 1.4rem; white-space: nowrap; }
-  .s-blase--orbit, .s-blase--flocke { top: 36%; }
-  .s-blase--kipp, .s-blase--byte, .s-blase--bit { bottom: 37%; }
-  .s-blase--kipp { left: 3%; }
+  .s-fig__blase { padding: .7rem 1.1rem; border-radius: 1.3rem; font-size: 1.4rem; }
 }
 @media (max-width: 767px) {
   .s-stapel { --oben: 9rem; --hoch: min(calc(100svh - 11rem), 56rem); }
@@ -584,16 +578,12 @@
   .s-stapel__titel { font-size: 4.4rem; }
   .s-stapel__links { gap: .8rem; }
   .s-stapel__links a { min-height: 44px; padding: 0 1.6rem; font-size: 1.5rem; }
+  .s-buehne { flex: 1 1 0; min-height: 0; }
   .s-stapel__bild { flex: 1 1 0; min-height: 0; border-radius: 2.2rem 11rem 2.2rem 2.2rem; }
   .s-stapel__bild img { border-radius: 1rem; }
   .s-stapel__flaeche--film .s-stapel__text { flex: 1; justify-content: center; }
   .s-stapel__flaeche--film .s-stapel__bild { flex: none; aspect-ratio: 1.2; }
   .s-stapel__bild img.ist-handy { border-width: .4rem; border-radius: 1.8rem; }
-  .s-mini--orbit { width: 42%; }
-  .s-mini--flocke { width: 37%; right: 9%; }
-  .s-mini--kipp { width: 38%; }
-  .s-mini--byte { width: 39%; }
-  .s-mini--bit { left: 31%; width: 38%; }
 }
 /* sehr niedrige Fenster (Handy quer) und „Bewegung reduzieren“: Karten einfach untereinander */
 @media (max-height: 520px) {
@@ -607,3 +597,4 @@
 @media (prefers-reduced-motion: reduce) {
   .s-stapel__karte { position: relative; top: auto; }
 }
+@media (prefers-reduced-motion: reduce) { .s-fig, .s-fig * { animation: none !important; transition: none !important; } }

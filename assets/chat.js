@@ -50,48 +50,56 @@
     passe();
   }
 
-  /* ---- Bit: hüpft beim Fragen, beim Tippen und solange die Antwort entsteht (Aussehen in assets/chat.css) ---- */
+  /* ---- Bit: Pixelfigur im Raster 24 x 24, bewegt in ganzen Pixeln, ein Bild alle 90 ms ----
+     Ruhe: schaut sich um, blinzelt, hebt mal einen Arm · Klick auf Leiste oder Figur: ein Sprung ·
+     Tippen: tippelt mit · Warten: läuft auf der Leiste auf und ab · Antwort läuft ein: steht still */
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
-  const gross = chat.querySelector('[data-bit]'), leiste = chat.querySelector('[data-bit-leiste]');
-  const rem = () => parseFloat(getComputedStyle(root).fontSize);
-  /* ein Hüpfer um dx Pixel. Der Bildstreifen dreht Bit in die Richtung; vorwärts geht es nur, solange er in der Luft ist */
-  const huepfe = async (bit, dx) => {
-    const von = bit._x || 0, zu = bit._x = von + dx, ab = dx < 0 ? 16 : 0, dauer = 620;
-    const streifen = n => `translateY(${-n / 35 * 100}%)`, ort = x => `translateX(${x}px)`;
-    const weg = bit.animate([{ transform: ort(von) }, { transform: ort(von), offset: .2 }, { transform: ort(zu), offset: .72 }, { transform: ort(zu) }], { duration: dauer, fill: 'forwards' });
-    bit.firstElementChild.animate([{ transform: streifen(ab) }, { transform: streifen(ab + 16) }], { duration: dauer, easing: 'steps(16)' });
-    await weg.finished.catch(() => {});
-    bit.style.transform = ort(zu);
-    weg.cancel();
+  const puppe = el => {
+    const teil = Object.fromEntries(['k', 'g', 'b1', 'b2', 'al', 'w'].map(n => [n, el.querySelector('.f-' + n)]));
+    const augen = [...el.querySelectorAll('.f-a')], svg = el.firstElementChild;
+    let x = 0, richtung = 1, folge = [], wunsch = '';
+    const schieb = (e, dx, dy) => e.setAttribute('transform', `translate(${dx} ${dy})`);
+    /* ein Bild: h Höhe, k Körper tiefer, bl Blick, l/r Arme hoch, b1/b2 Beine hoch, zu Augen geschlossen, dx Schritt */
+    const bild = ({ h = 0, k = 0, bl = 0, l = 0, r = 0, b1 = 0, b2 = 0, zu = 0, dx = 0 } = {}) => {
+      x += dx;
+      svg.style.transform = `translate(${x / 24 * 100}%, ${-h / 24 * 100}%)`;
+      schieb(teil.k, 0, k); schieb(teil.g, bl, 0); schieb(teil.al, 0, -l); schieb(teil.w, 0, -r);
+      schieb(teil.b1, 0, -b1); schieb(teil.b2, 0, -b2);
+      augen.forEach(a => { a.setAttribute('height', zu ? 1 : 2); a.setAttribute('y', zu ? 16 : 15); });
+    };
+    const mal = (n, b) => Array(n).fill(b);
+    const sprung = () => [...mal(2, { k: 1 }), { h: 2, l: 2, r: 2 }, { h: 4, l: 4, r: 4 }, ...mal(2, { h: 5, l: 4, r: 4, b1: 1 }), { h: 4, l: 4, r: 4 }, { h: 2, l: 2, r: 2 }, ...mal(2, { k: 1 }), {}];
+    const schritt = d => [{ b1: 1, dx: d, bl: d }, { k: -1, dx: d, bl: d }, { b2: 1, dx: d, bl: d }, { k: -1, dx: d, bl: d }];
+    const ruhe = () => {
+      const w = Math.random();
+      if (w < .35) return [...mal(16, {}), ...mal(9, { bl: -1 }), ...mal(9, { bl: 1 })];
+      if (w < .75) return [...mal(24, {}), ...mal(2, { zu: 1 })];
+      return [...mal(14, {}), ...Array(3).fill([...mal(2, { r: 3 }), ...mal(2, { r: 1 })]).flat()];
+    };
+    const gang = () => {
+      if (Math.random() < .12) return sprung();
+      if (Math.random() < .12) return [...mal(5, { bl: -richtung }), ...mal(5, { bl: richtung }), ...mal(2, { zu: 1 })];
+      const platz = Math.min(110, (el.parentElement.clientWidth - 2 * el.offsetLeft) / el.offsetWidth * 24 - 24);
+      if (x + 4 * richtung > platz || x + 4 * richtung < 0) richtung = -richtung;
+      return schritt(richtung);
+    };
+    return {
+      wuensche: w => { wunsch = w; },
+      still: () => { folge = []; wunsch = ''; bild(); },
+      tick: wartet => {
+        if (wunsch === 'sprung') { folge = sprung(); wunsch = ''; }
+        else if (wunsch === 'tippen') { if (!folge.some(b => b.h)) folge = [{ b1: 1 }, { k: -1 }, { b2: 1 }, {}]; wunsch = ''; }
+        if (!folge.length || (wartet && !folge.laeuft && !folge.some(b => b.h))) { folge = wartet ? gang() : ruhe(); folge.laeuft = wartet; }
+        bild(folge.shift());
+      }
+    };
   };
-  /* Hüpfer an zufällige Stellen zwischen links und rechts, solange weiter() es will */
-  const tolle = async (bit, links, rechts, weiter) => {
-    if (bit._tollt || ruhig.matches || !bit.animate) return;
-    bit._tollt = true;
-    let richtung = Math.random() < .5 ? -1 : 1;
-    while (bit.isConnected && weiter()) {
-      const x = bit._x || 0, schritt = (2.4 + Math.random() * 2.6) * rem();
-      if (x + richtung * schritt > rechts || x + richtung * schritt < links || Math.random() < .15) richtung = -richtung;
-      const nach = Math.min(rechts, Math.max(links, x + richtung * schritt));
-      await huepfe(bit, nach - x || .01 * richtung);
-    }
-    bit._tollt = false;
-  };
-  const symbol = () => {
-    const b = leiste.cloneNode(true);
-    b.className = 'bit';
-    b.removeAttribute('data-bit-leiste'); b.removeAttribute('style');
-    return b;
-  };
-  /* n Hüpfer für den Bit, der gerade zu sehen ist: groß über der Begrüßung oder klein auf der Leiste */
-  const freue = n => {
-    if (chat.dataset.laeuft === 'ja') return;
-    const auf = chat.dataset.leer === 'nein';
-    const bit = auf ? leiste : gross, platz = auf ? leiste.parentElement.clientWidth - 14 * rem() : 9 * rem();
-    tolle(bit, auf ? 0 : -platz, platz, () => n-- > 0 && chat.dataset.laeuft !== 'ja');
-  };
-  setTimeout(() => freue(2), 500);                    // Begrüßung
-  gross.addEventListener('click', () => freue(3));
+  const gross = puppe(chat.querySelector('[data-bit]')), leiste = puppe(chat.querySelector('[data-bit-leiste]'));
+  const vorn = () => chat.dataset.leer === 'nein' ? leiste : gross;
+  const freue = w => { if (!ruhig.matches && chat.dataset.antwort !== 'laeuft') vorn().wuensche(w); };
+  setInterval(() => { if (!document.hidden && !ruhig.matches && chat.dataset.antwort !== 'laeuft') vorn().tick(chat.dataset.antwort === 'wartet'); }, 90);
+  setTimeout(() => freue('sprung'), 600);             // Begrüßung
+  chat.querySelector('[data-bit]').addEventListener('click', () => freue('sprung'));
 
   /* =====================================================================
      Verlauf und Senden
@@ -118,8 +126,8 @@
     zaehler.hidden = n < 400;
     zaehler.textContent = n + ' / ' + feld.maxLength;
   };
-  feld.addEventListener('input', () => { wachse(); pruefe(); freue(1); });
-  feld.closest('.chat__field').addEventListener('pointerdown', () => freue(4));     // Klick auf die Leiste: Bit hüpft herum
+  feld.addEventListener('input', () => { wachse(); pruefe(); freue('tippen'); });
+  feld.closest('.chat__field').addEventListener('pointerdown', () => freue('sprung'));     // Klick auf die Leiste: Bit springt
   addEventListener('resize', wachse);
   /* Eingabetaste sendet, Umschalt + Eingabe macht eine neue Zeile */
   feld.addEventListener('keydown', e => {
@@ -129,6 +137,8 @@
   // Zustand einer Antwort: wartet → laeuft → fertig oder fehler
   const zeige = (a, zustand, meldung = '') => {
     a.zeile.dataset.state = zustand;
+    chat.dataset.antwort = zustand;
+    if (zustand === 'laeuft') leiste.still();            // die Antwort kommt: Bit bleibt stehen
     a.status.setAttribute('role', zustand === 'fehler' ? 'alert' : 'status');   // Fehler werden sofort vorgelesen
     a.status.textContent = meldung;
     a.text.setAttribute('aria-busy', String(zustand === 'wartet' || zustand === 'laeuft'));   // vorgelesen wird erst die fertige Antwort
@@ -140,16 +150,14 @@
     beschaeftigt = true;
     pruefe();
     chat.dataset.leer = 'nein';
-    chat.dataset.laeuft = 'ja';
     if (feld.dataset.weiter) feld.placeholder = feld.dataset.weiter;      // ab jetzt: „Weitere Frage …", jede Frage steht für sich
 
     const eigene = neu('li', 'msg msg--user');
     eigene.append(neu('p', 'msg__bubble', frage));
-    const a = { zeile: neu('li', 'msg msg--bot'), status: neu('p', 'msg__status'), text: neu('div', 'msg__text'), symbol: symbol() };
+    const a = { zeile: neu('li', 'msg msg--bot'), status: neu('p', 'msg__status'), text: neu('div', 'msg__text') };
     a.text.setAttribute('aria-live', 'polite'); a.text.setAttribute('aria-atomic', 'true');
-    a.zeile.append(a.text, a.status, a.symbol);          // Bit hüpft unter dem Text, bis die Antwort vollständig ist
+    a.zeile.append(a.text, a.status);
     liste.append(eigene, a.zeile);
-    tolle(a.symbol, 0, Math.min(26 * rem(), liste.clientWidth - 8 * rem()), () => true);
     zeige(a, 'wartet', TXT.wartet);
     unten = true; nachUnten();
 
@@ -192,7 +200,6 @@
     } catch (err) { schluss = schluss || 'technik'; }
     finally { clearTimeout(zeit); }
 
-    a.symbol.remove();                                   // an seine Stelle tritt gleich der Knopf zum Erstgespräch
     if (schluss === 'abgelehnt') { a.text.textContent = ''; zeige(a, 'fehler', TXT.abgelehnt); }
     else if (schluss === 'limit') zeige(a, 'fehler', TXT.limit);
     else if (text && schluss === 'ende') zeige(a, 'fertig');
@@ -209,8 +216,6 @@
     a.zeile.append(wege);
 
     beschaeftigt = false;
-    chat.dataset.laeuft = 'nein';
-    freue(2);                                            // zurück auf der Leiste
     pruefe();
     if (unten) nachUnten();
   };
