@@ -64,3 +64,17 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 ## SEO-Seite mit ÉCHO (seit 25.12.2026)
 
 `assets/bild/seo/`: `kleid.webp` und `mantel.webp` sind kleinere Fassungen von `echo/seide.webp` und `echo/mode.webp` (Quellen siehe oben). `atelier.webp`: Marcin Dyguda, https://unsplash.com/photos/a-clothing-store-with-clothes-on-racks-and-a-mirror-Ws0skj_Zzrg (Unsplash-Lizenz, laut `Konzepte/SEO/Bildquellen.md`); das Foto zeigt einen fremden Laden und steht hier für ein erfundenes Studio. `max.webp`, `aleks.webp`: eigene Porträts.
+
+## Betreuung und Hosting (seit 25.12.2026)
+
+`assets/pflege/`, alle CC0 (gemeinfrei). Sie zeigen fremde Orte und stehen hier für das erfundene Café Wolkenmilch.
+
+| Datei | Quelle |
+|---|---|
+| raum.webp | https://www.rawpixel.com/image/3303531/free-photo-image-zoom-background-cafe-beverage |
+| terrasse.webp | https://www.rawpixel.com/image/5946325/free-public-domain-cc0-photo |
+| fenster.webp | https://www.rawpixel.com/image/3303613/free-photo-image-restaurant-coffee-pot-blossom |
+| kuchen.webp | https://www.rawpixel.com/image/5903567/photo-image-light-public-domain-fruit |
+| fruehstueck.webp | JESHOOTS.com, https://stocksnap.io/photo/croissants-jam-3D88A11AF9 |
+| kaffee.webp | Vicky Gu, https://stocksnap.io/photo/coffee-cappuccino-9QUVG8OY1I |
+| winter.webp | Travel Photographer, https://stocksnap.io/photo/cozy-mug-DSBPDFSB3H |

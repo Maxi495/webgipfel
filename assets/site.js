@@ -641,6 +641,9 @@ if (cf) {
     if (frage && nachricht && !nachricht.value) nachricht.value = frage;
     sessionStorage.removeItem('wg-frage');
   } catch (e) { /* Speicher gesperrt: Feld bleibt leer */ }
+  /* Von einer Leistungsseite kommend (kontakt.html?thema=Betreuung) ist das Thema schon angekreuzt */
+  const thema = new URLSearchParams(location.search).get('thema');
+  cf.querySelectorAll('[name="thema"]').forEach(c => { if (c.value === thema) c.checked = true; });
   const msg = cf.querySelector('.cf__msg'), btn = cf.querySelector('.cf__submit');
   const consent = cf.querySelector('[name="datenschutz"]'), consentErr = cf.querySelector('.cf__err--consent');
   const fields = [...cf.querySelectorAll('.cf__field')];
