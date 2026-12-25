@@ -15,7 +15,7 @@
 .wg-studie__film video.ist-da { opacity: 1; }
 .wg-studie__film:has(video.ist-da) img { opacity: 0; }   /* sonst schimmert am Rand das Foto durch */
 
-/* ---- Abspielleiste ---- */
+/* ---- Abspielleiste (nur Logo-Seite) ---- */
 .wg-studie__leiste { display: flex; align-items: center; gap: 14px; margin: 12px 0 4px; }
 .wg-studie__knopf { position: relative; flex: 0 0 38px; display: grid; place-items: center; height: 38px; border: 1px solid var(--st-linie); border-radius: 50%; transition: border-color .2s, color .2s; }
 .wg-studie__knopf::after { content: ""; position: absolute; inset: -4px; }   /* Tippfläche 46 px */
@@ -31,7 +31,7 @@
 
 /* ---- Kachel: Film, Skizzenblatt, Aufkleber und Pfeil liegen frei auf der weißen Karte ---- */
 .wg-studie--kachel { min-width: 0; container-type: size; display: grid; place-items: center; }
-.wg-studie__satz { --breite: min(90cqw, calc((100cqh - 7.6rem) * 1.12)); width: var(--breite); }
+.wg-studie__satz { --breite: min(90cqw, calc((100cqh - 2.8rem) * 1.12)); width: var(--breite); }
 .wg-studie__tafel { position: relative; isolation: isolate; aspect-ratio: 1.17; container-type: inline-size; }
 .wg-studie--kachel .wg-studie__film { position: absolute; top: 3%; left: 10%; width: 79%; transform: rotate(-4deg); }
 .wg-studie__blatt { position: absolute; top: -3%; right: 0; width: 32%; padding: 1.4%; background: #fff; box-shadow: 0 6px 24px rgba(18, 22, 53, .14); transform: rotate(11deg); pointer-events: none; }
@@ -41,7 +41,6 @@
 .wg-studie__siegel { position: absolute; left: 1%; bottom: 6%; box-sizing: border-box; width: 27%; aspect-ratio: 1; padding: 2%; border: max(3px, .8cqw) solid #fff; border-radius: 50%; background: var(--papier); box-shadow: 0 5px 16px rgba(15, 23, 54, .11); transform: rotate(-13deg); pointer-events: none; }
 .wg-studie__siegel img { width: 100%; height: 100%; }
 .wg-studie__strich { position: absolute; right: 0; bottom: 2%; width: 20%; height: auto; color: var(--st-blau); transform: rotate(-12deg); pointer-events: none; }
-.wg-studie--kachel .wg-studie__leiste { width: 79%; margin: 1.6rem auto 0; }
 .wg-studie--kachel.wartet :is(.wg-studie__blatt, .wg-studie__siegel, .wg-studie__strich) { opacity: 0; }
 
 /* ---- Einstieg der Unterseiten ---- */
@@ -130,9 +129,8 @@
 }
 /* Handy quer: niedrige Karte */
 @media (max-height: 520px) {
-  .wg-studie__satz { --breite: min(90cqw, calc((100cqh - 6rem) * 1.12)); }
-  .wg-studie--kachel :is(.wg-studie__uhr, .wg-studie__blatt div) { display: none; }
-  .wg-studie--kachel .wg-studie__leiste { width: 100%; margin-top: .8rem; }
+  .wg-studie__satz { --breite: min(90cqw, calc((100cqh - 2rem) * 1.12)); }
+  .wg-studie--kachel .wg-studie__blatt div { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wg-studie.wechselt .wg-studie__blatt { animation: st-blatt .7s both cubic-bezier(.2, .8, .2, 1); }

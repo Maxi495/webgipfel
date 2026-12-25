@@ -25,10 +25,12 @@
   const namen = en ? ['Photo', 'Outline', 'Sketch', 'Logo', 'Motif'] : ['Foto', 'Kontur', 'Skizze', 'Logo', 'Motiv'];
   const knopf = $('knopf'), regler = $('regler'), schritte = [...wurzel.querySelectorAll('[data-schritt]')];
   const taste = (an) => {
+    if (!knopf) return;                                                   // die Kachel hat keine Leiste
     knopf.classList.toggle('laeuft', an);
     knopf.setAttribute('aria-label', en ? (an ? 'Pause film' : 'Play film') : (an ? 'Film pausieren' : 'Film abspielen'));
   };
   const stand = (t) => {
+    if (!regler) return;
     const i = t < .55 ? 0 : t < 2.8 ? 1 : t < 5 ? 2 : t < 7.4 ? 3 : 4;
     regler.value = t;
     regler.setAttribute('aria-valuetext', `${namen[i]}, ${t.toFixed(1)} ${en ? 'seconds' : 'Sekunden'}`);
@@ -48,7 +50,7 @@
   const pruefen = () => {
     if (!da || document.hidden || !will || kaputt) return film.pause();
     laden();
-    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { will = false; taste(false); } });
+    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { will = false; taste(false); if (art === 'kachel') einzelbild(4); } });
   };
   const halt = (t, i) => {
     will = false; film.pause(); taste(false);
@@ -61,7 +63,7 @@
     bilder = [`${ort}fotos/${marke}.webp`, `${v}-1.webp`, `${v}-2.webp`, `${v}-3.webp`, `${ort}posts/${marke}.webp`];
     if (art === 'logo') vorrat = bilder.map((b) => { const i = new Image(); i.src = b; return i; });   // Schritte wechseln ohne Ladelücke
     film.pause(); film.removeAttribute('src'); film.load();
-    kaputt = false; ziel = null; knopf.disabled = regler.disabled = false;
+    kaputt = false; ziel = null; if (knopf) knopf.disabled = regler.disabled = false;
     taste(false);
     einzelbild(ruhig.matches ? (art === 'logo' ? 2 : 4) : 0);
     will = !ruhig.matches;
@@ -76,16 +78,16 @@
     film.addEventListener('error', () => {
       if (!film.hasAttribute('src')) return;
       kaputt = true; will = false; taste(false); einzelbild(3);
-      knopf.disabled = regler.disabled = true;
+      if (knopf) knopf.disabled = regler.disabled = true;
     });
-    knopf.addEventListener('click', () => {
+    (knopf || film.parentElement).addEventListener('click', () => {      // Kachel: Tippen auf den Film hält ihn an
       if (!film.paused) { will = false; return film.pause(); }
       if (kaputt) return;
       if (!film.hasAttribute('src')) { laden(); springe(zeiten[schritt]); }
       if ((ziel ?? film.currentTime) >= 8.8) springe(0);
       will = true; pruefen();
     });
-    regler.addEventListener('input', () => halt(+regler.value));
+    regler?.addEventListener('input', () => halt(+regler.value));
     schritte.forEach((b, i) => b.addEventListener('click', () => halt(zeiten[i], i)));
     document.addEventListener('visibilitychange', pruefen);
     ruhig.addEventListener('change', () => { if (ruhig.matches) { will = false; film.pause(); einzelbild(art === 'logo' ? 2 : 4); } });
