@@ -59,7 +59,7 @@ webgipfel ist eine Webagentur aus München, gegründet 2024 von Maximilian Pfeif
 
 Was uns ausmacht:
 
-- Breites Angebot aus einer Hand: Kern sind Webdesign, Landing Pages, SEO und KI-Lösungen. Dazu kommen 3D, Werbeanzeigen, Onlineshops, Logo und Erscheinungsbild, Betreuung und Hosting sowie Texte, Fotos und Videos. Jede Leistung hat eine eigene Seite, alle zusammen stehen auf der Seite „Leistungen".
+- Breites Angebot aus einer Hand: Kern sind Webdesign, Landing Pages, SEO und KI-Lösungen. Dazu kommen 3D, Werbeanzeigen, Onlineshops, Logo und Erscheinungsbild, Betreuung und Hosting sowie Texte, Fotos und Videos. Auf der Startseite und auf der Seite „Leistungen" sind sie in sechs Punkten zusammengefasst: Websites, SEO & Werbung, KI-Assistenten, 3D, Logo & Inhalte und Betreuung. Von dort führen Links zu den einzelnen Seiten.
 - Direkter Draht: Kunden sprechen immer mit den beiden Gründern, die die Seite selbst gestalten und programmieren. Es gibt keine Projektmanager dazwischen.
 - Eigener Code: Wir programmieren selbst, ohne Baukästen und ohne Vorlagen von der Stange. KI und professionelle Arbeitsabläufe setzen wir dort ein, wo sie Zeit sparen, nicht dort, wo sie Qualität kosten.
 - Für jede Branche: ob Handwerksbetrieb, Bäckerei, Restaurant, Start-up oder Mittelstand.

@@ -526,7 +526,7 @@
 .s-stapel__clip--voll { inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; transform: scale(calc(1 + .06 * (1 - var(--p, 1)))); }
 .s-stapel__clip--voll video { cursor: pointer; }
 .s-stapel__clip--voll video:focus-visible { outline: 3px solid #7FB0F0; outline-offset: -6px; }
-/* Karte „Google & Werbung“: Münchner Miniaturstadt direkt auf der weißen Karte (Konzept „München 3D“), alle Maße in Anteilen der Szene */
+/* Karte „SEO & Werbung“: Münchner Miniaturstadt direkt auf der weißen Karte (Konzept „München 3D“), alle Maße in Anteilen der Szene */
 .s-stapel__flaeche--stadt { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); gap: 1.6rem; }
 /* Karte „Logo & Inhalte“: die Markenstudie liegt frei auf dem Weiß (studie.css) */
 .s-stapel__flaeche--studie { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 1.6rem; }

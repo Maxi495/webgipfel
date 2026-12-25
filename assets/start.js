@@ -147,7 +147,7 @@
       abspielen();
     });
     clips.forEach((c) => wache.observe(c.film));
-    // Karte „Google & Werbung“ (Ablauf wie in Konzepte/Google-Werbung/Muenchen-3D/Vorschau.html, auf 3,5 Sekunden gedehnt):
+    // Karte „SEO & Werbung“ (Ablauf wie in Konzepte/Google-Werbung/Muenchen-3D/Vorschau.html, auf 3,5 Sekunden gedehnt):
     // Die Suche tippt, während Straßen und Häuser wachsen, dann Weg und Standortmarke, zuletzt der Treffer. Beginnt jedes Mal
     // von vorn, wenn die Karte nach vorn kommt, und wird zurückgesetzt, sobald sie verdeckt oder aus dem Bild ist.
     // SEO oder Werbeanzeigen überfahren (oder Tastaturfokus) zeigt den passenden Treffer
