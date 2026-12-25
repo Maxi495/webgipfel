@@ -1,0 +1,98 @@
+/* =====================================================================
+   KARTE „WEBSITES“: Vom Heft zur Website (Konzepte/Websites, Konzept 1)
+   Das erfundene Modemagazin ÉCHO. Ohne Skript und bei „Bewegung
+   reduzieren“ steht hier die fertige Website, der Ablauf kommt aus
+   echo.js. Maße in cqw = Prozent der Szenenbreite.
+   ===================================================================== */
+.s-stapel__flaeche--echo { grid-template-columns: minmax(0, 38fr) minmax(0, 60fr); gap: 1.6rem; }
+.echo { min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+.echo__szene { --creme: #f6f3eb; --tinte: #151412; --w-titel: 2.193; --w-rouge: 1.723; --w-enville: 2.107; --w-ville: 1.176; position: relative; width: min(100cqw, 132cqh); aspect-ratio: 1.28; container-type: inline-size; perspective: 160cqw; line-height: 1; font-weight: 500; text-align: left; color: var(--tinte); pointer-events: none; user-select: none; -webkit-user-select: none; }
+.echo__szene * { box-sizing: border-box; }
+.echo__szene img { display: block; max-width: none; }
+.echo__raum { position: absolute; left: 7.5%; top: 14%; width: 85%; height: 72%; transform-style: preserve-3d; transform: rotateZ(-2deg); }
+.echo :is(.echo__ebene, .echo__blende, .echo__glas, .echo__raster, .echo__titel, .echo__heft) { position: absolute; inset: 0; }
+.echo__blende { overflow: hidden; }
+.echo.laeuft :is(.echo__raum, .echo__ebene) { will-change: transform; }
+
+/* ---- die vier Ebenen der Website ---- */
+.echo__ebene--grund { background: var(--creme); box-shadow: 0 2cqw 6cqw -2.2cqw #10264444, 0 .5cqw 1.6cqw -.8cqw #08162930; }
+.echo__raster { background: linear-gradient(90deg, transparent 98%, #9e13143b 98%) 0 0 / 8.33% 100%, linear-gradient(transparent 98%, #9e13143b 98%) 0 0 / 100% 14.28%; opacity: 0; }
+.echo__glas { border: .15cqw solid #94342355; background: linear-gradient(125deg, #fff1, transparent 55%, #fff5); box-shadow: 0 1.4cqw 2.3cqw #32111220; opacity: 0; }
+.echo__ebene--text .echo__glas { background: linear-gradient(100deg, #fffdfaeb 0%, #f6f3eb86 43%, #fff1 60%); }
+.echo__ebene--menue .echo__glas { background: linear-gradient(172deg, #ffefdfab, transparent 32%); }
+
+/* Fotos: das rote Feld bleibt stehen, das grüne schiebt sich darüber. Verschoben wird nur mit transform und clip-path,
+   nie mit left oder width: das bleibt flüssig und zählt nicht als Layout-Verschiebung */
+.echo__rot { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; overflow: hidden; background: #f3b4a9; }
+.echo__rot .echo__bild { position: absolute; inset: 0; overflow: hidden; transform-origin: 0 0; transform: translate(0, 14%) scale(.7); }
+.echo__bild img { width: 100%; height: 100%; object-fit: cover; }
+.echo__gruen { position: absolute; left: 64%; top: 0; width: 36%; height: 100%; background: #b6c3af; transform: translateX(17.85cqw); }
+.echo__gruen .echo__bild { position: absolute; left: 0; top: 14%; width: 100%; height: 70%; overflow: hidden; clip-path: inset(34.29% 0 0); }
+.echo__gruen .echo__bild img { position: absolute; left: 0; top: -1.83cqw; height: 43.96cqw; transform: translate(-8.93cqw, 6.25cqw) scale(.683); }
+.echo__fest { position: absolute; right: 0; top: 0; width: 36%; height: 100%; }
+.echo :is(.echo__nr, .echo__fuss, .echo__pfeil) { position: absolute; font-size: 1.6cqw; letter-spacing: -.04em; white-space: nowrap; }
+.echo :is(.echo__nr, .echo__fuss) { left: 1.7cqw; }
+.echo__nr { top: 3.1cqw; }
+.echo__fuss { bottom: 3.7cqw; }
+.echo .echo__pfeil { bottom: 3.2cqw; font-size: 2.6cqw; font-weight: 470; }
+.echo__rot .echo__pfeil { left: 25.8cqw; }
+.echo__fest .echo__pfeil { right: 1.7cqw; }
+.echo__gruen .echo__fuss, .echo .echo__wort--enville { opacity: 0; }
+
+/* Serifen-Wörter liegen als Pfade vor, damit sie auf jedem Gerät gleich aussehen */
+.echo__wort { display: block; overflow: visible; height: auto; }
+.echo .echo__wort--rouge { position: absolute; top: 2.05cqw; right: 14.45cqw; width: calc(3.9cqw * var(--w-rouge)); }
+.echo .echo__wort--enville { position: absolute; top: 2.05cqw; right: 1.7cqw; width: calc(3.9cqw * var(--w-enville)); }
+.echo .echo__wort--ville { display: inline-block; width: calc(6.7cqw * var(--w-ville)); vertical-align: -1.35cqw; }
+
+/* Schrift und Menü */
+.echo__logo { position: absolute; left: 2.55%; top: 18%; width: 44.9%; height: 43%; overflow: visible; transform-origin: 0 0; }
+.echo :is(.echo__zeile, .echo__linie, .echo__nav) { position: absolute; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+.echo__zeile { left: 2.68%; top: 63%; width: 44.6%; font-size: 1.87cqw; letter-spacing: -.038em; }
+.echo__linie { left: 2.68%; bottom: 4%; width: 44.6%; padding-top: 1.4cqw; border-top: max(1px, .135cqw) solid; font-size: 1.59cqw; letter-spacing: -.038em; }
+.echo__linie b { font-size: 2.2cqw; font-weight: 480; }
+.echo__serie { position: absolute; left: 3%; top: 101%; display: flex; flex-direction: column; justify-content: center; gap: 1cqw; height: 38%; white-space: nowrap; }
+.echo__serie small { font-size: 1.5cqw; }
+.echo__serie strong { font-size: 5.8cqw; font-weight: 575; letter-spacing: -.075em; }
+.echo__serie span { font-size: 1.73cqw; letter-spacing: -.025em; }
+.echo__nav { left: 3.1%; top: 6%; width: 43.7%; font-size: 1.62cqw; line-height: 1.15; letter-spacing: -.035em; }
+.echo__nav span { display: flex; align-items: center; gap: .74cqw; }
+.echo__nav span::before { content: ""; width: .79cqw; height: .79cqw; border-radius: 50%; background: #f05239; }
+.echo__nav span:nth-child(2)::before { background: #9e82b3; }
+.echo__nav span:nth-child(3)::before { background: #758a70; }
+.echo__knopf { position: absolute; right: 2.6%; top: 3.4%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .47cqw; width: 4.7cqw; height: 4.7cqw; border-radius: 50%; background: var(--tinte); }
+.echo__knopf i { width: 44%; height: max(.16cqw, 1px); background: #fffaf0; }
+
+/* ---- das Heft: der Umschlag besteht aus Streifen, die sich beim Blättern biegen (echo.js) ---- */
+.echo__heft { display: none; transform-style: preserve-3d; }
+.echo.laeuft .echo__heft { display: block; }
+.echo__schatten { position: absolute; top: 0; bottom: 0; width: 50%; }
+.echo__schatten--rechts { left: 50%; box-shadow: 0 .25cqw 0 #c6b5a8, 0 .5cqw 0 #ecdfca, 0 .75cqw .4cqw #5a3a2c40, 0 2cqw 3cqw -.4cqw #35120138, 1cqw 4cqw 7cqw -2.4cqw #10264455; clip-path: polygon(-30% -20%, 130% -20%, 130% 140%, -30% 140%, -30% 100%, 100% 100%, 100% 0, 0 0, 0 100%, -30% 100%); }
+.echo__schatten--links { left: 0; opacity: 0; box-shadow: 0 2cqw 3cqw -.4cqw #35120130, -1cqw 4cqw 7cqw -2.4cqw #10264455; clip-path: polygon(-30% -20%, 130% -20%, 130% 140%, -30% 140%, -30% 100%, 100% 100%, 100% 0, 0 0, 0 100%, -30% 100%); }
+.echo__falz { position: absolute; left: 50%; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #250e0c65, transparent 65%); }
+.echo__seite { position: absolute; top: 0; left: 50%; height: 100%; width: 0; transform-style: preserve-3d; }
+.echo__streif { position: absolute; top: 0; left: var(--l, 0); width: 7.0834cqw; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.echo__blatt { position: absolute; top: 0; left: 0; width: calc(7.0834cqw + var(--mehr, .14cqw)); height: 100%; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(.3px); }
+.echo__blatt--hinten { transform: rotateY(180deg) translateZ(.3px); background: var(--creme); }
+.echo__innen { position: absolute; top: 0; left: var(--v); width: 42.5cqw; height: 100%; }
+.echo__innen > .echo__titel { width: 200%; right: auto; }
+.echo__bund { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, #32120015 94%, #32120045); }
+.echo__cover { position: absolute; left: 0; top: 0; width: 42.5cqw; height: 100%; overflow: hidden; background: #550606; color: #fff8e9; }
+.echo__heft > .echo__cover { display: none; }                               /* Vorlage für die Streifen */
+.echo .echo__model { position: absolute; left: -9%; top: -13.1%; width: 118%; height: auto; }
+.echo__ton { position: absolute; inset: 0; background: linear-gradient(180deg, #07121268 0%, #08080014 36%, transparent 55%, #35040373 100%); }
+.echo__mast { position: absolute; left: 2.6%; top: 1.9%; width: 94.8%; height: 31.6%; filter: drop-shadow(0 .15cqw .38cqw #21141022); }
+.echo .echo__haar { clip-path: polygon(32% 40%, 34% 36%, 36.4% 34.2%, 39% 32.6%, 44% 31.7%, 46% 30.8%, 48% 31.1%, 51% 30.6%, 56% 31%, 59% 31.7%, 62% 33.2%, 66% 36%, 68% 39%, 68% 43%, 32% 43%); }
+.echo :is(.echo__ort, .echo__ausgabe) { position: absolute; top: 34.5%; font-size: 1.35cqw; font-weight: 550; letter-spacing: .13em; text-shadow: 0 .14cqw .5cqw #1d0000; }
+.echo__ort { left: 5%; }
+.echo__ausgabe { right: 4%; }
+.echo .echo__wort--titel { position: absolute; left: 6.6%; bottom: calc(7.8% + 3.11cqw); width: calc(10.1cqw * var(--w-titel)); filter: drop-shadow(0 .25cqw .4cqw #2b000038); }
+.echo__unter { position: absolute; left: calc(6.6% + .5cqw); bottom: 7.8%; font-size: 1.41cqw; letter-spacing: .16em; white-space: nowrap; text-shadow: 0 .25cqw .8cqw #2b000038; }
+.echo__code { position: absolute; right: 5.2%; bottom: 6%; width: 5.3cqw; height: 3.85cqw; border: .32cqw solid #fff9ee; background: repeating-linear-gradient(90deg, #20120e 0 .11cqw, transparent .11cqw .3cqw, #20120e .3cqw .49cqw, transparent .49cqw .68cqw, #20120e .68cqw .76cqw, transparent .76cqw 1cqw) #fff9ee; }
+.echo__ruecken { position: absolute; inset: 0; background: linear-gradient(90deg, #12040566, transparent 1.9%, #fff3 2.4%, transparent 3.2%, #0001 3.6%, transparent 4.7%, transparent 94%, #fff1); }
+.echo__glanz { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 11%, #fff5 40%, #fff1 48%, transparent 72%); transform: translateX(-110%); }
+
+@media (max-width: 767px) {
+  .echo { flex: 1 1 0; }
+  .echo__szene { width: min(108cqw, 132cqh); margin-inline: -4cqw; }
+}

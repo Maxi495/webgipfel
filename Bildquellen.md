@@ -51,3 +51,12 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 | Orbita | Rémy Penet | https://unsplash.com/photos/zaM9LhySx_0 |
 | Flect | Erik Eastman | https://unsplash.com/photos/-6zFVL4YuaM |
 | murmur | James Wainscoat | https://unsplash.com/photos/b7MZ6iGIoSI |
+
+## ÉCHO, Kachel „Websites“ (seit 25.12.2026)
+
+`assets/bild/echo/`: Fotos aus `Konzepte/Websites` (Unsplash-Lizenz, laut `Fotoquellen.md` im Konzept). ÉCHO ist ein erfundenes Magazin, keine Kundenarbeit. Schriftzüge und Gestaltung: eigene Arbeit.
+
+| Datei | Urheber | Link |
+|---|---|---|
+| mode.webp | Romane Gautun | https://unsplash.com/photos/woman-in-red-cardigan-GzMLdwwZJjA |
+| seide.webp | Anton Shakirov | https://unsplash.com/photos/woman-with-white-silk-tank-top-covering-face-with-red-cloth-fnylyZVS-x4 |
