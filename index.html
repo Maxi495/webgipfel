@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/start.css?v=42">
-<link rel="stylesheet" href="assets/studie.css?v=3">
+<link rel="stylesheet" href="assets/studie.css?v=4">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -387,15 +387,23 @@
               <h3 class="s-stapel__titel">Logo &amp; Inhalte</h3>
               <ul class="s-stapel__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
             </div>
-            <!-- Markenstudie „nuva“ (Konzepte/Logo-Inhalte-Studio), erfundene Marke, kein Kunde. Ablauf in studie.js, Aussehen in studie.css -->
+            <!-- Drei Marken in einer Szene, Start mit Flect (Konzepte/Logo-Inhalte-Studio/Mehrere-Marken). Erfundene Marken, keine Kunden. Ablauf in studie.js, Aussehen in studie.css -->
             <div class="wg-studie wg-studie--kachel" data-studie="kachel">
-              <div class="wg-studie__satz">
-                <div class="wg-studie__tafel">
-                  <div class="wg-studie__film"><img data-st="bild" src="assets/bild/studien/fotos/nuva.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><video data-st="film" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Aus dem Foto einer Qualle werden Kontur, Skizze und schließlich das Logo von nuva"></video></div>
-                  <div class="wg-studie__blatt" aria-hidden="true"><img src="assets/bild/studien/standbilder/nuva-2.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><div><b>02</b><span>Formstudie</span></div></div>
-                  <div class="wg-studie__siegel" aria-hidden="true"><img src="assets/bild/studien/logos/nuva-icon.svg" width="800" height="800" alt="" loading="lazy" decoding="async"></div>
-                  <svg class="wg-studie__strich" aria-hidden="true" viewBox="0 0 170 103" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 91C52 96 96 66 90 40C85 18 49 32 60 51C74 75 121 62 159 14M137 20Q148 17 161 10Q162 22 157 33"/></svg>
+              <div class="wg-studie__tafel">
+                <div class="wg-studie__papier" data-st="papier" role="img" aria-label="Flect: Eine Fassade wird zum F">
+                  <div class="wg-studie__film"><img data-st="bild" src="assets/bild/studien/fotos/flect.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><video data-st="film" width="1080" height="1080" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+                  <div class="wg-studie__rand"><img data-st="wort" src="assets/bild/studien/logos/flect.svg" width="1200" height="364" alt="" loading="lazy" decoding="async"></div>
                 </div>
+                <button class="wg-studie__plakat" type="button" data-st="plakat" data-id="orbita" aria-label="Orbita, Plakat „Im Kreis.“: Entstehung des Logos zeigen">
+                  <img class="wg-studie__motiv" src="assets/bild/studien/fotos/orbita.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><span class="wg-studie__schleier"></span>
+                  <span class="wg-studie__spruch">Im
+Kreis.</span>
+                  <img class="wg-studie__hell" src="assets/bild/studien/plakatlogos/orbita.svg" width="1200" height="364" alt="" loading="lazy" decoding="async">
+                </button>
+                <button class="wg-studie__karte" type="button" data-st="karte" data-id="nuva" aria-label="nuva, Eintrittskarte „Aquariumnacht“: Entstehung des Logos zeigen">
+                  <span class="wg-studie__abschnitt"><img src="assets/bild/studien/logos/nuva.svg" width="1200" height="364" alt="" loading="lazy" decoding="async"><span class="wg-studie__anlass">Aquariumnacht</span></span>
+                  <span class="wg-studie__abriss" aria-hidden="true"><span></span></span>
+                </button>
               </div>
             </div>
           </div>
@@ -461,7 +469,7 @@
 <script src="assets/site.js?v=202612241"></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 <script src="assets/start.js?v=20" defer></script>
-<script src="assets/studie.js?v=3" defer></script>
+<script src="assets/studie.js?v=4" defer></script>
 <script type="module" src="assets/logo3d.js?v=3"></script>
 </body>
 </html>

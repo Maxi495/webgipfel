@@ -15,7 +15,7 @@
     flect: { name: 'Flect', foto: '-6zFVL4YuaM', von: 'Erik Eastman', papier: '#f8faff', akzent: '#f1ffaf', motiv: 'Geschwungene Fassade', idee: 'Vier Rippen der Fassade drehen sich in die Waagerechte. Jede endet etwas früher als die darüber. Das Auge ergänzt den Stamm des F.', zeile: 'Form folgt Licht.', unter: 'Flect über Fassaden', text: 'Die Fassade wirkt je nach Ausschnitt wie eine Welle oder ein enger Fächer. Die gleiche kurze Zeile verbindet die drei Perspektiven.' },
     murmur: { name: 'murmur', foto: 'b7MZ6iGIoSI', von: 'James Wainscoat', papier: '#ffcee1', akzent: '#ffdee9', motiv: 'Vogelschwarm am Abend', idee: 'Aus einzelnen Vögeln werden Punkte. Verändern wir Größe und Abstand, bleibt die Welle des Schwarms selbst im kleinen Zeichen sichtbar.', zeile: 'Alle zusammen.', unter: 'Ein Abend mit murmur', text: 'Der Schwarm füllt den Himmel. Die Einladung steht im ruhigen Teil des Fotos. Ihr Rosa stammt aus dem Abendlicht.' },
   };
-  let marke = 'nuva';
+  let marke = art === 'kachel' ? 'flect' : 'nuva';
   const neu = (el) => { el.classList.remove('wechselt'); void el.offsetWidth; el.classList.add('wechselt'); };
 
   /* ---- Film: Kachel und Logo-Seite. „will“ ist der Wunsch des Besuchers, „da“ sagt, ob der Film gerade sichtbar ist ---- */
@@ -50,7 +50,7 @@
   const pruefen = () => {
     if (!da || document.hidden || !will || kaputt) return film.pause();
     laden();
-    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { will = false; taste(false); if (art === 'kachel') einzelbild(4); } });
+    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { if (art === 'kachel') einzelbild(4); else { will = false; taste(false); } } });
   };
   const halt = (t, i) => {
     will = false; film.pause(); taste(false);
@@ -77,10 +77,10 @@
     film.addEventListener('ended', () => { will = false; taste(false); });
     film.addEventListener('error', () => {
       if (!film.hasAttribute('src')) return;
-      kaputt = true; will = false; taste(false); einzelbild(3);
+      kaputt = true; will = false; taste(false); einzelbild(art === 'kachel' ? 4 : 3);
       if (knopf) knopf.disabled = regler.disabled = true;
     });
-    (knopf || film.parentElement).addEventListener('click', () => {      // Kachel: Tippen auf den Film hält ihn an
+    knopf?.addEventListener('click', () => {                              // die Kachel läuft ohne Bedienung
       if (!film.paused) { will = false; return film.pause(); }
       if (kaputt) return;
       if (!film.hasAttribute('src')) { laden(); springe(zeiten[schritt]); }
@@ -90,11 +90,60 @@
     regler?.addEventListener('input', () => halt(+regler.value));
     schritte.forEach((b, i) => b.addEventListener('click', () => halt(zeiten[i], i)));
     document.addEventListener('visibilitychange', pruefen);
-    ruhig.addEventListener('change', () => { if (ruhig.matches) { will = false; film.pause(); einzelbild(art === 'logo' ? 2 : 4); } });
+    ruhig.addEventListener('change', () => { if (ruhig.matches) { will = false; film.pause(); einzelbild(art === 'logo' ? 2 : 4); } else if (art === 'kachel') { will = true; pruefen(); } });
   }
 
-  /* ---- Kachel: spielt, solange die Karte vorn ist. start.js setzt --p (angekommen) und --q (verdeckt) an der Karte ---- */
+  /* ---- Kachel: drei Marken in einer Szene. Vorn der Film, auf dem Plakat die nächste, auf der Eintrittskarte die übernächste Marke.
+     Der Film spielt, solange die Karte vorn ist: start.js setzt --p (angekommen) und --q (verdeckt) an der Karte ---- */
   if (art === 'kachel') {
+    const reihe = en ? [
+      { id: 'nuva', ton: '#e6dfff', farbe: '#faff87', spruch: 'Under\nwater.', anlass: 'Aquarium night', film: 'a jellyfish turns into an n' },
+      { id: 'vyro', ton: '#e6ff41', farbe: '#e6ff41', spruch: 'Run\nalong.', anlass: 'Night run', film: 'from a stride to the logo' },
+      { id: 'murmur', ton: '#ffcee1', farbe: '#ffd7e5', spruch: 'All\ntogether.', anlass: 'Open air', film: 'from a flock of birds to a wave of dots' },
+      { id: 'flect', ton: '#dbe9ff', farbe: '#ffffff', spruch: 'Form &\nlight.', anlass: 'Open studio', film: 'a façade turns into an F' },
+      { id: 'orbita', ton: '#ffe6cc', farbe: '#ff9954', spruch: 'Full\ncircle.', anlass: 'Architecture', film: 'from light on a staircase to a circle' },
+    ] : [
+      { id: 'nuva', ton: '#e6dfff', farbe: '#faff87', spruch: 'Unter\nWasser.', anlass: 'Aquariumnacht', film: 'Eine Qualle wird zum n' },
+      { id: 'vyro', ton: '#e6ff41', farbe: '#e6ff41', spruch: 'Lauf\nmit.', anlass: 'Nachtlauf', film: 'Vom Laufschritt zum Zeichen' },
+      { id: 'murmur', ton: '#ffcee1', farbe: '#ffd7e5', spruch: 'Alle\nzusammen.', anlass: 'Open Air', film: 'Vom Vogelschwarm zur Punktwelle' },
+      { id: 'flect', ton: '#dbe9ff', farbe: '#ffffff', spruch: 'Form &\nLicht.', anlass: 'Offenes Atelier', film: 'Eine Fassade wird zum F' },
+      { id: 'orbita', ton: '#ffe6cc', farbe: '#ff9954', spruch: 'Im\nKreis.', anlass: 'Baukunst', film: 'Vom Treppenlicht zum Kreis' },
+    ];
+    const plakat = $('plakat'), schein = $('karte');
+    const links = [...wurzel.closest('.s-stapel__flaeche').querySelectorAll('.s-stapel__links a')];
+    const ab = (id, n) => reihe[(reihe.findIndex((m) => m.id === id) + n) % reihe.length];
+    const zeigen = (id) => {
+      const [a, b, c] = [0, 1, 2].map((n) => ab(id, n));
+      marke = id;
+      wurzel.style.setProperty('--papier', a.ton);
+      $('papier').setAttribute('aria-label', `${marken[id].name}: ${a.film}`);
+      $('wort').src = `${ort}logos/${id}.svg`;
+      plakat.dataset.id = b.id;
+      plakat.style.setProperty('--plakat', b.farbe);
+      plakat.querySelector('.wg-studie__motiv').src = `${ort}fotos/${b.id}.webp`;
+      plakat.querySelector('.wg-studie__hell').src = `${ort}plakatlogos/${b.id}.svg`;
+      plakat.querySelector('.wg-studie__spruch').textContent = b.spruch;
+      const satz = b.spruch.replace('\n', ' ');
+      plakat.setAttribute('aria-label', marken[b.id].name + (en ? `, poster “${satz}”: show how the logo is made` : `, Plakat „${satz}“: Entstehung des Logos zeigen`));
+      schein.dataset.id = c.id;
+      schein.style.setProperty('--karton', c.ton);
+      schein.querySelector('img').src = `${ort}logos/${c.id}.svg`;
+      schein.querySelector('.wg-studie__anlass').textContent = c.anlass;
+      schein.setAttribute('aria-label', marken[c.id].name + (en ? `, ticket “${c.anlass}”: show how the logo is made` : `, Eintrittskarte „${c.anlass}“: Entstehung des Logos zeigen`));
+      links.forEach((l) => { l.search = '?studie=' + id; });
+      start();
+    };
+    let lauf = 0;
+    const waehle = async (id) => {                                        // erst laden, dann tauschen: sonst stehen kurz alte Bilder neben neuem Text
+      const nr = ++lauf, b = ab(id, 1).id;
+      const quellen = [`fotos/${id}.webp`, `logos/${id}.svg`, `fotos/${b}.webp`, `plakatlogos/${b}.svg`, `logos/${ab(id, 2).id}.svg`];
+      await Promise.race([Promise.allSettled(quellen.map((q) => { const i = new Image(); i.src = ort + q; return i.decode(); })), new Promise((r) => setTimeout(r, 1500))]);
+      if (nr !== lauf) return;
+      zeigen(id);
+      neu(wurzel);
+    };
+    plakat.addEventListener('click', () => waehle(plakat.dataset.id));
+    schein.addEventListener('click', () => waehle(schein.dataset.id));
     const karte = wurzel.closest('.s-stapel__karte');
     const wert = (n, sonst) => { const w = karte.style.getPropertyValue(n); return w === '' ? sonst : +w; };
     let imBild = false, gezeigt = ruhig.matches;
@@ -106,7 +155,7 @@
       if (da && !gezeigt) { gezeigt = true; wurzel.classList.remove('wartet'); neu(wurzel); }
       pruefen();
     };
-    start();
+    zeigen(marke);
     new MutationObserver(lage).observe(karte, { attributes: true, attributeFilter: ['style'] });
     new IntersectionObserver((es) => { imBild = es[es.length - 1].isIntersecting; lage(); }, { threshold: .05 }).observe(wurzel);
     return;
