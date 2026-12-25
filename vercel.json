@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/faq", "destination": "/assistent", "permanent": true },
     { "source": "/betreuung", "destination": "/leistungen", "permanent": true },
     { "source": "/en/betreuung", "destination": "/en/leistungen", "permanent": true }
   ],

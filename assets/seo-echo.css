@@ -220,3 +220,8 @@
 @media (max-width: 899px) and (max-height: 560px) { .se .se-liste { padding-top: 1rem; } .se-lernen { max-width: 42rem; } }
 @media (max-width: 359px) { .se :is(.se-schritt, .se-reihe) h3 { font-size: 3rem; } }
 @media (min-width: 768px) and (max-width: 820px) { .se .se-reihe h3 { font-size: 3.1rem; } }
+
+/* SEO-Check schließt direkt an den dunklen Rechner an: Die Fläche schiebt sich darunter, damit an der runden Ecke kein Weiß durchblitzt */
+.se .se-rechner { padding-bottom: calc(11rem + var(--ecke)); }
+.se .se-rechner + .se-check { position: relative; margin-top: calc(var(--ecke) * -1); }
+@media (max-width: 767px) { .se .se-rechner { padding-bottom: calc(14rem + var(--ecke)); } }
