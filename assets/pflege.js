@@ -48,6 +48,8 @@
     k.setAttribute('aria-pressed', String(an)); seite.classList.toggle(was, an);
     meldung.textContent = an ? TEXT[was] : T('Zurückgenommen.', 'Undone.');
     $$('.blinkt', seite).forEach(e => e.classList.remove('blinkt')); if (an) { void feld.offsetWidth; feld.classList.add('blinkt'); }
+    /* Schmal liegt die geänderte Stelle oft über dem Bildrand: hinrollen, damit man sie sieht (Platz für die Kopfzeile lassen) */
+    const oben = feld.getBoundingClientRect().top; if (an && oben < 90) scrollBy({ top: oben - 100, behavior: bewegt ? 'smooth' : 'instant' });
   };
   wuensche.forEach(k => k.addEventListener('click', () => setze(k, k.getAttribute('aria-pressed') !== 'true')));
 
