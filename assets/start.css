@@ -40,7 +40,6 @@
 .s-kopf .tag-wrap { margin-bottom: 2.4rem; }
 .s-titel { margin: 0; font-size: clamp(3.6rem, 4.6vw, 6.4rem); line-height: 1; letter-spacing: -.045em; font-weight: 700; color: var(--s-dunkel); }
 .s-titel em { font-style: normal; color: var(--s-blau); }
-.s-kopf__rechts { display: grid; justify-items: start; gap: 2.4rem; }
 .s-text { margin: 0; max-width: 46rem; font-size: 1.7rem; line-height: 1.6; color: var(--s-text-leise); }
 
 /* =====================================================================
@@ -504,6 +503,8 @@
 .s-stapel__liste { display: grid; gap: 2.4rem; margin: 0; padding: 0; list-style: none; }
 .s-stapel__karte { position: sticky; top: var(--oben); height: var(--hoch); }
 .s-stapel__flaeche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 4rem; box-sizing: border-box; height: 100%; padding: 2.4rem 2.4rem 2.4rem 6.4rem; border-radius: 4.8rem; background: #fff; box-shadow: 0 2.4rem 6rem -2.4rem rgba(26, 35, 51, .28); transform-origin: 50% 0; transform: scale(calc(1 - .07 * var(--q, 0))); opacity: calc(1 - .65 * var(--q, 0)); }
+/* ganz verdeckt: ausblenden, sonst scheint die Karte durch die nächste hindurch, sobald diese selbst blasser wird */
+.s-stapel__karte.ist-verdeckt .s-stapel__flaeche { opacity: 0; }
 .s-stapel__text { display: flex; flex-direction: column; justify-content: center; gap: 4rem; min-width: 0; }
 .s-stapel__titel { margin: 0; font-size: clamp(5.2rem, 7.2vw, 11.4rem); line-height: .96; letter-spacing: -.05em; font-weight: 600; color: var(--s-dunkel); }
 .s-stapel__links { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; list-style: none; }

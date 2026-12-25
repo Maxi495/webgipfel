@@ -316,6 +316,7 @@
       karten.forEach((k, i) => {
         k.style.setProperty('--p', da[i].toFixed(3));
         k.style.setProperty('--q', (fest && i + 1 < da.length ? da[i + 1] : 0).toFixed(3));
+        k.classList.toggle('ist-verdeckt', fest && da[i + 1] >= .999);
       });
       abspielen();
     };
