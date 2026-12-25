@@ -65,18 +65,17 @@
 .se-suche__text::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: .3rem; vertical-align: -.18em; background: var(--ds-contrast); animation: se-strich 1.1s steps(1) 14; opacity: 0; }
 @keyframes se-strich { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 .se-suche__liste { display: grid; gap: .6rem; margin-top: 1.2rem; }
-.se-platz { display: grid; grid-template-columns: 1.6rem 3.6rem minmax(0, 1fr); align-items: center; gap: 0 1.2rem; min-height: 5.4rem; padding: .8rem 1.6rem; border-radius: 1.6rem; background: rgba(255,255,255,.62); color: var(--ds-grey-600); font-size: 1.5rem; line-height: 1.2; transition: transform 1.2s var(--ds-ease-out-expo), opacity .5s; }
+.se-platz { display: grid; grid-template-columns: 1.6rem 5rem minmax(0, 1fr); align-items: center; gap: 0 1.2rem; min-height: 5.4rem; padding: .8rem 1.6rem; border-radius: 1.6rem; background: rgba(255,255,255,.62); color: var(--ds-grey-600); font-size: 1.5rem; line-height: 1.2; transition: transform 1.2s var(--ds-ease-out-expo), opacity .5s; }
 .se-platz > b { font-weight: 500; font-variant-numeric: tabular-nums; }
-.se-platz > i { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: rgba(14,26,43,.12); }
+.se-platz > i { display: grid; place-items: center; justify-self: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: rgba(14,26,43,.12); }
 .se-platz > i svg { width: 62%; color: var(--ds-contrast); }
 .se-platz__wer { display: grid; min-width: 0; } .se-platz__wer strong { font-weight: 500; }
 .se-platz__wer small { font-size: 1.2rem; color: var(--ds-grey-600); }
-.se-platz > u { display: none; height: .9rem; width: 62%; border-radius: 9px; background: rgba(14,26,43,.14); }
 .se-platz--ich { min-height: 8.6rem; background: #fff; color: var(--ds-ink); box-shadow: 0 1.6rem 4.6rem rgba(8,26,56,.26); }
 .se-platz--ich > b { color: var(--ds-contrast); }
-.se-platz--ich > i { background: var(--ds-alpine-50); }
+.se-platz--ich > i { width: 5rem; height: 5rem; background: var(--ds-alpine-50); }
+.se-platz--ich strong { font-size: 2.2rem; letter-spacing: -.03em; } .se-platz--ich small { margin-top: .2rem; font-size: 1.4rem; }
 .se-platz--ich:not([data-marke]) > i { background: var(--ds-contrast); } .se-platz--ich:not([data-marke]) > i svg { display: none; }
-.se-platz__titel { grid-column: 2 / -1; margin-top: .4rem; color: var(--ds-contrast); font-size: 1.9rem; font-weight: 500; letter-spacing: -.02em; }
 .se-suche__hinweis { display: block; width: fit-content; margin: 1.2rem auto 0; padding: .5rem 1.2rem; border-radius: 99px; background: rgba(255,255,255,.62); color: var(--ds-ink); font-size: 1.2rem; line-height: 1.2; }
 /* Während getippt wird, wartet der eigene Treffer unten; danach steigt er auf Platz 1 und die anderen rutschen nach */
 .se-suche.tippt .se-platz { opacity: 0; transform: translateY(-100%); transition-duration: .01s, .3s; }
@@ -88,10 +87,10 @@
   .se-suche__feld { height: 10rem; padding: 0 4rem; gap: 2.4rem; font-size: 3.8rem; letter-spacing: -.03em; }
   .se-suche__feld svg { width: 3.6rem; height: 3.6rem; }
   .se-suche__liste { gap: .8rem; margin-top: 1.4rem; }
-  .se-platz { grid-template-columns: 2rem 4.4rem minmax(0, 20rem) minmax(0, 1fr); gap: 0 2rem; min-height: 7rem; margin-inline: 2.4rem; padding: 1rem 3rem; border-radius: 2rem; font-size: 1.9rem; }
-  .se-platz > i { width: 4.4rem; height: 4.4rem; } .se-platz > u { display: block; }
-  .se-platz--ich { min-height: 9rem; margin-inline: 0; padding-inline: 5.4rem; }
-  .se-platz__wer small { font-size: 1.5rem; } .se-platz__titel { grid-column: auto; margin: 0; font-size: 2.8rem; }
+  .se-platz { grid-template-columns: 2rem 6.4rem minmax(0, 1fr); gap: 0 2rem; min-height: 7rem; margin-inline: 2.4rem; padding: 1rem 3rem; border-radius: 2rem; font-size: 1.9rem; }
+  .se-platz > i { width: 4.4rem; height: 4.4rem; }
+  .se-platz--ich { min-height: 10.4rem; margin-inline: 0; padding-inline: 5.4rem; } .se-platz--ich > i { width: 6.4rem; height: 6.4rem; }
+  .se-platz--ich strong { font-size: 3.2rem; } .se-platz--ich small { font-size: 1.7rem; }
   .se-suche__hinweis { font-size: 1.4rem; }
 }
 
