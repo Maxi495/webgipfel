@@ -89,7 +89,9 @@
 /* ============ 3. Wie funktioniert es? ============ */
 .se-wie { padding-bottom: 10rem; }
 .se-wie__raster { margin-top: 4rem; }
-.se-liste { position: sticky; top: 0; z-index: 2; margin: 0 -2rem; padding: 8.4rem 2rem 1.6rem; background: linear-gradient(#fff 88%, rgba(255,255,255,0)); }
+.se-liste { position: sticky; top: 0; z-index: 2; margin: 0 -2rem; padding: 8.4rem 2rem .8rem; background: #fff; }
+/* weicher Auslauf unter der stehenden Liste, damit der Text nicht hart abgeschnitten wird */
+.se-liste::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2.4rem; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
 .se-liste__karte { position: relative; overflow: hidden; padding: 1.8rem; border-radius: 2rem var(--ecke) 2rem 2rem; background: linear-gradient(150deg, #dcebfb, #b9d5f5 60%, #f6d9c6); }
 .se-liste__suche { display: flex; align-items: center; gap: 1rem; width: fit-content; max-width: 76%; height: 4rem; padding: 0 1.8rem; border-radius: 99px; background: #fff; font-size: 1.5rem; }
 .se-liste__suche svg { width: 1.6rem; height: 1.6rem; color: var(--ds-contrast); }
@@ -124,6 +126,7 @@
 @media (min-width: 900px) {
   .se-wie__raster { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 10rem; margin-top: 8rem; }
   .se-liste { align-self: start; top: max(9rem, calc(50vh - 34rem)); margin: 0; padding: 0; background: none; }
+  .se-liste::after { content: none; }
   .se-liste__karte { padding: 4rem; border-radius: var(--ecke) 2rem 2rem 2rem; }
   .se-liste__suche { height: 6rem; margin-left: 13rem; padding: 0 2.6rem; gap: 1.4rem; font-size: 2.2rem; }
   .se-liste__suche svg { width: 2.2rem; height: 2.2rem; }

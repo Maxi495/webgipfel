@@ -61,7 +61,7 @@
       const r = absatz.getBoundingClientRect(), p = grenze((h * .86 - r.top) / (r.height + h * .3)) * (woerter.length + 4);
       woerter.forEach((w, i) => w.style.setProperty('--w', grenze((p - i) / 4).toFixed(2)));
     }
-    const breit = innerWidth >= 900, linie = breit ? h * .62 : tafel.getBoundingClientRect().bottom + (h - tafel.getBoundingClientRect().bottom) * .75;
+    const breit = innerWidth >= 900, linie = breit ? h * .62 : tafel.getBoundingClientRect().bottom + (h - tafel.getBoundingClientRect().bottom) * .4;
     stelle(schritte.reduce((n, s, i) => s.getBoundingClientRect().top + (breit ? s.offsetHeight * .3 : 40) < linie ? i + 1 : n, 0));
   };
   if (bewegt) {
