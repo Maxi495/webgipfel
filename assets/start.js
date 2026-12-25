@@ -145,6 +145,34 @@
       abspielen();
     });
     clips.forEach((c) => wache.observe(c.film));
+    // KI-Karte: die Minis reden reihum. Erst Punkte, dann der Satz; die vorige Blase bleibt stehen, bis die Antwort da war
+    const runde = liste.querySelector('[data-runde]');
+    if (runde && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const blasen = [...runde.querySelectorAll('[data-blase]')];
+      const mini = (b) => runde.querySelector('.s-mini--' + b.dataset.blase);
+      const karte = runde.closest('.s-stapel__karte');
+      let da = false, dran = 0, uhr = 0;
+      const nach = (ms, f) => { uhr = setTimeout(f, ms); };
+      // Bewegung erst am Ende einer Runde anhalten, sonst springt die Figur
+      runde.addEventListener('animationiteration', (e) => { const m = e.target.closest('.s-mini'); if (m && m.dataset.still) { m.classList.remove('spricht'); delete m.dataset.still; } });
+      const reden = () => {
+        if (!da || document.hidden || +(karte.style.getPropertyValue('--q') || 0) > .8) return nach(500, reden);
+        const b = blasen[dran], m = mini(b);
+        blasen.forEach((x, i) => { if (dran === 0 || i !== dran - 1) x.classList.remove('ist-da', 'tippt'); });
+        b.classList.add('tippt');
+        nach(650, () => {
+          b.classList.replace('tippt', 'ist-da');
+          delete m.dataset.still;
+          m.classList.add('spricht');
+          nach(1500, () => {
+            m.dataset.still = 'ja';
+            dran = (dran + 1) % blasen.length;
+            nach(dran ? 700 : 2400, reden);
+          });
+        });
+      };
+      new IntersectionObserver(([e]) => { da = e.isIntersecting; if (da && !uhr) reden(); }, { threshold: .4 }).observe(runde);
+    }
     const klebt = () => getComputedStyle(karten[0]).position === 'sticky';
     const messen = () => {
       oben = parseFloat(getComputedStyle(karten[0]).top) || 0;

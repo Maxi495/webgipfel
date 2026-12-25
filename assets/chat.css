@@ -6,10 +6,9 @@
    Rechner. Die Fragen beantwortet weiterhin api/frage.js; Ablauf und Texte
    stehen in assets/chat.js.
 
-   Das Lade-Symbol (.orb) besteht aus zwei feinen Lichtbögen in Alpenblau,
-   die gegenläufig um einen pulsierenden Kern kreisen. Es dreht, solange die
-   Antwort vorbereitet wird und einläuft, und steht groß und ruhig über der
-   Begrüßung.
+   Bit, unsere Pixelfigur (.bit), begleitet das Gespräch: groß über der
+   Begrüßung, hüpfend unter der Antwort, solange sie entsteht, danach auf der
+   Eingabeleiste. Zu sehen ist immer nur einer.
    ===================================================================== */
 
 /* Die Seite selbst scrollt nicht: Es scrollt nur der Verlauf */
@@ -51,14 +50,14 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 .msg--user { display: flex; justify-content: flex-end; }
 .msg__bubble { max-width: min(88%, 58rem); padding: 1.3rem 2rem; border-radius: 2.4rem 2.4rem .8rem 2.4rem; background: var(--ds-surface); font-size: var(--ds-fs-body-lg); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Antwort: reiner Text links, ohne Blase. Darunter dreht das Lade-Symbol, bis sie vollständig ist. */
+/* Antwort: reiner Text links, ohne Blase. Darunter hüpft Bit, bis sie vollständig ist. */
 .msg--bot { display: grid; justify-items: start; }
 .msg__status { font-size: var(--ds-fs-body-lg); line-height: 1.55; color: var(--ds-grey-600); }
 .msg__status:empty, .msg__text:empty { display: none; }
-/* „Wir formulieren Ihre Antwort …" bleibt für Vorleseprogramme, zu sehen ist beim Warten nur das Symbol */
+/* „Wir formulieren Ihre Antwort …" bleibt für Vorleseprogramme, zu sehen ist beim Warten nur Bit */
 .msg:is([data-state="wartet"], [data-state="laeuft"]) .msg__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .msg__text { max-width: 68rem; font-size: var(--ds-fs-body-lg); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
-.msg__text:not(:empty) + .msg__status + .orb { margin-top: var(--ds-space-3); }
+.msg__text:not(:empty) + .msg__status + .bit { margin-top: var(--ds-space-3); }
 /* Solange der Text einläuft, steht dahinter eine Schreibmarke in Alpenblau */
 .msg[data-state="laeuft"] .msg__text::after { content: ""; margin-left: .1em; border-left: 2px solid var(--ds-contrast); animation: chat-marke 1s steps(1) infinite; }
 @keyframes chat-marke { 50% { opacity: 0; } }
@@ -92,32 +91,22 @@ html.chat-doc, html.chat-doc body { height: 100%; overflow: hidden; }
 .chat__noscript { padding: var(--ds-space-4) var(--ds-space-5); border-radius: 1.6rem; background: var(--ds-surface-tile); font-size: var(--ds-fs-body); line-height: 1.5; }
 .chat__noscript a { color: var(--ds-contrast); font-weight: 500; }
 
-/* ---- Lade-Symbol ----
-   Zwei Kreisbahnen und ein Kern. Auf jeder Bahn zieht ein Lichtbogen, der nach hinten ausläuft:
-   außen im Uhrzeigersinn mit Schwung, innen langsamer dagegen, der Kern pulsiert dazu.
-   .is-turning dreht ohne Ende (unter einer Antwort), .is-hallo dreht einmal (Begrüßung). */
-.orb { --size: 3.6rem; --w: max(2px, calc(var(--size) * .065)); position: relative; flex: none; display: block; width: var(--size); height: var(--size); }
-.orb--gross { --size: 7.2rem; }
-@media (min-width: 768px) { .orb--gross { --size: 8.4rem; } }
-.orb__ring { --c: var(--ds-contrast); --c0: rgba(31, 90, 166, 0); position: absolute; inset: var(--in, 0); border-radius: 50%; }
-/* der Lichtbogen: Verlauf rund um den Kreis, durch eine Maske auf die Ringbreite beschnitten */
-.orb__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--c0) var(--gap, 130deg), var(--c) 360deg); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--w) - .6px), #000 calc(100% - var(--w))); mask: radial-gradient(closest-side, transparent calc(100% - var(--w) - .6px), #000 calc(100% - var(--w))); }
-/* runde Spitze des Bogens */
-.orb__ring::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--w) / 2); width: var(--w); height: var(--w); border-radius: 50%; background: var(--c); }
-/* innen heller: Alpenblau zur Hälfte mit Weiß gemischt (als feste Farbe, damit Bogen und Spitze sich nicht überlagern) */
-.orb__ring--in { --in: 28%; --gap: 190deg; --c: #8fadd3; --c0: rgba(143, 173, 211, 0); transform: scaleX(-1) rotate(160deg); }
-.orb__core { position: absolute; inset: 43%; border-radius: 50%; background: var(--ds-contrast); }
-
-.orb.is-turning .orb__ring { animation: orb-dreh 1.3s cubic-bezier(.62, .08, .38, .92) infinite; }
-.orb.is-turning .orb__ring--in { animation: orb-gegen 2.3s linear infinite; }
-.orb.is-turning .orb__core { animation: orb-kern .65s ease-in-out infinite alternate; }
-.orb.is-hallo .orb__ring { animation: orb-dreh 1.6s cubic-bezier(.62, .08, .38, .92) .25s 1; }
-.orb.is-hallo .orb__ring--in { animation: orb-gegen 1.9s cubic-bezier(.4, 0, .2, 1) .25s 1; }
-@keyframes orb-dreh { to { transform: rotate(360deg); } }
-@keyframes orb-gegen { to { transform: scaleX(-1) rotate(520deg); } }
-@keyframes orb-kern { from { transform: scale(.7); } to { transform: scale(1.15); } }
-/* Ohne Bewegung steht das Symbol still; dass gewartet wird, sagt dann der Text daneben */
+/* ---- Bit ----
+   Ein Bildstreifen mit 35 Bildern untereinander (aus Blender, Material/minis-website):
+   0–15 Hüpfer nach rechts, 16–31 Hüpfer nach links, 32–34 blinzeln. Die Hüpfer steuert chat.js,
+   in Ruhe blinzelt Bit ab und zu. */
+.bit { --size: 7.2rem; position: relative; flex: none; display: block; width: var(--size); aspect-ratio: 300 / 340; overflow: hidden; pointer-events: none; }
+.bit img { display: block; width: 100%; height: auto; max-width: none; animation: bit-ruhe 4.6s step-end infinite; }
+@keyframes bit-ruhe { 0% { transform: none; } 94% { transform: translateY(-91.42857%); } 95.5% { transform: translateY(-94.28571%); } 98.5% { transform: translateY(-91.42857%); } 100% { transform: none; } }
+.bit--gross { --size: 14rem; margin-top: -4rem; pointer-events: auto; cursor: pointer; }
+@media (min-width: 768px) { .bit--gross { --size: 18rem; margin-top: -6rem; } }
+.msg .bit { margin: -1.6rem 0 0 -.4rem; }
+/* auf der Leiste: erst nach der ersten Frage und nur, wenn gerade keine Antwort läuft */
+.bit--leiste { --size: 6.4rem; position: absolute; left: 2.4rem; bottom: calc(100% - .1rem); transition: opacity .2s; }
+.chat[data-leer="ja"] .bit--leiste, .chat[data-laeuft="ja"] .bit--leiste { opacity: 0; }
+.chat[data-leer="nein"] .chat__scroll > .chat__col { padding-bottom: 8.4rem; }
+/* Ohne Bewegung steht Bit still; dass gewartet wird, sagt dann der Text daneben */
 @media (prefers-reduced-motion: reduce) {
-  .orb__ring, .orb__core { animation: none !important; }
+  .bit img { animation: none; }
   .msg[data-state="wartet"] .msg__status { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
 }

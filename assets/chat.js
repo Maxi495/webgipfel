@@ -50,16 +50,48 @@
     passe();
   }
 
-  /* ---- Lade-Symbol: zwei gegenläufige Lichtbögen um einen Kern (Aussehen und Bewegung in assets/chat.css) ---- */
-  const symbol = () => {
-    const o = document.createElement('span');
-    o.className = 'orb is-turning';
-    o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<i class="orb__ring"></i><i class="orb__ring orb__ring--in"></i><i class="orb__core"></i>';
-    return o;
+  /* ---- Bit: hüpft beim Fragen, beim Tippen und solange die Antwort entsteht (Aussehen in assets/chat.css) ---- */
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+  const gross = chat.querySelector('[data-bit]'), leiste = chat.querySelector('[data-bit-leiste]');
+  const rem = () => parseFloat(getComputedStyle(root).fontSize);
+  /* ein Hüpfer um dx Pixel. Der Bildstreifen dreht Bit in die Richtung; vorwärts geht es nur, solange er in der Luft ist */
+  const huepfe = async (bit, dx) => {
+    const von = bit._x || 0, zu = bit._x = von + dx, ab = dx < 0 ? 16 : 0, dauer = 620;
+    const streifen = n => `translateY(${-n / 35 * 100}%)`, ort = x => `translateX(${x}px)`;
+    const weg = bit.animate([{ transform: ort(von) }, { transform: ort(von), offset: .2 }, { transform: ort(zu), offset: .72 }, { transform: ort(zu) }], { duration: dauer, fill: 'forwards' });
+    bit.firstElementChild.animate([{ transform: streifen(ab) }, { transform: streifen(ab + 16) }], { duration: dauer, easing: 'steps(16)' });
+    await weg.finished.catch(() => {});
+    bit.style.transform = ort(zu);
+    weg.cancel();
   };
-  // Begrüßung: Das große Symbol dreht beim Öffnen einmal und steht dann still
-  chat.querySelector('[data-orb]').classList.add('is-hallo');
+  /* Hüpfer an zufällige Stellen zwischen links und rechts, solange weiter() es will */
+  const tolle = async (bit, links, rechts, weiter) => {
+    if (bit._tollt || ruhig.matches || !bit.animate) return;
+    bit._tollt = true;
+    let richtung = Math.random() < .5 ? -1 : 1;
+    while (bit.isConnected && weiter()) {
+      const x = bit._x || 0, schritt = (2.4 + Math.random() * 2.6) * rem();
+      if (x + richtung * schritt > rechts || x + richtung * schritt < links || Math.random() < .15) richtung = -richtung;
+      const nach = Math.min(rechts, Math.max(links, x + richtung * schritt));
+      await huepfe(bit, nach - x || .01 * richtung);
+    }
+    bit._tollt = false;
+  };
+  const symbol = () => {
+    const b = leiste.cloneNode(true);
+    b.className = 'bit';
+    b.removeAttribute('data-bit-leiste'); b.removeAttribute('style');
+    return b;
+  };
+  /* n Hüpfer für den Bit, der gerade zu sehen ist: groß über der Begrüßung oder klein auf der Leiste */
+  const freue = n => {
+    if (chat.dataset.laeuft === 'ja') return;
+    const auf = chat.dataset.leer === 'nein';
+    const bit = auf ? leiste : gross, platz = auf ? leiste.parentElement.clientWidth - 14 * rem() : 9 * rem();
+    tolle(bit, auf ? 0 : -platz, platz, () => n-- > 0 && chat.dataset.laeuft !== 'ja');
+  };
+  setTimeout(() => freue(2), 500);                    // Begrüßung
+  gross.addEventListener('click', () => freue(3));
 
   /* =====================================================================
      Verlauf und Senden
@@ -86,7 +118,8 @@
     zaehler.hidden = n < 400;
     zaehler.textContent = n + ' / ' + feld.maxLength;
   };
-  feld.addEventListener('input', () => { wachse(); pruefe(); });
+  feld.addEventListener('input', () => { wachse(); pruefe(); freue(1); });
+  feld.closest('.chat__field').addEventListener('pointerdown', () => freue(4));     // Klick auf die Leiste: Bit hüpft herum
   addEventListener('resize', wachse);
   /* Eingabetaste sendet, Umschalt + Eingabe macht eine neue Zeile */
   feld.addEventListener('keydown', e => {
@@ -107,14 +140,16 @@
     beschaeftigt = true;
     pruefe();
     chat.dataset.leer = 'nein';
+    chat.dataset.laeuft = 'ja';
     if (feld.dataset.weiter) feld.placeholder = feld.dataset.weiter;      // ab jetzt: „Weitere Frage …", jede Frage steht für sich
 
     const eigene = neu('li', 'msg msg--user');
     eigene.append(neu('p', 'msg__bubble', frage));
     const a = { zeile: neu('li', 'msg msg--bot'), status: neu('p', 'msg__status'), text: neu('div', 'msg__text'), symbol: symbol() };
     a.text.setAttribute('aria-live', 'polite'); a.text.setAttribute('aria-atomic', 'true');
-    a.zeile.append(a.text, a.status, a.symbol);          // das Symbol dreht unter dem Text, bis die Antwort vollständig ist
+    a.zeile.append(a.text, a.status, a.symbol);          // Bit hüpft unter dem Text, bis die Antwort vollständig ist
     liste.append(eigene, a.zeile);
+    tolle(a.symbol, 0, Math.min(26 * rem(), liste.clientWidth - 8 * rem()), () => true);
     zeige(a, 'wartet', TXT.wartet);
     unten = true; nachUnten();
 
@@ -174,6 +209,8 @@
     a.zeile.append(wege);
 
     beschaeftigt = false;
+    chat.dataset.laeuft = 'nein';
+    freue(2);                                            // zurück auf der Leiste
     pruefe();
     if (unten) nachUnten();
   };
