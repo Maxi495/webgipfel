@@ -85,6 +85,8 @@ KI-Lösungen: ein KI-Assistent auf der Website, der Fragen von Besuchern beantwo
 
 Werbeanzeigen bei Google, Facebook, Instagram und TikTok: Wir richten Konto, Kampagnen und Messung ein, und auf Wunsch betreuen wir die Kampagnen laufend, optimieren sie monatlich und werten sie aus. Das geht auch, wenn die Website nicht von uns ist. Die Inhalte der Anzeigen gehören nicht automatisch dazu; Fotos und Videos dafür gibt es als eigenen Zusatz.
 
+So funktionieren Werbeanzeigen: Es sind bezahlte Plätze im Internet. Bei Google heißen sie Google Ads und stehen meist über den normalen Treffern. In der Regel zahlt man erst, wenn jemand klickt. Bei jeder Suche entscheidet eine Auktion, welche Anzeigen erscheinen: Es zählen das Gebot pro Klick und die Qualität, also wie gut Anzeige und Website zur Suche passen. Wer besser passt, kann mit weniger Geld oben stehen. Google passt, wenn Menschen gerade suchen; Instagram, Facebook und TikTok sprechen Menschen an, bevor sie suchen. Anzeigen sind schnell sichtbar und enden mit dem Budget, SEO dauert länger und wirkt weiter. Ergebnisse können wir nicht garantieren, sie hängen auch von Angebot, Region und Mitbewerbern ab. Auf der Seite „Werbeanzeigen“ gibt es zwei veröffentlichte Beispiele anderer Betriebe (keine Kunden von uns) und einen Rechner für das eigene Werbebudget. Nächster Schritt ist eine Projektanfrage über das Kontaktformular.
+
 Onlineshops: Seiten mit Warenkorb und Bezahlung, gestaltet und gebaut wie unsere Websites.
 
 Logo und Erscheinungsbild: für Unternehmen, die noch kein eigenes Design haben.
