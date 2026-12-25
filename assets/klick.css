@@ -22,7 +22,7 @@ html:not(.se-bewegt) .kl-figur { position: absolute; }
 .kl-tag { background: var(--kl-papier); }
 .kl-blau { background: var(--kl-blau); color: #fff; --ds-focus: #fff; }
 .kl-riesig, .kl-gross { word-spacing: .08em; font-weight: 700; line-height: .88; letter-spacing: -.05em; text-transform: uppercase; }
-.kl-riesig { font-size: 14.6vw; }
+.kl-riesig { font-size: 14.6vw; line-height: 1.02; } /* sonst stößt das Komma an die Zeile darunter */
 .kl-gross { font-size: min(5.4rem, 12.4vw); text-wrap: balance; }
 .kl-satz { font-size: 4.2rem; font-weight: 700; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
 .kl-marke { display: block; width: fit-content; margin-bottom: 1.6rem; padding: .5rem .8rem; background: var(--kl-licht); color: #071b3a; font-size: 1.3rem; font-weight: 700; line-height: 1.1; letter-spacing: 0; word-spacing: 0; text-transform: uppercase; }
@@ -67,7 +67,7 @@ html:not(.se-bewegt) .kl-figur { position: absolute; }
 @media (min-width: 768px) {
   .kl-kopf { padding: 12rem 0 5rem; }
   .kl-kopf__in { position: relative; }
-  .kl-riesig { font-size: min(14.2vw, 27svh, 21.5rem); } .kl-kopf .line:nth-child(2) { margin-left: min(30vw, 46rem); }
+  .kl-riesig { font-size: min(14.2vw, 24svh, 21.5rem); } .kl-kopf .line:nth-child(2) { margin-left: min(30vw, 46rem); }
 }
 @media (min-width: 1024px) {
   .kl-kopf__text { position: absolute; right: var(--ds-gutter); bottom: 1.6rem; margin: 0; } .kl-kopf__text p { max-width: 17em; font-size: 2.3rem; }
