@@ -88,11 +88,12 @@
     }, { rootMargin: '0px 0px -12% 0px' }).observe(raster.querySelector('.s-raster__wort'));
   }
 
-  // Nur der Klick auf ein Designprojekt bekommt den schrägen Übergang (assets/uebergang.css)
+  // Nur Designprojekte (assets/uebergang.css) und die SEO-Seite (assets/seo.css) bekommen einen Übergang
   addEventListener('pageswap', (e) => {
     if (!e.viewTransition) return;
     const ziel = e.activation && e.activation.entry && e.activation.entry.url;
     const pfad = ziel ? new URL(ziel).pathname.replace(/\/?$/, '/') : '';
+    if (/^\/seo(\.html)?\/$/.test(pfad)) return;
     if (![...document.querySelectorAll('.s-kachel')].some((k) => new URL(k.href).pathname === pfad)) e.viewTransition.skipTransition();
   });
 
