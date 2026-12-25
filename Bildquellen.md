@@ -81,4 +81,4 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 
 ## Menü (seit 25.12.2026)
 
-`assets/menue/*.webp`: verkleinerte Ausschnitte von Bildern, die auf der Seite schon verwendet werden (Projekte, Studien, Klick, SEO, Pflege, München, Porträts), Quellen siehe dort. `faq-1`, `faq-en-1`, `projekt-1` und `projekt-en-1` sind eigene Aufnahmen der Seiten FAQ und Ihr Projekt.
+`assets/menue/*.webp`: verkleinerte Ausschnitte von Bildern, die auf der Seite schon verwendet werden (Projekte, Studien, Klick, SEO, Pflege, München, Porträts), Quellen siehe dort.

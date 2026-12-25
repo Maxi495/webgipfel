@@ -1,7 +1,8 @@
 /* Das offene Menü (Gestaltung: assets/menu.css). Auf- und zugeklappt wird es in assets/site.js
    bzw. assets/chat.js über die Klasse „menu-open“ am <body>. Diese Datei macht zweierlei:
    1. „Leistungen“ klappt per Klick darunter auf und wieder zu (ohne JavaScript bleibt es offen).
-   2. Am Rechner liegen links zu jedem Punkt ein bis drei Bilder, die sich mit der Maus neigen. */
+   2. Am Rechner liegen links zu den Leistungen, „Projekte“ und „Über uns“ zwei bis drei Bilder,
+      die sich mit der Maus neigen. Bei den übrigen Punkten blenden sie aus. */
 (() => {
   const skript = document.currentScript, menue = document.getElementById('mobile-menu');
   document.querySelectorAll('.menu-gruppe').forEach((gruppe) => {
@@ -16,10 +17,10 @@
   if (!menue || !skript) return;
   let offen = false;
 
-  /* Je Punkt: [Datei in assets/menue/, Breite, Höhe, links %, oben %, Breite %, Tiefe in px].
+  /* Punkte ohne Eintrag (FAQ, KI-Assistent, Kontakt, Ihr Projekt) haben absichtlich keine Bilder.
+     Je Punkt: [Datei in assets/menue/, Breite, Höhe, links %, oben %, Breite %, Tiefe in px].
      Der Schlüssel ist der Dateiname der verlinkten Seite, bei „index.html#projekte“ das Wort
      hinter der Raute. Das erste Bild liegt hinten, das letzte vorn. */
-  const en = document.documentElement.lang === 'en';
   const BILDER = {
     leistungen: [['web-1', 900, 600, 0, 8, 86, 0], ['drei-1', 760, 860, 58, 34, 42, 70], ['logo-3', 460, 460, 12, 58, 34, 120]],
     webdesign: [['web-1', 900, 600, 0, 14, 92, 0], ['web-3', 420, 860, 70, 26, 30, 70], ['web-2', 420, 860, 10, 34, 32, 130]],
@@ -34,10 +35,6 @@
     inhalte: [['inhalte-1', 900, 700, 0, 8, 94, 0], ['inhalte-2', 480, 480, 52, 50, 46, 100]],
     projekte: [['projekte-1', 900, 510, 0, 6, 92, 0], ['projekte-2', 640, 440, 0, 56, 58, 70], ['projekte-3', 420, 860, 64, 22, 34, 130]],
     about: [['wir-1', 900, 640, 0, 4, 94, 0], ['wir-3', 460, 580, 16, 46, 38, 80], ['wir-2', 460, 580, 60, 38, 40, 120]],
-    faq: [[en ? 'faq-en-1' : 'faq-1', 900, 760, 0, 8, 100, 0]],
-    assistent: [['assistent-1', 900, 640, 0, 12, 96, 0], ['assistent-2', 400, 820, 62, 24, 34, 110]],
-    kontakt: [['kontakt-1', 800, 940, 7, 0, 85, 0]],
-    'ihr-projekt': [[en ? 'projekt-en-1' : 'projekt-1', 900, 760, 0, 8, 100, 0]],
   };
   const name = (pfad) => (pfad.includes('#') ? pfad.split('#').pop() : pfad.split('/').pop().replace(/\.html$/, ''));
   const breit = matchMedia('(min-width: 1024px)'), ruhig = matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,9 +53,10 @@
     return (gruppen[key] = g);
   };
   const zeige = (key) => {
-    if (!buehne || !BILDER[key] || key === dran) return;
+    if (!buehne || key === dran) return;
     if (dran) gruppen[dran].classList.remove('dran');
-    dran = key; baue(key).classList.add('dran');
+    dran = BILDER[key] ? key : null;
+    if (dran) baue(dran).classList.add('dran');
   };
   const bereite = () => {
     if (rahmen || !breit.matches) return;
@@ -71,7 +69,7 @@
   const punkte = menue.querySelectorAll('nav a, nav button.menu-gruppe__kopf');
   punkte.forEach((p) => {
     const key = p.matches('button') ? 'leistungen' : name(p.getAttribute('href'));
-    if (p.matches('.mobile-menu__lang') || !BILDER[key]) return;
+    if (p.matches('.mobile-menu__lang')) return;
     p.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') zeige(key); });
     p.addEventListener('focus', () => zeige(key));
   });
