@@ -60,3 +60,7 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 |---|---|---|
 | mode.webp | Romane Gautun | https://unsplash.com/photos/woman-in-red-cardigan-GzMLdwwZJjA |
 | seide.webp | Anton Shakirov | https://unsplash.com/photos/woman-with-white-silk-tank-top-covering-face-with-red-cloth-fnylyZVS-x4 |
+
+## SEO-Seite mit ÉCHO (seit 25.12.2026)
+
+`assets/bild/seo/`: `kleid.webp` und `mantel.webp` sind kleinere Fassungen von `echo/seide.webp` und `echo/mode.webp` (Quellen siehe oben). `atelier.webp`: Marcin Dyguda, https://unsplash.com/photos/a-clothing-store-with-clothes-on-racks-and-a-mirror-Ws0skj_Zzrg (Unsplash-Lizenz, laut `Konzepte/SEO/Bildquellen.md`); das Foto zeigt einen fremden Laden und steht hier für ein erfundenes Studio. `max.webp`, `aleks.webp`: eigene Porträts.

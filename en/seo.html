@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
 <link rel="stylesheet" href="../assets/seo.css?v=6">
+<link rel="stylesheet" href="../assets/echo.css?v=1">
+<link rel="stylesheet" href="../assets/seo-echo.css?v=1">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("se-bewegt");</script>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/seo">
@@ -81,46 +83,51 @@
 </dialog>
 
 <main id="top" tabindex="-1" class="se">
-  <!-- Englische Fassung von seo.html. Aufbau und Texte: 06_Dokumentation/seo-informationsarchitektur.md. Gestaltung angelehnt an kota.co.uk, Bilder alle im Code (assets/seo.css, assets/seo.js) -->
+  <!-- Englische Fassung von seo.html. Konzept „SEO mit ÉCHO“: Konzepte/SEO. Das erfundene Magazin ÉCHO aus der Startseiten-Kachel „Websites“ zieht sich durch die ganze Seite.
+       Gestaltung in assets/seo-echo.css (Grundlage seo.css und echo.css), Ablauf in assets/seo.js -->
+  <svg class="echo-vorrat" width="0" height="0" aria-hidden="true"><defs><g id="echo-rouge"><path d="M603 753L614 776Q560 817 503 817Q446 817 417 782Q389 748 389 673L390 633Q390 565 378 537Q366 509 345 499Q324 489 278 489L253 489L195 680Q180 728 180 738Q180 764 201 774Q223 785 248 785L262 785L255 807L-13 807L-6 785L4 785Q35 785 56 774Q77 763 84 749Q92 734 106 685L234 264Q249 215 249 202Q249 185 234 177Q220 168 177 168L184 145L357 145Q430 145 466 149Q501 153 539 173Q577 193 597 226Q617 259 617 299Q617 375 555 426Q493 477 357 481Q428 507 456 552Q484 596 487 677Q490 738 500 759Q510 780 539 780Q564 780 603 753ZM260 468L280 468Q405 468 467 420Q529 372 529 286Q529 226 491 196Q453 166 377 166Q366 166 352 167ZM586 679Q586 620 613 551Q640 482 691 439Q742 396 790 396Q833 396 861 433Q889 470 889 533Q889 609 858 678Q827 746 780 782Q733 819 687 819Q647 819 616 787Q586 756 586 679ZM638 735Q638 761 652 780Q665 799 689 799Q755 799 797 675Q839 551 839 485Q839 451 826 435Q813 418 787 418Q726 418 682 533Q638 648 638 735ZM1238 707L1258 707Q1217 821 1146 821Q1122 821 1110 808Q1098 795 1098 768Q1098 731 1125 650Q1039 821 956 821Q925 821 907 802Q890 783 890 755Q890 727 912 662L972 487Q985 448 985 440Q985 428 972 428Q942 428 905 510L881 510Q901 459 933 426Q964 394 995 394Q1014 394 1028 406Q1041 418 1041 442Q1041 459 1024 510L963 691Q945 743 945 760Q945 775 952 783Q959 791 972 791Q1015 791 1074 699Q1133 608 1187 428L1195 400L1254 400L1169 680Q1148 749 1148 763Q1148 775 1153 781Q1158 787 1168 787Q1205 787 1238 707ZM1326 690Q1294 673 1279 645Q1263 616 1263 577Q1263 506 1313 450Q1364 394 1428 394Q1448 394 1466 401Q1483 407 1497 420Q1530 393 1551 393Q1569 393 1580 403Q1591 413 1591 428Q1591 452 1569 452Q1556 452 1544 435Q1536 425 1528 425Q1520 425 1511 437Q1531 469 1531 513Q1531 598 1481 647Q1432 696 1360 705Q1254 719 1254 761Q1254 775 1267 784Q1279 793 1318 801Q1386 816 1429 828Q1472 841 1492 864Q1513 888 1513 920Q1513 970 1462 1008Q1412 1045 1318 1045Q1229 1045 1180 1016Q1131 988 1131 945Q1131 913 1155 891Q1179 869 1196 869Q1213 869 1213 882Q1213 889 1201 901Q1181 923 1181 943Q1181 975 1213 999Q1246 1024 1312 1024Q1383 1024 1420 999Q1457 975 1457 942Q1457 916 1431 900Q1405 884 1319 864Q1244 846 1226 827Q1207 809 1207 787Q1207 756 1238 729Q1269 701 1326 690ZM1316 621Q1316 649 1331 665Q1347 682 1370 682Q1396 682 1418 660Q1439 639 1459 581Q1479 523 1479 482Q1479 448 1467 431Q1456 414 1432 414Q1389 414 1352 485Q1316 556 1316 621ZM1737 683L1761 683Q1699 821 1601 821Q1561 821 1536 793Q1511 765 1511 717Q1511 657 1543 580Q1576 504 1636 449Q1696 394 1740 394Q1767 394 1782 411Q1796 428 1796 454Q1796 507 1743 556Q1690 604 1585 649Q1571 692 1571 730Q1571 761 1583 777Q1595 792 1619 792Q1686 792 1737 683ZM1592 624Q1655 596 1705 546Q1756 496 1756 456Q1756 437 1748 428Q1741 419 1725 419Q1696 419 1656 476Q1616 533 1592 624Z"/></g><g id="echo-enville"><path d="M574 640L595 640L544 807L-10 807L-3 785L11 785Q41 785 62 774Q83 763 90 749Q98 734 113 685L241 264Q255 215 255 202Q255 168 192 168L173 168L180 145L652 145L654 295L634 295Q619 236 595 208Q571 179 546 173Q521 168 444 168L358 168L272 451L320 451Q389 451 424 432Q459 413 489 343L512 343L433 603L411 603Q416 577 416 553Q416 513 406 497Q396 482 379 478Q363 473 320 473L266 473L204 679Q189 728 189 738Q189 764 212 775Q234 786 291 786L329 786Q430 786 484 750Q538 715 574 640ZM930 716L954 716Q925 768 895 795Q864 821 832 821Q810 821 795 808Q779 794 779 768Q779 746 801 681L853 532Q874 471 874 453Q874 437 867 429Q860 421 846 421Q808 421 749 508Q689 595 646 737L622 815L562 815L648 537Q672 461 672 449Q672 441 669 437Q666 433 659 433Q631 433 591 505L569 505Q630 394 684 394Q703 394 713 405Q722 417 722 440Q722 482 690 570Q778 394 862 394Q888 394 909 412Q929 429 929 464Q929 486 909 546L856 701Q835 764 835 772Q835 781 840 786Q845 790 853 790Q870 790 889 771Q908 753 930 716ZM1126 469L1106 469Q1129 394 1169 394Q1190 394 1211 429Q1219 443 1230 443Q1242 443 1248 423Q1258 394 1272 394Q1284 394 1284 405Q1284 415 1269 443Q1210 553 1188 612Q1165 672 1165 719Q1165 754 1180 772Q1195 791 1214 791Q1271 791 1325 702Q1379 613 1379 529Q1379 496 1365 463Q1356 442 1356 427Q1356 394 1381 394Q1395 394 1405 411Q1414 428 1414 457Q1414 522 1386 617Q1357 711 1304 766Q1251 821 1193 821Q1154 821 1131 797Q1108 773 1108 731Q1108 687 1132 633Q1156 579 1212 497Q1221 484 1228 471Q1235 460 1237 457Q1218 469 1202 469Q1186 469 1174 457Q1162 445 1151 445Q1135 445 1126 469ZM1538 178Q1538 161 1551 148Q1563 136 1581 136Q1598 136 1611 148Q1623 161 1623 178Q1623 196 1611 209Q1598 221 1581 221Q1563 221 1551 209Q1538 196 1538 178ZM1574 700L1598 700Q1575 748 1538 784Q1501 821 1467 821Q1444 821 1427 805Q1409 788 1409 757Q1409 731 1437 657L1493 509Q1512 456 1512 445Q1512 435 1508 430Q1503 426 1494 426Q1475 426 1449 455Q1423 485 1412 509L1388 509Q1415 455 1450 425Q1484 394 1514 394Q1537 394 1552 409Q1566 425 1566 450Q1566 476 1540 545L1493 672Q1468 741 1468 759Q1468 773 1473 780Q1479 787 1490 787Q1526 787 1574 700ZM1745 690L1767 690Q1717 821 1639 821Q1612 821 1596 803Q1580 785 1580 759Q1580 732 1611 628L1726 251Q1740 203 1740 196Q1740 184 1734 179Q1727 174 1701 174L1682 174L1688 154Q1769 152 1807 136L1819 136L1662 654Q1658 666 1648 698Q1633 740 1633 762Q1633 777 1639 784Q1645 792 1656 792Q1672 792 1697 769Q1722 746 1745 690ZM1915 690L1936 690Q1887 821 1809 821Q1782 821 1766 803Q1749 785 1749 759Q1749 732 1781 628L1895 251Q1910 203 1910 196Q1910 184 1903 179Q1897 174 1871 174L1851 174L1858 154Q1938 152 1976 136L1989 136L1831 654Q1828 666 1817 698Q1803 740 1803 762Q1803 777 1809 784Q1814 792 1826 792Q1842 792 1867 769Q1892 746 1915 690ZM2121 683L2145 683Q2083 821 1986 821Q1946 821 1920 793Q1895 765 1895 717Q1895 657 1928 580Q1960 504 2020 449Q2080 394 2124 394Q2152 394 2166 411Q2180 428 2180 454Q2180 507 2127 556Q2074 604 1969 649Q1955 692 1955 730Q1955 761 1968 777Q1980 792 2004 792Q2071 792 2121 683ZM1976 624Q2039 596 2090 546Q2140 496 2140 456Q2140 437 2132 428Q2125 419 2110 419Q2080 419 2041 476Q2001 533 1976 624Z"/></g><g id="echo-logo"><path d="M1 30H90V69H43V103H85V141H43V176H90V215H1ZM2 21L31 1H90L55 21Z"/><path d="M193 107H150V76Q150 66 144 66Q138 66 138 76V169Q138 179 144 179Q150 179 150 169V135H193V175Q193 216 152 216H134Q94 216 94 175V70Q94 29 134 29H152Q193 29 193 70Z"/><path d="M198 30H240V103H253V30H295V215H253V141H240V215H198Z"/><path fill-rule="evenodd" d="M300 70Q300 29 340 29H359Q399 29 399 70V175Q399 216 359 216H340Q300 216 300 175ZM344 74V171Q344 180 350 180Q356 180 356 171V74Q356 65 350 65Q344 65 344 74Z"/></g><g id="echo-ville"><path d="M44 424L24 424Q47 349 87 349Q108 349 129 384Q137 398 148 398Q160 398 167 378Q176 349 190 349Q202 349 202 360Q202 370 187 398Q128 508 106 567Q83 627 83 674Q83 709 98 727Q113 746 132 746Q189 746 243 657Q297 568 297 484Q297 451 283 418Q274 397 274 382Q274 349 299 349Q313 349 323 366Q332 383 332 412Q332 477 304 572Q275 666 222 721Q169 776 111 776Q72 776 49 752Q26 728 26 686Q26 642 50 588Q74 534 130 452Q139 439 146 426Q153 415 155 412Q136 424 120 424Q104 424 92 412Q80 400 69 400Q53 400 44 424ZM456 133Q456 116 469 103Q481 91 499 91Q516 91 529 103Q541 116 541 133Q541 151 529 164Q516 176 499 176Q481 176 469 164Q456 151 456 133ZM493 655L516 655Q493 703 456 739Q419 776 385 776Q362 776 345 760Q327 743 327 712Q327 686 355 612L411 464Q430 411 430 400Q430 390 426 385Q421 381 412 381Q393 381 367 410Q341 440 330 464L306 464Q333 410 368 380Q402 349 432 349Q455 349 470 364Q484 380 484 405Q484 431 458 500L411 627Q386 696 386 714Q386 728 391 735Q397 742 408 742Q444 742 493 655ZM663 645L685 645Q635 776 557 776Q530 776 514 758Q498 740 498 714Q498 687 529 583L644 206Q658 158 658 151Q658 139 652 134Q645 129 619 129L600 129L606 109Q687 107 725 91L737 91L580 609Q576 621 566 653Q551 695 551 717Q551 732 557 739Q563 747 574 747Q590 747 615 724Q640 701 663 645ZM833 645L854 645Q805 776 727 776Q700 776 684 758Q667 740 667 714Q667 687 699 583L813 206Q828 158 828 151Q828 139 821 134Q815 129 789 129L769 129L776 109Q856 107 894 91L907 91L749 609Q746 621 735 653Q721 695 721 717Q721 732 727 739Q732 747 744 747Q760 747 785 724Q810 701 833 645ZM1039 638L1063 638Q1001 776 904 776Q864 776 838 748Q813 720 813 672Q813 612 846 535Q878 459 938 404Q998 349 1042 349Q1070 349 1084 366Q1098 383 1098 409Q1098 462 1045 511Q992 559 887 604Q873 647 873 685Q873 716 886 732Q898 747 922 747Q989 747 1039 638ZM894 579Q957 551 1008 501Q1058 451 1058 411Q1058 392 1050 383Q1043 374 1028 374Q998 374 959 431Q919 488 894 579ZM1027 725Q1027 704 1042 689Q1057 674 1079 674Q1100 674 1115 689Q1130 704 1130 725Q1130 746 1115 761Q1100 777 1079 777Q1057 777 1042 761Q1027 746 1027 725Z"/></g></defs></svg>
 
   <!-- ===================== 1. EINSTIEG ===================== -->
-  <section class="se-kopf wrap">
-    <p class="eyebrow" data-split>SEO</p>
-    <h1 data-split data-split-delay="120">
-      <span class="line">Get found</span>
-      <span class="line">where people search.</span>
-    </h1>
-    <div class="se-kopf__rechts fade-up">
-      <p>We make your website easier to find on Google.</p>
-      <a class="btn" href="#seo-check"><span class="btn__fill"></span><span class="btn__label"><span data-text="Free SEO check">Free SEO check</span></span></a>
+  <section class="s-wrap se-einstieg">
+    <div>
+      <p class="s-held__label" data-split>SEO</p>
+      <h1 class="s-held__titel" data-split data-split-delay="120">Get found <em>where people search.</em></h1>
+    </div>
+    <div class="fade-up">
+      <p class="s-held__text">We make your website easier to find on Google.</p>
+      <a class="s-btn" href="#seo-check">Free SEO check <svg class="s-linie" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
   </section>
 
-  <section class="se-buehne" data-buehne aria-label="Example of a search">
-    <div class="se-buehne__flaeche">
-      <div class="se-fluss" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="se-buehne__inhalt">
-        <div class="se-suche" aria-hidden="true">
-          <div class="se-suche__feld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="se-suche__text" data-tippen>web design munich</span></div>
-          <ol class="se-suche__liste">
-            <li class="se-platz se-platz--ich" data-marke><b>1</b><i><svg viewBox="0 0 72.8 72.8" fill="currentColor"><path d="M3.45 51.86A36.4 36.4 0 1 1 71.35 46.57L52.9 18.89Z"/><path d="M6.73 57.49L51.1 27.91L68.37 53.81A36.4 36.4 0 0 1 6.73 57.49Z"/></svg></i><span class="se-platz__wer"><strong data-wer>webgipfel</strong><small data-url>www.webgipfel.com</small></span></li>
-            <li class="se-platz"><b>2</b><i></i><span class="se-platz__wer"><strong data-andere>Another agency</strong></span></li>
-            <li class="se-platz"><b>3</b><i></i><span class="se-platz__wer"><strong data-andere>Another agency</strong></span></li>
-          </ol>
-          <small class="se-suche__hinweis">Example illustration</small>
-        </div>
-        <div class="se-wahl" role="group" aria-label="Choose an example">
-          <button type="button" aria-pressed="true" data-beispiel="ort">Local</button>
-          <button type="button" aria-pressed="false" data-beispiel="land">Nationwide</button>
-          <button type="button" aria-pressed="false" data-beispiel="shop">Online shop</button>
-        </div>
+  <section class="s-wrap" id="suche" aria-label="Three searches lead to three pages of the same magazine">
+    <div class="se-duett" data-duett>
+      <div class="se-suchbeispiel">
+        <div class="se-schlitz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-tippen>fashion magazine munich</span></div>
+        <div class="se-antwort" aria-live="polite"><div class="se-antwort__fall" data-antwort="0"><div class="se-antwort__wer"><b aria-hidden="true">É</b><small>echo.example</small></div><strong>ÉCHO – Fashion Magazine from Munich</strong><p>Fashion and culture from Munich. Discover the photo series of the fourth issue.</p></div><div class="se-antwort__fall" data-antwort="1" aria-hidden="true"><div class="se-antwort__wer"><b aria-hidden="true">É</b><small>echo.example / series / en-ville</small></div><strong>En ville – A Photo Series by ÉCHO</strong><p>The city as a runway. Discover the portrait series from issue 04.</p></div><div class="se-antwort__fall" data-antwort="2" aria-hidden="true"><div class="se-antwort__wer"><b aria-hidden="true">É</b><small>echo.example / studio</small></div><strong>ÉCHO Studio in Munich</strong><p>Editorial office and showroom in Munich. Find opening hours and directions here.</p></div></div>
+        <div class="se-auswahl" role="group" aria-label="Choose an example"><button type="button" class="s-btn" aria-pressed="true" data-wahl="0">Magazine</button><button type="button" class="s-btn s-btn--hell" aria-pressed="false" data-wahl="1">Photo series</button><button type="button" class="s-btn s-btn--hell" aria-pressed="false" data-wahl="2">Studio</button></div>
+        <p class="se-demo">Example with the invented magazine ÉCHO</p>
       </div>
+      <div class="se-fenster"><div class="echo" data-seite="0" aria-hidden="true"><div class="echo__szene"><div class="echo__raum">
+<div class="echo__ebene echo__ebene--grund"><div class="echo__raster"></div></div>
+<div class="echo__ebene echo__ebene--foto"><div class="echo__glas"></div><div class="echo__blende">
+<div class="echo__rot"><div class="echo__bild"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="eager" decoding="async"></div><span class="echo__nr">01</span><svg class="echo__wort echo__wort--rouge" viewBox="0 0 1723 980" fill="currentColor"><use href="#echo-rouge"/></svg><span class="echo__fuss">Colour study</span><b class="echo__pfeil">↗</b></div>
+<div class="echo__gruen"><div class="echo__bild"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="eager" decoding="async"></div><span class="echo__nr">02</span><span class="echo__fuss">Portrait</span></div>
+<div class="echo__fest"><svg class="echo__wort echo__wort--enville" viewBox="0 0 2107 980" fill="currentColor"><use href="#echo-enville"/></svg><b class="echo__pfeil">↗</b></div>
+</div></div>
+<div class="echo__ebene echo__ebene--text"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__titel">
+<svg class="echo__logo" viewBox="0 0 400 216" preserveAspectRatio="none" fill="currentColor"><use href="#echo-logo"/></svg>
+<div class="echo__zeile"><span>Magazine for fashion and culture</span><span>N° 04</span></div>
+<div class="echo__linie"><span>Explore the issue</span><b>↓</b></div>
+<div class="echo__serie"><small>02&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Portrait</small><strong>En <svg class="echo__wort echo__wort--ville" viewBox="0 0 1176 890" fill="currentColor"><use href="#echo-ville"/></svg></strong><span>The city as a runway.</span></div><div class="echo__serie echo__serie--studio"><small>03&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Munich</small><strong>Studio.</strong><span>Editorial and showroom.</span></div>
+</div></div></div>
+<div class="echo__ebene echo__ebene--menue"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__nav"><span>Journal</span><span>Series</span><span>Studio</span></div><div class="echo__studio"><img src="../assets/bild/seo/atelier.webp" width="800" height="1200" alt="" loading="lazy" decoding="async"></div><div class="echo__knopf"><i></i><i></i></div></div></div>
+</div></div></div></div>
     </div>
   </section>
 
   <!-- ===================== 2. WAS IST SEO? ===================== -->
   <section class="se-was wrap">
-    <h2 class="se-titel" data-split>What is SEO?</h2>
+    <h2 class="se-titel s-titel" data-split>What is <em>SEO?</em></h2>
     <div class="se-was__text">
       <p class="se-gross" data-woerter>SEO stands for search engine optimization. It covers everything that helps your website appear higher up on Google when someone searches for what you offer.</p>
       <details class="se-falte"><summary><span>Is that the same as advertising?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>No. Ads cost money per click and disappear when the budget runs out. A place in Google’s regular results can’t be bought, it has to be earned.</p></div></details>
@@ -129,16 +136,34 @@
 
   <!-- ===================== 3. WIE FUNKTIONIERT ES? ===================== -->
   <section class="se-wie wrap">
-    <h2 class="se-titel" data-split>How does it work?</h2>
+    <h2 class="se-titel s-titel" data-split>How does it <em>work?</em></h2>
     <div class="se-wie__raster">
       <figure class="se-liste" data-liste data-stand="3">
-        <div class="se-liste__karte" aria-hidden="true">
-          <div class="se-liste__suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-begriff>web design munich</span></div>
-          <ol class="se-liste__treffer"><li class="se-treffer" style="--platz:0"><i></i><b style="width:46%"></b><b style="width:82%"></b></li><li class="se-treffer" style="--platz:2"><i></i><b style="width:58%"></b><b style="width:74%"></b></li><li class="se-treffer" style="--platz:3"><i></i><b style="width:40%"></b><b style="width:86%"></b></li><li class="se-treffer" style="--platz:4"><i></i><b style="width:52%"></b><b style="width:66%"></b></li><li class="se-treffer" style="--platz:5"><i></i><b style="width:62%"></b><b style="width:80%"></b></li><li class="se-treffer" style="--platz:6"><i></i><b style="width:44%"></b><b style="width:72%"></b></li><li class="se-treffer" style="--platz:7"><i></i><b style="width:55%"></b><b style="width:60%"></b></li>
-            <li class="se-treffer se-treffer--ich" style="--platz:1"><i></i><span class="se-treffer__wer">Your website</span><span class="se-treffer__titel" data-seitentitel>Web Design in Munich</span><span class="se-treffer__stand"><em>found</em><em>understood</em><em>a match</em></span></li>
-          </ol>
+        <div class="se-lernen" aria-hidden="true">
+          <div class="se-schlitz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-begriff>fashion magazine munich</span></div>
+          <div class="se-ergebnis"><div class="se-ergebnis__blatt">
+            <div class="se-abbild"><div class="echo" data-seite="0" aria-hidden="true"><div class="echo__szene"><div class="echo__raum">
+<div class="echo__ebene echo__ebene--grund"><div class="echo__raster"></div></div>
+<div class="echo__ebene echo__ebene--foto"><div class="echo__glas"></div><div class="echo__blende">
+<div class="echo__rot"><div class="echo__bild"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"></div><span class="echo__nr">01</span><svg class="echo__wort echo__wort--rouge" viewBox="0 0 1723 980" fill="currentColor"><use href="#echo-rouge"/></svg><span class="echo__fuss">Colour study</span><b class="echo__pfeil">↗</b></div>
+<div class="echo__gruen"><div class="echo__bild"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div><span class="echo__nr">02</span><span class="echo__fuss">Portrait</span></div>
+<div class="echo__fest"><svg class="echo__wort echo__wort--enville" viewBox="0 0 2107 980" fill="currentColor"><use href="#echo-enville"/></svg><b class="echo__pfeil">↗</b></div>
+</div></div>
+<div class="echo__ebene echo__ebene--text"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__titel">
+<svg class="echo__logo" viewBox="0 0 400 216" preserveAspectRatio="none" fill="currentColor"><use href="#echo-logo"/></svg>
+<div class="echo__zeile"><span>Magazine for fashion and culture</span><span>N° 04</span></div>
+<div class="echo__linie"><span>Explore the issue</span><b>↓</b></div>
+<div class="echo__serie"><small>02&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Portrait</small><strong>En <svg class="echo__wort echo__wort--ville" viewBox="0 0 1176 890" fill="currentColor"><use href="#echo-ville"/></svg></strong><span>The city as a runway.</span></div><div class="echo__serie echo__serie--studio"><small>03&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Munich</small><strong>Studio.</strong><span>Editorial and showroom.</span></div>
+</div></div></div>
+<div class="echo__ebene echo__ebene--menue"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__nav"><span>Journal</span><span>Series</span><span>Studio</span></div><div class="echo__studio"><img src="../assets/bild/seo/atelier.webp" width="800" height="1200" alt="" loading="lazy" decoding="async"></div><div class="echo__knopf"><i></i><i></i></div></div></div>
+</div></div></div></div>
+            <div class="se-inhalt"><small data-pfad>echo.example</small><strong data-titel>ÉCHO – Fashion Magazine from Munich</strong></div>
+            <div class="se-inhalt se-inhalt--kurz"><small data-pfad>echo.example</small><strong data-titel>ÉCHO – Fashion Magazine from Munich</strong></div>
+          </div></div>
+          <div class="se-merkmale"><i data-merk="0">Fashion magazine</i><i data-merk="1">Munich</i></div>
+          <div class="se-verweise"><div data-verweis="ville"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"><span>En ville · The city as a runway</span></div><div data-verweis="studio" hidden><img src="../assets/bild/seo/atelier.webp" width="800" height="1200" alt="" loading="lazy" decoding="async"><span>ÉCHO Studio in Munich</span></div><div><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"><span>Rouge · A colour study</span></div></div>
         </div>
-        <figcaption>Simplified illustration</figcaption>
+        <figcaption>Example with the invented magazine ÉCHO</figcaption>
       </figure>
       <ol class="se-schritte">
         <li class="se-schritt" data-schritt="1">
@@ -165,7 +190,7 @@
 
   <!-- ===================== 4. WAS WIR DAFÜR TUN ===================== -->
   <section class="se-tun wrap">
-    <h2 class="se-titel" data-split>What we do for you</h2>
+    <h2 class="se-titel s-titel" data-split>What we do <em>for you.</em></h2>
 
     <div class="se-reihe">
       <div class="se-reihe__text">
@@ -176,19 +201,19 @@
       <figure class="se-bild se-bild--tempo" data-bild data-tempo>
         <div class="se-bild__rein" aria-hidden="true">
           <div class="se-fluss"><i></i><i></i><i></i><i></i></div>
-          <!-- Links lädt Isarwave langsam, rechts sofort, danach läuft der Film der Projektkarte. Ablauf in seo.js -->
+          <!-- Beide Handys zeigen dieselbe ÉCHO-Seite: rechts sofort da, links wartet man noch. Ablauf in seo.js -->
           <div class="se-handys">
             <div class="se-handy se-handy--alt">
-              <div class="se-handy__schirm"><div class="se-handy__laden"><b data-prozent>42%</b><span><i></i></span></div><div class="se-handy__seite"><img src="../assets/bild/projekte/reel/isarwave-m1.webp" width="460" height="996" alt="" loading="lazy" decoding="async"></div></div>
+              <div class="se-handy__schirm"><div class="se-handy__laden"><b data-prozent>42%</b><span><i></i></span></div><div class="se-handy__seite"><div class="se-mobil"><div class="se-mobil__lauf"><div class="se-mobil__eins"><div class="se-mobil__nav"><span>Journal</span><span>Series</span><span>Studio</span></div><svg class="echo__logo" viewBox="0 0 400 216" preserveAspectRatio="none" fill="currentColor"><use href="#echo-logo"/></svg><div class="se-mobil__zeile"><span>Magazine for fashion and culture</span><b>N° 04</b></div><div class="se-mobil__foto"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div><div class="se-mobil__linie"><span>Explore the issue</span><b>↓</b></div></div><div class="se-mobil__zwei"><small>02 / Portrait</small><strong>En <svg class="echo__wort echo__wort--ville" viewBox="0 0 1176 890" fill="currentColor"><use href="#echo-ville"/></svg></strong><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
               <span>before</span>
             </div>
             <div class="se-handy se-handy--neu">
-              <div class="se-handy__schirm"><div class="se-handy__laden"><b data-prozent>100%</b><span><i></i></span></div><div class="se-handy__seite"><img src="../assets/bild/projekte/reel/isarwave-m1.webp" width="460" height="996" alt="" loading="lazy" decoding="async"><div class="se-handy__film"><video data-tempo-film="../assets/bild/projekte/reel/isarwave-film-klein.mp4" width="600" height="692" muted playsinline preload="none" tabindex="-1"></video></div></div></div>
+              <div class="se-handy__schirm"><div class="se-handy__laden"><b data-prozent>100%</b><span><i></i></span></div><div class="se-handy__seite"><div class="se-mobil"><div class="se-mobil__lauf"><div class="se-mobil__eins"><div class="se-mobil__nav"><span>Journal</span><span>Series</span><span>Studio</span></div><svg class="echo__logo" viewBox="0 0 400 216" preserveAspectRatio="none" fill="currentColor"><use href="#echo-logo"/></svg><div class="se-mobil__zeile"><span>Magazine for fashion and culture</span><b>N° 04</b></div><div class="se-mobil__foto"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div><div class="se-mobil__linie"><span>Explore the issue</span><b>↓</b></div></div><div class="se-mobil__zwei"><small>02 / Portrait</small><strong>En <svg class="echo__wort echo__wort--ville" viewBox="0 0 1176 890" fill="currentColor"><use href="#echo-ville"/></svg></strong><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
               <span>after</span>
             </div>
           </div>
         </div>
-        <figcaption>Re-enacted with our design project Isarwave</figcaption>
+        <figcaption>Simulated loading times, shown with the invented magazine ÉCHO</figcaption>
       </figure>
     </div>
 
@@ -198,24 +223,32 @@
         <p class="fade-up">We find out what your customers search for and write pages to match.</p>
         <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Finding keywords</li><li>Page titles</li><li>Descriptions</li><li>New subpages</li></ul></div></details>
       </div>
-      <figure class="se-bild se-bild--worte" data-bild data-worte aria-hidden="true">
-        <!-- Ein Suchbegriff leuchtet auf, fliegt auf eine banale Seite und verwandelt sie. Der Stoff ist gerechnet (WebGL), das Standbild
-             assets/bild/seo/seide.webp ist sein Ersatz. Ablauf in seo.js -->
-        <div class="se-bild__rein">
-          <div class="se-strom"><span>smart home upgrade</span><span>ev charger cost</span><span>dentist open saturday</span><span>kitchen planning</span><span>smart home upgrade</span><span>ev charger cost</span><span>dentist open saturday</span><span>kitchen planning</span></div>
-          <div class="se-fund"><span>is solar worth it</span><b>fashion design munich</b><span>moving quote</span><b class="se-fund__flug">fashion design munich</b></div>
+      <figure class="se-bild se-bild--worte neu" data-bild data-worte>
+        <!-- Der Suchbegriff leuchtet auf, fliegt in den Seitentitel und macht aus „Startseite“ einen sprechenden Titel. Danach scrollt die Seite weiter. Ablauf in seo.js -->
+        <div class="se-bild__rein" aria-hidden="true">
+          <div class="se-strom"><span>photo series</span><span>fashion in munich</span><span>new issue</span><span>écho studio</span><span>photo series</span><span>fashion in munich</span><span>new issue</span><span>écho studio</span></div>
+          <div class="se-fund"><span>journal</span><b>fashion magazine munich</b><span>portrait</span><b class="se-fund__flug">fashion magazine munich</b></div>
           <div class="se-seite">
-            <div class="se-seite__leiste"><i></i><i></i><i></i><span data-w-tab data-alt="Home">Fashion Design in Munich</span></div>
-            <div class="se-banal"><div class="se-banal__menue"><span>Collection</span><span>Studio</span><span>Contact</span></div><strong>Welcome to our website!</strong><p>It’s great to have you here. We hope you enjoy browsing our pages.</p><p><u>Go to next page</u></p></div>
-            <div class="se-mode">
-              <canvas data-seide width="880" height="660"></canvas>
-              <div class="se-mode__menue"><b>Your studio</b><span>Collection</span><span>Studio</span><span>Contact</span></div>
-              <strong><span class="se-mode__zeile"><i style="--i:0">F</i><i style="--i:1">a</i><i style="--i:2">s</i><i style="--i:3">h</i><i style="--i:4">i</i><i style="--i:5">o</i><i style="--i:6">n</i><i style="--i:7">&nbsp;</i><i style="--i:8">D</i><i style="--i:9">e</i><i style="--i:10">s</i><i style="--i:11">i</i><i style="--i:12">g</i><i style="--i:13">n</i></span><span class="se-mode__zeile se-mode__zeile--kursiv"><i style="--i:0">i</i><i style="--i:1">n</i><i style="--i:2">&nbsp;</i><i style="--i:3">M</i><i style="--i:4">u</i><i style="--i:5">n</i><i style="--i:6">i</i><i style="--i:7">c</i><i style="--i:8">h</i></span></strong>
-              <div class="se-mode__fuss"><p>Collections and one-off pieces, <mark>designed in Munich</mark> and made to measure.</p><u>Visit the studio</u></div>
-            </div>
-            <i class="se-welle"></i>
+            <div class="se-seite__leiste"><i></i><i></i><i></i><span data-w-titel data-alt="Home">ÉCHO – Fashion Magazine from Munich</span></div>
+            <div class="se-seitentitel"><span>Page title</span><strong data-w-titel data-alt="Home">ÉCHO – Fashion Magazine from Munich</strong></div>
+            <div class="se-eingebettet"><div class="echo" data-seite="0" aria-hidden="true"><div class="echo__szene"><div class="echo__raum">
+<div class="echo__ebene echo__ebene--grund"><div class="echo__raster"></div></div>
+<div class="echo__ebene echo__ebene--foto"><div class="echo__glas"></div><div class="echo__blende">
+<div class="echo__rot"><div class="echo__bild"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"></div><span class="echo__nr">01</span><svg class="echo__wort echo__wort--rouge" viewBox="0 0 1723 980" fill="currentColor"><use href="#echo-rouge"/></svg><span class="echo__fuss">Colour study</span><b class="echo__pfeil">↗</b></div>
+<div class="echo__gruen"><div class="echo__bild"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"></div><span class="echo__nr">02</span><span class="echo__fuss">Portrait</span></div>
+<div class="echo__fest"><svg class="echo__wort echo__wort--enville" viewBox="0 0 2107 980" fill="currentColor"><use href="#echo-enville"/></svg><b class="echo__pfeil">↗</b></div>
+</div></div>
+<div class="echo__ebene echo__ebene--text"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__titel">
+<svg class="echo__logo" viewBox="0 0 400 216" preserveAspectRatio="none" fill="currentColor"><use href="#echo-logo"/></svg>
+<div class="echo__zeile"><span>Magazine for fashion and culture</span><span>N° 04</span></div>
+<div class="echo__linie"><span>Explore the issue</span><b>↓</b></div>
+<div class="echo__serie"><small>02&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Portrait</small><strong>En <svg class="echo__wort echo__wort--ville" viewBox="0 0 1176 890" fill="currentColor"><use href="#echo-ville"/></svg></strong><span>The city as a runway.</span></div><div class="echo__serie echo__serie--studio"><small>03&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;Munich</small><strong>Studio.</strong><span>Editorial and showroom.</span></div>
+</div></div></div>
+<div class="echo__ebene echo__ebene--menue"><div class="echo__glas"></div><div class="echo__blende"><div class="echo__nav"><span>Journal</span><span>Series</span><span>Studio</span></div><div class="echo__studio"><img src="../assets/bild/seo/atelier.webp" width="800" height="1200" alt="" loading="lazy" decoding="async"></div><div class="echo__knopf"><i></i><i></i></div></div></div>
+</div></div></div></div>
           </div>
         </div>
+        <figcaption>Example with the invented magazine ÉCHO</figcaption>
       </figure>
     </div>
 
@@ -225,8 +258,8 @@
         <p class="fade-up">People searching nearby see your address, opening hours and phone number right away.</p>
         <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Setting up your profile</li><li>Keeping details complete</li><li>Photos</li><li>Replying to reviews</li></ul></div></details>
       </div>
-      <figure class="se-bild se-bild--karte" data-bild aria-hidden="true">
-        <div class="se-bild__rein">
+      <figure class="se-bild se-bild--karte" data-bild>
+        <div class="se-bild__rein" aria-hidden="true">
           <svg class="se-stadt" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
             <rect width="600" height="600" fill="#e3ecf6"/>
             <path d="M330 0h270v210c-60 40-130 30-180-10S340 80 330 0z" fill="#cfe3d6"/><path d="M0 430c60-30 120-10 150 40s20 100-10 130H0z" fill="#cfe3d6"/>
@@ -235,8 +268,9 @@
           </svg>
           <i class="se-punkt" style="left:24%;top:26%"></i><i class="se-punkt" style="left:72%;top:22%"></i><i class="se-punkt" style="left:80%;top:56%"></i><i class="se-punkt" style="left:14%;top:58%"></i>
           <svg class="se-nadel" viewBox="0 0 48 64"><path d="M24 0a24 24 0 0 1 24 24c0 17-24 40-24 40S0 41 0 24A24 24 0 0 1 24 0z" fill="#1f5aa6"/><circle cx="24" cy="24" r="9" fill="#fff"/></svg>
-          <div class="se-profil"><strong>Your business</strong><span><i></i>Open now</span><div><em>Directions</em><em>Call</em><em>Website</em></div></div>
+          <div class="se-profil"><p class="se-galerie"><img src="../assets/bild/seo/atelier.webp" width="800" height="1200" alt="" loading="lazy" decoding="async"><img src="../assets/bild/seo/mantel.webp" width="1100" height="1580" alt="" loading="lazy" decoding="async"><img src="../assets/bild/seo/kleid.webp" width="1100" height="1417" alt="" loading="lazy" decoding="async"></p><strong>ÉCHO Studio</strong><small>Editorial &amp; showroom · Munich</small><span><i></i>Open now · until 6 pm</span><div><em>Directions</em><em>Call</em><em>Website</em></div></div>
         </div>
+        <figcaption>Invented studio, location and opening hours are examples</figcaption>
       </figure>
     </div>
   </section>
@@ -244,7 +278,7 @@
   <!-- ===================== 5. WAS BRINGT ES? ===================== -->
   <section class="se-rechner" data-rechner aria-labelledby="se-rechner-titel">
     <div class="wrap">
-      <h2 class="se-titel" id="se-rechner-titel" data-split>Do the maths for yourself.</h2>
+      <h2 class="se-titel s-titel" id="se-rechner-titel" data-split>Do the maths for yourself.</h2>
       <div class="se-rechner__raster">
         <div class="se-rechner__regler">
           <div class="se-regler">
@@ -280,7 +314,7 @@
 
   <!-- ===================== 6. HÄUFIGE FRAGEN ===================== -->
   <section class="se-fragen wrap">
-    <h2 class="se-titel" data-split>Common questions</h2>
+    <h2 class="se-titel s-titel" data-split>Common <em>questions.</em></h2>
     <div class="se-fragen__liste">
       <details class="se-falte"><summary><span>How long does it take?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>SEO doesn’t work overnight. It builds your visibility step by step.</p></div></details>
       <details class="se-falte"><summary><span>Can you guarantee first place?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>No. Nobody can, and Google itself warns against such promises.</p></div></details>
@@ -295,8 +329,9 @@
   <section class="se-check" id="seo-check">
     <div class="wrap se-check__raster">
       <div class="se-check__text">
-        <h2 class="se-titel" data-split>How easy is your website to find?</h2>
+        <h2 class="se-titel s-titel" data-split>How easy is your website <em>to find?</em></h2>
         <p class="fade-up">Send us your address. We’ll look at it personally and tell you where the most potential lies. Free and without obligation.</p>
+        <div class="se-wir fade-up"><img src="../assets/bild/seo/max.webp" width="174" height="216" alt="" loading="lazy" decoding="async"><img src="../assets/bild/seo/aleks.webp" width="174" height="216" alt="" loading="lazy" decoding="async"><p><strong>Maximilian &amp; Aleksandar</strong><small>Founders of webgipfel, Munich</small></p></div>
       </div>
       <form class="cf se-form" data-contact-form novalidate>
         <div class="cf__body">
@@ -310,7 +345,7 @@
           <label class="cf__consent"><input type="checkbox" name="datenschutz" required><span class="cf__box" aria-hidden="true"></span><span>I have read the <a href="datenschutz.html" target="_blank" rel="noopener">privacy policy</a> and agree that my details will be used to process my enquiry. *</span></label>
           <span class="cf__err cf__err--consent">Please confirm that you have read the privacy policy.</span>
           <div class="cf__actions">
-            <button class="btn cf__submit" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Request SEO check">Request SEO check</span></span></button>
+            <button class="s-btn cf__submit" type="submit">Request SEO check <svg class="s-linie" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="cf__msg" role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -347,6 +382,6 @@
 
 <script src="../assets/consent.js?v=2"></script>
 <script src="../assets/site.js?v=202612091"></script>
-<script src="../assets/seo.js?v=6" defer></script>
+<script src="../assets/seo.js?v=7" defer></script>
 </body>
 </html>
