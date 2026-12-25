@@ -12,7 +12,8 @@
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
-<link rel="stylesheet" href="assets/start.css?v=41">
+<link rel="stylesheet" href="assets/start.css?v=42">
+<link rel="stylesheet" href="assets/studie.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/">
   <meta property="og:type" content="website">
@@ -381,15 +382,27 @@
           </div>
         </li>
         <li class="s-stapel__karte">
-          <div class="s-stapel__flaeche">
+          <div class="s-stapel__flaeche s-stapel__flaeche--studie">
             <div class="s-stapel__text">
               <h3 class="s-stapel__titel">Logo &amp; Inhalte</h3>
               <ul class="s-stapel__links"><li><a href="logo.html">Logo<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li><li><a href="inhalte.html">Texte, Fotos, Videos<svg class="s-linie" aria-hidden="true"><use href="#l-pfeil"/></svg></a></li></ul>
             </div>
-            <div class="s-stapel__bild">
-              <span class="s-stapel__clip" style="--x:8%;--y:8%;--b:100%;--t:8rem;--v:1600 / 904"><img src="Bilder%20Webgipfel/leistungen-poster-1600.webp" width="1600" height="904" alt="" loading="lazy" decoding="async"><video data-clip="Bilder%20Webgipfel/leistungen-hero.mp4" width="1600" height="900" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-              <img src="assets/bild/foto/inhalte-objektiv-960.webp" width="960" height="640" alt="" loading="lazy" decoding="async" style="--x:-6%;--y:45%;--b:58%;--t:20rem">
-              <img src="assets/bild/projekte/reel/schlotz-d2.webp" width="1200" height="682" alt="" loading="lazy" decoding="async" style="--x:37%;--y:61%;--b:60%;--t:34rem">
+            <!-- Markenstudie „nuva“ (Konzepte/Logo-Inhalte-Studio), erfundene Marke, kein Kunde. Ablauf in studie.js, Aussehen in studie.css -->
+            <div class="wg-studie wg-studie--kachel" data-studie="kachel">
+              <div class="wg-studie__satz">
+                <div class="wg-studie__tafel">
+                  <div class="wg-studie__film"><img data-st="bild" src="assets/bild/studien/fotos/nuva.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><video data-st="film" width="1080" height="1080" muted loop playsinline preload="none" aria-label="Aus dem Foto einer Qualle werden Kontur, Skizze und schließlich das Logo von nuva"></video></div>
+                  <div class="wg-studie__blatt" aria-hidden="true"><img src="assets/bild/studien/standbilder/nuva-2.webp" width="1080" height="1080" alt="" loading="lazy" decoding="async"><div><b>02</b><span>Formstudie</span></div></div>
+                  <div class="wg-studie__siegel" aria-hidden="true"><img src="assets/bild/studien/logos/nuva-icon.svg" width="800" height="800" alt="" loading="lazy" decoding="async"></div>
+                  <svg class="wg-studie__strich" aria-hidden="true" viewBox="0 0 170 103" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 91C52 96 96 66 90 40C85 18 49 32 60 51C74 75 121 62 159 14M137 20Q148 17 161 10Q162 22 157 33"/></svg>
+                </div>
+                <div class="wg-studie__leiste">
+                  <button class="wg-studie__knopf" type="button" data-st="knopf" aria-label="Film abspielen"></button>
+                  <div class="wg-studie__zeit"><div class="wg-studie__spur"></div><input data-st="regler" type="range" min="0" max="8.95" step="0.01" value="0" aria-label="Zeit im Markenfilm"></div>
+                  <span class="wg-studie__uhr" data-st="uhr" aria-hidden="true">00 / 09</span>
+                </div>
+                <p class="wg-studie__art">Freie Markenstudie: nuva</p>
+              </div>
             </div>
           </div>
         </li>
@@ -453,7 +466,8 @@
 <script src="assets/consent.js?v=4"></script>
 <script src="assets/site.js?v=202612241"></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
-<script src="assets/start.js?v=19" defer></script>
+<script src="assets/start.js?v=20" defer></script>
+<script src="assets/studie.js?v=1" defer></script>
 <script type="module" src="assets/logo3d.js?v=3"></script>
 </body>
 </html>

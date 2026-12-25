@@ -39,3 +39,15 @@ Hintergrund der Isarwave-Karte: `referenzen/isarwave/assets/img/1581093577421-f5
 - Isarwave: `assets/bild/projekte/reel/isarwave-live.webp` (eigene Aufnahme der Referenzseite, Standbild bis die Seite im Rahmen geladen ist); der Rahmen zeigt `referenzen/isarwave/` selbst.
 - SCHLOTZ: Sortenfotos `referenzen/schlotz/assets/img/sorte-eisbachblau/zitrone/holler/kirsch.webp`, Unsplash (Unsplash-Lizenz, laut `referenzen/schlotz/README.md`).
 - Ladehof: `referenzen/ladehof/bilder/laden-900.webp`, Unsplash-Foto 1704475336842-0ab3798abf0e (Hand steckt Ladekabel ein), laut `referenzen/ladehof/_werkzeug/bildquellen.txt`.
+
+## Markenstudien „Logo & Inhalte“ (seit 25.12.2026)
+
+`assets/bild/studien/`: fünf freie Markenstudien (nuva, VYRO, Orbita, Flect, murmur) aus `Konzepte/Logo-Inhalte-Studio`. Die Marken sind erfunden, keine Kundenarbeiten; Namen und Zeichen sind nicht markenrechtlich geprüft. Filme, Skizzen und Logos: eigene Arbeit. Filme und Fotos sind fürs Web neu komprimiert. Die Fotos darunter stammen von Unsplash (Unsplash-Lizenz, laut `Fotoquellen.md` im Konzept), der Nachweis steht auch auf `/logo` und `/inhalte`:
+
+| Studie | Urheber | Link |
+|---|---|---|
+| nuva | Karan Karnik | https://unsplash.com/photos/w7WVYjY8c5w |
+| VYRO | Nikita Pishchugin | https://unsplash.com/photos/6XWZ30w-p28 |
+| Orbita | Rémy Penet | https://unsplash.com/photos/zaM9LhySx_0 |
+| Flect | Erik Eastman | https://unsplash.com/photos/-6zFVL4YuaM |
+| murmur | James Wainscoat | https://unsplash.com/photos/b7MZ6iGIoSI |

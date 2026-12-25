@@ -1,0 +1,148 @@
+/* =====================================================================
+   MARKENSTUDIEN „Logo & Inhalte“ (Konzepte/Logo-Inhalte-Studio)
+   Kachel auf der Startseite, Einstieg von logo.html und inhalte.html.
+   Alles steht unter .wg-studie, Verhalten in studie.js.
+   ===================================================================== */
+.wg-studie { --st-blau: #1f5aa6; --st-grau: #586373; --st-linie: #dfe3e9; --st-dunkel: #0e1a2b; --papier: #e6dfff; --akzent: #faff87; color: var(--st-dunkel); text-align: left; }
+.wg-studie [hidden] { display: none; }
+.wg-studie :is(img, video) { display: block; max-width: none; }
+.wg-studie button { touch-action: manipulation; }
+
+/* ---- Film mit Einzelbild darunter ---- */
+.wg-studie__film { position: relative; aspect-ratio: 1; background: var(--papier); overflow: hidden; }
+.wg-studie__film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.wg-studie__film video { opacity: 0; }
+.wg-studie__film video.ist-da { opacity: 1; }
+.wg-studie__film:has(video.ist-da) img { opacity: 0; }   /* sonst schimmert am Rand das Foto durch */
+
+/* ---- Abspielleiste ---- */
+.wg-studie__leiste { display: flex; align-items: center; gap: 14px; margin: 12px 0 4px; }
+.wg-studie__knopf { position: relative; flex: 0 0 38px; display: grid; place-items: center; height: 38px; border: 1px solid var(--st-linie); border-radius: 50%; transition: border-color .2s, color .2s; }
+.wg-studie__knopf::after { content: ""; position: absolute; inset: -4px; }   /* Tippfläche 46 px */
+.wg-studie__knopf:hover { border-color: currentColor; color: var(--st-blau); }
+.wg-studie__knopf::before { content: ""; margin-left: 3px; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+.wg-studie__knopf.laeuft::before { box-sizing: content-box; width: 5px; height: 12px; margin: 0; border: solid currentColor; border-width: 0 3px; }
+.wg-studie__knopf:disabled { opacity: .4; cursor: default; }
+.wg-studie__zeit { position: relative; flex: 1; display: grid; align-items: center; height: 32px; }
+.wg-studie__zeit:focus-within:has(:focus-visible) { outline: 2px solid var(--st-blau); outline-offset: 2px; }
+.wg-studie__spur { height: 3px; background: linear-gradient(var(--st-blau), var(--st-blau)) no-repeat 0 / var(--stand, 0%) 100% #e2e6eb; }
+.wg-studie__zeit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.wg-studie__uhr { font-size: 13px; color: var(--st-grau); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---- Kachel: Film, Skizzenblatt, Aufkleber und Pfeil liegen frei auf der weißen Karte ---- */
+.wg-studie--kachel { min-width: 0; container-type: size; display: grid; place-items: center; }
+.wg-studie__satz { --breite: min(90cqw, calc((100cqh - 9.4rem) * 1.12)); width: var(--breite); }
+.wg-studie__tafel { position: relative; isolation: isolate; aspect-ratio: 1.17; container-type: inline-size; }
+.wg-studie--kachel .wg-studie__film { position: absolute; top: 3%; left: 10%; width: 79%; transform: rotate(-4deg); }
+.wg-studie__blatt { position: absolute; top: -3%; right: 0; width: 32%; padding: 1.4%; background: #fff; box-shadow: 0 6px 24px rgba(18, 22, 53, .14); transform: rotate(11deg); pointer-events: none; }
+.wg-studie__blatt img { width: 100%; height: auto; }
+.wg-studie__blatt div { display: flex; justify-content: space-between; align-items: center; padding: 7% 3% 3%; font-size: max(9px, 2cqw); line-height: 1.35; color: var(--st-grau); }
+.wg-studie__blatt b { font-weight: 600; color: var(--st-dunkel); }
+.wg-studie__siegel { position: absolute; left: 1%; bottom: 6%; box-sizing: border-box; width: 27%; aspect-ratio: 1; padding: 2%; border: max(3px, .8cqw) solid #fff; border-radius: 50%; background: var(--papier); box-shadow: 0 5px 16px rgba(15, 23, 54, .11); transform: rotate(-13deg); pointer-events: none; }
+.wg-studie__siegel img { width: 100%; height: 100%; }
+.wg-studie__strich { position: absolute; right: 0; bottom: 2%; width: 20%; height: auto; color: var(--st-blau); transform: rotate(-12deg); pointer-events: none; }
+.wg-studie--kachel .wg-studie__leiste { width: 79%; margin: 1.6rem auto 0; }
+.wg-studie__art { width: 79%; margin: .2rem auto 0; font-size: 13px; line-height: 1.35; color: var(--st-grau); }
+.wg-studie--kachel.wartet :is(.wg-studie__blatt, .wg-studie__siegel, .wg-studie__strich) { opacity: 0; }
+
+/* ---- Einstieg der Unterseiten ---- */
+.lp-head.wg-studie { padding-top: 11.4rem; padding-bottom: 0; }
+.wg-studie__kopf { display: grid; grid-template-columns: 42% 55%; gap: 3%; align-items: center; padding: clamp(10px, 3vh, 48px) 0 clamp(36px, 6vh, 80px); }
+.wg-studie__kopf > * { min-width: 0; }
+.wg-studie .eyebrow { margin-bottom: 20px; font-size: clamp(15px, 1.3vw, 20px); text-transform: none; color: var(--st-blau); }
+.lp-head.wg-studie h1 { font-size: clamp(50px, 5.25vw, 87px); font-weight: 515; line-height: 1.01; letter-spacing: -.047em; }
+.wg-studie__text { max-width: 37ch; min-height: 5.8em; margin-top: 24px; font-weight: 500; font-size: clamp(17px, 1.36vw, 22px); line-height: 1.45; text-wrap: pretty; color: #495566; }
+.wg-studie__formate { display: flex; gap: 24px; margin-top: 14px; }
+.wg-studie :is(.wg-studie__formate, .wg-studie__schritte) button { min-height: 44px; font-size: clamp(14px, 1.12vw, 18px); font-weight: 500; }
+.wg-studie :is(.wg-studie__formate, .wg-studie__schritte) button:hover { color: var(--st-blau); }
+.wg-studie :is(.wg-studie__formate, .wg-studie__schritte) button[aria-pressed="true"] { color: var(--st-blau); text-decoration: underline; text-underline-offset: 5px; }
+.wg-studie__weiter { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; min-height: 48px; box-sizing: border-box; padding: 0 20px; border: 1px solid #cbd0d7; border-radius: 99px; font-size: clamp(15px, 1.22vw, 19px); font-weight: 500; color: inherit; text-decoration: none; transition: background .22s, color .22s, border-color .22s; }
+.wg-studie__weiter:hover { background: var(--st-dunkel); border-color: var(--st-dunkel); color: #fff; }
+.wg-studie__weiter svg { width: 1em; height: 1em; }
+
+/* Logo-Seite: der Film gerade und groß, darunter die fünf Schritte */
+.wg-studie__prozess { max-width: min(100%, 58vh, 565px); min-width: min(100%, 300px); margin: 0 auto; }
+.wg-studie__schritte { display: flex; justify-content: space-between; gap: 8px; color: var(--st-grau); }
+
+/* Inhalte-Seite: dieselbe Fotografie als Banner, Beitrag und Story */
+.wg-studie__buehne { display: grid; place-items: center; position: relative; height: clamp(300px, min(46vw, 62vh), 660px); background: #f4f5f7; overflow: hidden; }
+.wg-studie__entwurf { position: relative; isolation: isolate; overflow: hidden; background: var(--st-dunkel); color: var(--akzent); container-type: inline-size; }
+.wg-studie__entwurf[data-format="web"] { width: min(92%, calc(min(46vw, 62vh, 660px) * 1.55)); aspect-ratio: 1.68; }
+.wg-studie__entwurf[data-format="post"] { height: 86%; aspect-ratio: 1; }
+.wg-studie__entwurf[data-format="story"] { height: 92%; aspect-ratio: 9 / 16; }
+.wg-studie :is(.wg-studie__foto, .wg-studie__ton) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.wg-studie .wg-studie__ton { z-index: -1; background: linear-gradient(0deg, rgba(2, 6, 21, .93), transparent 70%), linear-gradient(180deg, rgba(4, 9, 18, .53), transparent 36%); }
+.wg-studie .wg-studie__marke { position: absolute; left: 6%; top: 8%; width: 24%; height: auto; filter: brightness(0) invert(1); }
+.wg-studie__zeile { position: absolute; left: 6%; bottom: 15%; max-width: 90%; font-size: 10cqw; font-weight: 590; line-height: .94; letter-spacing: -.055em; text-wrap: balance; }
+.wg-studie__unterzeile { position: absolute; left: 6%; bottom: 6%; font-size: 2.6cqw; line-height: 1.35; color: #fff; }
+/* helle Fotostellen hinter Schrift und Zeichen */
+[data-jetzt="murmur"] .wg-studie__ton { background: linear-gradient(0deg, rgba(2, 6, 21, .93), transparent 70%), linear-gradient(180deg, rgba(4, 9, 18, .86), rgba(4, 9, 18, .62) 16%, transparent 46%); }
+[data-jetzt="orbita"] .wg-studie__ton { background: linear-gradient(0deg, rgba(2, 6, 21, .96) 12%, rgba(2, 6, 21, .78) 30%, transparent 56%), linear-gradient(180deg, rgba(4, 9, 18, .53), transparent 36%); }
+[data-format="web"] .wg-studie__foto { left: auto; right: 0; width: 64%; object-position: center 42%; }
+.wg-studie [data-format="web"] .wg-studie__ton { background: linear-gradient(90deg, #090f20 36%, transparent 80%); }
+[data-format="web"] .wg-studie__zeile { bottom: 23%; max-width: 58%; font-size: 7.8cqw; }
+[data-format="web"] .wg-studie__unterzeile { bottom: 8%; }
+[data-format="story"] .wg-studie__zeile { bottom: 20%; font-size: 14cqw; }
+[data-format="story"] .wg-studie__marke { top: 6%; width: 44%; }
+[data-format="story"] .wg-studie__unterzeile { bottom: 9%; font-size: 5cqw; }
+
+/* Auswahl der fünf Studien */
+.wg-studie__wahl { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; border-top: 1px solid var(--st-linie); }
+.wg-studie__name { font-size: 14px; line-height: 1.35; color: var(--st-grau); }
+.wg-studie__name strong { display: block; margin-top: 3px; font-size: clamp(18px, 1.6vw, 25px); font-weight: 550; letter-spacing: -.025em; color: var(--st-dunkel); }
+.wg-studie__motive { display: flex; gap: clamp(16px, 2.4vw, 40px); }
+.wg-studie__motive button { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--st-grau); }
+.wg-studie__motive button:hover { color: var(--st-blau); }
+.wg-studie__motive img { width: clamp(42px, 3.8vw, 60px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.wg-studie__motive button[aria-pressed="true"] { color: var(--st-blau); }
+.wg-studie__motive button[aria-pressed="true"] img { outline: 2px solid var(--st-blau); outline-offset: 4px; }
+.wg-studie__motive button:focus-visible { outline-offset: 8px; border-radius: 6px; }
+.wg-studie__quelle { padding: 14px 0 0; border-top: 1px solid var(--st-linie); text-align: right; font-size: 13px; line-height: 1.35; color: var(--st-grau); }
+.wg-studie__quelle a { display: inline-block; padding: 8px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 801px) and (max-width: 1090px) {
+  .wg-studie__kopf { grid-template-columns: 44% 53%; }
+  .wg-studie__motive button { flex-direction: column; font-size: 13px; }
+  .lp-head.wg-studie h1 { font-size: 5.15vw; }
+}
+@media (max-width: 800px) {
+  .lp-head.wg-studie { padding-top: 10.4rem; }
+  .wg-studie__kopf { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding: 8px 0 32px; }
+  .wg-studie .eyebrow { margin-bottom: 12px; }
+  .lp-head.wg-studie h1 { font-size: clamp(32px, 9vw, 66px); }
+  .wg-studie__text { max-width: 45ch; margin-top: 16px; font-size: 16px; }
+  .wg-studie__formate { margin-top: 6px; }
+  .wg-studie__weiter { margin-top: 12px; min-height: 44px; padding: 0 16px; gap: 9px; font-size: 14px; }
+  .wg-studie__prozess { width: 100%; max-width: 460px; }
+  .wg-studie__buehne { height: clamp(320px, min(110vw, 59vh), 570px); }
+  .wg-studie__entwurf[data-format="web"] { width: 92%; }
+  .wg-studie__entwurf[data-format="post"] { height: min(86%, 80vw); }
+  .wg-studie__unterzeile, [data-format="web"] .wg-studie__unterzeile { font-size: max(10px, 2.6cqw); }
+  .wg-studie__wahl { flex-direction: column; align-items: stretch; padding: 16px 0 20px; }
+  .wg-studie__name { display: flex; align-items: center; justify-content: space-between; }
+  .wg-studie__name strong { margin: 0; font-size: 16px; }
+  .wg-studie__motive { justify-content: space-between; gap: 0; }
+  .wg-studie__motive button { flex-direction: column; gap: 9px; font-size: 12px; }
+  .wg-studie__motive img { width: clamp(39px, 11vw, 62px); }
+  .wg-studie__quelle { text-align: left; }
+}
+@media (max-width: 767px) {
+  .wg-studie--kachel { flex: 1 1 0; min-height: 0; }
+}
+/* Handy quer: niedrige Karte */
+@media (max-height: 520px) {
+  .wg-studie__satz { --breite: min(90cqw, calc((100cqh - 7.6rem) * 1.12)); }
+  .wg-studie--kachel :is(.wg-studie__uhr, .wg-studie__blatt div) { display: none; }
+  .wg-studie--kachel .wg-studie__leiste { width: 100%; margin-top: .8rem; }
+  .wg-studie__art { width: 100%; margin: 0; font-size: 12px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wg-studie.wechselt .wg-studie__blatt { animation: st-blatt .7s both cubic-bezier(.2, .8, .2, 1); }
+  .wg-studie.wechselt .wg-studie__siegel { animation: st-siegel .65s .14s both cubic-bezier(.2, .95, .25, 1.12); }
+  .wg-studie.wechselt .wg-studie__strich path { stroke-dasharray: 266; animation: st-strich .78s .39s both; }
+  .wg-studie.wechselt :is(.wg-studie__entwurf, .wg-studie__prozess .wg-studie__film), .wg-studie__entwurf.wechselt { animation: st-hoch .45s both; }
+  @keyframes st-blatt { from { opacity: 0; transform: translate(10%, 25%) rotate(0); } }
+  @keyframes st-siegel { from { opacity: 0; transform: scale(1.25) rotate(5deg); } }
+  @keyframes st-strich { from { stroke-dashoffset: 266; } to { stroke-dashoffset: 0; } }
+  @keyframes st-hoch { from { opacity: 0; transform: translateY(12px); } }
+}

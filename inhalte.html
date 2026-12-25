@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
+<link rel="stylesheet" href="assets/studie.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/inhalte">
   <meta property="og:type" content="website">
@@ -96,12 +97,43 @@
   <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
        Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
   <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <div class="eyebrow" data-split>Texte, Fotos, Videos</div>
-    <h1 data-split data-split-delay="120">
-      <span class="line">Inhalte, die</span>
-      <span class="line">Ihren Betrieb zeigen.</span>
-    </h1>
+  <!-- Interaktive Markenstudie (Konzepte/Logo-Inhalte-Studio): fünf erfundene Marken, keine Kundenarbeiten.
+       Texte und Ablauf in assets/studie.js, Aussehen in assets/studie.css. Auswahl über ?studie=nuva|vyro|orbita|flect|murmur -->
+  <section class="lp-head wrap wg-studie" data-studie="inhalte">
+    <div class="wg-studie__kopf">
+      <div>
+        <div class="eyebrow" data-split>Texte, Fotos, Videos</div>
+        <h1 data-split data-split-delay="120">
+          <span class="line">Inhalte, die</span>
+          <span class="line">Ihren Betrieb zeigen.</span>
+        </h1>
+        <p class="wg-studie__text" data-st="text">Die Qualle leuchtet schon von selbst. Wir greifen ihr Gelb für die Überschrift auf und setzen den Text dorthin, wo das Wasser dunkel bleibt.</p>
+        <div class="wg-studie__formate" role="group" aria-label="Format auswählen"><button type="button" data-format-wahl="web" aria-pressed="true">Website</button><button type="button" data-format-wahl="post" aria-pressed="false">Beitrag</button><button type="button" data-format-wahl="story" aria-pressed="false">Story</button></div>
+        <a class="wg-studie__weiter" data-st="weiter" href="logo.html?studie=nuva">Logo<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+      </div>
+      <div>
+        <div class="wg-studie__buehne">
+          <div class="wg-studie__entwurf" data-st="entwurf" data-format="web">
+            <img class="wg-studie__foto" data-st="foto" src="assets/bild/studien/fotos/nuva.webp" width="1080" height="1080" alt="Leuchtende Qualle">
+            <div class="wg-studie__ton"></div>
+            <img class="wg-studie__marke" data-st="marke" src="assets/bild/studien/logos/nuva.svg" width="1200" height="364" alt="nuva">
+            <p class="wg-studie__zeile" data-st="zeile">Leben in Bewegung.</p>
+            <p class="wg-studie__unterzeile" data-st="unterzeile">Ein Blick ins Plankton</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wg-studie__wahl">
+      <div class="wg-studie__name"><span>Freie Markenstudie</span><strong data-st="name" aria-live="polite">nuva</strong></div>
+      <div class="wg-studie__motive" role="group" aria-label="Markenstudie auswählen">
+        <button type="button" data-marke="nuva" aria-pressed="true"><img src="assets/bild/studien/standbilder/nuva-mini.webp" width="60" height="60" alt="" decoding="async">nuva</button>
+        <button type="button" data-marke="vyro" aria-pressed="false"><img src="assets/bild/studien/standbilder/vyro-mini.webp" width="60" height="60" alt="" decoding="async">VYRO</button>
+        <button type="button" data-marke="orbita" aria-pressed="false"><img src="assets/bild/studien/standbilder/orbita-mini.webp" width="60" height="60" alt="" decoding="async">Orbita</button>
+        <button type="button" data-marke="flect" aria-pressed="false"><img src="assets/bild/studien/standbilder/flect-mini.webp" width="60" height="60" alt="" decoding="async">Flect</button>
+        <button type="button" data-marke="murmur" aria-pressed="false"><img src="assets/bild/studien/standbilder/murmur-mini.webp" width="60" height="60" alt="" decoding="async">murmur</button>
+      </div>
+    </div>
+    <p class="wg-studie__quelle"><a data-st="quelle" href="https://unsplash.com/photos/w7WVYjY8c5w" target="_blank" rel="noopener">Foto von Karan Karnik auf Unsplash ↗</a></p>
   </section>
   <!-- ===================== ÜBERBLICK ===================== -->
   <section class="ld-overview wrap">
@@ -165,6 +197,7 @@ const ldIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
 </script>
+<script src="assets/studie.js?v=1" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>

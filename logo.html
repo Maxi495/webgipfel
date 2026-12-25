@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
+<link rel="stylesheet" href="assets/studie.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/logo">
   <meta property="og:type" content="website">
@@ -96,12 +97,42 @@
   <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
        Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
   <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <div class="eyebrow" data-split>Logo und Erscheinungsbild</div>
-    <h1 data-split data-split-delay="120">
-      <span class="line">Ein Auftritt, der</span>
-      <span class="line">wiedererkannt wird.</span>
-    </h1>
+  <!-- Interaktive Markenstudie (Konzepte/Logo-Inhalte-Studio): fünf erfundene Marken, keine Kundenarbeiten.
+       Texte und Ablauf in assets/studie.js, Aussehen in assets/studie.css. Auswahl über ?studie=nuva|vyro|orbita|flect|murmur -->
+  <section class="lp-head wrap wg-studie" data-studie="logo">
+    <div class="wg-studie__kopf">
+      <div>
+        <div class="eyebrow" data-split>Logo und Erscheinungsbild</div>
+        <h1 data-split data-split-delay="120">
+          <span class="line">Ein Auftritt, der</span>
+          <span class="line">wiedererkannt wird.</span>
+        </h1>
+        <p class="wg-studie__text" data-st="text">Die Glocke der Qualle gibt den Bogen vor. Eine zweite Linie folgt den Tentakeln und biegt nach innen ab. So entsteht das kleine n von nuva.</p>
+        <a class="wg-studie__weiter" data-st="weiter" href="inhalte.html?studie=nuva">Texte, Fotos, Videos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+      </div>
+      <div>
+        <div class="wg-studie__prozess">
+          <div class="wg-studie__film"><img data-st="bild" src="assets/bild/studien/fotos/nuva.webp" width="1080" height="1080" alt="Foto: Leuchtende Qualle"><video data-st="film" width="1080" height="1080" muted playsinline preload="none" aria-label="Die Fotografie verwandelt sich über die Skizze in eine Marke"></video></div>
+          <div class="wg-studie__leiste">
+            <button class="wg-studie__knopf" type="button" data-st="knopf" aria-label="Film abspielen"></button>
+            <div class="wg-studie__zeit"><div class="wg-studie__spur"></div><input data-st="regler" type="range" min="0" max="8.95" step="0.01" value="0" aria-label="Zeit im Markenfilm"></div>
+            <span class="wg-studie__uhr" data-st="uhr" aria-hidden="true">00 / 09</span>
+          </div>
+          <div class="wg-studie__schritte" role="group" aria-label="Entwurfsschritt auswählen"><button type="button" data-schritt aria-pressed="true">Foto</button><button type="button" data-schritt aria-pressed="false">Kontur</button><button type="button" data-schritt aria-pressed="false">Skizze</button><button type="button" data-schritt aria-pressed="false">Logo</button><button type="button" data-schritt aria-pressed="false">Motiv</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="wg-studie__wahl">
+      <div class="wg-studie__name"><span>Freie Markenstudie</span><strong data-st="name" aria-live="polite">nuva</strong></div>
+      <div class="wg-studie__motive" role="group" aria-label="Markenstudie auswählen">
+        <button type="button" data-marke="nuva" aria-pressed="true"><img src="assets/bild/studien/standbilder/nuva-mini.webp" width="60" height="60" alt="" decoding="async">nuva</button>
+        <button type="button" data-marke="vyro" aria-pressed="false"><img src="assets/bild/studien/standbilder/vyro-mini.webp" width="60" height="60" alt="" decoding="async">VYRO</button>
+        <button type="button" data-marke="orbita" aria-pressed="false"><img src="assets/bild/studien/standbilder/orbita-mini.webp" width="60" height="60" alt="" decoding="async">Orbita</button>
+        <button type="button" data-marke="flect" aria-pressed="false"><img src="assets/bild/studien/standbilder/flect-mini.webp" width="60" height="60" alt="" decoding="async">Flect</button>
+        <button type="button" data-marke="murmur" aria-pressed="false"><img src="assets/bild/studien/standbilder/murmur-mini.webp" width="60" height="60" alt="" decoding="async">murmur</button>
+      </div>
+    </div>
+    <p class="wg-studie__quelle"><a data-st="quelle" href="https://unsplash.com/photos/w7WVYjY8c5w" target="_blank" rel="noopener">Foto von Karan Karnik auf Unsplash ↗</a></p>
   </section>
   <!-- ===================== ÜBERBLICK ===================== -->
   <section class="ld-overview wrap">
@@ -165,6 +196,7 @@ const ldIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
 </script>
+<script src="assets/studie.js?v=1" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>

@@ -102,7 +102,7 @@
   if (liste) {
     const karten = [...liste.children];
     let oben = 0, hoch = 1, abstand = 1, bild = 0;
-    // Filme in den Karten „3D“ und „Logo & Inhalte“: laufen nur, solange sie im Bild und nicht von der nächsten Karte verdeckt sind
+    // Film in der Karte „3D“ (die Karte „Logo & Inhalte“ steuert studie.js): läuft nur, solange er im Bild und nicht von der nächsten Karte verdeckt ist
     const clips = [...liste.querySelectorAll('[data-clip]')].map((film) => ({ film, karte: film.closest('.s-stapel__karte'), da: false }));
     let stadtPruefen = () => {};
     const abspielen = () => { stadtPruefen(); clips.forEach(({ film, karte, da }) => {
