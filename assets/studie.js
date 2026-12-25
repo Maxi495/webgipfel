@@ -20,7 +20,7 @@
 
   /* ---- Film: Kachel und Logo-Seite. „will“ ist der Wunsch des Besuchers, „da“ sagt, ob der Film gerade sichtbar ist ---- */
   const film = $('film');
-  let da = false, will = false, kaputt = false, schritt = 0, ziel = null, bilder = [];
+  let da = false, will = false, kaputt = false, schritt = 0, ziel = null, bilder = [], vorrat = [];
   const zeiten = [.1, 1.96, 4.2, 6.7, 8.85];
   const namen = en ? ['Photo', 'Outline', 'Sketch', 'Logo', 'Motif'] : ['Foto', 'Kontur', 'Skizze', 'Logo', 'Motiv'];
   const knopf = $('knopf'), regler = $('regler'), schritte = [...wurzel.querySelectorAll('[data-schritt]')];
@@ -59,6 +59,7 @@
   const start = () => {                                                   // Marke neu einsetzen, Film auf Anfang
     const v = ort + 'standbilder/' + marke;
     bilder = [`${ort}fotos/${marke}.webp`, `${v}-1.webp`, `${v}-2.webp`, `${v}-3.webp`, `${ort}posts/${marke}.webp`];
+    if (art === 'logo') vorrat = bilder.map((b) => { const i = new Image(); i.src = b; return i; });   // Schritte wechseln ohne Ladelücke
     film.pause(); film.removeAttribute('src'); film.load();
     kaputt = false; ziel = null; knopf.disabled = regler.disabled = false;
     taste(false);
