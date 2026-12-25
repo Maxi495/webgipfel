@@ -49,114 +49,48 @@
 .nav-menu:not(.menu-open) .header.is-glass .logo { transform: translateX(1.4rem); }
 .nav-menu:not(.menu-open) .header.is-glass .logo::before, .nav-menu:not(.menu-open) .header.is-glass .menu-btn::before { opacity: 1; }
 
-/* ---- Offenes Menü (seit 25.12.2026, Vorbild pixelart-agency.com) ----
-   Eine nachtblaue Fläche schiebt sich von rechts über die Seite, danach kommen die Punkte
-   nacheinander von rechts herein. Am Rechner stehen die Punkte rechts als Umriss und füllen
-   sich beim Darüberfahren; links liegen dazu ein bis drei Bilder, die sich mit der Maus
-   neigen (Aufbau und Zuordnung: assets/menu-unter.js, Bilder: assets/menue/). */
-.nav-menu .mobile-menu {
-  --m-grund: #0b1c36; --m-linie: #fff; --m-hell: #9cc4f2; --m-schrift: min(clamp(2.9rem, 5.2vh, 4.2rem), 8.8vw);
-  --m-rein: cubic-bezier(.39,.575,.565,1); --m-raus: cubic-bezier(.47,0,.745,.715); --m-wisch: cubic-bezier(.83,0,.17,1);
-  display: block; padding: 11rem var(--ds-gutter) 3rem; background: none; color: #fff; clip-path: none;
-  overflow: hidden auto; overscroll-behavior: contain; transition: visibility 0s linear .75s; }
-.nav-menu.menu-open .mobile-menu { clip-path: none; transition-delay: 0s; }
-.nav-menu .mobile-menu::before, .nav-menu .mobile-menu::after { content: ""; position: fixed; inset: 0; z-index: -1; }
-.nav-menu .mobile-menu::before { background: rgba(255,255,255,.6); opacity: 0; transition: opacity .6s .15s; }
-.nav-menu .mobile-menu::after { background: var(--m-grund); transform: translateX(100%); transition: transform .5s var(--m-wisch) .2s; }
-.nav-menu.menu-open .mobile-menu::before { opacity: 1; transition: opacity .8s; }
-.nav-menu.menu-open .mobile-menu::after { transform: none; transition: transform .8s var(--m-wisch); }
-
-/* Kopfzeile auf der dunklen Fläche: helles Logo, heller Knopf. Der Wechsel wartet, bis die
-   Fläche dort angekommen ist: rechts am Knopf gleich, links am Logo erst am Ende. */
-.nav-menu .header .logo::after { content: ""; position: absolute; inset: 0; background: url("/assets/marke/logo-dunkel.svg") left center / contain no-repeat; opacity: 0; transition: opacity .2s .4s; }
-.nav-menu .header .logo__bild { transition: opacity .2s .4s; }
-.nav-menu.menu-open .header .logo::after { opacity: 1; transition-delay: .5s; }
-.nav-menu.menu-open .header .logo__bild { opacity: 0; transition-delay: .5s; }
-.nav-menu .menu-btn { transition: color .2s .3s; }
-.nav-menu.menu-open .menu-btn { color: #fff; transition-delay: .2s; }
-.nav-menu.menu-open .menu-btn__icon { background: rgba(255,255,255,.14); }
-@media (pointer: fine) { .nav-menu.menu-open .menu-btn:hover .menu-btn__icon { background: #fff; color: var(--ds-ink); } }
-
-/* Beim Zuklappen kommen die Glas-Pillen der gescrollten Kopfzeile erst, wenn die Fläche weg ist */
-.menu-schliesst .header .logo::before, .menu-schliesst .menu-btn::before { opacity: 0 !important; }
-
-/* Liste */
-.nav-menu .mobile-menu nav { display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 100%; }
-.nav-menu .mobile-menu nav > * { opacity: 0; transform: translateY(3rem); transition: opacity .2s var(--m-raus), transform .3s var(--m-raus); }
-.nav-menu.menu-open .mobile-menu nav > * { opacity: 1; transform: none; transition: opacity .4s var(--m-rein) calc(.4s + var(--i, 0) * .05s), transform .4s var(--m-rein) calc(.4s + var(--i, 0) * .05s); }
-.mobile-menu nav > :nth-child(2) { --i: 1; } .mobile-menu nav > :nth-child(3) { --i: 2; } .mobile-menu nav > :nth-child(4) { --i: 3; } .mobile-menu nav > :nth-child(5) { --i: 4; }
-.mobile-menu nav > :nth-child(6) { --i: 5; } .mobile-menu nav > :nth-child(7) { --i: 6; } .mobile-menu nav > :nth-child(8) { --i: 7; }
-
-/* Umriss: Die Schrift hat die Farbe der Fläche und vier versetzte Schatten in Weiß. So bleiben
-   die Buchstaben innen sauber (eine Kontur über -webkit-text-stroke zeigt Überschneidungen). */
-.nav-menu .mobile-menu nav > a:not(.mobile-menu__lang), .nav-menu .mobile-menu nav button.menu-gruppe__kopf {
-  display: inline-flex; align-items: center; gap: .3em; padding: .3em 0; font: inherit; font-size: var(--m-schrift); font-weight: 700; line-height: 1; letter-spacing: .035em; text-align: center; text-transform: uppercase; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  color: var(--m-grund); text-shadow: -.02em -.02em 0 var(--m-linie), .02em -.02em 0 var(--m-linie), -.02em .02em 0 var(--m-linie), .02em .02em 0 var(--m-linie); }
-.nav-menu .mobile-menu nav > a:not(.mobile-menu__lang), .menu-gruppe__kopf > span { white-space: nowrap; }
-.nav-menu .mobile-menu nav > a[aria-current="page"], .nav-menu .mobile-menu nav > a:not(.mobile-menu__lang):active, .menu-gruppe:not(.ist-zu) > .menu-gruppe__kopf.menu-gruppe__kopf { color: var(--m-linie) !important; }
-.mobile-menu nav :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: .4rem; }
-
-/* „Leistungen“ klappt per Klick darunter auf. Ohne JavaScript ist die Liste offen. */
-.menu-gruppe { display: flex; flex-direction: column; align-items: center; }
-.menu-gruppe__pfeil { order: -1; width: .5em; height: .5em; color: var(--m-linie); transition: transform var(--ds-dur-base) var(--ds-ease-out-expo); }
-.menu-gruppe:not(.ist-zu) .menu-gruppe__pfeil { transform: rotate(180deg); }
-.menu-gruppe.ist-zu .menu-unter { display: none; }
-.menu-unter ul { display: grid; justify-items: center; margin: .4rem 0 1.4rem; padding: 0; list-style: none; }
-.menu-unter li { animation: menu-punkt .4s var(--m-rein) both; }
-.menu-unter li:nth-child(n+3) { animation-delay: .04s; } .menu-unter li:nth-child(n+5) { animation-delay: .08s; } .menu-unter li:nth-child(n+7) { animation-delay: .12s; } .menu-unter li:nth-child(n+9) { animation-delay: .16s; } .menu-unter li:nth-child(n+11) { animation-delay: .2s; }
-@keyframes menu-punkt { from { opacity: 0; transform: translateX(4rem); } }
-.mobile-menu nav .menu-unter a.menu-unter__link { display: inline-flex; align-items: center; min-height: 4.4rem; font-size: 1.8rem; font-weight: 500; line-height: 1.2; color: rgba(255,255,255,.72); transition: color .15s; }
-.mobile-menu nav .menu-unter a.menu-unter__link[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
-
-/* Kundenbereich „Ihr Projekt“: der einzige blaue Punkt der Liste, mit Schloss davor */
-.nav-menu .mobile-menu nav .mobile-menu__projekt { --m-linie: var(--m-hell); }
-.mobile-menu__projekt .lock-icon { width: .66em; height: .66em; margin-top: -.06em; stroke-width: 1.5; color: var(--m-hell); }
-
-/* Sprachwechsel unten */
-.mobile-menu nav a.mobile-menu__lang { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 4.8rem; margin-top: auto; padding: 0 2rem; border: 1px solid rgba(255,255,255,.35); border-radius: 1.2rem; color: #fff; font-size: 1.6rem !important; font-weight: 500; line-height: 1; }
-.mobile-menu__globus { width: 1.8rem; height: 1.8rem; flex: none; }
-
-@media (pointer: fine) {
-  .nav-menu .mobile-menu nav > a:not(.mobile-menu__lang):hover, .nav-menu .mobile-menu nav button.menu-gruppe__kopf:hover { color: var(--m-linie); }
-  .mobile-menu nav .menu-unter a.menu-unter__link:hover { color: #fff; }
-  .mobile-menu nav a.mobile-menu__lang:hover { border-color: #fff; }
+/* ---- Menü über die ganze Seite, auch am Rechner ---- */
+@media (min-width: 768px) {
+  /* linke Kante bündig mit dem Logo der Kopfzeile */
+  .nav-menu .mobile-menu { padding-inline: max(var(--ds-space-7), calc((100vw - var(--ds-container)) / 2 + var(--ds-space-7))); }
 }
-.nav-menu .mobile-menu nav button.menu-gruppe__kopf { transition: color .15s; }
-.nav-menu.menu-open .mobile-menu nav > a:not(.mobile-menu__lang) { transition: opacity .4s var(--m-rein) calc(.4s + var(--i, 0) * .05s), transform .4s var(--m-rein) calc(.4s + var(--i, 0) * .05s), color .15s; }
-
-.menu-bilder { display: none; }
-
-/* ---- Ab 1024 px: Punkte rechts, Bilder links ---- */
 @media (min-width: 1024px) {
-  .nav-menu .mobile-menu { --m-schrift: clamp(2.8rem, 5.6vh, 6rem); --m-rand: max(8vw, 6rem, calc((100vw - var(--ds-container)) / 2 + 6rem)); padding: 11rem var(--m-rand) 3rem; }
-  .nav-menu .mobile-menu nav { align-items: flex-end; }
-  .menu-gruppe { align-items: flex-end; }
-  .nav-menu .mobile-menu nav > a:not(.mobile-menu__lang), .nav-menu .mobile-menu nav button.menu-gruppe__kopf { padding: .38em 0; text-align: right; }
-  /* Mit offener Unterliste rücken die Punkte zusammen, damit alles ohne Scrollen passt */
-  .nav-menu .mobile-menu nav:has(> .menu-gruppe:not(.ist-zu)) { --m-schrift: clamp(2.4rem, 4.2vh, 5rem); }
-  .nav-menu .mobile-menu nav:has(> .menu-gruppe:not(.ist-zu)) > a:not(.mobile-menu__lang) { padding: .24em 0; }
-  .menu-unter ul { grid-template-columns: auto auto; justify-items: end; column-gap: 4rem; margin: .2rem 0 1.4rem; }
-  .mobile-menu nav .menu-unter a.menu-unter__link { min-height: clamp(2.8rem, 4vh, 4.4rem); font-size: clamp(1.6rem, 2.1vh, 2.2rem); white-space: nowrap; }
-  .menu-unter li:last-child:nth-child(odd) { grid-column: 2; }
-  .mobile-menu nav a.mobile-menu__lang { align-self: flex-start; }
-  .nav-menu .mobile-menu nav > * { transform: translateX(30%); transition: opacity .4s var(--m-raus), transform .4s var(--m-raus); }
-  .nav-menu .mobile-menu nav > .mobile-menu__lang { transform: translateY(1rem); }
-  .nav-menu.menu-open .mobile-menu nav > *, .nav-menu.menu-open .mobile-menu nav > a:not(.mobile-menu__lang) { transition: opacity .6s var(--m-rein) calc(.55s + var(--i, 0) * .04s), transform .6s var(--m-rein) calc(.55s + var(--i, 0) * .04s), color .15s; }
+  .nav-menu .mobile-menu { display: flex; padding-top: 16rem; }
+  .nav-menu .mobile-menu nav { gap: var(--ds-space-2); justify-items: start; }
+  .nav-menu .mobile-menu nav a:not(.mobile-menu__lang) { font-size: var(--ds-fs-h2); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+}
+/* Kundenbereich „Ihr Projekt": letzter Punkt der Liste, in Alpenblau mit Schloss davor,
+   so groß wie die übrigen Punkte. Führt zur Anmeldung auf ihr-projekt.html. */
+.mobile-menu nav .mobile-menu__projekt { display: inline-flex; align-items: center; gap: .26em; color: var(--ds-contrast); }
+.mobile-menu__projekt .lock-icon { width: .66em; height: .66em; margin-top: -.06em; stroke-width: 1.5; }
+@media (pointer: fine) { .mobile-menu__projekt:hover .lock-icon { transform: scale(.9); } }
 
-  /* Bilder: außen Einflug und Tiefe, innen die Neigung (assets/menu-unter.js setzt --rx und --ry) */
-  .menu-bilder { --b: min(36vw, 62vh); position: fixed; left: var(--m-rand); top: calc(50% + 1rem); z-index: 0; display: block; width: var(--b); height: var(--b); margin-top: calc(var(--b) / -2); perspective: 120rem; pointer-events: none; opacity: 0; transform: translateX(30%); transition: opacity .4s var(--m-raus), transform .4s var(--m-raus); }
-  .menu-open .menu-bilder { opacity: 1; transform: none; transition: opacity .6s var(--m-rein) .4s, transform .6s var(--m-rein) .4s; }
-  .menu-bilder__buehne, .menu-bild { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .menu-bilder__buehne { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-  .menu-bild { animation: menu-puls 5s ease infinite alternate; }
-  /* Die Deckkraft liegt am einzelnen Bild: Läge sie an der Gruppe, ginge die Tiefe verloren */
-  .menu-bild img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; border-radius: 1.4rem; box-shadow: 0 2.4rem 5rem rgba(2,8,20,.45); opacity: 0; transform: translate3d(0, 2.4rem, var(--z)) scale(.96); transition: opacity .45s, transform .7s var(--ds-ease-out-expo), visibility 0s .7s; visibility: hidden; }
-  .menu-bild.dran img { opacity: 1; visibility: visible; transform: translate3d(0, 0, var(--z)); transition: opacity .7s calc(var(--n) * .09s), transform 1s var(--ds-ease-out-expo) calc(var(--n) * .09s), visibility 0s; }
-  @keyframes menu-puls { from { scale: .985; } }
+/* Niedrige Fenster: die Liste darf im Menü scrollen, statt unten abgeschnitten zu werden */
+.nav-menu .mobile-menu { overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---- Untermenü „Leistungen“ (Dezember 2026) ----
+   „Leistungen“ ist im Menü ein Knopf: Ein Klick klappt die Leistungen direkt darunter auf,
+   ein zweiter wieder zu (assets/menu-unter.js). Ohne JavaScript ist die Liste offen. */
+.menu-gruppe { display: grid; justify-items: start; }
+.mobile-menu nav button.menu-gruppe__kopf { display: inline-flex; align-items: center; gap: .3em; padding: 0; font: inherit; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-tight); color: var(--ds-ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menu-gruppe__pfeil { width: .42em; height: .42em; margin-top: .08em; transition: transform var(--ds-dur-base) var(--ds-ease-out-expo); }
+.menu-gruppe:not(.ist-zu) .menu-gruppe__pfeil { transform: rotate(180deg); }
+.mobile-menu nav button.menu-gruppe__kopf:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 4px; }
+.menu-gruppe.ist-zu .menu-unter { display: none; }
+.menu-unter ul { display: grid; margin: .8rem 0 1.2rem; padding: 0 0 0 .2rem; list-style: none; }
+.mobile-menu nav .menu-unter a.menu-unter__link { display: inline-flex; align-items: center; min-height: 4rem; font-size: var(--ds-fs-body-lg); font-weight: 500; line-height: 1.2; letter-spacing: 0; color: var(--ds-grey-600); transition: color var(--ds-dur-quick); }
+.mobile-menu nav .menu-unter a.menu-unter__alle { color: var(--ds-contrast); }
+.mobile-menu nav .menu-unter a.menu-unter__link[aria-current="page"] { color: var(--ds-ink); text-decoration: underline; text-underline-offset: .25em; }
+@media (pointer: fine) { .mobile-menu nav .menu-unter a.menu-unter__link:hover { color: var(--ds-ink); } }
+@media (min-width: 1024px) {
+  .nav-menu .mobile-menu nav button.menu-gruppe__kopf { font-size: var(--ds-fs-h2); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+  .menu-unter ul { grid-template-columns: repeat(3, minmax(0, 30rem)); column-gap: 3.2rem; margin: 1.2rem 0 2rem; }
+  .nav-menu .mobile-menu nav .menu-unter a.menu-unter__link { min-height: 4.4rem; font-size: 2.2rem; letter-spacing: -.01em; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-menu .mobile-menu::after, .nav-menu .mobile-menu nav > *, .menu-bilder, .menu-bild img, .menu-unter li { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
-  .nav-menu .mobile-menu { transition: none; }
-  .menu-bild { animation: none; }
-}
+/* Sprachwechsel als Knopf in der Form der übrigen Knöpfe (runde Ecken, heller Rand) */
+.mobile-menu nav a.mobile-menu__lang { display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: .8rem; min-height: 4.8rem; margin-top: 2.4rem; padding: 0 2rem;
+  border: 1px solid rgba(26,35,51,.18); border-radius: 1.2rem; background: #fff; color: var(--ds-ink); font-size: 1.6rem !important; font-weight: 500; line-height: 1; letter-spacing: 0; transition: border-color .3s; }
+.mobile-menu__globus { width: 1.8rem; height: 1.8rem; flex: none; }
+@media (pointer: fine) { .mobile-menu nav a.mobile-menu__lang:hover { border-color: var(--ds-ink); } }
+.mobile-menu nav a.mobile-menu__lang:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 3px; }
