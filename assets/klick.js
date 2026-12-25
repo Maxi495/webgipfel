@@ -5,7 +5,7 @@
   const seite = $('.kl'), buehne = $('[data-buehne]'), feld = $('[data-tippen]'), mosaik = $('[data-mosaik]');
 
   /* ---- Mosaik hinter der Suche: quadratische Felder, Farben fest verteilt ---- */
-  const FARBEN = { a: 'var(--kl-apricot)', o: 'var(--kl-orange)', g: 'var(--kl-gelb)', p: 'var(--kl-pfirsich)', h: 'var(--kl-gelb-hell)' };
+  const FARBEN = { a: 'var(--kl-hellblau)', o: 'var(--kl-blau)', g: 'var(--kl-mittel)', p: 'var(--kl-zart)', h: 'var(--kl-nebel)' };
   const MUSTER = 'o..p.g..' + '.g....h.' + 'p..a...o' + '..h...p.' + 'a..g..a.' + '...p.o.g' + 'g.a...h.' + '.p...g.a';
   let breite = 0;
   const legen = () => {
@@ -45,7 +45,7 @@
   const r = id => +$('#k-' + id).value;
   const EINHEIT = { budget: euro, klick: cent, anfrage: prozent, kunde: prozent, 's-budget': euro, 's-klick': cent, 's-kauf': prozent, 's-wert': euro };
   const flaeche = $('[data-felder]'), stift = flaeche.getContext('2d'), farbe = n => getComputedStyle(seite).getPropertyValue(n).trim();
-  const TON = [farbe('--kl-pfirsich'), farbe('--kl-tief'), farbe('--ds-ink')];
+  const TON = ['#c3daf4', '#3f82d3', farbe('--ds-ink')];
   let ziel = [300, 12, 3], jetzt = [0, 0, 0], bild = 0, sichtbar = !bewegt, gerechnet = false;
   /* Jeder Besucher ist ein Kästchen, bei vielen Besuchern steht eines für mehrere. Angefangene Kästchen werden nur zum Teil gefüllt. */
   const malen = () => {
@@ -73,7 +73,7 @@
     const mal = Math.max(1, Math.ceil(w.besucher / 1000)); // höchstens 1.000 Kästchen
     ziel = [w.besucher / mal, w.mitte / mal, shop ? 0 : ende / mal];
     const mehr = mal > 1 ? T(`1 Kästchen = ${mal} Besucher`, `1 square = ${mal} visitors`) : T('1 Kästchen = 1 Besucher', '1 square = 1 visitor');
-    $('[data-massstab]').textContent = mehr + (shop ? T('. Orange: hat bestellt.', '. Orange: ordered.') : T('. Orange: fragt an. Dunkel: wird Kunde.', '. Orange: enquires. Dark: becomes a customer.'));
+    $('[data-massstab]').textContent = mehr + (shop ? T('. Blau: hat bestellt.', '. Blue: ordered.') : T('. Blau: fragt an. Dunkel: wird Kunde.', '. Blue: enquires. Dark: becomes a customer.'));
     zeigen();
   };
   const groesse = () => { flaeche.width = flaeche.height = Math.min(1200, Math.round(flaeche.clientWidth * Math.min(2, devicePixelRatio || 1))) || 600; malen(); };
