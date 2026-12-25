@@ -146,54 +146,68 @@
       abspielen();
     });
     clips.forEach((c) => wache.observe(c.film));
-    // Karte „Google & Werbung“: Sobald sie vorn ist, baut sich die Stadt einmal auf. Die Suche tippt im Takt des Videos, nach
-    // rund 2 Sekunden kommt der Treffer. SEO oder Werbeanzeigen überfahren (oder Tastaturfokus) zeigt den passenden Treffer
+    // Karte „Google & Werbung“ (Ablauf wie in Konzepte/Google-Werbung/Muenchen-3D/Vorschau.html, auf 3,5 Sekunden gedehnt):
+    // Die Suche tippt, während Straßen und Häuser wachsen, dann Weg und Standortmarke, zuletzt der Treffer. Beginnt jedes Mal
+    // von vorn, wenn die Karte nach vorn kommt, und wird zurückgesetzt, sobald sie verdeckt oder aus dem Bild ist.
+    // SEO oder Werbeanzeigen überfahren (oder Tastaturfokus) zeigt den passenden Treffer
     const stadt = liste.querySelector('[data-stadt]');
     if (stadt) {
       const film = stadt.querySelector('video'), tippt = stadt.querySelector('[data-tippt]'), suche = tippt.textContent;
       const karte = stadt.closest('.s-stapel__karte'), wege = [...karte.querySelectorAll('a[data-treffer]')];
+      const wert = (n) => +karte.style.getPropertyValue(n);                // vor dem ersten Scrollen leer, also 0
+      let lauf = 0, vorn = false, sichtbar = false, gewaehlt = false, notfall = 0, spaeter = 0;
       const zeige = (art) => {
         stadt.dataset.treffer = art;
         wege.forEach((a) => a.classList.toggle('ist-dran', a.dataset.treffer === art));
       };
-      zeige('seo');
-      let gewaehlt = false;
       wege.forEach((a) => ['pointerenter', 'focus'].forEach((n) => a.addEventListener(n, () => { gewaehlt = true; zeige(a.dataset.treffer); })));
-      const wechsel = () => { if (!matchMedia('(hover: hover)').matches) setTimeout(() => { if (!gewaehlt) zeige('ad'); }, 3200); };
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let los = false, fertig = false, notfall = 0;
-        const ende = () => {                                              // Endbild; auch, wenn das Video nicht spielen kann
-          if (fertig) return;
-          fertig = true;
-          clearTimeout(notfall);
-          stadt.classList.remove('wartet', 'offen', 'laeuft');
-          tippt.classList.remove('tippt');
-          tippt.textContent = suche;
-          wechsel();
-        };
+      const zurueck = () => {                                             // leere Karte, bereit für den nächsten Aufbau
+        lauf++; vorn = false; gewaehlt = false;
+        clearTimeout(notfall); clearTimeout(spaeter);
+        film.pause();
+        if (film.currentTime) film.currentTime = 0;
+        stadt.classList.remove('laeuft');
+        stadt.classList.add('wartet', 'offen');
+        tippt.classList.remove('tippt');
+        tippt.textContent = '';
+        zeige('seo');
+      };
+      const ende = () => {                                                // Endbild; auch, wenn das Video nicht spielen kann
+        lauf++;
+        clearTimeout(notfall);
+        stadt.classList.remove('wartet', 'offen', 'laeuft');
+        tippt.classList.remove('tippt');
+        tippt.textContent = suche;
+        // ohne Maus einmal von selbst zur Anzeige wechseln
+        if (!matchMedia('(hover: hover)').matches) spaeter = setTimeout(() => { if (!gewaehlt) zeige('ad'); }, 3200);
+      };
+      const aufbauen = () => {
+        const nr = ++lauf;
+        vorn = true;
+        if (!film.src) film.src = film.dataset.src;
+        notfall = setTimeout(ende, 9000);
         const schritt = () => {
-          if (fertig) return;
-          const t = film.currentTime, n = Math.min(suche.length, Math.floor(t * 25));
+          if (nr !== lauf) return;
+          const t = film.currentTime / film.duration * 2.68;              // Zeitpunkte des Konzepts, dort dauert der Film 2,68 s
+          const n = Math.min(suche.length, Math.floor(t * 25));
           tippt.textContent = suche.slice(0, n);
           tippt.classList.toggle('tippt', n < suche.length);
           if (t >= 1.99) stadt.classList.remove('offen');
           if (film.ended) return ende();
           requestAnimationFrame(schritt);
         };
-        stadt.classList.add('wartet', 'offen');
-        tippt.textContent = '';
-        film.addEventListener('error', ende);
-        // Video laden, bevor die Karte kommt
-        new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); film.preload = 'auto'; film.src = film.dataset.src; } }, { rootMargin: '100% 0px' }).observe(liste);
-        stadtPruefen = () => {
-          if (los || +karte.style.getPropertyValue('--p') < .7) return;         // vor dem ersten Scrollen ist --p leer, also 0
-          los = true;
-          if (+karte.style.getPropertyValue('--q') > .5) return ende();     // schon vorbei: gleich das Endbild
-          if (!film.src) film.src = film.dataset.src;
-          notfall = setTimeout(ende, 6500);
-          film.play().then(() => { if (!fertig) { stadt.classList.add('laeuft'); schritt(); } }).catch(ende);
-        };
-      }
+        film.play().then(() => { if (nr === lauf) { stadt.classList.add('laeuft'); schritt(); } }).catch(() => { if (nr === lauf) ende(); });
+      };
+      zurueck();
+      film.addEventListener('error', () => { if (vorn) ende(); });
+      // Video laden, bevor die Karte kommt
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); film.preload = 'auto'; film.src = film.src || film.dataset.src; } }, { rootMargin: '100% 0px' }).observe(liste);
+      stadtPruefen = () => {
+        const p = wert('--p'), q = wert('--q');
+        if (vorn && (!sichtbar || p < .1 || q > .97)) zurueck();
+        else if (!vorn && sichtbar && p > .8 && q < .4) aufbauen();
+      };
+      new IntersectionObserver((es) => { sichtbar = es[es.length - 1].isIntersecting; stadtPruefen(); }).observe(stadt);
     }
     // KI-Karte: die Minis laufen auf der weißen Karte herum. Mal reden zwei, mal drei, mal zwei Paare zugleich;
     // wer nicht mitredet, steht still oder geht spazieren (die Texte stehen im HTML in data-szenen)
