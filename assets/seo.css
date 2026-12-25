@@ -50,10 +50,10 @@
 }
 /* Die Bühne ist erst eine Karte mit großer Ecke und zieht sich beim Scrollen auf volle Breite (--s: 1 → 0) */
 .se-buehne__flaeche { position: relative; overflow: hidden; min-height: 52rem; display: grid; clip-path: inset(0 calc(var(--s, 0) * 2rem) 0 calc(var(--s, 0) * 2rem) round calc(var(--s, 0) * 2rem) calc(var(--s, 0) * var(--ecke)) 0 0); }
-@media (min-width: 768px) { .se-buehne__flaeche { min-height: max(66rem, 82vh); clip-path: inset(0 calc(var(--s, 0) * 4rem) 0 calc(var(--s, 0) * 4rem) round calc(var(--s, 0) * 2rem) calc(var(--s, 0) * var(--ecke)) 0 0); } }
+@media (min-width: 768px) { .se-buehne__flaeche { min-height: max(66rem, min(82vh, 60vw)); clip-path: inset(0 calc(var(--s, 0) * 4rem) 0 calc(var(--s, 0) * 4rem) round calc(var(--s, 0) * 2rem) calc(var(--s, 0) * var(--ecke)) 0 0); } }
 .se-bewegt .se-buehne__flaeche { animation: se-buehne 1.5s var(--ds-ease-out-expo) .35s backwards; }
 @keyframes se-buehne { from { opacity: 0; transform: translateY(40vh) scale(.86); } }
-.se-buehne__inhalt { position: relative; display: grid; align-content: start; justify-items: center; gap: 2.6rem; padding: 4rem 3rem 6rem; transform: translateY(calc((1 - var(--s, 0)) * 7vh)); }
+.se-buehne__inhalt { position: relative; display: grid; align-content: start; justify-items: center; gap: 2.6rem; padding: 6rem 3.4rem 6rem; transform: translateY(calc((1 - var(--s, 0)) * 7vh)); }
 .se-wahl { display: flex; justify-content: center; gap: .4rem; padding: .6rem; border-radius: 3rem; background: rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .se-wahl button { min-height: 4.4rem; padding: 0 1.1rem; border-radius: 99px; font-size: 1.4rem; font-weight: 500; color: var(--ds-ink); background: rgba(255,255,255,.6); transition: background .3s, color .3s; }
 .se-wahl button[aria-pressed="true"] { background: var(--ds-ink); color: #fff; }
@@ -64,20 +64,38 @@
 .se-suche__text { white-space: nowrap; }
 .se-suche__text::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: .3rem; vertical-align: -.18em; background: var(--ds-contrast); animation: se-strich 1.1s steps(1) 14; opacity: 0; }
 @keyframes se-strich { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-.se-suche__liste { margin-top: 1.4rem; padding: 1.4rem; border-radius: 3rem; background: rgba(255,255,255,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font-size: 1.8rem; color: var(--ds-grey-600); }
-.se-suche__liste li { padding: 1.1rem 1.4rem; transition: opacity .5s, transform .8s var(--ds-ease-out-expo); transition-delay: calc(var(--i, 0) * 90ms); }
-.se-suche__liste li:nth-child(2) { --i: 1; } .se-suche__liste li:nth-child(3) { --i: 2; }
-.se-suche__liste b { font-weight: 500; color: var(--ds-ink); }
-.se-suche__liste { transition: opacity .4s, transform .8s var(--ds-ease-out-expo); }
-.se-suche.tippt .se-suche__liste { opacity: 0; transform: translateY(-1.6rem) scale(.98); }
-.se-suche.tippt .se-suche__liste li { opacity: 0; transform: translateY(1.4rem); }
+.se-suche__liste { display: grid; gap: .6rem; margin-top: 1.2rem; }
+.se-platz { display: grid; grid-template-columns: 1.6rem 3.6rem minmax(0, 1fr); align-items: center; gap: 0 1.2rem; min-height: 5.4rem; padding: .8rem 1.6rem; border-radius: 1.6rem; background: rgba(255,255,255,.62); color: var(--ds-grey-600); font-size: 1.5rem; line-height: 1.2; transition: transform 1.2s var(--ds-ease-out-expo), opacity .5s; }
+.se-platz > b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.se-platz > i { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: rgba(14,26,43,.12); }
+.se-platz > i svg { width: 62%; color: var(--ds-contrast); }
+.se-platz__wer { display: grid; min-width: 0; } .se-platz__wer strong { font-weight: 500; }
+.se-platz__wer small { font-size: 1.2rem; color: var(--ds-grey-600); }
+.se-platz > u { display: none; height: .9rem; width: 62%; border-radius: 9px; background: rgba(14,26,43,.14); }
+.se-platz--ich { min-height: 8.6rem; background: #fff; color: var(--ds-ink); box-shadow: 0 1.6rem 4.6rem rgba(8,26,56,.26); }
+.se-platz--ich > b { color: var(--ds-contrast); }
+.se-platz--ich > i { background: var(--ds-alpine-50); }
+.se-platz--ich:not([data-marke]) > i { background: var(--ds-contrast); } .se-platz--ich:not([data-marke]) > i svg { display: none; }
+.se-platz__titel { grid-column: 2 / -1; margin-top: .4rem; color: var(--ds-contrast); font-size: 1.9rem; font-weight: 500; letter-spacing: -.02em; }
+.se-suche__hinweis { display: block; width: fit-content; margin: 1.2rem auto 0; padding: .5rem 1.2rem; border-radius: 99px; background: rgba(255,255,255,.62); color: var(--ds-ink); font-size: 1.2rem; line-height: 1.2; }
+/* Während getippt wird, wartet der eigene Treffer unten; danach steigt er auf Platz 1 und die anderen rutschen nach */
+.se-suche.tippt .se-platz { opacity: 0; transform: translateY(-100%); transition-duration: .01s, .3s; }
+.se-suche.tippt .se-platz--ich { transform: translateY(190%); }
+.se-suche__hinweis { transition: opacity .5s .6s; } .se-suche.tippt .se-suche__hinweis { opacity: 0; transition-delay: 0s; }
 @media (min-width: 768px) {
-  .se-buehne__inhalt { padding-top: 5rem; gap: 3.4rem; }
+  .se-buehne__inhalt { padding: 3.6rem 8rem 6rem; gap: 2.8rem; }
   .se-wahl { gap: .6rem; } .se-wahl button { padding: 0 2rem; font-size: 1.6rem; }
-  .se-suche__feld { height: 12rem; padding: 0 4.4rem; gap: 2.6rem; font-size: 4.4rem; letter-spacing: -.03em; }
-  .se-suche__feld svg { width: 4.2rem; height: 4.2rem; }
-  .se-suche__liste { margin-inline: 3.4rem; font-size: 2.4rem; padding: 2rem; }
+  .se-suche__feld { height: 10rem; padding: 0 4rem; gap: 2.4rem; font-size: 3.8rem; letter-spacing: -.03em; }
+  .se-suche__feld svg { width: 3.6rem; height: 3.6rem; }
+  .se-suche__liste { gap: .8rem; margin-top: 1.4rem; }
+  .se-platz { grid-template-columns: 2rem 4.4rem minmax(0, 20rem) minmax(0, 1fr); gap: 0 2rem; min-height: 7rem; margin-inline: 2.4rem; padding: 1rem 3rem; border-radius: 2rem; font-size: 1.9rem; }
+  .se-platz > i { width: 4.4rem; height: 4.4rem; } .se-platz > u { display: block; }
+  .se-platz--ich { min-height: 9rem; margin-inline: 0; padding-inline: 5.4rem; }
+  .se-platz__wer small { font-size: 1.5rem; } .se-platz__titel { grid-column: auto; margin: 0; font-size: 2.8rem; }
+  .se-suche__hinweis { font-size: 1.4rem; }
 }
+
+@media (min-width: 768px) and (max-width: 1100px) { .se-buehne__inhalt { padding-top: 7rem; } }
 
 /* ============ 2. Was ist SEO? ============ */
 .se-was { display: grid; gap: 3.2rem; padding-top: 12rem; padding-bottom: 12rem; }
@@ -145,6 +163,7 @@
 /* ============ 4. Was wir dafür tun ============ */
 .se-tun { padding-top: 8rem; padding-bottom: 12rem; }
 .se-reihe { display: grid; gap: 3.2rem; margin-top: 7rem; }
+.se-reihe:has(figcaption) { margin-bottom: 9rem; }
 .se-reihe h3 { font-size: 3.6rem; font-weight: 500; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 .se-reihe__text > p { margin: 1.8rem 0 2.8rem; font-size: 2rem; line-height: 1.4; }
 .se-bild { margin: 0; aspect-ratio: 1; }
@@ -160,28 +179,35 @@
   .se-reihe h3 { font-size: min(6.4rem, 4.2vw); } .se-reihe__text > p { font-size: 2.4rem; margin: 2.6rem 0 4rem; }
 }
 
-/* Bild 1: zwei Handys laden dieselbe Seite */
+/* Bild 1: zwei Handys laden Isarwave, links langsam, rechts sofort (Ablauf in seo.js).
+   Ohne Bewegung steht links der Ladebalken auf 42 %, rechts ist die Seite schon da. */
+.se-bild { position: relative; }
+.se-bild figcaption { position: absolute; left: 0; top: 100%; margin-top: 1rem; font-size: 1.3rem; color: var(--ds-grey-600); }
 .se-handys { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 7cqw; }
-.se-handy { width: 31cqw; text-align: center; color: #fff; font-size: 3.2cqw; font-weight: 500; }
-.se-handy--alt { transform: translateY(5cqw); } .se-handy--neu { transform: translateY(-3cqw); }
-.se-handy__schirm { display: grid; align-content: start; gap: 2cqw; height: 58cqw; padding: 3.4cqw 2.6cqw; border: 1cqw solid var(--ds-ink); border-radius: 5cqw; background: #fff; box-shadow: 0 4cqw 9cqw rgba(8,22,48,.4); }
-.se-handy__schirm i { display: block; border-radius: 1.2cqw; background: #dde5ef; height: 2.4cqw; }
-.se-handy__schirm .se-h1 { height: 21cqw; border-radius: 1.4cqw 7cqw 1.4cqw 1.4cqw; background: linear-gradient(135deg, #1f5aa6, #8fbaf0 70%, #f3b38c); }
-.se-handy__schirm .se-h2 { width: 82%; height: 3.4cqw; background: var(--ds-ink); } .se-handy__schirm .se-h4 { width: 64%; }
-.se-handy__schirm .se-h5 { width: 58%; height: 6cqw; margin-top: 1cqw; border-radius: 9cqw; background: var(--ds-contrast); }
-.se-handy__balken { height: 1.4cqw; margin: 4cqw 0 2.4cqw; border-radius: 9px; background: rgba(255,255,255,.3); overflow: hidden; }
-.se-handy__balken i { display: block; height: 100%; border-radius: inherit; background: #fff; transform-origin: left; }
-.se-handy--alt .se-handy__balken i { background: var(--sonne); }
-.se-bewegt .se-handy__schirm i { opacity: 0; }
-.se-bewegt .da .se-handy__schirm i { animation: se-laden .5s var(--ds-ease-out-expo) forwards; animation-delay: calc(1s + var(--n) * var(--takt)); }
-.se-handy--neu { --takt: .12s; } .se-handy--alt { --takt: 1.25s; }
-.se-h1 { --n: 1; } .se-h2 { --n: 2; } .se-h3 { --n: 3; } .se-h4 { --n: 4; } .se-h5 { --n: 5; }
-.se-handy--alt .se-h1 { --n: 5; } .se-handy--alt .se-h2 { --n: 1; } .se-handy--alt .se-h3 { --n: 2; } .se-handy--alt .se-h4 { --n: 3; } .se-handy--alt .se-h5 { --n: 4; }
-@keyframes se-laden { from { opacity: 0; transform: translateY(2cqw); } to { opacity: 1; transform: none; } }
-.se-bewegt .se-handy__balken i { transform: scaleX(0); }
-.se-bewegt .da .se-handy__balken i { animation: se-balken .7s cubic-bezier(.4,0,.2,1) 1s forwards; }
-.se-bewegt .da .se-handy--alt .se-handy__balken i { animation: se-balken 6.4s cubic-bezier(.3,.6,.6,.4) 1s forwards; }
-@keyframes se-balken { to { transform: none; } }
+.se-handy { --p: .42; width: 35cqw; text-align: center; color: #fff; font-size: 3.4cqw; font-weight: 500; line-height: 1.2; }
+.se-handy--neu { --p: 1; }
+.se-handy--alt { transform: translateY(4cqw); } .se-handy--neu { transform: translateY(-3cqw); }
+.se-handy__schirm { position: relative; overflow: hidden; height: 71cqw; margin-bottom: 2.4cqw; border: 1.1cqw solid var(--ds-ink); border-radius: 5.4cqw; background: #fff; box-shadow: 0 4cqw 9cqw rgba(8,22,48,.42); }
+.se-handy__laden { position: absolute; inset: 0; display: grid; align-content: center; gap: 2.6cqw; padding: 0 5cqw; color: var(--ds-ink); }
+.se-handy__laden b { font-size: 8cqw; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.se-handy__laden span { height: 1.3cqw; border-radius: 9px; background: #dde5ef; overflow: hidden; }
+.se-handy__laden i { display: block; height: 100%; border-radius: inherit; background: var(--ds-contrast); transform: scaleX(var(--p)); transform-origin: left; }
+.se-handy--alt .se-handy__laden i { background: #e08a55; }
+.se-handy__seite { position: absolute; inset: 0; background: #000; }
+.se-handy__seite img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.se-handy--alt .se-handy__seite { opacity: 0; }
+.se-handy--alt.da .se-handy__seite { opacity: 1; }
+.se-handy > span { display: inline-block; padding: 1cqw 2.6cqw; border-radius: 99px; background: rgba(14,26,43,.62); }
+/* Die Kopfzeile der Isarwave-Seite bleibt über dem Film stehen */
+.se-handy__film { position: absolute; inset: 5.2cqw 0 0; display: grid; place-items: center; background: radial-gradient(80% 45% at 50% 46%, #17102e, #000); overflow: hidden; opacity: 0; transition: opacity .7s; }
+.se-handy__film video { width: 112%; max-width: none; height: auto; -webkit-mask: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.film .se-handy__film { opacity: 1; }
+.se-bewegt .se-handy--alt .se-handy__seite { transition: opacity .25s; }
+.se-bewegt .se-handy--neu .se-handy__seite { transform: translateY(102%); border-radius: 5cqw 5cqw 0 0; }
+.se-bewegt .se-handy--neu.da .se-handy__seite { transform: none; border-radius: 0; transition: transform .9s var(--ds-ease-out-expo), border-radius .9s var(--ds-ease-out-expo); }
+
+/* Tablet hochkant: Die Bilder sind klein, die große Ecke würde das rechte Handy anschneiden */
+@media (min-width: 768px) and (max-width: 1100px) { .se-bild { --ecke: 11rem; } }
 
 /* Bild 2: Suchbegriff wandert in Titel und Überschrift */
 .se-bild--worte .se-bild__rein { background: linear-gradient(200deg, #0f3466, #0b2449); }
