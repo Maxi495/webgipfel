@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
 <link rel="stylesheet" href="../assets/seo.css?v=6">
-<link rel="stylesheet" href="../assets/klick.css?v=2">
+<link rel="stylesheet" href="../assets/klick.css?v=3">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("se-bewegt");</script>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/werbeanzeigen">
@@ -82,69 +82,51 @@
 </dialog>
 
 <main id="top" tabindex="-1" class="se kl" data-fuer="ort">
-  <!-- Englische Fassung von werbeanzeigen.html. Aufbau und Texte: 06_Dokumentation/werbeanzeigen-informationsarchitektur.md. Gestaltung angelehnt an brainlabsdigital.com.
+  <!-- Englische Fassung von werbeanzeigen.html. Aufbau und Texte: 06_Dokumentation/werbeanzeigen-informationsarchitektur.md. Gestaltung angelehnt an thesocialshepherd.com.
        Klassen und Dateien heißen bewusst nicht „ad“ oder „werbung“: Werbeblocker würden sie sonst ausblenden. Der Umschalter
-       Vor Ort/Onlineshop setzt data-fuer an <main>, .nur-ort und .nur-shop richten sich danach (assets/klick.css, assets/klick.js) -->
+       Vor Ort/Onlineshop setzt data-fuer an <main>, .nur-ort und .nur-shop richten sich danach (assets/klick.css, assets/klick.js).
+       data-figur an den dunklen Abschnitten: Lage des 3D-Mauszeigers (x, y, Größe, Drehung), zweiter Wertesatz für schmale Fenster -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="b-bad" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#cfe2f7"/><path d="M0 60h400M0 120h400M0 180h400M0 240h400M50 0v300M110 0v300M170 0v300M230 0v300M290 0v300M350 0v300" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M0 300h400v100H0z" fill="#eef5fc"/>
-      <path d="M286 86 214 300h176L322 86z" fill="#fff" opacity=".6"/>
-      <g stroke="#0f3466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 300h400" fill="none"/><path d="M304 0v48" fill="none"/><path d="M262 88a42 42 0 0 1 84 0z" fill="#7fb0e6"/><circle cx="120" cy="112" r="58" fill="#fff"/><path d="M92 122l40-40M112 134l34-34" fill="none" stroke-width="4" opacity=".35"/>
-      <path d="M62 236c0 80 22 110 62 110h152c40 0 62-30 62-110z" fill="#fff"/><path d="M106 346l-8 24M294 346l8 24" fill="none"/><rect x="44" y="222" width="312" height="22" rx="11" fill="#2f74c8"/><path d="M316 222v-44c0-26-40-26-40 0v6" fill="none"/>
-      <g fill="#fff"><circle cx="104" cy="206" r="20"/><circle cx="138" cy="196" r="26"/><circle cx="174" cy="206" r="18"/><circle cx="204" cy="210" r="12"/></g></g></symbol>
-    <symbol id="b-seife" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#9cc4ef"/><circle cx="200" cy="196" r="150" fill="#b9d5f5"/>
-      <g stroke="#0f3466" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M84 180v58c0 38 52 68 116 68s116-30 116-68v-58z" fill="#1f5aa6"/><ellipse cx="200" cy="180" rx="116" ry="68" fill="#4f8fdb"/><ellipse cx="200" cy="180" rx="84" ry="47" fill="none" stroke-width="4" opacity=".55"/><path d="M200 150c-22 26-27 34-27 43a27 20 0 0 0 54 0c0-9-5-17-27-43z" fill="#fff"/>
-      <g fill="#fff"><circle cx="92" cy="292" r="32"/><circle cx="138" cy="314" r="26"/><circle cx="182" cy="324" r="19"/><circle cx="310" cy="288" r="28"/><circle cx="272" cy="312" r="22"/><circle cx="322" cy="120" r="14"/><circle cx="82" cy="104" r="19"/><circle cx="124" cy="68" r="10"/></g></g></symbol>
     <symbol id="b-lupe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></symbol>
-    <symbol id="b-pfeil" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="b-zeiger" viewBox="0 0 24 24"><path d="M5 2.5 19.5 14l-6.6.7 3.6 6.4-3 1.6-3.5-6.5L5 20.6z" fill="#0f3466" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="b-pfeil" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="b-zeiger" viewBox="0 0 24 24"><path d="M5 2.500 19.500 14l-6.600.7 3.600 6.400-3 1.600-3.500-6.500L5 20.600z" fill="#0b2247" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></symbol>
   </svg>
+  <canvas class="kl-figur" data-zeiger3d aria-hidden="true"></canvas>
 
   <!-- ===================== 1. EINSTIEG ===================== -->
-  <section class="kl-kopf wrap">
-    <div class="kl-rahmen kl-kopf__rahmen">
+  <section class="kl-nacht kl-kopf" data-figur=".2,.13,.95,-.5|.2,.2,.75,-.45">
+    <div class="wrap kl-kopf__in">
+      <p class="kl-marke">Online ads</p>
+      <h1 class="kl-riesig" data-split data-split-delay="120">
+        <span class="line">Top spot,</span>
+        <span class="line">when it</span>
+        <span class="line">counts.</span>
+      </h1>
       <div class="kl-kopf__text">
-        <p class="kl-frage">Online ads</p>
-        <h1 data-split data-split-delay="120">
-          <span class="line">Right at the top,</span>
-          <span class="line">when it counts.</span>
-        </h1>
         <p class="fade-up">Ads reach people at the very moment they are searching for what you offer.</p>
-        <a class="btn fade-up" href="kontakt.html" data-anfrage><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
-      </div>
-      <!-- Suche tippt sich, drei Treffer erscheinen, dann springt die Anzeige darüber. Ablauf in klick.js -->
-      <div class="kl-buehne" data-buehne aria-hidden="true">
-        <div class="kl-mosaik" data-mosaik></div>
-        <div class="kl-buehne__bild kl-buehne__bild--a"><svg class="nur-ort"><use href="#b-bad"/></svg><svg class="nur-shop"><use href="#b-seife"/></svg></div>
-        <div class="kl-buehne__bild kl-buehne__bild--b"><img src="../Bilder%20Webgipfel/kontakt-hintergrund-900.webp" width="900" height="675" alt="" decoding="async"></div>
-        <div class="kl-suche">
-          <div class="kl-suche__feld"><svg><use href="#b-lupe"/></svg><span data-tippen>new bathroom munich</span></div>
-          <div class="kl-suche__liste">
-            <div class="kl-treffer" style="--i:0"><i></i><b style="width:44%"></b><b style="width:78%"></b></div>
-            <div class="kl-treffer" style="--i:1"><i></i><b style="width:56%"></b><b style="width:66%"></b></div>
-            <div class="kl-treffer" style="--i:2"><i></i><b style="width:38%"></b><b style="width:72%"></b></div>
-            <div class="kl-ich"><span class="kl-ich__bild"><svg class="nur-ort"><use href="#b-bad"/></svg><svg class="nur-shop"><use href="#b-seife"/></svg></span><span class="kl-ich__text"><em>Ad</em><strong><span class="nur-ort">Bathrooms in Munich</span><span class="nur-shop">Solid shampoo</span></strong><small>Your website</small></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="kl-leiste">
-        <div class="kl-wahl" role="group" aria-label="Choose an example"><button type="button" aria-pressed="true" data-ziel="ort">Local business</button><button type="button" aria-pressed="false" data-ziel="shop">Online shop</button></div>
-        <small>Example illustration</small>
+        <a class="btn btn--inverse fade-up" href="kontakt.html" data-anfrage><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
       </div>
     </div>
   </section>
 
   <!-- ===================== 2. WAS SIND WERBEANZEIGEN? ===================== -->
-  <section class="kl-teil wrap">
-    <h2 class="kl-titel fade-up"><span class="kl-frage">What are online ads?</span> Paid spots, right in your customers’ view.</h2>
-    <div class="kl-rahmen kl-was">
-      <figure class="kl-was__bild kl-bild" data-bild>
-        <div class="kl-ergebnis" aria-hidden="true">
-          <div class="kl-ergebnis__block kl-ergebnis__block--bezahlt"><span>Ads</span><p><i></i><b style="width:52%"></b><b style="width:84%"></b></p><p><i></i><b style="width:44%"></b><b style="width:70%"></b></p></div>
-          <div class="kl-ergebnis__block"><span>Regular results</span><p><i></i><b style="width:48%"></b><b style="width:78%"></b></p><p><i></i><b style="width:58%"></b><b style="width:66%"></b></p><p><i></i><b style="width:40%"></b><b style="width:82%"></b></p></div>
-          <svg class="kl-zeiger"><use href="#b-zeiger"/></svg><span class="kl-zahltag">1 click, only now do you pay</span>
+  <section class="kl-tag">
+    <div class="wrap">
+      <h2 class="kl-satz fade-up"><span class="kl-marke">What are online ads?</span> Paid spots, right in your customers’ view.</h2>
+      <!-- Suche tippt sich, normale Treffer erscheinen, dann springt die Anzeige darüber. Ablauf in klick.js -->
+      <div class="kl-schau" data-buehne aria-hidden="true">
+        <div class="kl-schau__foto"><img src="../assets/klick/bad.webp" width="880" height="1100" alt="" decoding="async" class="nur-ort" loading="lazy"><img src="../assets/klick/seife.webp" width="880" height="1100" alt="" decoding="async" class="nur-shop" loading="lazy"></div>
+        <div class="kl-suche">
+          <div class="kl-suche__feld"><svg><use href="#b-lupe"/></svg><span data-tippen>new bathroom munich</span></div>
+          <div class="kl-suche__liste">
+            <div class="kl-ich"><span class="kl-ich__bild"><img src="../assets/klick/bad.webp" width="880" height="1100" alt="" decoding="async" class="nur-ort" loading="lazy"><img src="../assets/klick/seife.webp" width="880" height="1100" alt="" decoding="async" class="nur-shop" loading="lazy"></span><span class="kl-ich__text"><em>Ad</em><strong><span class="nur-ort">Bathrooms in Munich</span><span class="nur-shop">Solid shampoo</span></strong><small>Your website</small></span><svg class="kl-ich__zeiger"><use href="#b-zeiger"/></svg></div>
+            <div class="kl-treffer" style="--i:0"><strong>Regular result</strong><i></i></div>
+            <div class="kl-treffer" style="--i:1"><strong>Regular result</strong><i></i></div>
+          </div>
         </div>
-      </figure>
-      <div class="kl-was__text">
+      </div>
+      <div class="kl-unter">
+        <div><div class="kl-wahl" role="group" aria-label="Choose an example"><button type="button" aria-pressed="true" data-ziel="ort">Local business</button><button type="button" aria-pressed="false" data-ziel="shop">Online shop</button></div><small>Example illustration</small></div>
         <p>On Google they are called <strong>Google Ads</strong> and usually sit above the regular results. As a rule, you only pay when someone clicks.</p>
         <details class="se-falte"><summary><span>How is this different from SEO?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>SEO gets your website into the regular results. That takes time but keeps working. Ads are visible quickly and stop when the budget stops. <a class="link" href="seo.html">More about SEO</a></p></div></details>
       </div>
@@ -152,91 +134,81 @@
   </section>
 
   <!-- ===================== 3. WIE FUNKTIONIERT GOOGLE ADS? ===================== -->
-  <section class="kl-teil wrap">
-    <h2 class="kl-titel fade-up"><span class="kl-frage">How does Google Ads work?</span> An auction where money isn’t everything.</h2>
-    <div class="se-wie__raster kl-wie">
-      <figure class="kl-auktion" data-auktion data-stand="3">
-        <div class="kl-auktion__karte" aria-hidden="true">
-          <div class="kl-auktion__kopf"><div class="kl-suche__feld"><svg><use href="#b-lupe"/></svg><span class="nur-ort">new bathroom munich</span><span class="nur-shop">solid shampoo</span></div><div class="kl-auktion__was"><span>3 ads ready</span><span>By bid</span><span>Bid × quality</span></div></div>
-          <div class="kl-bieter">
-            <div class="kl-biet" style="--p1:1;--p2:0;--p3:2;--g:100%;--q:60%"><b class="kl-biet__platz"></b><div class="kl-biet__wer"><strong>Another ad</strong><span><em>€4.00</em><em>× 3</em></span></div><div class="kl-biet__balken"><i></i></div><strong class="kl-biet__summe">12</strong></div>
-            <div class="kl-biet" style="--p1:2;--p2:1;--p3:1;--g:75%;--q:75%"><b class="kl-biet__platz"></b><div class="kl-biet__wer"><strong>Another ad</strong><span><em>€3.00</em><em>× 5</em></span></div><div class="kl-biet__balken"><i></i></div><strong class="kl-biet__summe">15</strong></div>
-            <div class="kl-biet kl-biet--ich" style="--p1:0;--p2:2;--p3:0;--g:62.5%;--q:100%"><b class="kl-biet__platz"></b><div class="kl-biet__wer"><strong>Your ad</strong><span><em>€2.50</em><em>× 8</em></span></div><div class="kl-biet__balken"><i></i></div><strong class="kl-biet__summe">20</strong></div>
+  <section class="kl-nacht" data-figur="-.09,.0,1.05,.5|.2,-.2,.7,.5">
+    <div class="wrap">
+      <h2 class="kl-gross fade-up"><span class="kl-marke">How does Google Ads work?</span> An auction where money isn’t everything.</h2>
+      <div class="kl-wie">
+        <figure class="kl-auktion" data-auktion data-stand="3">
+          <div class="kl-auktion__was" aria-hidden="true"><span>3 ads ready</span><span>By bid</span><span>Bid × quality</span></div>
+          <div class="kl-bieter" aria-hidden="true">
+            <b>1</b><b>2</b><b>3</b>
+            <div class="kl-biet" style="--p1:1;--p2:0;--p3:2;--g:100%;--q:60%"><i></i><strong>Another ad</strong><span><em>€4.00</em><em>× 3</em></span><u>12</u></div>
+            <div class="kl-biet" style="--p1:2;--p2:1;--p3:1;--g:75%;--q:75%"><i></i><strong>Another ad</strong><span><em>€3.00</em><em>× 5</em></span><u>15</u></div>
+            <div class="kl-biet kl-biet--ich" style="--p1:0;--p2:2;--p3:0;--g:62.5%;--q:100%"><i></i><strong>Your ad</strong><span><em>€2.50</em><em>× 8</em></span><u>20</u></div>
           </div>
-        </div>
-        <figcaption>Simplified. Google also considers other factors, such as location, time of day and device.</figcaption>
-      </figure>
-      <ol class="se-schritte">
-        <li class="se-schritt"><span class="se-schritt__nr">Step 1</span><h3>Someone searches</h3><p>With every search, Google decides afresh which ads appear.</p></li>
-        <li class="se-schritt"><span class="se-schritt__nr">Step 2</span><h3>Everyone bids</h3><p>Each advertiser sets the most a click is worth to them. For now, the highest bid leads.</p></li>
-        <li class="se-schritt"><span class="se-schritt__nr">Step 3</span><h3>Quality counts too</h3><p>Google also checks how well the ad and website match the search. A better match can reach the top with less money.</p>
-          <details class="se-falte"><summary><span>Why the landing page matters so much</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Google also rates the page behind the ad. If it matches the search and loads quickly, that can lower the price per click. <a class="link" href="landing-pages.html">More about landing pages</a></p></div></details></li>
-      </ol>
+          <figcaption>Simplified. Google also considers other factors, such as location, time of day and device.</figcaption>
+        </figure>
+        <ol class="se-schritte">
+          <li class="se-schritt"><span class="kl-nr">01</span><h3>Someone searches</h3><p>With every search, Google decides afresh which ads appear.</p></li>
+          <li class="se-schritt"><span class="kl-nr">02</span><h3>Everyone bids</h3><p>Each advertiser sets the most a click is worth to them. For now, the highest bid leads.</p></li>
+          <li class="se-schritt"><span class="kl-nr">03</span><h3>Quality counts too</h3><p>Google also checks how well the ad and website match the search. A better match can reach the top with less money.</p>
+            <details class="se-falte"><summary><span>Why the landing page matters so much</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Google also rates the page behind the ad. If it matches the search and loads quickly, that can lower the price per click. <a class="link" href="landing-pages.html">More about landing pages</a></p></div></details></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- ===================== 4. WAS BRINGT ES? ===================== -->
-  <section class="kl-teil wrap">
-    <h2 class="kl-titel fade-up"><span class="kl-frage">What do I get out of it?</span> More customers who are actually looking.</h2>
-    <ul class="kl-rahmen kl-vorteile">
-      <li><div><svg viewBox="0 0 48 48" class="kl-uhr"><circle cx="24" cy="27" r="16"/><path d="M20 5h8M24 5v6"/><path class="kl-uhr__z" d="M24 27V16"/></svg></div><h3>Quickly visible</h3><p>No waiting for months to reach a good position.</p></li>
-      <li><div><svg viewBox="0 0 48 48" class="kl-lupe"><circle cx="21" cy="21" r="14"/><path d="M31.500 31.500 43 43"/><path d="M15 21l4.500 4.500L28 17"/></svg></div><h3>At the right time</h3><p>The ad appears when someone is searching for it.</p></li>
-      <li><div><svg viewBox="0 0 48 48" class="kl-ort"><ellipse cx="24" cy="38" rx="18" ry="6"/><path d="M24 37S11 26 11 16a13 13 0 0 1 26 0c0 10-13 21-13 21z" fill="var(--kl-weiss)"/><circle cx="24" cy="16" r="4.500"/></svg></div><h3>In the right place</h3><p>You choose the city or the radius.</p></li>
-      <li><div><svg viewBox="0 0 48 48" class="kl-mess"><path d="M5 43h38"/><path d="M11 43V31M21 43V25M31 43V17M41 43V7" stroke-width="5"/></svg></div><h3>Measurable</h3><p>You can see which ad led to enquiries or sales.</p></li>
-    </ul>
+  <section class="kl-nacht kl-bringt" data-figur=".27,.1,.95,-.7|.25,.1,.7,-.7">
+    <div class="wrap">
+      <h2 class="kl-gross fade-up"><span class="kl-marke">What do I get out of it?</span> More customers who are actually looking.</h2>
+      <ul class="kl-spalten">
+        <li><h3>Quickly visible</h3><p>No waiting for months to reach a good position.</p></li>
+        <li><h3>At the right time</h3><p>The ad appears when someone is searching for it.</p></li>
+        <li><h3>In the right place</h3><p>You choose the city or the radius.</p></li>
+        <li><h3>Fully measurable</h3><p>You can see which ad led to enquiries or sales.</p></li>
+      </ul>
+    </div>
   </section>
 
-  <!-- ===================== 5. EIN ECHTES BEISPIEL =====================
+  <!-- ===================== 5. ECHTE BEISPIELE =====================
        Zahlen und Quellen am 25.12.2026 geprüft, siehe Informationsarchitektur -->
-  <section class="kl-beleg">
+  <section class="kl-blau">
     <div class="wrap">
       <div class="kl-kopfzeile">
-        <h2 class="kl-titel fade-up"><span class="kl-frage">Does it really work?</span> Two real examples with real numbers.</h2>
+        <h2 class="kl-gross fade-up"><span class="kl-marke">Does it really work?</span> Two real examples, real numbers.</h2>
         <div class="kl-wahl" role="group" aria-label="Choose an example"><button type="button" aria-pressed="true" data-ziel="ort">Local business</button><button type="button" aria-pressed="false" data-ziel="shop">Online shop</button></div>
       </div>
-      <p class="kl-ehrlich">Not our client. Published figures with their source.</p>
-
       <article class="kl-fall nur-ort">
-        <div class="kl-fall__links">
-          <h3>Trade business in Berlin, 2026</h3>
-          <p class="kl-fall__unter">Enquiries per month. Grey: before, blue: after.</p>
-          <ol class="kl-monate" data-monate><li class="vorher" style="--v:7;--i:0"><b>7</b><i></i><span>Jan</span></li><li class="vorher" style="--v:4;--i:1"><b>4</b><i></i><span>Feb</span></li><li class="vorher" style="--v:4;--i:2"><b>4</b><i></i><span>Mar</span></li><li class="dazwischen" style="--v:3;--i:3"><b>3</b><i></i><span>Apr</span></li><li class="dazwischen" style="--v:11;--i:4"><b>11</b><i></i><span>May</span></li><li class="dazwischen" style="--v:8;--i:5"><b>8</b><i></i><span>Jun</span></li><li class="dazwischen" style="--v:15;--i:6"><b>15</b><i></i><span>Jul</span></li><li class="nachher" style="--v:21;--i:7"><b>21</b><i></i><span>Aug</span></li><li class="nachher" style="--v:19;--i:8"><b>19</b><i></i><span>Sep</span></li><li class="nachher" style="--v:16;--i:9"><b>16</b><i></i><span>Oct</span></li><li class="nachher" style="--v:21;--i:10"><b>21</b><i></i><span>Nov</span></li></ol>
-          <p class="kl-fall__was"><strong>What changed:</strong> Each trade got its own campaign, and the budget rose to 2.5 times its level.</p>
-        </div>
-        <div class="kl-fall__zahlen">
-          <div class="kl-zahl kl-zahl--gross"><strong>19</strong><span>enquiries a month instead of&nbsp;5</span></div>
-          <div class="kl-zahl kl-zahl--klein"><strong>€160</strong><span>instead of €246 per enquiry</span></div>
-          <i></i><i></i>
-        </div>
-        <p class="kl-fall__klein">January to March compared with August to November. Counted are forms, calls from the ad and clicks on the phone number or email address. <a href="https://www.buzz-digital.de/referenz/z-service-gmbh" target="_blank" rel="noopener nofollow">Source (German)</a></p>
+        <div class="kl-fall__gross"><strong>19</strong><h3>enquiries a month instead of 5. Trade business in Berlin, 2026.</h3></div>
+        <div class="kl-fall__bild"><ol class="kl-monate" data-monate><li class="vorher" style="--v:7;--i:0"><b>7</b><i></i><span>Jan</span></li><li class="vorher" style="--v:4;--i:1"><b>4</b><i></i><span>Feb</span></li><li class="vorher" style="--v:4;--i:2"><b>4</b><i></i><span>Mar</span></li><li class="dazwischen" style="--v:3;--i:3"><b>3</b><i></i><span>Apr</span></li><li class="dazwischen" style="--v:11;--i:4"><b>11</b><i></i><span>May</span></li><li class="dazwischen" style="--v:8;--i:5"><b>8</b><i></i><span>Jun</span></li><li class="dazwischen" style="--v:15;--i:6"><b>15</b><i></i><span>Jul</span></li><li class="nachher" style="--v:21;--i:7"><b>21</b><i></i><span>Aug</span></li><li class="nachher" style="--v:19;--i:8"><b>19</b><i></i><span>Sep</span></li><li class="nachher" style="--v:16;--i:9"><b>16</b><i></i><span>Oct</span></li><li class="nachher" style="--v:21;--i:10"><b>21</b><i></i><span>Nov</span></li></ol><p>Enquiries per month. Pale: before, white: after.</p></div>
+        <ul class="kl-spalten">
+          <li><h3>€160 instead of €246</h3><p>That is what one enquiry costs now.</p></li>
+          <li><h3>What changed</h3><p>Each trade got its own campaign, and the budget rose to 2.5 times its level.</p></li>
+          <li><h3>Where the numbers come from</h3><p>Not our client. January to March compared with August to November. Counted are forms, calls from the ad and clicks on the phone number or email address. <a href="https://www.buzz-digital.de/referenz/z-service-gmbh" target="_blank" rel="noopener nofollow">Source (German)</a></p></li>
+        </ul>
       </article>
-
       <article class="kl-fall nur-shop">
-        <div class="kl-fall__links">
-          <h3>Shop for solid shower products in Stuttgart</h3>
-          <p class="kl-fall__unter">Revenue per euro of ad spend, 2023</p>
-          <div class="kl-euro" data-euro aria-hidden="true"><div class="kl-euro__rein"><i></i><span>€1 of ads</span></div><svg><use href="#b-pfeil"/></svg><div class="kl-euro__raus"><div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8" class=teil></i></div><span>€8.60 revenue</span></div></div>
-          <p class="kl-fall__was"><strong>Important:</strong> Revenue is not profit. Goods, shipping and advertising still have to be paid from it.</p>
-        </div>
-        <div class="kl-fall__zahlen">
-          <div class="kl-zahl kl-zahl--gross"><strong>€8.60</strong><span>revenue for every euro of ads</span></div>
-          <div class="kl-zahl kl-zahl--klein"><strong>&gt; 50%</strong><span>of new customers come through Google Ads</span></div>
-          <i></i><i></i>
-        </div>
-        <p class="kl-fall__klein">These figures were published by Google itself. <a href="https://business.google.com/de/resources/success-stories/duschbrocken/" target="_blank" rel="noopener nofollow">Source (German)</a></p>
+        <div class="kl-fall__gross"><strong>€8.60</strong><h3>revenue for every euro of ads. Shop for solid shower products in Stuttgart, 2023.</h3></div>
+        <div class="kl-fall__bild kl-euro" data-euro aria-hidden="true"><div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8" class=teil></i></div><p>Pale: €1 of ads. White: the revenue from it.</p></div>
+        <ul class="kl-spalten">
+          <li><h3>Over 50%</h3><p>of new customers come through Google Ads.</p></li>
+          <li><h3>Revenue is not profit</h3><p>Goods, shipping and advertising still have to be paid from it.</p></li>
+          <li><h3>Where the numbers come from</h3><p>Not our client. These figures were published by Google itself. <a href="https://business.google.com/de/resources/success-stories/duschbrocken/" target="_blank" rel="noopener nofollow">Source (German)</a></p></li>
+        </ul>
       </article>
       <p class="kl-hinweis">Other businesses, other results. This is not a promise.</p>
     </div>
   </section>
 
   <!-- ===================== 6. BUDGET-RECHNER ===================== -->
-  <section class="kl-rechner" aria-labelledby="kl-rechner-titel">
+  <section class="kl-nacht kl-rechner" aria-labelledby="kl-rechner-titel" data-figur=".4,.3,.6,.7|.3,.36,.5,.7">
     <div class="wrap">
       <div class="kl-kopfzeile">
-        <h2 class="kl-titel fade-up" id="kl-rechner-titel"><span class="kl-frage">What could it do for me?</span> Work it out for yourself.</h2>
+        <h2 class="kl-gross fade-up" id="kl-rechner-titel"><span class="kl-marke">What could it do for me?</span> Work it out for yourself.</h2>
         <div class="kl-wahl" role="group" aria-label="Choose an example"><button type="button" aria-pressed="true" data-ziel="ort">Local business</button><button type="button" aria-pressed="false" data-ziel="shop">Online shop</button></div>
       </div>
-      <div class="kl-rahmen kl-rechner__raster">
+      <div class="kl-rechner__raster">
         <div class="kl-rechner__regler">
           <div class="nur-ort">
             <div class="se-regler"><label for="k-budget">Ad budget per month</label><output for="k-budget" id="k-budget-wert">€1,500</output><input type="range" id="k-budget" min="300" max="10000" step="100" value="1500"></div>
@@ -250,84 +222,83 @@
             <div class="se-regler"><label for="k-s-kauf">Share who buy</label><output for="k-s-kauf" id="k-s-kauf-wert">2.5%</output><input type="range" id="k-s-kauf" min="0.5" max="10" step="0.5" value="2.5"></div>
             <div class="se-regler"><label for="k-s-wert">Value per order</label><output for="k-s-wert" id="k-s-wert-wert">€70</output><input type="range" id="k-s-wert" min="10" max="500" step="5" value="70"></div>
           </div>
-          <p class="kl-rechner__klein">Ad spend only, not including our support.</p>
         </div>
-        <div class="kl-rechner__bild" aria-hidden="true"><canvas data-felder></canvas><p data-massstab></p></div>
         <div class="kl-rechner__werte" role="status" aria-live="polite">
-          <div class="kl-wert kl-wert--1"><strong data-w="besucher">300</strong><span>visitors</span></div>
-          <div class="kl-wert kl-wert--2"><strong data-w="mitte">12</strong><span><span class="nur-ort">enquiries</span><span class="nur-shop">orders</span></span></div>
-          <div class="kl-wert kl-wert--3"><strong data-w="ende">3</strong><span><span class="nur-ort">new customers a month</span><span class="nur-shop">revenue a month</span></span></div>
+          <div class="kl-wert kl-wert--ende"><strong data-w="ende">3</strong><span><span class="nur-ort">new customers a month</span><span class="nur-shop">revenue a month</span></span></div>
+          <div class="kl-wert"><strong data-w="besucher">300</strong><span>visitors</span></div>
+          <div class="kl-wert"><strong data-w="mitte">12</strong><span><span class="nur-ort">enquiries</span><span class="nur-shop">orders</span></span></div>
           <div class="kl-wert"><strong data-w="je">€125</strong><span><span class="nur-ort">per enquiry</span><span class="nur-shop">revenue per euro of ads</span></span></div>
         </div>
+        <div class="kl-kreise" data-kreise aria-hidden="true"><i></i><i></i><i></i><p><span class="nur-ort">Large circle: all visitors.<br>White: enquires. Blue: becomes a customer.</span><span class="nur-shop">Large circle: all visitors.<br>White: orders.</span></p></div>
       </div>
-      <p class="kl-hinweis">Example calculation with freely chosen starting values, not a promise.</p>
+      <p class="kl-hinweis">Example calculation with freely chosen starting values, not a promise. Ad spend only, not including our support.</p>
     </div>
   </section>
 
   <!-- ===================== 7. WAS WIR DAFÜR TUN ===================== -->
-  <section class="kl-teil wrap">
-    <h2 class="kl-titel fade-up"><span class="kl-frage">What exactly does webgipfel do?</span> Set up, match, improve.</h2>
-    <ol class="kl-rahmen kl-tun">
-      <li>
-        <div class="kl-tun__text"><span class="kl-nr">1</span><h3>Set-up and tracking</h3><p>We set up the account, campaigns and tracking properly.</p>
-          <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Account</li><li>Search terms</li><li>Target area</li><li>Tracking with visitor consent</li></ul></div></details></div>
-        <div class="kl-tun__bild kl-bild kl-weg" data-bild aria-hidden="true"><div class="kl-weg__linie"><i></i></div><div class="kl-weg__halt"><svg><use href="#b-zeiger"/></svg><span>Click</span></div><div class="kl-weg__halt"><u><b></b><b></b><b></b></u><span>Website</span></div><div class="kl-weg__halt"><strong>+1</strong><span>Enquiry</span></div></div>
-      </li>
-      <li>
-        <div class="kl-tun__text"><span class="kl-nr">2</span><h3>Ad and landing page</h3><p>The two have to match, or the click is wasted.</p>
-          <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Ad copy</li><li>Matching landing page</li><li>Also with your existing website</li></ul></div></details></div>
-        <div class="kl-tun__bild kl-bild kl-passt" data-bild aria-hidden="true"><div class="kl-passt__a"><em>Ad</em><strong>New bathroom in 4 weeks</strong><b></b><b></b></div><div class="kl-passt__b"><em>Landing page</em><div><svg><use href="#b-bad"/></svg></div><strong>New bathroom in 4 weeks</strong><u>Request a visit</u></div></div>
-      </li>
-      <li>
-        <div class="kl-tun__text"><span class="kl-nr">3</span><h3>Ongoing improvement</h3><p>If you like, we review and adjust every month.</p>
-          <details class="se-falte"><summary><span>What’s included</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><ul><li>Reporting</li><li>Excluding search terms</li><li>Shifting budget</li></ul></div></details></div>
-        <div class="kl-tun__bild kl-bild kl-sieb" data-bild aria-hidden="true"><p>bathroom renovation quote</p><p class="raus" style="--n:0">tile bathroom yourself</p><p>new bathroom cost</p><p class="raus" style="--n:1">used bathtub</p><p>renovate bathroom munich</p></div>
-      </li>
-    </ol>
+  <section class="kl-tag">
+    <div class="wrap">
+      <h2 class="kl-satz fade-up"><span class="kl-marke">What exactly does webgipfel do?</span> Set up, match, improve.</h2>
+      <!-- Ohne JavaScript sind alle drei offen, klick.js klappt zwei davon zu -->
+      <ol class="kl-tun" data-tun>
+        <li class="offen">
+          <span class="kl-tun__nr">(01)</span>
+          <div class="kl-tun__bild kl-weg" aria-hidden="true"><img src="../assets/klick/zeiger.webp" width="1000" height="1000" alt="" decoding="async" loading="lazy"><p><span>Click</span><span>Website</span><span>Enquiry +1</span></p></div>
+          <div class="kl-tun__text"><h3><button type="button" aria-expanded="true" aria-controls="tun-1">Set-up and tracking</button></h3><div class="kl-tun__mehr" id="tun-1"><div><p>We set up the account, campaigns and tracking properly.</p><ul><li>Account</li><li>Search terms</li><li>Target area</li><li>Tracking with visitor consent</li></ul></div></div></div>
+        </li>
+        <li class="offen">
+          <span class="kl-tun__nr">(02)</span>
+          <div class="kl-tun__bild kl-passt" aria-hidden="true"><img src="../assets/klick/bad.webp" width="880" height="1100" alt="" decoding="async" loading="lazy"><p><em>Ad</em>New bathroom in 4 weeks</p><div><em>Landing page</em><strong>New bathroom in 4 weeks</strong><u>Request a visit</u></div></div>
+          <div class="kl-tun__text"><h3><button type="button" aria-expanded="true" aria-controls="tun-2">Ad and landing page</button></h3><div class="kl-tun__mehr" id="tun-2"><div><p>The two have to match, or the click is wasted.</p><ul><li>Ad copy</li><li>Matching landing page</li><li>Also with your existing website</li></ul></div></div></div>
+        </li>
+        <li class="offen">
+          <span class="kl-tun__nr">(03)</span>
+          <div class="kl-tun__bild kl-sieb" aria-hidden="true"><img src="../assets/klick/clip.webp" width="720" height="1280" alt="" decoding="async" loading="lazy"><p>solid shampoo</p><p class="raus">make your own shampoo</p><p>plastic-free shampoo</p><p class="raus">free shampoo</p></div>
+          <div class="kl-tun__text"><h3><button type="button" aria-expanded="true" aria-controls="tun-3">Ongoing improvement</button></h3><div class="kl-tun__mehr" id="tun-3"><div><p>If you like, we review and adjust every month.</p><ul><li>Reporting</li><li>Excluding search terms</li><li>Shifting budget</li></ul></div></div></div>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- ===================== 8. INSTAGRAM, FACEBOOK, TIKTOK ===================== -->
-  <section class="kl-teil wrap">
-    <div class="kl-rahmen kl-sozial">
-      <div class="kl-sozial__bild kl-bild" data-bild aria-hidden="true">
-        <div class="kl-handy"><div class="kl-strom">
-          <div class="kl-post"><img src="../Bilder%20Webgipfel/gipfel-1300.webp" width="1300" height="867" alt="" loading="lazy" decoding="async"></div>
-          <div class="kl-post"><img src="../Bilder%20Webgipfel/kontakt-hintergrund-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async"></div>
-          <div class="kl-post kl-post--clip"><svg><use href="#b-seife"/></svg><i></i><i></i><i></i><i></i><i></i><em>Ad</em><strong>Solid shampoo. Zero plastic.</strong><u>Take a look</u></div>
-        </div></div>
-      </div>
-      <div class="kl-sozial__text">
-        <h2 class="kl-titel"><span class="kl-frage">And Instagram, Facebook, TikTok?</span> When nobody is searching for you yet.</h2>
-        <p>Here you reach people before they search. That suits offers people need to see.</p>
-        <dl><div><dt>Google</dt><dd>for direct searches</dd></div><div><dt>Instagram, Facebook</dt><dd>for pictures and your local area</dd></div><div><dt>TikTok</dt><dd>for short videos</dd></div></dl>
-        <p class="kl-sozial__klein">Photos and videos are available as a separate extra. <a class="link" href="../inhalte.html">Copy, photos, videos (DE)</a></p>
-      </div>
+  <section class="kl-nacht kl-sozial" data-figur=".3,.12,.85,2.200|.3,.3,.5,2.200">
+    <div class="wrap">
+      <h2 class="kl-gross fade-up"><span class="kl-marke">And Instagram, Facebook, TikTok?</span> When nobody is searching for you yet.</h2>
+      <p class="kl-sozial__text">Here you reach people before they search. That suits offers people need to see.</p>
+      <ul class="kl-werke">
+        <li><div class="kl-werk"><img src="../assets/klick/bad.webp" width="880" height="1100" alt="" decoding="async" loading="lazy"><span class="kl-werk__suche"><svg><use href="#b-lupe"/></svg>new bathroom</span></div><h3>Google</h3><p>for direct searches</p></li>
+        <li><div class="kl-werk"><img src="../assets/klick/clip.webp" width="720" height="1280" alt="" decoding="async" loading="lazy"><strong>Zero plastic.</strong></div><h3>TikTok</h3><p>for short videos</p></li>
+        <li><div class="kl-werk"><img src="../assets/klick/seife.webp" width="880" height="1100" alt="" decoding="async" loading="lazy"><strong>Wash. Lather. Repeat.</strong></div><h3>Instagram, Facebook</h3><p>for pictures and your local area</p></li>
+      </ul>
+      <p class="kl-hinweis">Example visuals. Photos and videos are available as a separate extra. <a class="link" href="../inhalte.html">Copy, photos, videos (DE)</a></p>
     </div>
   </section>
 
   <!-- ===================== 9. HÄUFIGE FRAGEN ===================== -->
-  <section class="se-fragen wrap kl-fragen">
-    <h2 class="kl-titel fade-up"><span class="kl-frage">What’s the catch?</span> Common questions</h2>
-    <div class="se-fragen__liste">
+  <section class="kl-tag">
+    <div class="wrap kl-fragen">
+      <h2 class="kl-gross fade-up"><span class="kl-marke">What’s the catch?</span> Common questions</h2>
+      <div>
       <details class="se-falte"><summary><span>How quickly do enquiries come in?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Ads can run shortly after approval. Fine-tuning a campaign takes data and a little patience.</p></div></details>
       <details class="se-falte"><summary><span>Can you guarantee results?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>No. They also depend on your offer, region and competitors.</p></div></details>
       <details class="se-falte"><summary><span>Do I need a new website?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>Not necessarily. We also work with your existing site.</p></div></details>
       <details class="se-falte"><summary><span>What happens if I stop?</span><i aria-hidden="true"></i></summary><div class="se-falte__text"><p>The ads disappear. That’s why SEO is worth having as a second pillar. <a class="link" href="seo.html">More about SEO</a></p></div></details>
+      </div>
     </div>
   </section>
 
   <!-- ===================== 10. PROJEKT ANFRAGEN ===================== -->
-  <section class="kl-ende wrap">
-    <div class="kl-rahmen kl-ende__rahmen">
-      <div class="kl-ende__text">
-        <h2 class="kl-titel">Ready for your first campaign?</h2>
-        <p>Tell us briefly what you offer and who you want to reach.</p>
-        <a class="btn" href="kontakt.html" data-anfrage><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
+  <section class="kl-nacht kl-ende" data-figur=".3,.3,.7,3|.25,.36,.5,3">
+    <div class="wrap">
+      <div class="kl-ende__karte">
+        <div><p class="kl-marke">Next step</p>
+          <h2 class="kl-gross">Ready for your first campaign?</h2>
+          <p>Tell us briefly what you offer and who you want to reach.</p>
+          <a class="btn" href="kontakt.html" data-anfrage><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a></div>
+        <img src="../Bilder%20Webgipfel/gipfel-1300.webp" width="1300" height="867" alt="" loading="lazy" decoding="async">
       </div>
-      <div class="kl-ende__bild" aria-hidden="true"><i></i><svg><use href="#b-bad"/></svg><i></i><i></i><i></i><img src="../Bilder%20Webgipfel/gipfel-1300.webp" width="1300" height="867" alt="" loading="lazy" decoding="async"><svg><use href="#b-seife"/></svg></div>
     </div>
   </section>
-
   <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
   <section class="lp-stage se-ende">
     <div class="wrap">
@@ -353,6 +324,6 @@
 
 <script src="../assets/consent.js?v=2"></script>
 <script src="../assets/site.js?v=202612091"></script>
-<script src="../assets/klick.js?v=2" defer></script>
+<script src="../assets/klick.js?v=3" defer></script>
 </body>
 </html>
