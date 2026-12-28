@@ -5,17 +5,9 @@
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
   const grenze = v => Math.min(1, Math.max(0, v));
 
-  /* ---- Drei Suchen, drei Seiten von ÉCHO: eine Wahl oben ändert Suche, Treffer, Website und die Schritte darunter ---- */
-  const seiten = T([
-    { begriff: 'modemagazin münchen', merk: ['Modemagazin', 'München'] },
-    { begriff: 'écho en ville', merk: ['Fotostrecke', 'En ville'] },
-    { begriff: 'écho studio münchen', merk: ['Studio', 'München'] }
-  ], [
-    { begriff: 'fashion magazine munich', merk: ['Fashion magazine', 'Munich'] },
-    { begriff: 'écho en ville', merk: ['Photo series', 'En ville'] },
-    { begriff: 'écho studio munich', merk: ['Studio', 'Munich'] }
-  ]);
-  const feld = $('[data-tippen]'), knoepfe = $$('[data-wahl]'), antworten = $$('[data-antwort]'), mitgehend = $$('.se-fenster .echo, .se-abbild .echo');
+  /* ---- Drei Suchen, drei Seiten von ÉCHO: eine Wahl oben ändert Suche, Treffer und Website ---- */
+  const begriffe = T(['modemagazin münchen', 'écho en ville', 'écho studio münchen'], ['fashion magazine munich', 'écho en ville', 'écho studio munich']);
+  const feld = $('[data-tippen]'), knoepfe = $$('[data-wahl]'), antworten = $$('[data-antwort]'), mitgehend = $$('.se-fenster .echo');
   let uhr;
   const tippe = text => {
     clearTimeout(uhr);
@@ -25,26 +17,22 @@
     weiter();
   };
   const zeige = n => {
-    const { begriff, merk } = seiten[n], antwort = antworten[n];
     knoepfe.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === n)); b.classList.toggle('s-btn--hell', i !== n); });
     antworten.forEach((a, i) => i === n ? a.removeAttribute('aria-hidden') : a.setAttribute('aria-hidden', 'true'));
     mitgehend.forEach(e => e.dataset.seite = n);
-    $$('[data-begriff]').forEach(e => e.textContent = begriff);
-    $$('[data-pfad]').forEach(e => e.textContent = $('small', antwort).textContent);
-    $$('[data-titel]').forEach(e => e.textContent = $('strong', antwort).textContent);
-    $$('[data-merk]').forEach((e, i) => e.textContent = merk[i]);
-    /* Unter dem Treffer stehen andere Seiten des Magazins, nie dieselbe noch einmal */
-    $('[data-verweis="ville"]').hidden = n === 1; $('[data-verweis="studio"]').hidden = n !== 1;
-    tippe(begriff);
+    tippe(begriffe[n]);
   };
   knoepfe.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
-  if (bewegt) { feld.textContent = ''; uhr = setTimeout(() => tippe(seiten[0].begriff), 900); }
+  if (bewegt) { feld.textContent = ''; uhr = setTimeout(() => tippe(begriffe[0]), 900); }
 
-  /* ---- Finden, Verstehen, Einsortieren: Der Stand folgt dem Scrollen, vorwärts wie rückwärts ---- */
-  const tafel = $('[data-liste]'), schritte = $$('.se-schritt');
+  /* ---- Trefferliste: der eigene Treffer steigt mit jedem Schritt, die anderen machen Platz ---- */
+  const tafel = $('[data-liste]'), ich = $('.se-treffer--ich'), andere = $$('.se-treffer:not(.se-treffer--ich)'), schritte = $$('.se-schritt');
+  const plaetze = [7, 7, 4, 1];
   const stelle = n => {
     if (tafel.dataset.stand === String(n)) return;
     tafel.dataset.stand = n;
+    ich.style.setProperty('--platz', plaetze[n]);
+    andere.forEach((t, i) => t.style.setProperty('--platz', i + (i >= plaetze[n] ? 1 : 0)));
     schritte.forEach((s, i) => s.classList.toggle('dran', i + 1 === n));
   };
 
@@ -65,10 +53,9 @@
       const r = absatz.getBoundingClientRect(), p = grenze((h * .86 - r.top) / (r.height + h * .3)) * (woerter.length + 4);
       woerter.forEach((w, i) => w.style.setProperty('--w', grenze((p - i) / 4).toFixed(2)));
     }
-    const breit = innerWidth >= 900, linie = breit ? h * .63 : tafel.getBoundingClientRect().bottom * .62 + h * .38;
-    /* Handy quer: Die Tafel bleibt nicht stehen, dort zählt ihr eigener Weg durchs Fenster */
-    if (getComputedStyle(tafel).position !== 'sticky') { const o = tafel.getBoundingClientRect().top / h; stelle(o > .3 ? 1 : o > -.1 ? 2 : 3); return; }
-    stelle(schritte.reduce((n, s, i) => s.getBoundingClientRect().top + (breit ? s.offsetHeight * .3 : 40) < linie ? i + 1 : n, 1));
+    if (!bewegt) return;   // ohne Bewegung bleibt die fertige Liste stehen
+    const breit = innerWidth >= 900, linie = breit ? h * .62 : tafel.getBoundingClientRect().bottom + (h - tafel.getBoundingClientRect().bottom) * .4;
+    stelle(schritte.reduce((n, s, i) => s.getBoundingClientRect().top + (breit ? s.offsetHeight * .3 : 40) < linie ? i + 1 : n, 0));
   };
   let wartet = false;
   const an = () => { if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; zeichnen(); }); } };
