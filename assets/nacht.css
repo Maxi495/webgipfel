@@ -1,6 +1,6 @@
 /* Leistungsseite „KI-Assistenten“: Die Nachtschicht. Ablauf in nacht.js, Farben und Größen (--e-…) aus einheit.css.
    Ohne Bewegung (.nw-bewegt fehlt) stehen die Szenen untereinander und alles ist sofort zu sehen. */
-.nw { --nacht: #071b3a; --glas: rgba(6, 20, 46, .58); --kante: rgba(255, 255, 255, .16); --himmel: #9cc4f7; background: var(--nacht); color: #fff; }
+.nw { --morgen: #f0f6fc; --nacht: #071b3a; --glas: rgba(6, 20, 46, .58); --kante: rgba(255, 255, 255, .16); --himmel: #9cc4f7; background: var(--nacht); color: #fff; }
 .nw :is(h1, h2, h3, p) { margin: 0; }
 .nw-gross { font-size: var(--e-held); font-weight: 700; line-height: .95; letter-spacing: -.05em; text-wrap: balance; }
 .nw-titel { font-size: var(--e-titel); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
@@ -49,9 +49,10 @@
 .nw-szene--seite .nw-platz { margin-top: -5.4rem; position: relative; z-index: 2; }
 
 /* ---- 7:00 Uhr ---- */
-.nw-szene--morgen { padding-bottom: 7.4rem; color: var(--e-dunkel); }
-.nw-szene--morgen .nw-bild::after { background: linear-gradient(180deg, rgba(240, 246, 252, .94), rgba(240, 246, 252, .5) 34%, rgba(240, 246, 252, 0) 60%); }
-.nw-zettel { padding: 2.4rem 2.2rem 2.2rem; border-radius: .8rem; background: #fff; box-shadow: 0 2.4rem 6rem rgba(20, 30, 50, .28); transform: rotate(-1.6deg); font-size: 1.55rem; line-height: 1.35; }
+.nw-szene--morgen { padding-bottom: 4.6rem; color: var(--e-dunkel); }
+/* Unten läuft das Foto in den Ton aus, auf dem danach der Assistent steht */
+.nw-szene--morgen .nw-bild::after { background: linear-gradient(0deg, var(--morgen) 1%, rgba(240, 246, 252, .86) 9%, rgba(240, 246, 252, .5) 19%, rgba(240, 246, 252, .16) 30%, rgba(240, 246, 252, 0) 40%), linear-gradient(180deg, rgba(240, 246, 252, .94), rgba(240, 246, 252, .5) 34%, rgba(240, 246, 252, 0) 60%); }
+.nw-zettel { padding: 2.4rem 2.2rem 2.2rem; border-radius: .8rem; background: #fff; box-shadow: 0 1.2rem 3rem rgba(20, 30, 50, .24); transform: rotate(-1.6deg); font-size: 1.55rem; line-height: 1.35; }
 .nw-zettel > b { display: block; margin-bottom: 1.2rem; font-size: 2.1rem; letter-spacing: -.03em; }
 .nw-zettel li { display: grid; grid-template-columns: 1fr auto; gap: 1.4rem; padding: 1.1rem 0; border-top: 1px solid var(--e-linie); } .nw-zettel ul { margin: 0; padding: 0; list-style: none; } .nw-zettel li span { color: var(--e-grau); text-align: right; }
 .nw-szene--morgen .nw-platz { position: absolute; right: 1rem; top: -5.4rem; width: 9rem; height: 9rem; margin: 0; z-index: 2; }
@@ -64,7 +65,7 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 
 @media (min-width: 900px) {
   .nw-szene { padding: 12rem 0 5.6rem; }
-  .nw-szene--morgen { padding-bottom: 14rem; } .nw-szene .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 60rem; align-items: end; gap: 6rem; }
+  .nw-szene--morgen { padding-bottom: 6.4rem; } .nw-szene .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 60rem; align-items: end; gap: 6rem; }
   .nw-szene--start .wrap { grid-template-columns: minmax(0, 1fr) minmax(30rem, 48rem); } .nw-szene--start .nw-platz { order: 2; align-self: center; width: min(100%, 58svh); height: auto; aspect-ratio: 1; }
   .nw-szene--start .nw-text > p:last-child { font-size: 2.3rem; }
   .nw-rechts { align-self: center; margin: 0; } .nw-text h2:not(.nw-titel) { font-size: 3.4rem; } .nw-text { gap: 2rem; }
@@ -77,8 +78,7 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 }
 @media (min-width: 900px) and (max-width: 1199.98px) { .nw-szene .wrap { grid-template-columns: minmax(0, 1fr) 50rem; gap: 3rem; } .nw-szene--seite .wrap { grid-template-columns: minmax(0, 1fr) 56rem; } .nw-text h2:not(.nw-titel) { font-size: 2.8rem; } }
 
-@media (min-width: 768px) and (max-width: 899.98px) { .nw-szene--morgen { padding-bottom: 12rem; } }
-@media (max-width: 899.98px) and (max-height: 640px) { .nw-szene { padding-bottom: 1.4rem; } .nw-szene--morgen { padding-bottom: 7.4rem; } .nw-chat { padding: 1.3rem 1.6rem 1.4rem; } .nw-log { gap: .8rem; margin-top: 1rem; } .nw-termin { margin-top: 1rem; padding-top: 1rem; } }
+@media (max-width: 899.98px) and (max-height: 640px) { .nw-szene { padding-bottom: 1.4rem; } .nw-chat { padding: 1.3rem 1.6rem 1.4rem; } .nw-log { gap: .8rem; margin-top: 1rem; } .nw-termin { margin-top: 1rem; padding-top: 1rem; } }
 
 /* ---- Mit Bewegung: feste Bühne, die Szenen liegen übereinander ---- */
 .nw-bewegt .nw-nacht { height: 800svh; }
@@ -106,7 +106,8 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 .nw-bewegt .nw-szene--morgen .nw-zettel { transform: translateY(5rem) rotate(3deg); transition: transform 1.4s .5s cubic-bezier(.16, 1, .3, 1); } .nw-bewegt .nw-szene--morgen.ist-da .nw-zettel { transform: rotate(-1.6deg); }
 
 /* ---- Jetzt sind Sie der Gast ---- */
-.nw-gast { position: relative; z-index: 1; margin-top: -4rem; padding: 7rem 0 13rem; border-radius: 3rem 3rem 0 0; background: radial-gradient(60% 46rem at 50% 14rem, #123a78, transparent), var(--nacht); text-align: center; }
+.nw-gast { position: relative; z-index: 2; margin-top: -1px; padding: 5rem 0 3rem; background: linear-gradient(180deg, var(--morgen) 20%, #fff); text-align: center; }
+.nw-block { margin: 0 -.8rem; padding: 4rem 1.6rem 3.4rem; border-radius: 3rem; background: radial-gradient(70% 46rem at 50% 14rem, #15438a, transparent), var(--nacht); box-shadow: 0 3rem 7rem -2rem rgba(12, 44, 98, .38); }
 .nw-gast .nw-gipfel { width: 34rem; margin: -3rem auto -4rem; transition: opacity 1.2s, transform .9s cubic-bezier(.4, 0, .1, 1), margin .9s cubic-bezier(.4, 0, .1, 1); } .nw-gast.spricht .nw-gipfel { transform: scale(.68); margin-block: -8.4rem -8.6rem; }
 .nw-gast__log { display: flex; flex-direction: column; gap: 1.4rem; max-width: 66rem; max-height: min(46svh, 44rem); margin: 3.4rem auto 0; padding: .4rem; overflow-y: auto; overscroll-behavior: contain; font-size: 1.75rem; line-height: 1.45; text-align: left; } .nw-gast__log[hidden] { display: none; }
 .nw-gast__log p { flex: none; overflow-wrap: anywhere; opacity: 0; transform: translateY(.8rem); transition: opacity .4s, transform .6s cubic-bezier(.16, 1, .3, 1); } .nw-gast__log p.an { opacity: 1; transform: none; }
@@ -120,14 +121,14 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 .nw-hinweis { margin-top: 2.4rem !important; font-size: 1.5rem; } .nw-klein { margin-top: .6rem !important; color: rgba(255, 255, 255, .74); font-size: 1.3rem; } .nw-klein a { color: inherit; text-decoration: underline; text-underline-offset: .3rem; }
 
 /* ---- Das geht auch ---- */
-.nw-mehr { position: relative; z-index: 1; margin-top: -4rem; padding: 8rem 0 12rem; border-radius: 3rem 3rem 0 0; background: #fff; color: var(--e-dunkel); }
+.nw-mehr { position: relative; z-index: 1; padding: 6rem 0 12rem; background: #fff; color: var(--e-dunkel); }
 .nw-mehr dl { margin: 4rem 0 0; } .nw-mehr dl > div { display: grid; gap: .8rem; padding: 2.4rem 0; border-top: 1px solid var(--e-linie); } .nw-mehr dt { font-size: 2.6rem; font-weight: 700; letter-spacing: -.035em; } .nw-mehr dd { margin: 0; color: var(--e-grau); font-size: 1.8rem; line-height: 1.5; }
 
 /* ---- Schluss ---- */
 .nw-ende { position: relative; z-index: 1; display: grid; align-items: start; min-height: 92svh; margin-top: -4rem; padding: 9rem 0 24rem; overflow: hidden; border-radius: 3rem 3rem 0 0; }
 .nw-ende .wrap { width: 100%; } .nw-ende .btn { margin-top: 3.6rem; } .nw-ende .nw-bild::after { background: linear-gradient(180deg, rgba(5, 18, 42, .82), rgba(5, 18, 42, .1) 70%); }
 @media (min-width: 768px) {
-  .nw-gast { padding: 9rem 0 18rem; margin-top: -8rem; } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-gast, .nw-mehr, .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
-  .nw-mehr { margin-top: -8rem; padding: 14rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
+  .nw-gast { padding: 9rem 0 6rem; } .nw-block { max-width: 118rem; margin: 0 auto; padding: 7rem 6rem 6rem; border-radius: var(--ds-radius-panel); } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
+  .nw-mehr { padding: 9rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
   .nw-ende { min-height: 110svh; margin-top: -8rem; padding: 15rem 0 34rem; } .nw-ende .nw-gross { max-width: 11em; }
 }
