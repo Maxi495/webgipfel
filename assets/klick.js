@@ -85,6 +85,33 @@
   tun.forEach(li => { $('button', li).addEventListener('click', () => oeffnen(li)); $('.kl-tun__bild', li).addEventListener('click', () => oeffnen(li)); });
   oeffnen(tun[0]);
 
+  /* ---- Duell: Anzeige anklicken, Begründung lesen, nächste Runde ---- */
+  const duell = $('[data-duell]'), runden = $$('[data-runde]'), tipp = $('[data-tipp]'), rundenstand = $('[data-stand-runde]');
+  let punkte = 0;
+  duell.classList.add('spielt'); tipp.hidden = false;
+  /* Am Handy passt nicht alles ins Bild: nur so weit nachrollen, bis Begründung oder neue Runde zu sehen sind */
+  const rolle = weg => scrollBy({ top: weg, behavior: bewegt ? 'smooth' : 'instant' });
+  const starte = n => {
+    if (n === 0) punkte = 0;
+    runden.forEach((r, i) => { r.hidden = i !== n; r.classList.remove('gewaehlt'); r.classList.toggle('neu', i === n); $$('.kl-gegen', r).forEach(k => k.removeAttribute('aria-disabled')); });
+    rundenstand.textContent = runden[n].getAttribute('aria-label'); tipp.hidden = false; runden[n].focus({ preventScroll: true });
+    const o = duell.getBoundingClientRect().top; if (o < 110) rolle(o - 110);
+  };
+  runden.forEach((r, n) => {
+    const titel = $('h3', r), gut = titel.textContent;
+    $('.kl-warum', r).setAttribute('role', 'status');
+    $$('.kl-gegen', r).forEach(k => k.addEventListener('click', () => {
+      if (r.classList.contains('gewaehlt')) return;
+      const stark = k.classList.contains('kl-gegen--stark'); punkte += stark;
+      titel.textContent = n < 2 ? (stark ? gut : T('Wir die andere.', 'We’d pick the other.')) : (punkte === 3 ? T('3 von 3. Gutes Auge!', '3 out of 3. Good eye!') : T(`${punkte} von 3 starken erkannt.`, `You spotted ${punkte} out of 3.`));
+      r.classList.remove('neu'); r.classList.add('gewaehlt'); tipp.hidden = true;
+      $$('.kl-gegen', r).forEach(b => b.setAttribute('aria-disabled', 'true'));
+      const u = duell.getBoundingClientRect().bottom + 24 - innerHeight; if (u > 0) rolle(u);
+      if (runden[n + 1]) $$('img', runden[n + 1]).forEach(b => { b.loading = 'eager'; }); // nächste Runde vorladen
+    }));
+    $('.kl-weiter', r).addEventListener('click', () => starte((n + 1) % runden.length));
+  });
+
   /* ---- Einmal hereinkommen ---- */
   const einmal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); einmal.unobserve(e.target); } }), { threshold: .35 });
   $$('[data-kreise], .kl-werke').forEach(e => einmal.observe(e));
