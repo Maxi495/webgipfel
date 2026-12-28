@@ -85,33 +85,6 @@
   tun.forEach(li => { $('button', li).addEventListener('click', () => oeffnen(li)); $('.kl-tun__bild', li).addEventListener('click', () => oeffnen(li)); });
   oeffnen(tun[0]);
 
-  /* ---- Duell: Anzeige anklicken, Begründung lesen, nächste Runde ---- */
-  const duell = $('[data-duell]'), runden = $$('[data-runde]'), tipp = $('[data-tipp]'), rundenstand = $('[data-stand-runde]');
-  let punkte = 0;
-  duell.classList.add('spielt'); tipp.hidden = false;
-  /* Am Handy passt nicht alles ins Bild: nur so weit nachrollen, bis Begründung oder neue Runde zu sehen sind */
-  const rolle = weg => scrollBy({ top: weg, behavior: bewegt ? 'smooth' : 'instant' });
-  const starte = n => {
-    if (n === 0) punkte = 0;
-    runden.forEach((r, i) => { r.hidden = i !== n; r.classList.remove('gewaehlt'); r.classList.toggle('neu', i === n); $$('.kl-gegen', r).forEach(k => k.removeAttribute('aria-disabled')); });
-    rundenstand.textContent = runden[n].getAttribute('aria-label'); tipp.hidden = false; runden[n].focus({ preventScroll: true });
-    const o = duell.getBoundingClientRect().top; if (o < 110) rolle(o - 110);
-  };
-  runden.forEach((r, n) => {
-    const titel = $('h3', r), gut = titel.textContent;
-    $('.kl-warum', r).setAttribute('role', 'status');
-    $$('.kl-gegen', r).forEach(k => k.addEventListener('click', () => {
-      if (r.classList.contains('gewaehlt')) return;
-      const stark = k.classList.contains('kl-gegen--stark'); punkte += stark;
-      titel.textContent = n < 2 ? (stark ? gut : T('Wir die andere.', 'We’d pick the other.')) : (punkte === 3 ? T('3 von 3. Gutes Auge!', '3 out of 3. Good eye!') : T(`${punkte} von 3 starken erkannt.`, `You spotted ${punkte} out of 3.`));
-      r.classList.remove('neu'); r.classList.add('gewaehlt'); tipp.hidden = true;
-      $$('.kl-gegen', r).forEach(b => b.setAttribute('aria-disabled', 'true'));
-      const u = duell.getBoundingClientRect().bottom + 24 - innerHeight; if (u > 0) rolle(u);
-      if (runden[n + 1]) $$('img', runden[n + 1]).forEach(b => { b.loading = 'eager'; }); // nächste Runde vorladen
-    }));
-    $('.kl-weiter', r).addEventListener('click', () => starte((n + 1) % runden.length));
-  });
-
   /* ---- Einmal hereinkommen ---- */
   const einmal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); einmal.unobserve(e.target); } }), { threshold: .35 });
   $$('[data-kreise], .kl-werke').forEach(e => einmal.observe(e));
@@ -173,6 +146,7 @@
 
   const nacht = $$('[data-figur]').map(e => ({ e, lage: e.dataset.figur.split('|').map(s => s.split(',').map(Number)) }));
   let stellen = [], breite = 0, zu = null, maus = [0, 0], jetzt = null, schwung = 0, laeuft = 0, zuletzt = 0;
+  const weich = t => { t = Math.min(1, Math.max(0, t)); return t * t * t * (t * (6 * t - 15) + 10); };
   const messen = () => {
     const w = flaeche.clientWidth, h = flaeche.clientHeight, d = Math.min(1.75, devicePixelRatio || 1);
     flaeche.width = Math.round(w * d); flaeche.height = Math.round(h * d); gl.viewport(0, 0, flaeche.width, flaeche.height);
@@ -181,21 +155,49 @@
   const orte = () => { stellen = nacht.map(({ e, lage }) => { const k = e.getBoundingClientRect(); return { y: k.top + scrollY + Math.min(k.height, innerHeight) / 2, w: lage[innerWidth < 768 ? 1 : 0] }; }); };
   const lage = () => {
     const y = scrollY + innerHeight / 2; let i = stellen.findIndex(s => s.y > y);
-    if (i === 0) return [...stellen[0].w]; if (i < 0) return [...stellen[stellen.length - 1].w];
-    const a = stellen[i - 1], b = stellen[i]; let t = (y - a.y) / (b.y - a.y); t = t * t * (3 - 2 * t);
-    return a.w.map((x, k) => x + (b.w[k] - x) * t);
+    if (i === 0) return [...stellen[0].w, 0]; if (i < 0) return [...stellen[stellen.length - 1].w, 1];
+    const a = stellen[i - 1], b = stellen[i]; let t = (y - a.y) / (b.y - a.y); t = weich(t);
+    return [...a.w.map((x, k) => x + (b.w[k] - x) * t), i === stellen.length - 1 ? weich((t - .45) / .45) : 0]; // letzter Wert: wie fest die Spitze am Knopf hängt
+  };
+
+  /* Am Ende der Seite klickt der Zeiger auf „Projekt anfragen“: anfliegen, drücken, loslassen, zurückschweben.
+     klick.hin läuft von 0 (Ruheplatz neben dem Knopf) bis 1 (auf dem Knopf), klick.druck von 0 bis 1. Gerechnet wird
+     mit der Spitze, nicht mit der Mitte: Drehung und Schweben laufen weiter, und trotzdem trifft sie genau. */
+  const knopf = $('.kl-ende .btn'), spitze = rand.reduce((a, p) => p[1] - p[0] > a[1] - a[0] ? p : a);
+  const HIN = 1150, AB = 150, HALT = 70, AUF = 420, ZURUECK = 1500, PAUSE = 4800;
+  const klick = { zeit: -1400, hin: 0, druck: 0, neigung: 0 };
+  const klicken = (dt, fest) => {
+    const r = knopf.getBoundingClientRect(), frei = fest > .97 && r.top > 0 && r.bottom < innerHeight && !knopf.matches(':hover, :focus-visible');
+    if (!frei && klick.zeit < HIN) klick.zeit = -1400; // Besucher ist selbst am Knopf oder scrollt weg: später neu
+    const vorher = klick.zeit; klick.zeit += dt; const t = klick.zeit, los = HIN + AB + HALT;
+    if (t < 0) { const k = Math.exp(-dt * .005); klick.hin *= k; klick.druck *= k; klick.neigung *= k; return; } // Ruhe, abgebrochener Klick läuft weich aus
+    if (vorher < HIN && t >= HIN) { knopf.classList.remove('geklickt'); void knopf.offsetWidth; knopf.classList.add('geklickt'); }
+    klick.hin = t < los ? weich(t / HIN) : 1 - weich((t - los - AUF * .45) / ZURUECK);
+    klick.druck = t < los ? weich((t - HIN) / AB) : 1 - weich((t - los) / AUF);
+    klick.neigung = t < HIN ? Math.sin(Math.PI * weich(t / HIN)) : -.7 * Math.sin(Math.PI * weich((t - los - AUF * .45) / ZURUECK));
+    if (t > los + AUF * .45 + ZURUECK) { klick.zeit = -PAUSE; knopf.classList.remove('geklickt'); }
   };
   const malen = zeit => {
-    const [x, y, g, dr] = jetzt, h = flaeche.clientHeight, w = flaeche.clientWidth, s = (w < 1100 ? Math.min(w * 1.5, h, 820) : h) / h * g * .56;
-    const ry = dr + (bewegt ? Math.sin(zeit * .00045) * .38 : 0) + maus[0] * .35 + schwung, rx = -.18 + (bewegt ? Math.sin(zeit * .00061) * .14 : 0) + maus[1] * .25, rz = .16 + (bewegt ? Math.sin(zeit * .00037) * .06 : 0);
+    const [x, y, g, dr, fest] = jetzt, h = flaeche.clientHeight, w = flaeche.clientWidth, s = (w < 1100 ? Math.min(w * 1.5, h, 820) : h) / h * g * .56 * (1 - .1 * klick.druck);
+    const ry = dr + (bewegt ? Math.sin(zeit * .00045) * .38 : 0) + maus[0] * .35 + schwung - klick.neigung * .3, rx = -.18 + (bewegt ? Math.sin(zeit * .00061) * .14 : 0) + maus[1] * .25 + klick.druck * .28, rz = .16 + (bewegt ? Math.sin(zeit * .00037) * .06 : 0);
     const [a, b, c, d, e, f] = [Math.cos(ry), Math.sin(ry), Math.cos(rx), Math.sin(rx), Math.cos(rz), Math.sin(rz)];
-    gl.uniformMatrix3fv(ort.D, false, [a * e, c * f + d * b * e, d * f - c * b * e, -a * f, c * e - d * b * f, d * e + c * b * f, b, -d * a, c * a]);
-    gl.uniform3f(ort.L, x * 2, y * 2, s * 2); gl.uniform2f(ort.A, w / h, 1);
+    const m = [a * e, c * f + d * b * e, d * f - c * b * e, -a * f, c * e - d * b * f, d * e + c * b * f, b, -d * a, c * a];
+    let lx = x * 2, ly = y * 2;
+    if (bewegt && fest > .001) { // Mitte so legen, dass die Spitze am Ruheplatz oder auf dem Knopf sitzt
+      const r = knopf.getBoundingClientRect(), eng = innerWidth < 768, ruhe = 1 - klick.hin;
+      const px = r.right + (eng ? -6 : 34) * ruhe - r.width * .2 * klick.hin + Math.sin(zeit * .0009) * 5 * ruhe, py = (eng ? r.bottom + 16 : r.top + r.height * .72) * ruhe + (r.top + r.height * .56) * klick.hin - Math.sin(Math.PI * klick.hin) * 7 + Math.sin(zeit * .0013) * 4 * ruhe;
+      const [u, v] = spitze, q = i => (m[i] * u + m[i + 3] * v) * s * 2, t = 5 / (5 - q(2));
+      lx += (px / w * 2 - 1 - q(0) * t / (w / h) - lx) * fest; ly += (1 - py / h * 2 - q(1) * t - ly) * fest;
+    }
+    flaeche.classList.toggle('vorn', bewegt && fest > .97);
+    gl.uniformMatrix3fv(ort.D, false, m);
+    gl.uniform3f(ort.L, lx, ly, s * 2); gl.uniform2f(ort.A, w / h, 1);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, netz.length, gl.UNSIGNED_SHORT, 0);
   };
   const lauf = zeit => {
     const dt = Math.min(60, zeit - zuletzt || 16); zuletzt = zeit;
     const ziel = lage(), k = 1 - Math.exp(-dt * .006); jetzt = jetzt.map((v, i) => v + (ziel[i] - v) * k); schwung *= Math.exp(-dt * .0022);
+    klicken(dt, jetzt[4]);
     if (zu) maus = maus.map((m, i) => m + (zu[i] - m) * (1 - Math.exp(-dt * .004)));
     malen(zeit); laeuft = sichtbar.size && !document.hidden ? requestAnimationFrame(lauf) : 0;
   };
