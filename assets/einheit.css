@@ -93,11 +93,20 @@ html body main .wg-wahl a { text-decoration: none; }
   .wg-wahl { top: 8.4rem; } .wg-wahl a { padding: 0 1.4rem; font-size: 1.5rem; }
   .wg-wahl ~ .se-einstieg, .wg-wahl ~ .lp-head { padding-top: 17.4rem; } .wg-wahl ~ .lp-head.wg-studie { padding-top: 16rem; }
 }
-/* Beim Umschalten blendet die Seite nur über und das Feld gleitet hinüber; hereinschieben bleibt dem Weg von der Startseite */
+/* Beim Umschalten (assets/wahl.js) blendet die Seite über, der Umschalter steht als eigene Ebene still darüber */
 @media (prefers-reduced-motion: no-preference) {
-  .wg-wahl a[aria-current] { view-transition-name: wg-wahl; }
-  ::view-transition-new(seo):not(:only-child) { animation: wg-blende .3s ease both; }
-  ::view-transition-old(seo) { animation: none; }
-  ::view-transition-group(wg-wahl) { animation-duration: .35s; }
+  .wg-wechselt .wg-wahl { view-transition-name: wg-wahl; }
+  /* erst geht die alte Seite, dann kommt die neue: So liegen nie zwei Texte übereinander. Dazwischen steht der Grund der neuen Seite */
+  .wg-gewechselt::view-transition { background: #fff; } .wg-gewechselt:has(.kl)::view-transition { background: #071b3a; }
+  .wg-gewechselt::view-transition-old(*) { animation: wg-geht .14s ease-out both; mix-blend-mode: normal; }
+  .wg-gewechselt::view-transition-new(*) { animation: wg-kommt .26s ease-out .1s both; mix-blend-mode: normal; }
+  .wg-gewechselt::view-transition-old(wg-wahl) { animation: wg-geht .2s linear both; mix-blend-mode: plus-lighter; }
+  .wg-gewechselt::view-transition-new(wg-wahl) { animation: wg-kommt .2s linear both; mix-blend-mode: plus-lighter; }
 }
-@keyframes wg-blende { from { opacity: 0; } }
+@keyframes wg-geht { to { opacity: 0; } }
+@keyframes wg-kommt { from { opacity: 0; } }
+/* Der Kopf ist nach dem Umschalten sofort da, statt noch einmal einzufliegen */
+.wg-gewechselt .wg-wahl ~ section:first-of-type :is(.fade-up, [data-split] .w__i) { opacity: 1; transform: none; transition: none; }
+.wg-gewechselt :is(.header, .se-duett) { animation: none; }
+.wg-gewechselt .lp-video { transition: none; opacity: 1; translate: none; clip-path: inset(0 0 0 0 round var(--ds-radius-md)); }
+.wg-gewechselt .kl-figur { transition-duration: .4s; }
