@@ -23,6 +23,10 @@
  *
  * Anfrage:  POST { frage: string, sprache: "de" | "en", webseite?: string }
  *           (webseite ist der Honigtopf und muss leer sein)
+ *           Zusätzlich für das Beispielhotel auf ki-loesungen.html (seit 28.12.2026):
+ *           ort: "hotel"  nimmt api/_hotel.md statt api/_wissen.md,
+ *           verlauf: [{ frage, antwort }]  die letzten Nachrichten des Gesprächs.
+ *           Fragen mit Verlauf laufen am Zwischenspeicher vorbei.
  *
  * Antwort:  Zeilenweise JSON, eine Zeile je Ereignis:
  *             {"text":"…"}        Textstück der Antwort
@@ -66,13 +70,15 @@ const ZEITLIMIT_MS = 25000;  // bleibt unter maxDuration (30 s) in vercel.json
    nach einem Neustart beginnt die Zählung von vorn. */
 const FENSTER_MS = 10 * 60 * 1000;
 const JE_BESUCHER = 6;
+const JE_BESUCHER_HOTEL = 12; // ein Gespräch mit dem Beispielhotel braucht mehrere Nachrichten
 const JE_INSTANZ = 60;
+const MAX_VERLAUF = 4;        // so viele frühere Nachrichten gehen beim Hotel mit
 
 /* Wissensdatei einmal je Instanz laden. Kommentare darin sind Hinweise für
    Menschen, das Modell bekommt sie nicht. Der Text bleibt bei jeder Anfrage
    derselbe, nur dann greift der Zwischenspeicher der API. */
-function ladeWissen() {
-  const orte = [path.join(__dirname, "_wissen.md"), path.join(process.cwd(), "api", "_wissen.md")];
+function ladeWissen(datei) {
+  const orte = [path.join(__dirname, datei), path.join(process.cwd(), "api", datei)];
   for (const ort of orte) {
     try {
       return fs.readFileSync(ort, "utf8")
@@ -81,13 +87,13 @@ function ladeWissen() {
         .trim();
     } catch { /* nächsten Ort versuchen */ }
   }
-  console.error("Wissensdatei api/_wissen.md nicht gefunden.");
+  console.error("Wissensdatei api/" + datei + " nicht gefunden.");
   return "";
 }
-const WISSEN = ladeWissen();
 /* Stand der Wissensdatei. Jede Änderung am Text ergibt einen neuen Hash, und
    gespeicherte Antworten zum alten Stand werden nicht mehr ausgeliefert. */
-const WISSEN_HASH = crypto.createHash("sha256").update(WISSEN).digest("hex").slice(0, 16);
+const mitHash = (text) => ({ text, hash: crypto.createHash("sha256").update(text).digest("hex").slice(0, 16) });
+const WISSEN = { webgipfel: mitHash(ladeWissen("_wissen.md")), hotel: mitHash(ladeWissen("_hotel.md")) };
 
 /* =====================================================================
    Supabase: Zwischenspeicher und Protokoll
@@ -157,12 +163,12 @@ function normalisiere(frage) {
 }
 
 /* Gespeicherte Antwort zu dieser Frage, Sprache und diesem Stand der Wissensdatei. */
-async function sucheAntwort(sprache, normalisiert) {
+async function sucheAntwort(sprache, normalisiert, hash) {
   const q = new URLSearchParams({
     select: "id,antwort,gefragt",
     sprache: "eq." + sprache,
     frage_normalisiert: "eq." + normalisiert,
-    wissen_hash: "eq." + WISSEN_HASH,
+    wissen_hash: "eq." + hash,
     limit: "1",
   });
   const zeilen = await supabase("antworten?" + q);
@@ -172,10 +178,10 @@ async function sucheAntwort(sprache, normalisiert) {
 /* Neue Antwort ablegen. Kommt dieselbe Frage gleichzeitig zweimal an, gewinnt die
    erste Zeile, die zweite wird zusammengeführt (merge-duplicates), es gibt also nie
    einen Fehler wegen doppelter Schlüssel. Gibt die Zeile mit id zurück. */
-async function speichereAntwort(eintrag) {
+async function speichereAntwort(eintrag, hash) {
   const zeilen = await supabase("antworten?on_conflict=sprache,frage_normalisiert,wissen_hash", {
     methode: "POST",
-    koerper: { ...eintrag, wissen_hash: WISSEN_HASH },
+    koerper: { ...eintrag, wissen_hash: hash },
     prefer: "resolution=merge-duplicates,return=representation",
   });
   return Array.isArray(zeilen) && zeilen[0] ? zeilen[0] : null;
@@ -185,8 +191,8 @@ const zaehleTreffer = (antwortId) =>
   supabase("rpc/antwort_gefragt", { methode: "POST", koerper: { antwort_id: antwortId } });
 
 /* Eine Zeile je Anfrage im Protokoll: auch Treffer aus dem Cache und Fehler. */
-const protokolliereAnfrage = (eintrag) =>
-  supabase("anfragen", { methode: "POST", koerper: { ...eintrag, wissen_hash: WISSEN_HASH }, prefer: "return=minimal" });
+const protokolliereAnfrage = (eintrag, hash) =>
+  supabase("anfragen", { methode: "POST", koerper: { ...eintrag, wissen_hash: hash }, prefer: "return=minimal" });
 
 /* Eine gespeicherte Antwort geht in kleinen Stücken hinaus, damit sie im Chat-Fenster
    genauso erscheint wie eine frische Antwort von Claude, nur schneller. */
@@ -208,11 +214,11 @@ const verbindung = () => claude || (claude = new Anthropic({ apiKey: schluessel(
 const zugriffe = new Map();  // Besucher -> Zeitpunkte seiner Fragen
 let alleZugriffe = [];       // Zeitpunkte aller Fragen dieser Instanz
 
-function zuViele(besucher, jetzt) {
+function zuViele(besucher, jetzt, grenze) {
   const ab = jetzt - FENSTER_MS;
   alleZugriffe = alleZugriffe.filter((t) => t > ab);
   const eigene = (zugriffe.get(besucher) || []).filter((t) => t > ab);
-  if (alleZugriffe.length >= JE_INSTANZ || eigene.length >= JE_BESUCHER) {
+  if (alleZugriffe.length >= JE_INSTANZ || eigene.length >= grenze) {
     zugriffe.set(besucher, eigene);
     return true;
   }
@@ -316,27 +322,35 @@ module.exports = async function handler(req, res) {
   const sprachCode = daten.sprache === "en" ? "en" : "de";
   const sprache = sprachCode === "en" ? "Englisch" : "Deutsch";
 
+  const hotel = daten.ort === "hotel";
+  const wissen = hotel ? WISSEN.hotel : WISSEN.webgipfel;
+  // Der Verlauf kommt aus dem Browser und wird behandelt wie jede andere Eingabe.
+  const verlauf = (hotel && Array.isArray(daten.verlauf) ? daten.verlauf : [])
+    .slice(-MAX_VERLAUF)
+    .map((v) => ({ frage: saeubere(v && v.frage), antwort: saeubere(v && v.antwort) }))
+    .filter((v) => v.frage && v.antwort);
+
   const start = Date.now();
-  if (zuViele(besucherVon(req), start)) return lehneAb(res, 429, "limit");
+  if (zuViele((hotel ? "hotel " : "") + besucherVon(req), start, hotel ? JE_BESUCHER_HOTEL : JE_BESUCHER)) return lehneAb(res, 429, "limit");
 
   /* Zwischenspeicher: Dieselbe Frage in derselben Sprache zum selben Stand der
      Wissensdatei wird aus Supabase beantwortet, ohne Anfrage an Claude. Die
      Protokollzeile wird vor dem Ende abgewartet, weil die Funktion nach dem
      Abschluss der Antwort eingefroren werden kann. */
   const normalisiert = normalisiere(frage);
-  const gespeichert = await sucheAntwort(sprachCode, normalisiert);
+  const gespeichert = verlauf.length ? null : await sucheAntwort(sprachCode, normalisiert, wissen.hash);
   if (gespeichert) {
     await liefereStueckweise(gespeichert.antwort, schreibe);
     await Promise.all([
       zaehleTreffer(gespeichert.id),
-      protokolliereAnfrage({ sprache: sprachCode, frage, antwort: gespeichert.antwort, aus_cache: true, antwort_id: gespeichert.id, dauer_ms: Date.now() - start }),
+      protokolliereAnfrage({ sprache: sprachCode, frage, antwort: gespeichert.antwort, aus_cache: true, antwort_id: gespeichert.id, dauer_ms: Date.now() - start }, wissen.hash),
     ]);
     console.log("Assistent:", JSON.stringify({ cache: "treffer", gefragt: (gespeichert.gefragt || 0) + 1 }));
     schreibe({ ende: true });
     return res.end();
   }
 
-  if (!schluessel() || !WISSEN) {
+  if (!schluessel() || !wissen.text) {
     // Der Grund sagt nur, WAS fehlt, nie einen Wert. Er steht auch im Vercel-Log.
     const grund = !schluessel() ? "schluessel-fehlt" : "wissen-fehlt";
     console.error("Assistent nicht bereit:", grund);
@@ -348,8 +362,11 @@ module.exports = async function handler(req, res) {
     max_tokens: MAX_TOKENS,
     output_config: { effort: AUFWAND },
     // Wissensdatei unverändert vorn und zwischengespeichert, die Frage hinten.
-    system: [{ type: "text", text: WISSEN, cache_control: { type: "ephemeral" } }],
-    messages: [{
+    system: [{ type: "text", text: wissen.text, cache_control: { type: "ephemeral" } }],
+    messages: [...verlauf.flatMap((v) => [
+      { role: "user", content: "<frage>\n" + v.frage + "\n</frage>" },
+      { role: "assistant", content: v.antwort },
+    ]), {
       role: "user",
       content: "Sprachfassung der Seite: " + sprache + "\n\n<frage>\n" + frage + "\n</frage>",
     }],
@@ -391,19 +408,19 @@ module.exports = async function handler(req, res) {
     const eintrag = { sprache: sprachCode, frage, antwort: zeichen ? text : null, aus_cache: false, modell: nachricht.model, dauer_ms: Date.now() - start };
     if (nachricht.stop_reason === "refusal") {
       schreibe({ fehler: "abgelehnt" });
-      await protokolliereAnfrage({ ...eintrag, antwort: null, fehler: "abgelehnt" });
+      await protokolliereAnfrage({ ...eintrag, antwort: null, fehler: "abgelehnt" }, wissen.hash);
     } else if (!zeichen) {
       schreibe({ fehler: "technik" });
-      await protokolliereAnfrage({ ...eintrag, fehler: "technik" });
+      await protokolliereAnfrage({ ...eintrag, fehler: "technik" }, wissen.hash);
     } else {
       // Nur vollständige Antworten werden zum Zwischenspeicher. Eine am Deckel
       // (max_tokens) abgeschnittene Antwort soll kein zweites Mal ausgeliefert werden.
       let antwortId = null;
-      if (nachricht.stop_reason === "end_turn") {
-        const zeile = await speichereAntwort({ sprache: sprachCode, frage_normalisiert: normalisiert, frage, antwort: text, modell: nachricht.model });
+      if (nachricht.stop_reason === "end_turn" && !verlauf.length) {
+        const zeile = await speichereAntwort({ sprache: sprachCode, frage_normalisiert: normalisiert, frage, antwort: text, modell: nachricht.model }, wissen.hash);
         antwortId = zeile ? zeile.id : null;
       }
-      await protokolliereAnfrage({ ...eintrag, antwort_id: antwortId });
+      await protokolliereAnfrage({ ...eintrag, antwort_id: antwortId }, wissen.hash);
       schreibe({ ende: true });
     }
     return res.end();
@@ -434,7 +451,7 @@ module.exports = async function handler(req, res) {
       console.error("Assistent, unerwarteter Fehler:", e && e.message);
     }
 
-    await protokolliereAnfrage({ sprache: sprachCode, frage, antwort: zeichen ? text : null, aus_cache: false, fehler: fehler + ":" + grund, dauer_ms: Date.now() - start });
+    await protokolliereAnfrage({ sprache: sprachCode, frage, antwort: zeichen ? text : null, aus_cache: false, fehler: fehler + ":" + grund, dauer_ms: Date.now() - start }, wissen.hash);
     if (begonnen) {
       schreibe({ fehler, grund });
       return res.end();

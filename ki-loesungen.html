@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KI-Lösungen – webgipfel</title>
-<meta name="description" content="KI-Lösungen aus München: KI-Assistent für Ihre Website, Automatisierungen im Hintergrund und KI-Beratung für Ihren Betrieb.">
+<title>KI-Assistenten für Ihre Website | webgipfel</title>
+<meta name="description" content="Ein KI-Assistent beantwortet nachts Fragen, versteht viele Sprachen und nimmt Anfragen auf. Probieren Sie ihn hier als Gast aus.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
+<link rel="stylesheet" href="assets/nacht.css?v=1">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("nw-bewegt");</script>
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/ki-loesungen">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="webgipfel">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://www.webgipfel.com/ki-loesungen">
-  <meta property="og:title" content="KI-Lösungen – webgipfel">
-  <meta property="og:description" content="KI-Lösungen aus München: KI-Assistent für Ihre Website, Automatisierungen im Hintergrund und KI-Beratung für Ihren Betrieb.">
+  <meta property="og:title" content="KI-Assistenten für Ihre Website | webgipfel">
+  <meta property="og:description" content="Ein KI-Assistent beantwortet nachts Fragen, versteht viele Sprachen und nimmt Anfragen auf. Probieren Sie ihn hier als Gast aus.">
   <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ki-loesungen">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ki-loesungen">
+  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ki-loesungen">
   <!-- /Teilen-Vorschau -->
 <!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
 <link rel="stylesheet" href="assets/einheit.css?v=4">
@@ -66,7 +72,7 @@
     <a href="assistent.html">KI-Assistent</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
-    <a class="mobile-menu__lang" href="en/webdesign.html" hreflang="en" lang="en"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>English</a>
+    <a class="mobile-menu__lang" href="en/ki-loesungen.html" hreflang="en" lang="en"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>English</a>
   </nav>
 </div>
 
@@ -89,49 +95,101 @@
   </div>
 </dialog>
 
-<main id="top" tabindex="-1">
-  <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
-       Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
-  <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <div class="eyebrow" data-split>KI-Lösungen</div>
-    <h1 data-split data-split-delay="120">
-      <span class="line">KI, die im Alltag</span>
-      <span class="line">Arbeit abnimmt.</span>
-    </h1>
-  </section>
-  <!-- ===================== ÜBERBLICK ===================== -->
-  <section class="ld-overview wrap">
-    <h2 class="lp-title" data-split>Überblick</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <div class="ld-cols">
-      <div class="ld-cols__label">Unser Angebot</div>
-      <div class="ld-cols__text"><p class="fade-up">Wir setzen KI dort ein, wo sie Ihrem Betrieb Arbeit abnimmt: als Assistent auf Ihrer Website, als Automatisierung im Hintergrund oder in einer Beratung, die zeigt, wo sich KI bei Ihnen lohnt.</p></div>
-    </div>
-  </section>
-  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
-  <section class="wrap">
-    <div class="ld-dark">
-      <div class="wrap">
-        <h2 class="lp-title" data-split>Das bekommen Sie</h2>
-        <div class="ld-grid">
-          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">KI-Assistent auf der Website</h3><p class="ld-card__text">Beantwortet die Fragen Ihrer Besucher, so wie der <a class="link" href="assistent.html">Assistent auf dieser Seite</a>.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">Automatisierungen</h3><p class="ld-card__text">Anfragen vorsortieren, Antworten vorbereiten, Termine koordinieren.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">KI-Beratung</h3><p class="ld-card__text">Wir zeigen Ihnen, wo KI in Ihrem Betrieb Zeit spart.</p></div></div>
+<main id="top" tabindex="-1" class="nw">
+  <!-- Die Nachtschicht: Konzept und Entscheidungen in 06_Dokumentation/ki-assistenten-informationsarchitektur.md.
+       Szenen liegen übereinander, assets/nacht.js wechselt sie beim Scrollen. Ohne Bewegung stehen sie untereinander. -->
+  <section class="nw-nacht" data-nacht aria-label="Eine Nacht mit dem KI-Assistenten eines erfundenen Berghotels">
+    <div class="nw-buehne">
+      <article class="nw-szene nw-szene--start ist-da hinter" data-zeit="18:00">
+        <picture class="nw-bild" style="--ort:30% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" srcset="assets/nacht/abend-hoch.webp"><img srcset="assets/nacht/abend-1600.webp 1600w, assets/nacht/abend-2560.webp 2560w, assets/nacht/abend-3840.webp 3840w" sizes="max(100vw, 150vh)" alt="" fetchpriority=high decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-platz"></div>
+          <div class="nw-text"><p class="nw-marke">KI-Assistenten für Ihre Website</p><h1 class="nw-gross">Feierabend.<br>Für Sie.</h1><p>Ihr KI-Assistent übernimmt die Nacht.</p></div>
         </div>
-      </div>
+      </article>
+      <article class="nw-szene" data-zeit="22:14">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/haus-hoch.webp"><img data-srcset="assets/nacht/haus-1600.webp 1600w, assets/nacht/haus-2560.webp 2560w, assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">22:14</p><h2>Er antwortet sofort.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>KI-Assistent, erfundenes Beispiel</small></div><div class="nw-log"><p class="nw-frage">Dürfen wir unseren Hund mitbringen?</p><div class="nw-antwort"><p>Sehr gern. Napf und Decke liegen im Zimmer, und beim Frühstück hat er einen Platz am Kamin.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene nw-szene--seite" data-zeit="23:40">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/haus-hoch.webp"><img data-srcset="assets/nacht/haus-1600.webp 1600w, assets/nacht/haus-2560.webp 2560w, assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">23:40</p><h2>Er baut die Seite um.</h2></div>
+          <div class="nw-rechts"><div class="nw-seite" aria-hidden="true"><div class="nw-seite__leiste"><b>Sternschlaf</b><span><i style=font-style:normal>Zimmer</i><i style=font-style:normal>Frühstück</i><i style=font-style:normal>Sauna</i></span></div><div class="nw-flaeche"><div class="nw-kachel nw-kachel--aussicht"><img data-src="assets/nacht/aussicht.webp" alt="" decoding="async"><p>Schlafen unter Sternen.</p></div><div class="nw-kachel nw-kachel--zwei"><img data-src="assets/nacht/zimmer-zwei.webp" alt="" decoding="async"></div><div class="nw-kachel nw-kachel--frueh"><img data-src="assets/nacht/fruehstueck.webp" alt="" decoding="async"></div><div class="nw-kachel nw-kachel--familie"><img data-src="assets/nacht/zimmer-familie.webp" alt="" decoding="async"><p>Platz für vier.<small>Mit Schlafsofa. Kinderbett und Hochstuhl kostenlos.</small></p></div></div></div><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>KI-Assistent, erfundenes Beispiel</small></div><div class="nw-log"><p class="nw-frage">Wir kommen mit zwei Kindern.</p><div class="nw-antwort"><p>Wie schön! Dann zeige ich Ihnen gleich unser Familienzimmer.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="01:37">
+        <picture class="nw-bild" style="--ort:45% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/sterne-hoch.webp"><img data-srcset="assets/nacht/sterne-1600.webp 1600w, assets/nacht/sterne-2560.webp 2560w, assets/nacht/sterne-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">01:37</p><h2>Er spricht viele Sprachen.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>KI-Assistent, erfundenes Beispiel</small></div><div class="nw-log"><div class="nw-frage nw-frage--ton" lang="en"><div class="nw-ton" aria-hidden="true"><i style="--h:30;--n:0"></i><i style="--h:55;--n:1"></i><i style="--h:85;--n:2"></i><i style="--h:60;--n:3"></i><i style="--h:95;--n:4"></i><i style="--h:45;--n:5"></i><i style="--h:70;--n:6"></i><i style="--h:100;--n:7"></i><i style="--h:62;--n:8"></i><i style="--h:38;--n:9"></i><i style="--h:80;--n:10"></i><i style="--h:92;--n:11"></i><i style="--h:50;--n:12"></i><i style="--h:72;--n:13"></i><i style="--h:40;--n:14"></i><i style="--h:88;--n:15"></i><i style="--h:66;--n:16"></i><i style="--h:30;--n:17"></i><i style="--h:58;--n:18"></i><i style="--h:90;--n:19"></i><i style="--h:48;--n:20"></i><i style="--h:75;--n:21"></i><i style="--h:35;--n:22"></i><i style="--h:60;--n:23"></i><i style="--h:25;--n:24"></i></div><p>Hi, our flight was late. We’ll be there around two. Can we still get in?</p></div><div class="nw-antwort" lang="en"><p>Of course. The front door opens with your code, and your room is already warm.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="03:05">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/fenster-hoch.webp"><img data-srcset="assets/nacht/fenster-1600.webp 1600w, assets/nacht/fenster-2560.webp 2560w, assets/nacht/fenster-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">03:05</p><h2>Er versteht Fotos.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>KI-Assistent, erfundenes Beispiel</small></div><div class="nw-log"><div class="nw-frage nw-frage--bild"><img data-src="assets/nacht/regler.webp" alt="Foto eines Raumreglers mit Drehrad an der Wand" decoding="async"><p>Mir ist kalt. Was muss ich hier drehen?</p></div><div class="nw-antwort"><p>Das Rad nach rechts, auf etwa 23. In zwanzig Minuten ist es angenehm warm.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="05:20">
+        <picture class="nw-bild" style="--ort:50% 60%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/daemmerung-hoch.webp"><img data-srcset="assets/nacht/daemmerung-1600.webp 1600w, assets/nacht/daemmerung-2560.webp 2560w, assets/nacht/daemmerung-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">05:20</p><h2>Er notiert alles Wichtige.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>KI-Assistent, erfundenes Beispiel</small></div><div class="nw-log"><p class="nw-frage">Zwei Nächte im Februar, zu viert. Geht das?</p><div class="nw-antwort"><p>An welchem Tag möchten Sie anreisen?</p></div><p class="nw-frage">Am 12. Rufen Sie mich bitte an: 0151&nbsp;•••&nbsp;••••</p><div class="nw-antwort"><p>Notiert. Das Team meldet sich um 9 Uhr bei Ihnen.</p></div></div><div class="nw-termin"><b>9:00</b>Rückruf Familie Berger<span>12. bis 14. Februar, 4 Personen</span></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene nw-szene--morgen" data-zeit="07:00">
+        <picture class="nw-bild" style="--ort:55% 60%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/morgen-hoch.webp"><img data-srcset="assets/nacht/morgen-1600.webp 1600w, assets/nacht/morgen-2560.webp 2560w, assets/nacht/morgen-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">07:00</p><h2 class="nw-titel">Guten Morgen.<br>Alles erledigt.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-zettel"><b>Aus der Nacht</b><ul><li>Fragen beantwortet<span>4</span></li><li>Neue Anfrage<span>12. bis 14. Februar</span></li><li>Rückruf<span>9:00 Uhr</span></li></ul></div></div>
+        </div>
+      </article>
+      <div class="nw-uhr" aria-hidden="true"><div class="wrap" data-uhr>18:00</div></div>
+      <canvas class="nw-gipfel" data-gipfel="nacht" width="2" height="2" aria-hidden="true"></canvas>
     </div>
   </section>
+
+  <!-- Echte KI als Assistent des erfundenen Hotels: /api/frage mit ort "hotel", Wissen in api/_hotel.md -->
+  <section class="nw-gast" data-gast>
+    <div class="wrap">
+      <canvas class="nw-gipfel" data-gipfel="gast" width="2" height="2" aria-hidden="true"></canvas>
+      <h2 class="nw-titel">Jetzt sind Sie der Gast.</h2>
+      <div class="nw-gast__log" role="log" aria-label="Gespräch mit dem KI-Assistenten" tabindex="0" hidden></div>
+      <form novalidate>
+        <input name="frage" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" aria-label="Ihre Frage an das Berghotel Sternschlaf" placeholder="Fragen Sie das Hotel etwas">
+        <label class="nw-gast__falle" aria-hidden="true">Bitte leer lassen<input name="webseite" type="text" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" aria-label="Frage senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="nw-ideen"><button type="button" data-vorschlag>Haben Sie eine Sauna?</button><button type="button" data-vorschlag>Kann ich spät anreisen?</button><button type="button" data-vorschlag lang=it>Posso portare il cane?</button></div>
+      <p class="nw-hinweis">Sie schreiben mit einer KI. Sie kann sich irren.</p>
+      <p class="nw-klein">Das Berghotel Sternschlaf ist erfunden, gebucht wird nichts. Bitte keine persönlichen Daten eingeben. <a href="datenschutz.html#ki-assistent">Datenschutz</a></p>
+    </div>
+  </section>
+
+  <section class="nw-mehr">
+    <div class="wrap">
+      <h2 class="nw-titel">Das geht auch.</h2>
+      <dl><div class="fade-up"><dt>Automatisierungen</dt><dd>Anfragen vorsortieren, Antworten vorbereiten, Termine koordinieren.</dd></div><div class="fade-up"><dt>KI-Beratung</dt><dd>Wir zeigen Ihnen, wo KI in Ihrem Betrieb Zeit spart.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="nw-ende">
+    <picture class="nw-bild" style="--ort:60% 70%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/nacht/haus-hoch.webp"><img data-srcset="assets/nacht/haus-1600.webp 1600w, assets/nacht/haus-2560.webp 2560w, assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+    <div class="wrap">
+      <h2 class="nw-gross">Wer arbeitet heute Nacht bei Ihnen?</h2>
+      <a class="btn btn--inverse" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    </div>
+  </section>
+
   <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
   <section class="lp-stage">
     <div class="wrap">
-      <div class="lp-outro">
-        <h2 data-split>
-          <span class="line">Bereit für</span>
-          <span class="line">KI in Ihrem Betrieb?</span>
-        </h2>
-        <p class="body-lg muted-inv fade-up">Erzählen Sie uns von Ihrem Vorhaben – wir melden uns persönlich bei Ihnen.</p>
-        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
-        <div class="ld-more fade-up"><a href="3d.html"><div><span>Weitere Leistung</span>3D</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="werbeanzeigen.html"><div><span>Weitere Leistung</span>Werbeanzeigen</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-      </div>
+      <div class="ld-more fade-up"><a href="webdesign.html"><div><span>Weitere Leistung</span>Webdesign</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="landing-pages.html"><div><span>Weitere Leistung</span>Landing Pages</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
       <footer class="footer">
         <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
         <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
@@ -153,15 +211,7 @@
 
 <script src="assets/consent.js?v=2"></script>
 <script src="assets/site.js?v=202612091"></script>
-<script>
-/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
-const opener = document.querySelector('[data-opener]');
-if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
-const ldIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
-}), { threshold: .2 });
-document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
-</script>
+<script src="assets/nacht.js?v=1" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>

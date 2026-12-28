@@ -6,7 +6,7 @@
   "functions": {
     "api/frage.js": {
       "maxDuration": 30,
-      "includeFiles": "api/_wissen.md"
+      "includeFiles": "api/{_wissen,_hotel}.md"
     },
     "api/anmelden.js": {
       "maxDuration": 10

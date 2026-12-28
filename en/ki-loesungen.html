@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assistants for your website | webgipfel</title>
+<meta name="description" content="An AI assistant answers questions at night, understands many languages and takes enquiries. Try it here as a guest.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#1f5aa6">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=202612091">
+<link rel="stylesheet" href="../assets/menu.css?v=202612241">
+<link rel="stylesheet" href="../assets/leistungen.css?v=6">
+<link rel="stylesheet" href="../assets/nacht.css?v=1">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("nw-bewegt");</script>
+  <!-- Teilen-Vorschau und Canonical -->
+  <link rel="canonical" href="https://www.webgipfel.com/en/ki-loesungen">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.webgipfel.com/en/ki-loesungen">
+  <meta property="og:title" content="AI assistants for your website | webgipfel">
+  <meta property="og:description" content="An AI assistant answers questions at night, understands many languages and takes enquiries. Try it here as a guest.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – web design, landing pages and SEO from Munich">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/ki-loesungen">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/ki-loesungen">
+  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/ki-loesungen">
+  <!-- /Teilen-Vorschau -->
+<!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
+<link rel="stylesheet" href="../assets/einheit.css?v=4">
+</head>
+<body class="nav-menu">
+<a class="skip-link" href="#top">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Home"><img class="logo__bild" src="/assets/marke/logo-hell.svg" alt="" width="152" height="26"></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main navigation">
+    <a href="leistungen.html">Services</a>
+    <a href="index.html#projekte">Projects</a>
+    <a href="about.html">About us</a>
+    <a href="kontakt.html">Contact</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Your project</a>
+    <a class="mobile-menu__lang" href="../ki-loesungen.html" hreflang="de" lang="de"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>Deutsch</a>
+  </nav>
+</div>
+
+<!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
+<dialog class="login" id="login" aria-labelledby="login-title">
+  <div class="login__inner">
+    <button class="login__close" type="button" data-close-login aria-label="Close window"></button>
+    <div>
+      <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+      <h2 class="login__title" id="login-title">Client login</h2>
+      <p class="login__text">Sign in with your credentials to see the current status of your project.</p>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-user">Username</label><input id="login-user" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="login-pass">Password</label><input id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Sign in">Sign in</span></span></button>
+    </form>
+    <p class="login__help">No credentials yet? <a class="link" href="kontakt.html">Write to us</a></p>
+  </div>
+</dialog>
+
+<main id="top" tabindex="-1" class="nw">
+  <!-- Die Nachtschicht: Konzept und Entscheidungen in 06_Dokumentation/ki-assistenten-informationsarchitektur.md.
+       Szenen liegen übereinander, assets/nacht.js wechselt sie beim Scrollen. Ohne Bewegung stehen sie untereinander. -->
+  <section class="nw-nacht" data-nacht aria-label="A night with the AI assistant of an invented mountain hotel">
+    <div class="nw-buehne">
+      <article class="nw-szene nw-szene--start ist-da hinter" data-zeit="18:00">
+        <picture class="nw-bild" style="--ort:30% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" srcset="../assets/nacht/abend-hoch.webp"><img srcset="../assets/nacht/abend-1600.webp 1600w, ../assets/nacht/abend-2560.webp 2560w, ../assets/nacht/abend-3840.webp 3840w" sizes="max(100vw, 150vh)" alt="" fetchpriority=high decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-platz"></div>
+          <div class="nw-text"><p class="nw-marke">AI assistants for your website</p><h1 class="nw-gross">Closing time.<br>For you.</h1><p>Your AI assistant takes the night shift.</p></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="22:14">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/haus-hoch.webp"><img data-srcset="../assets/nacht/haus-1600.webp 1600w, ../assets/nacht/haus-2560.webp 2560w, ../assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">22:14</p><h2>It answers right away.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>AI assistant, invented example</small></div><div class="nw-log"><p class="nw-frage">Can we bring our dog?</p><div class="nw-antwort"><p>With pleasure. A bowl and a blanket are in your room, and at breakfast there’s a spot by the fireplace.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene nw-szene--seite" data-zeit="23:40">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/haus-hoch.webp"><img data-srcset="../assets/nacht/haus-1600.webp 1600w, ../assets/nacht/haus-2560.webp 2560w, ../assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">23:40</p><h2>It rebuilds the page.</h2></div>
+          <div class="nw-rechts"><div class="nw-seite" aria-hidden="true"><div class="nw-seite__leiste"><b>Sternschlaf</b><span><i style=font-style:normal>Rooms</i><i style=font-style:normal>Breakfast</i><i style=font-style:normal>Sauna</i></span></div><div class="nw-flaeche"><div class="nw-kachel nw-kachel--aussicht"><img data-src="../assets/nacht/aussicht.webp" alt="" decoding="async"><p>Sleep under the stars.</p></div><div class="nw-kachel nw-kachel--zwei"><img data-src="../assets/nacht/zimmer-zwei.webp" alt="" decoding="async"></div><div class="nw-kachel nw-kachel--frueh"><img data-src="../assets/nacht/fruehstueck.webp" alt="" decoding="async"></div><div class="nw-kachel nw-kachel--familie"><img data-src="../assets/nacht/zimmer-familie.webp" alt="" decoding="async"><p>Room for four.<small>With a sofa bed. Cot and high chair free of charge.</small></p></div></div></div><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>AI assistant, invented example</small></div><div class="nw-log"><p class="nw-frage">We’re coming with two children.</p><div class="nw-antwort"><p>How lovely! Let me show you our family room.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="01:37">
+        <picture class="nw-bild" style="--ort:45% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/sterne-hoch.webp"><img data-srcset="../assets/nacht/sterne-1600.webp 1600w, ../assets/nacht/sterne-2560.webp 2560w, ../assets/nacht/sterne-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">01:37</p><h2>It speaks many languages.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>AI assistant, invented example</small></div><div class="nw-log"><div class="nw-frage nw-frage--ton" lang="it"><div class="nw-ton" aria-hidden="true"><i style="--h:30;--n:0"></i><i style="--h:55;--n:1"></i><i style="--h:85;--n:2"></i><i style="--h:60;--n:3"></i><i style="--h:95;--n:4"></i><i style="--h:45;--n:5"></i><i style="--h:70;--n:6"></i><i style="--h:100;--n:7"></i><i style="--h:62;--n:8"></i><i style="--h:38;--n:9"></i><i style="--h:80;--n:10"></i><i style="--h:92;--n:11"></i><i style="--h:50;--n:12"></i><i style="--h:72;--n:13"></i><i style="--h:40;--n:14"></i><i style="--h:88;--n:15"></i><i style="--h:66;--n:16"></i><i style="--h:30;--n:17"></i><i style="--h:58;--n:18"></i><i style="--h:90;--n:19"></i><i style="--h:48;--n:20"></i><i style="--h:75;--n:21"></i><i style="--h:35;--n:22"></i><i style="--h:60;--n:23"></i><i style="--h:25;--n:24"></i></div><p>Ciao, il nostro volo era in ritardo. Arriviamo verso le due. Possiamo ancora entrare?</p></div><div class="nw-antwort" lang="it"><p>Certo. La porta si apre con il Suo codice e la camera è già calda.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="03:05">
+        <picture class="nw-bild" style="--ort:60% 50%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/fenster-hoch.webp"><img data-srcset="../assets/nacht/fenster-1600.webp 1600w, ../assets/nacht/fenster-2560.webp 2560w, ../assets/nacht/fenster-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">03:05</p><h2>It understands photos.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>AI assistant, invented example</small></div><div class="nw-log"><div class="nw-frage nw-frage--bild"><img data-src="../assets/nacht/regler.webp" alt="Photo of a room thermostat with a dial on the wall" decoding="async"><p>I’m cold. What do I turn here?</p></div><div class="nw-antwort"><p>Turn the dial to the right, to about 23. It’ll be nice and warm in twenty minutes.</p></div></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene" data-zeit="05:20">
+        <picture class="nw-bild" style="--ort:50% 60%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/daemmerung-hoch.webp"><img data-srcset="../assets/nacht/daemmerung-1600.webp 1600w, ../assets/nacht/daemmerung-2560.webp 2560w, ../assets/nacht/daemmerung-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">05:20</p><h2>It notes what matters.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-chat"><div class="nw-kopf">Berghotel Sternschlaf<small>AI assistant, invented example</small></div><div class="nw-log"><p class="nw-frage">Two nights in February, four of us. Is that possible?</p><div class="nw-antwort"><p>Which day would you like to arrive?</p></div><p class="nw-frage">On the 12th. Please call me: 0151&nbsp;•••&nbsp;••••</p><div class="nw-antwort"><p>Noted. The team will call you at 9 am.</p></div></div><div class="nw-termin"><b>9:00</b>Call back the Berger family<span>12 to 14 February, 4 people</span></div></div></div>
+        </div>
+      </article>
+      <article class="nw-szene nw-szene--morgen" data-zeit="07:00">
+        <picture class="nw-bild" style="--ort:55% 60%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/morgen-hoch.webp"><img data-srcset="../assets/nacht/morgen-1600.webp 1600w, ../assets/nacht/morgen-2560.webp 2560w, ../assets/nacht/morgen-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <div class="wrap">
+          <div class="nw-text"><p class="nw-zeit">07:00</p><h2 class="nw-titel">Good morning.<br>All done.</h2></div>
+          <div class="nw-rechts"><div class="nw-platz"></div><div class="nw-zettel"><b>From the night</b><ul><li>Questions answered<span>4</span></li><li>New enquiry<span>12 to 14 February</span></li><li>Call back<span>9:00 am</span></li></ul></div></div>
+        </div>
+      </article>
+      <div class="nw-uhr" aria-hidden="true"><div class="wrap" data-uhr>18:00</div></div>
+      <canvas class="nw-gipfel" data-gipfel="nacht" width="2" height="2" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- Echte KI als Assistent des erfundenen Hotels: /api/frage mit ort "hotel", Wissen in api/_hotel.md -->
+  <section class="nw-gast" data-gast>
+    <div class="wrap">
+      <canvas class="nw-gipfel" data-gipfel="gast" width="2" height="2" aria-hidden="true"></canvas>
+      <h2 class="nw-titel">Now you’re the guest.</h2>
+      <div class="nw-gast__log" role="log" aria-label="Conversation with the AI assistant" tabindex="0" hidden></div>
+      <form novalidate>
+        <input name="frage" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" aria-label="Your question to Berghotel Sternschlaf" placeholder="Ask the hotel something">
+        <label class="nw-gast__falle" aria-hidden="true">Please leave empty<input name="webseite" type="text" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="nw-ideen"><button type="button" data-vorschlag>Do you have a sauna?</button><button type="button" data-vorschlag>Can I arrive late?</button><button type="button" data-vorschlag lang=it>Posso portare il cane?</button></div>
+      <p class="nw-hinweis">You’re writing with an AI. It can be wrong.</p>
+      <p class="nw-klein">Berghotel Sternschlaf is invented, nothing gets booked. Please don’t enter personal data. <a href="datenschutz.html#ki-assistent">Privacy</a></p>
+    </div>
+  </section>
+
+  <section class="nw-mehr">
+    <div class="wrap">
+      <h2 class="nw-titel">We do this too.</h2>
+      <dl><div class="fade-up"><dt>Automations</dt><dd>Pre-sorting enquiries, preparing replies, coordinating appointments.</dd></div><div class="fade-up"><dt>AI consulting</dt><dd>We show you where AI saves time in your business.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="nw-ende">
+    <picture class="nw-bild" style="--ort:60% 70%" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/nacht/haus-hoch.webp"><img data-srcset="../assets/nacht/haus-1600.webp 1600w, ../assets/nacht/haus-2560.webp 2560w, ../assets/nacht/haus-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+    <div class="wrap">
+      <h2 class="nw-gross">Who’s working for you tonight?</h2>
+      <a class="btn btn--inverse" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
+    </div>
+  </section>
+
+  <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
+  <section class="lp-stage">
+    <div class="wrap">
+      <div class="ld-more fade-up"><a href="webdesign.html"><div><span>Another service</span>Web design</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="landing-pages.html"><div><span>Another service</span>Landing pages</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+      <footer class="footer">
+        <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
+        <div class="footer__pano" data-sky="../assets/footer-lichter.json"><img src="../Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="../Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, ../Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, ../Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustrated panorama of Munich on a winter night with the Siegestor, Friedensengel, New Town Hall, Alter Peter, Frauenkirche, Olympiastadion and Olympiaturm, the Isar and the snow-covered Alps" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="logo logo--footer" href="index.html" aria-label="webgipfel – Home"><img class="logo__bild" src="/assets/marke/logo-dunkel.svg" alt="" width="186" height="32"></a>
+            <p class="footer__claim">Web design, landing pages and SEO from Munich. Two founders, our own code and a direct line – from the first conversation to beyond the launch.</p>
+            <address class="footer__addr">Seitzstraße 23<br>80538 Munich</address>
+          </div>
+          <nav class="footer__col" aria-label="Services"><h2 class="footer__head">Services</h2><a class="roll" href="webdesign.html"><span data-text="Websites">Websites</span></a><a class="roll" href="seo.html"><span data-text="SEO &amp; ads">SEO &amp; ads</span></a><a class="roll" href="ki-loesungen.html"><span data-text="AI assistants">AI assistants</span></a><a class="roll" href="leistungen.html#3d"><span data-text="3D">3D</span></a><a class="roll" href="leistungen.html#logo-inhalte"><span data-text="Logo &amp; content">Logo &amp; content</span></a><a class="roll" href="betreuung.html"><span data-text="Support">Support</span></a><a class="roll" href="leistungen.html"><span data-text="All services">All services</span></a></nav>
+          <nav class="footer__col" aria-label="Agency"><h2 class="footer__head">Agency</h2><a class="roll" href="index.html#projekte"><span data-text="Projects">Projects</span></a><a class="roll" href="about.html"><span data-text="About us">About us</span></a><a class="roll" href="kontakt.html"><span data-text="Contact">Contact</span></a></nav>
+          <div class="footer__col footer__col--contact"><h2 class="footer__head">Contact</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Reply within 24&nbsp;hours</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a></div>
+        </div>
+        <div class="footer__bottom"><span class="footer__legal"><a href="impressum.html">Legal notice</a><a href="datenschutz.html">Privacy policy</a><button class="footer__login" type="button" data-open-login>Client login</button><button class="footer__login" type="button" data-cookie-settings>Cookie settings</button></span><span class="footer__copy">© 2026 webgipfel, Munich</span></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/consent.js?v=2"></script>
+<script src="../assets/site.js?v=202612091"></script>
+<script src="../assets/nacht.js?v=1" defer></script>
+</body>
+</html>

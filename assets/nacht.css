@@ -1,0 +1,133 @@
+/* Leistungsseite „KI-Assistenten“: Die Nachtschicht. Ablauf in nacht.js, Farben und Größen (--e-…) aus einheit.css.
+   Ohne Bewegung (.nw-bewegt fehlt) stehen die Szenen untereinander und alles ist sofort zu sehen. */
+.nw { --nacht: #071b3a; --glas: rgba(6, 20, 46, .58); --kante: rgba(255, 255, 255, .16); --himmel: #9cc4f7; background: var(--nacht); color: #fff; }
+.nw :is(h1, h2, h3, p) { margin: 0; }
+.nw-gross { font-size: var(--e-held); font-weight: 700; line-height: .95; letter-spacing: -.05em; text-wrap: balance; }
+.nw-titel { font-size: var(--e-titel); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.nav-menu:not(.menu-open):has(.nw) .header:not(.is-glass) .logo__bild { content: url("marke/logo-dunkel.svg"); }
+.nav-menu:not(.menu-open):has(.nw) .header:not(.is-glass) .menu-btn__label { color: #fff; }
+
+/* ---- Szene: Foto, Verlauf, Uhrzeit links, Gespräch rechts ---- */
+.nw-szene { position: relative; display: grid; min-height: 100svh; padding: 10rem 0 3.2rem; overflow: hidden; }
+.nw-bild { position: absolute; inset: 0; z-index: -1; background: var(--nacht); } .nw-szene, .nw-ende { isolation: isolate; }
+.nw-bild img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ort, 50% 50%); }
+.nw-bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 27, 58, .5), rgba(7, 27, 58, 0) 26%), linear-gradient(0deg, rgba(5, 18, 42, .82), rgba(5, 18, 42, 0) 62%), rgba(12, 44, 98, .2); }
+.nw-szene .wrap { display: flex; flex-direction: column; gap: 2.4rem; width: 100%; }
+.nw-text { display: grid; align-content: start; gap: 1.2rem; }
+.nw-zeit, .nw-uhr { font-size: var(--e-held); font-weight: 700; line-height: .9; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.nw-text h2:not(.nw-titel) { font-size: 2.6rem; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.nw-rechts { position: relative; margin-top: auto; }
+.nw-platz { width: 9.6rem; height: 9.6rem; margin: 0 0 -3.4rem -1.4rem; }
+
+.nw-szene--start .wrap { justify-content: flex-end; }
+.nw-szene--start .nw-platz { width: min(74vw, 40svh); height: min(74vw, 40svh); margin: auto; }
+.nw-szene--start .nw-text { gap: 2rem; } .nw-szene--start .nw-text > p:last-child { max-width: 20em; font-size: 2rem; line-height: 1.4; }
+.nw .nw-marke { color: var(--himmel); font-size: 1.2rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+/* ---- Chatfenster ---- */
+.nw-chat { position: relative; padding: 1.8rem 1.8rem 2rem; border: 1px solid var(--kante); border-radius: 2.4rem; background: var(--glas); -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25); box-shadow: 0 3rem 8rem rgba(2, 10, 28, .45); }
+.nw-kopf { display: flex; flex-direction: column; min-height: 3.8rem; padding-left: 7.4rem; font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+.nw-kopf small { color: rgba(255, 255, 255, .72); font-size: 1.25rem; font-weight: 400; }
+.nw-log { display: grid; gap: 1.2rem; margin-top: 1.6rem; font-size: 1.6rem; line-height: 1.42; }
+.nw-frage { justify-self: end; max-width: 88%; padding: 1.1rem 1.5rem; border-radius: 1.8rem 1.8rem .5rem 1.8rem; background: #fff; color: var(--e-dunkel); }
+.nw-antwort { position: relative; max-width: 94%; }
+.nw-frage--bild { width: min(100%, 27rem); padding: .6rem .6rem 1.1rem; } .nw-frage--bild img { width: 100%; height: clamp(11rem, 19svh, 17rem); border-radius: 1.3rem; object-fit: cover; } .nw-frage--bild p { padding: .9rem .9rem 0; }
+.nw-ton { display: flex; align-items: center; gap: .32rem; height: 3rem; margin-bottom: .6rem; }
+.nw-ton i { flex: 1; max-width: .42rem; height: calc(var(--h) * 1%); border-radius: 1rem; background: var(--e-blau); }
+.nw-termin { display: grid; grid-template-columns: auto 1fr; gap: 0 1.4rem; align-items: center; margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--kante); font-size: 1.45rem; line-height: 1.35; }
+.nw-termin b { grid-row: span 2; font-size: 2.8rem; letter-spacing: -.04em; } .nw-termin span { color: rgba(255, 255, 255, .75); }
+
+/* ---- 23:40 Uhr: Die Hotelseite baut sich um ---- */
+.nw-seite { position: relative; overflow: hidden; height: clamp(20rem, 34svh, 46rem); border-radius: 1.6rem; background: #f4f1ea; color: #2b241c; box-shadow: 0 3rem 8rem rgba(2, 10, 28, .5); }
+.nw-seite__leiste { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 3.8rem; padding: 0 1.6rem; font-size: 1.15rem; } .nw-seite__leiste b { font-size: 1.5rem; letter-spacing: -.03em; } .nw-seite__leiste span { display: flex; gap: 1.6rem; }
+.nw-kachel { position: absolute; overflow: hidden; border-radius: 1rem; } .nw-kachel img { width: 100%; height: 100%; object-fit: cover; }
+.nw-flaeche { position: absolute; inset: 3.8rem 1rem 1rem; }
+.nw-kachel--aussicht { inset: 0 68% 51% 0; } .nw-kachel--zwei { inset: 51% 68% 0 0; } .nw-kachel--frueh { inset: 0 100% 0 0; opacity: 0; } .nw-kachel--familie { inset: 0 0 0 33.4%; }
+.nw-kachel p { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; color: #fff; font-size: 2.4rem; font-weight: 700; line-height: 1.02; letter-spacing: -.04em; } .nw-kachel p small { display: block; margin-top: .6rem; font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.nw-kachel:has(p)::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(0deg, rgba(24, 16, 8, .78), transparent); } .nw-kachel p { z-index: 1; }
+.nw-kachel--aussicht p { opacity: 0; } .nw-kachel--familie p { top: 1.4rem; bottom: auto; } .nw-kachel--familie:has(p)::after { inset: 0 0 35%; background: linear-gradient(180deg, rgba(24, 16, 8, .74), transparent); }
+.nw-szene--seite .nw-platz { margin-top: -5.4rem; position: relative; z-index: 2; }
+
+/* ---- 7:00 Uhr ---- */
+.nw-szene--morgen { padding-bottom: 7.4rem; color: var(--e-dunkel); }
+.nw-szene--morgen .nw-bild::after { background: linear-gradient(180deg, rgba(240, 246, 252, .94), rgba(240, 246, 252, .5) 34%, rgba(240, 246, 252, 0) 60%); }
+.nw-zettel { padding: 2.4rem 2.2rem 2.2rem; border-radius: .8rem; background: #fff; box-shadow: 0 2.4rem 6rem rgba(20, 30, 50, .28); transform: rotate(-1.6deg); font-size: 1.55rem; line-height: 1.35; }
+.nw-zettel > b { display: block; margin-bottom: 1.2rem; font-size: 2.1rem; letter-spacing: -.03em; }
+.nw-zettel li { display: grid; grid-template-columns: 1fr auto; gap: 1.4rem; padding: 1.1rem 0; border-top: 1px solid var(--e-linie); } .nw-zettel ul { margin: 0; padding: 0; list-style: none; } .nw-zettel li span { color: var(--e-grau); text-align: right; }
+.nw-szene--morgen .nw-platz { position: absolute; right: 1rem; top: -5.4rem; width: 9rem; height: 9rem; margin: 0; z-index: 2; }
+
+/* ---- Der Gipfel ---- */
+.nw-gipfel { display: block; aspect-ratio: 1; opacity: 0; transition: opacity 1.2s; pointer-events: none; } .nw-gipfel.da { opacity: 1; } .nw-gipfel.fehlt { visibility: hidden; }
+.nw-buehne > .nw-gipfel { position: absolute; left: 0; top: 0; z-index: 3; width: min(118vw, 64svh); }
+.nw-buehne > .nw-uhr { display: none; }
+html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not(.nw-bewegt) .nw-buehne > .nw-gipfel { left: 50%; top: 9rem; translate: -50% 0; width: min(110vw, 58svh); } html:not(.nw-bewegt) .nw-szene:not(.nw-szene--start) .nw-platz { height: 0; margin: 0; } html:not(.nw-bewegt) .nw-kopf { padding-left: 0; }
+
+@media (min-width: 900px) {
+  .nw-szene { padding: 12rem 0 5.6rem; }
+  .nw-szene--morgen { padding-bottom: 14rem; } .nw-szene .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 60rem; align-items: end; gap: 6rem; }
+  .nw-szene--start .wrap { grid-template-columns: minmax(0, 1fr) minmax(30rem, 48rem); } .nw-szene--start .nw-platz { order: 2; align-self: center; width: min(100%, 58svh); height: auto; aspect-ratio: 1; }
+  .nw-szene--start .nw-text > p:last-child { font-size: 2.3rem; }
+  .nw-rechts { align-self: center; margin: 0; } .nw-text h2:not(.nw-titel) { font-size: 3.4rem; } .nw-text { gap: 2rem; }
+  .nw-platz { width: 19rem; height: 19rem; margin: 0 0 -8.2rem -6.6rem; }
+  .nw-chat { padding: 2.6rem 3rem 3.2rem; border-radius: 3rem; } .nw-kopf { min-height: 5rem; padding-left: 8.4rem; font-size: 1.9rem; } .nw-kopf small { font-size: 1.5rem; } .nw-log { gap: 1.9rem; margin-top: 2.4rem; font-size: 2.15rem; } .nw-frage { padding: 1.4rem 2rem; border-radius: 2.4rem 2.4rem .6rem 2.4rem; } .nw-frage--bild { width: 36rem; padding: .8rem .8rem 1.4rem; } .nw-frage--bild img { height: 22svh; border-radius: 1.8rem; } .nw-ton { height: 4.4rem; } .nw-ton i { max-width: .6rem; } .nw-termin { font-size: 1.9rem; } .nw-termin b { font-size: 3.8rem; } .nw-zettel { padding: 3.2rem 3.4rem 2.6rem; font-size: 2rem; } .nw-zettel > b { font-size: 2.8rem; } .nw-zettel li { padding: 1.5rem 0; }
+  .nw-szene--seite .wrap { grid-template-columns: minmax(0, 1fr) minmax(52rem, 78rem); gap: 4rem; } .nw-szene--seite .nw-chat { width: 52rem; margin-left: auto; } .nw-szene--seite .nw-platz { margin: -10rem 0 -9rem auto; translate: -39.6rem 0; }
+  .nw-kachel p { font-size: 4rem; } .nw-kachel p small { font-size: 1.7rem; } .nw-seite__leiste { height: 4.8rem; font-size: 1.3rem; } .nw-flaeche { inset: 4.8rem 1.2rem 1.2rem; }
+  .nw-szene--morgen .wrap { align-items: end; } .nw-szene--morgen .nw-rechts { align-self: end; } .nw-szene--morgen .nw-text { align-self: start; padding-top: 3rem; } .nw-szene--morgen .nw-platz { width: 13rem; height: 13rem; top: -9rem; right: -4rem; }
+  .nw-buehne > .nw-gipfel { width: min(66rem, 82svh); }
+}
+@media (min-width: 900px) and (max-width: 1199.98px) { .nw-szene .wrap { grid-template-columns: minmax(0, 1fr) 50rem; gap: 3rem; } .nw-szene--seite .wrap { grid-template-columns: minmax(0, 1fr) 56rem; } .nw-text h2:not(.nw-titel) { font-size: 2.8rem; } }
+
+@media (min-width: 768px) and (max-width: 899.98px) { .nw-szene--morgen { padding-bottom: 12rem; } }
+@media (max-width: 899.98px) and (max-height: 640px) { .nw-szene { padding-bottom: 1.4rem; } .nw-szene--morgen { padding-bottom: 7.4rem; } .nw-chat { padding: 1.3rem 1.6rem 1.4rem; } .nw-log { gap: .8rem; margin-top: 1rem; } .nw-termin { margin-top: 1rem; padding-top: 1rem; } }
+
+/* ---- Mit Bewegung: feste Bühne, die Szenen liegen übereinander ---- */
+.nw-bewegt .nw-nacht { height: 800svh; }
+.nw-bewegt .nw-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.nw-bewegt .nw-szene { position: absolute; inset: 0; min-height: 0; pointer-events: none; isolation: auto; }
+.nw-bewegt .nw-szene > .nw-bild { z-index: 0; opacity: 0; transition: opacity 1.5s cubic-bezier(.4, 0, .2, 1); } .nw-bewegt .nw-szene.hinter > .nw-bild { opacity: 1; }
+.nw-bewegt .nw-szene > .nw-bild img { transform: scale(calc(1.03 + .014 * var(--p, 0))); }
+.nw-bewegt .nw-szene > .wrap { position: relative; z-index: 2; opacity: 0; transform: translateY(2.4rem); transition: opacity .4s, transform .5s cubic-bezier(.4, 0, .6, 1); }
+.nw-bewegt .nw-szene.ist-da > .wrap { opacity: 1; transform: none; transition: opacity .9s .35s, transform 1.2s .35s cubic-bezier(.16, 1, .3, 1); }
+.nw-bewegt .nw-szene:not(.nw-szene--start) .nw-zeit { visibility: hidden; }
+.nw-bewegt .nw-buehne > .nw-uhr { position: absolute; z-index: 2; display: block; left: 0; right: 0; transition: opacity .6s, color 1.2s; } .nw-bewegt .nw-nacht:has(.nw-szene--start.ist-da) .nw-uhr { opacity: 0; } .nw-bewegt .nw-nacht.ist-morgen .nw-uhr { color: var(--e-dunkel); }
+.nw-bewegt .nw-buehne > .nw-uhr { top: 10rem; }
+@media (min-width: 900px) { .nw-bewegt .nw-buehne > .nw-uhr { top: 14rem; } .nw-bewegt .nw-szene:not(.nw-szene--start) .nw-text { align-self: start; padding-top: 2rem; } }
+.nw-bewegt .nw-log > * { opacity: 0; transform: translateY(1rem); transition: opacity .5s, transform .7s cubic-bezier(.16, 1, .3, 1); } .nw-bewegt .nw-log > :is(.an, .denkt) { opacity: 1; transform: none; }
+.nw-bewegt .nw-antwort p span { opacity: 0; transition: opacity .35s; } .nw-bewegt .nw-antwort p span.an { opacity: 1; }
+.nw-antwort::before, .nw-gast__er.denkt::before { content: ""; position: absolute; left: 0; top: .7rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--himmel); box-shadow: 1.4rem 0 var(--himmel), 2.8rem 0 var(--himmel); opacity: 0; } .nw-antwort.denkt::before, .nw-gast__er.denkt::before { opacity: 1; animation: nw-punkte 1s infinite; }
+@keyframes nw-punkte { 0%, 100% { box-shadow: 1.4rem 0 rgba(156, 196, 247, .3), 2.8rem 0 rgba(156, 196, 247, .3); background: var(--himmel); } 33% { box-shadow: 1.4rem 0 var(--himmel), 2.8rem 0 rgba(156, 196, 247, .3); background: rgba(156, 196, 247, .3); } 66% { box-shadow: 1.4rem 0 rgba(156, 196, 247, .3), 2.8rem 0 var(--himmel); background: rgba(156, 196, 247, .3); } }
+.nw-bewegt .nw-frage--ton.an i { animation: nw-ton .7s calc(var(--n) * -.13s) 3 ease-in-out alternate; } @keyframes nw-ton { from { transform: scaleY(.35); } to { transform: scaleY(1.05); } }
+.nw-bewegt .nw-termin { opacity: 0; transform: translateY(1rem); transition: opacity .7s, transform .9s cubic-bezier(.16, 1, .3, 1); } .nw-bewegt .fertig .nw-termin { opacity: 1; transform: none; }
+/* Hotelseite vor dem Umbau */
+.nw-bewegt .nw-kachel { transition: inset 1.3s cubic-bezier(.6, 0, .15, 1), opacity .8s; } .nw-bewegt .nw-kachel p { transition: opacity .6s .5s; }
+.nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--aussicht { inset: 0 33.4% 0 0; } .nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--aussicht p { opacity: 1; }
+.nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--zwei { inset: 0 0 51% 67.6%; } .nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--frueh { inset: 51% 0 0 67.6%; opacity: 1; }
+.nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--familie { inset: 100% 0 -30% 67.6%; opacity: 0; } .nw-bewegt .nw-szene--seite:not(.antwortet) .nw-kachel--familie p { opacity: 0; transition: none; }
+.nw-bewegt .nw-szene--morgen .nw-zettel { transform: translateY(5rem) rotate(3deg); transition: transform 1.4s .5s cubic-bezier(.16, 1, .3, 1); } .nw-bewegt .nw-szene--morgen.ist-da .nw-zettel { transform: rotate(-1.6deg); }
+
+/* ---- Jetzt sind Sie der Gast ---- */
+.nw-gast { position: relative; z-index: 1; margin-top: -4rem; padding: 7rem 0 13rem; border-radius: 3rem 3rem 0 0; background: radial-gradient(60% 46rem at 50% 14rem, #123a78, transparent), var(--nacht); text-align: center; }
+.nw-gast .nw-gipfel { width: 34rem; margin: -3rem auto -4rem; transition: opacity 1.2s, transform .9s cubic-bezier(.4, 0, .1, 1), margin .9s cubic-bezier(.4, 0, .1, 1); } .nw-gast.spricht .nw-gipfel { transform: scale(.68); margin-block: -8.4rem -8.6rem; }
+.nw-gast__log { display: flex; flex-direction: column; gap: 1.4rem; max-width: 66rem; max-height: min(46svh, 44rem); margin: 3.4rem auto 0; padding: .4rem; overflow-y: auto; overscroll-behavior: contain; font-size: 1.75rem; line-height: 1.45; text-align: left; } .nw-gast__log[hidden] { display: none; }
+.nw-gast__log p { flex: none; overflow-wrap: anywhere; opacity: 0; transform: translateY(.8rem); transition: opacity .4s, transform .6s cubic-bezier(.16, 1, .3, 1); } .nw-gast__log p.an { opacity: 1; transform: none; }
+.nw-gast__ich { align-self: flex-end; max-width: 84%; padding: 1.1rem 1.6rem; border-radius: 1.8rem 1.8rem .5rem 1.8rem; background: #fff; color: var(--e-dunkel); }
+.nw-gast__er { position: relative; max-width: 90%; min-height: 2.4rem; white-space: pre-line; } .nw-gast__er.ist-hinweis { color: var(--himmel); }
+.nw-gast form { display: flex; align-items: center; gap: .8rem; max-width: 66rem; margin: 3.4rem auto 0; padding: .9rem .9rem .9rem 2.2rem; border-radius: 1.8rem; background: #fff; box-shadow: 0 0 0 .6rem rgba(156, 196, 247, .14); transition: box-shadow .4s; } .nw-gast form:focus-within { box-shadow: 0 0 0 .6rem rgba(156, 196, 247, .42); }
+.nw-gast input[name="frage"] { flex: 1; min-width: 0; height: 5.2rem; padding: 0; border: 0; background: none; color: var(--e-dunkel); font: inherit; font-size: 1.8rem; outline: none; } .nw-gast input[name="frage"]::placeholder { color: #5b6472; opacity: 1; }
+.nw-gast form button { flex: none; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; border: 0; border-radius: 1.2rem; background: var(--e-dunkel); color: #fff; cursor: pointer; transition: background .3s, opacity .3s; } .nw-gast form button:disabled { opacity: .45; } .nw-gast form button svg { width: 2.2rem; } @media (hover: hover) { .nw-gast form button:hover { background: var(--e-blau); } } .nw-gast form button:focus-visible { outline: 2px solid var(--e-blau); outline-offset: 3px; }
+.nw-gast__falle { position: absolute; left: -9999px; }
+.nw-ideen { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2.6rem; margin-top: 2rem; } .nw-ideen button { min-height: 4.4rem; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 1.6rem; text-decoration: underline; text-decoration-color: rgba(156, 196, 247, .6); text-underline-offset: .5rem; cursor: pointer; } .nw-ideen button:hover { text-decoration-color: #fff; } .nw-ideen button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: .4rem; }
+.nw-hinweis { margin-top: 2.4rem !important; font-size: 1.5rem; } .nw-klein { margin-top: .6rem !important; color: rgba(255, 255, 255, .74); font-size: 1.3rem; } .nw-klein a { color: inherit; text-decoration: underline; text-underline-offset: .3rem; }
+
+/* ---- Das geht auch ---- */
+.nw-mehr { position: relative; z-index: 1; margin-top: -4rem; padding: 8rem 0 12rem; border-radius: 3rem 3rem 0 0; background: #fff; color: var(--e-dunkel); }
+.nw-mehr dl { margin: 4rem 0 0; } .nw-mehr dl > div { display: grid; gap: .8rem; padding: 2.4rem 0; border-top: 1px solid var(--e-linie); } .nw-mehr dt { font-size: 2.6rem; font-weight: 700; letter-spacing: -.035em; } .nw-mehr dd { margin: 0; color: var(--e-grau); font-size: 1.8rem; line-height: 1.5; }
+
+/* ---- Schluss ---- */
+.nw-ende { position: relative; z-index: 1; display: grid; align-items: start; min-height: 92svh; margin-top: -4rem; padding: 9rem 0 24rem; overflow: hidden; border-radius: 3rem 3rem 0 0; }
+.nw-ende .wrap { width: 100%; } .nw-ende .btn { margin-top: 3.6rem; } .nw-ende .nw-bild::after { background: linear-gradient(180deg, rgba(5, 18, 42, .82), rgba(5, 18, 42, .1) 70%); }
+@media (min-width: 768px) {
+  .nw-gast { padding: 9rem 0 18rem; margin-top: -8rem; } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-gast, .nw-mehr, .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
+  .nw-mehr { margin-top: -8rem; padding: 14rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
+  .nw-ende { min-height: 110svh; margin-top: -8rem; padding: 15rem 0 34rem; } .nw-ende .nw-gross { max-width: 11em; }
+}
