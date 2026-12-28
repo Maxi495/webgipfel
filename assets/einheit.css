@@ -73,3 +73,5 @@ html body .kl-kopf .line:nth-child(n) { margin-left: 0; }
 
 /* lange Adressen in Rechtstexten umbrechen */
 html body .rt a { overflow-wrap: anywhere; }
+/* lange Wörter wie „Verbraucherstreitbeilegung“ passen am Handy sonst nicht in die Zeile */
+html body .rt :is(h1, h2, h3) { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
