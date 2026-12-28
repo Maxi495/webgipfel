@@ -172,7 +172,9 @@
     motive.forEach((b) => b.setAttribute('aria-pressed', b.dataset.marke === id));
     $('name').textContent = m.name;
     $('text').textContent = art === 'logo' ? m.idee : m.text;
-    $('weiter').href = (art === 'logo' ? 'inhalte.html' : 'logo.html') + '?studie=' + id;
+    // Der Umschalter oben nimmt die gewählte Marke mit auf die andere Seite
+    const andere = document.querySelector('.wg-wahl a:not([aria-current])');
+    if (andere) andere.href = (art === 'logo' ? 'inhalte.html' : 'logo.html') + '?studie=' + id;
     $('quelle').textContent = `Foto von ${m.von} auf Unsplash ↗`;
     $('quelle').href = 'https://unsplash.com/photos/' + m.foto;
     if (art === 'logo') start();

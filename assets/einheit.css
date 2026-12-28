@@ -62,10 +62,10 @@ html body .btn:focus-visible { outline: 2px solid var(--ds-focus); outline-offse
 }
 
 /* ---- Alle übrigen Kästen: Auswahl, Vorschläge, Links, Eingabefelder ---- */
-html body :is(.chip span, .chip-l span, .chat__idea, .se-falte__text li, .lp-row__list li, .wg-studie__weiter, .s-stapel__links a, .kl-wahl button, .kl-passt u, .skip-link, .stat__pill) { border-radius: var(--e-ecke); }
+html body :is(.chip span, .chip-l span, .chat__idea, .se-falte__text li, .lp-row__list li, .s-stapel__links a, .kl-wahl button, .kl-passt u, .skip-link, .stat__pill) { border-radius: var(--e-ecke); }
 html body :is(.ask__field, .chat__field, .kl-wahl) { border-radius: 1.6rem; }
 html body :is(.ask__field, .chat__field) .round, html body :is(.ask__field, .chat__field) .round::before { border-radius: 1rem; }
-html body :is(.s-stapel__links a, .wg-studie__weiter, .chip-l span, .chat__idea) { font-size: 1.5rem; font-weight: 500; }
+html body :is(.s-stapel__links a, .chip-l span, .chat__idea) { font-size: 1.5rem; font-weight: 500; }
 html body .wg-studie { --st-blau: #2F5B95; --st-dunkel: #1A2333; --st-grau: #5B6472; }
 
 /* ---- Werbeanzeigen: der Kopf steht jetzt in derselben Größe wie überall ---- */
@@ -75,3 +75,29 @@ html body .kl-kopf .line:nth-child(n) { margin-left: 0; }
 html body .rt a { overflow-wrap: anywhere; }
 /* lange Wörter wie „Verbraucherstreitbeilegung“ passen am Handy sonst nicht in die Zeile */
 html body .rt :is(h1, h2, h3) { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+
+/* ---- Umschalter zwischen den Seiten einer Leistungsgruppe (SEO | Werbeanzeigen), überall an derselben Stelle ---- */
+html body main:has(> .wg-wahl) { position: relative; }
+.wg-wahl { position: absolute; z-index: 5; left: 50%; top: 10rem; transform: translateX(-50%); display: flex; gap: .2rem; width: max-content; max-width: calc(100vw - 2.4rem); padding: .5rem; border: 1px solid var(--e-linie); border-radius: 1.6rem; background: #fff; }
+.wg-wahl a { display: grid; place-items: center; min-height: 4.4rem; padding: 0 2rem; border-radius: 1.1rem; color: var(--e-dunkel); font-size: 1.6rem; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; transition: background .25s, color .25s; }
+html body main .wg-wahl a { text-decoration: none; }
+.wg-wahl a[aria-current] { background: var(--e-dunkel); color: #fff; }
+@media (hover: hover) { .wg-wahl a:not([aria-current]):hover { background: #eef2f7; } }
+.wg-wahl a:focus-visible { outline: 2px solid var(--e-blau); outline-offset: 2px; }
+.kl > .wg-wahl { border-color: rgba(255,255,255,.22); background: rgba(7,27,58,.9); }
+.kl > .wg-wahl a { color: #fff; } .kl > .wg-wahl a[aria-current] { background: #fff; color: var(--e-dunkel); }
+@media (hover: hover) { .kl > .wg-wahl a:not([aria-current]):hover { background: rgba(255,255,255,.16); } }
+.kl > .wg-wahl a:focus-visible { outline-color: #fff; }
+.wg-wahl ~ .se-einstieg { padding-top: 21rem; } .wg-wahl ~ .lp-head { padding-top: 21rem; } .wg-wahl ~ .lp-head.wg-studie { padding-top: 17rem; }
+@media (max-width: 767.98px) {
+  .wg-wahl { top: 8.4rem; } .wg-wahl a { padding: 0 1.4rem; font-size: 1.5rem; }
+  .wg-wahl ~ .se-einstieg, .wg-wahl ~ .lp-head { padding-top: 17.4rem; } .wg-wahl ~ .lp-head.wg-studie { padding-top: 16rem; }
+}
+/* Beim Umschalten blendet die Seite nur über und das Feld gleitet hinüber; hereinschieben bleibt dem Weg von der Startseite */
+@media (prefers-reduced-motion: no-preference) {
+  .wg-wahl a[aria-current] { view-transition-name: wg-wahl; }
+  ::view-transition-new(seo):not(:only-child) { animation: wg-blende .3s ease both; }
+  ::view-transition-old(seo) { animation: none; }
+  ::view-transition-group(wg-wahl) { animation-duration: .35s; }
+}
+@keyframes wg-blende { from { opacity: 0; } }

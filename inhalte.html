@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
-<link rel="stylesheet" href="assets/studie.css?v=4">
+<link rel="stylesheet" href="assets/studie.css?v=5">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/inhalte">
   <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /Teilen-Vorschau -->
 <!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
-<link rel="stylesheet" href="assets/einheit.css?v=2">
+<link rel="stylesheet" href="assets/einheit.css?v=3">
 </head>
 <body class="nav-menu">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
@@ -53,11 +53,11 @@
       <div class="menu-unter" id="menu-leistungen">
         <ul aria-label="Leistungen">
           <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html">Alle Leistungen</a></li>
-          <li><a class="menu-unter__link" href="leistungen.html#websites">Websites</a></li>
-          <li><a class="menu-unter__link" href="leistungen.html#seo-werbung">SEO &amp; Werbung</a></li>
+          <li><a class="menu-unter__link" href="webdesign.html">Websites</a></li>
+          <li><a class="menu-unter__link" href="seo.html">SEO &amp; Werbung</a></li>
           <li><a class="menu-unter__link" href="ki-loesungen.html">KI-Assistenten</a></li>
           <li><a class="menu-unter__link" href="3d.html">3D</a></li>
-          <li><a class="menu-unter__link" href="leistungen.html#logo-inhalte">Logo &amp; Inhalte</a></li>
+          <li><a class="menu-unter__link" href="logo.html">Logo &amp; Inhalte</a></li>
           <li><a class="menu-unter__link" href="betreuung.html">Betreuung</a></li>
         </ul>
       </div>
@@ -91,6 +91,8 @@
 </dialog>
 
 <main id="top" tabindex="-1">
+  <!-- Umschalter zwischen den Seiten einer Leistungsgruppe, Aussehen in assets/einheit.css -->
+  <nav class="wg-wahl" aria-label="Logo und Inhalte"><a href="logo.html">Logo</a><a href="inhalte.html" aria-current="page">Texte, Fotos, Videos</a></nav>
   <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
        Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
   <!-- ===================== KOPF ===================== -->
@@ -99,14 +101,12 @@
   <section class="lp-head wrap wg-studie" data-studie="inhalte">
     <div class="wg-studie__kopf">
       <div>
-        <div class="eyebrow" data-split>Texte, Fotos, Videos</div>
         <h1 data-split data-split-delay="120">
           <span class="line">Inhalte, die</span>
           <span class="line">Ihren Betrieb zeigen.</span>
         </h1>
         <p class="wg-studie__text" data-st="text">Die Qualle leuchtet schon von selbst. Wir greifen ihr Gelb für die Überschrift auf und setzen den Text dorthin, wo das Wasser dunkel bleibt.</p>
         <div class="wg-studie__formate" role="group" aria-label="Format auswählen"><button type="button" data-format-wahl="web" aria-pressed="true">Website</button><button type="button" data-format-wahl="post" aria-pressed="false">Beitrag</button><button type="button" data-format-wahl="story" aria-pressed="false">Story</button></div>
-        <a class="wg-studie__weiter" data-st="weiter" href="logo.html?studie=nuva">Logo<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a>
       </div>
       <div>
         <div class="wg-studie__buehne">
@@ -173,7 +173,7 @@
             <p class="footer__claim">Webdesign, Landing Pages und SEO aus München. Zwei Gründer, eigener Code und ein direkter Draht – vom ersten Gespräch bis nach dem Launch.</p>
             <address class="footer__addr">Seitzstraße 23<br>80538 München</address>
           </div>
-          <nav class="footer__col" aria-label="Leistungen"><h2 class="footer__head">Leistungen</h2><a class="roll" href="leistungen.html#websites"><span data-text="Websites">Websites</span></a><a class="roll" href="leistungen.html#seo-werbung"><span data-text="SEO &amp; Werbung">SEO &amp; Werbung</span></a><a class="roll" href="ki-loesungen.html"><span data-text="KI-Assistenten">KI-Assistenten</span></a><a class="roll" href="3d.html"><span data-text="3D">3D</span></a><a class="roll" href="leistungen.html#logo-inhalte"><span data-text="Logo &amp; Inhalte">Logo &amp; Inhalte</span></a><a class="roll" href="betreuung.html"><span data-text="Betreuung">Betreuung</span></a><a class="roll" href="leistungen.html"><span data-text="Alle Leistungen">Alle Leistungen</span></a></nav>
+          <nav class="footer__col" aria-label="Leistungen"><h2 class="footer__head">Leistungen</h2><a class="roll" href="webdesign.html"><span data-text="Websites">Websites</span></a><a class="roll" href="seo.html"><span data-text="SEO &amp; Werbung">SEO &amp; Werbung</span></a><a class="roll" href="ki-loesungen.html"><span data-text="KI-Assistenten">KI-Assistenten</span></a><a class="roll" href="3d.html"><span data-text="3D">3D</span></a><a class="roll" href="logo.html"><span data-text="Logo &amp; Inhalte">Logo &amp; Inhalte</span></a><a class="roll" href="betreuung.html"><span data-text="Betreuung">Betreuung</span></a><a class="roll" href="leistungen.html"><span data-text="Alle Leistungen">Alle Leistungen</span></a></nav>
           <nav class="footer__col" aria-label="Agentur"><h2 class="footer__head">Agentur</h2><a class="roll" href="index.html#projekte"><span data-text="Projekte">Projekte</span></a><a class="roll" href="about.html"><span data-text="Über uns">Über uns</span></a><a class="roll" href="kontakt.html"><span data-text="Kontakt">Kontakt</span></a></nav>
           <div class="footer__col footer__col--contact"><h2 class="footer__head">Kontakt</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Antwort innerhalb von 24&nbsp;Stunden</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a></div>
         </div>
@@ -194,7 +194,7 @@ const ldIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
 </script>
-<script src="assets/studie.js?v=4" defer></script>
+<script src="assets/studie.js?v=5" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>
