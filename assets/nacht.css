@@ -106,8 +106,12 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 .nw-bewegt .nw-szene--morgen .nw-zettel { transform: translateY(5rem) rotate(3deg); transition: transform 1.4s .5s cubic-bezier(.16, 1, .3, 1); } .nw-bewegt .nw-szene--morgen.ist-da .nw-zettel { transform: rotate(-1.6deg); }
 
 /* ---- Jetzt sind Sie der Gast ---- */
-.nw-gast { position: relative; z-index: 2; margin-top: -1px; padding: 5rem 0 3rem; background: linear-gradient(180deg, var(--morgen) 20%, #fff); text-align: center; }
-.nw-block { margin: 0 -.8rem; padding: 4rem 1.6rem 3.4rem; border-radius: 3rem; background: radial-gradient(70% 46rem at 50% 14rem, #15438a, transparent), var(--nacht); box-shadow: 0 3rem 7rem -2rem rgba(12, 44, 98, .38); }
+.nw-gast { position: relative; z-index: 2; overflow-x: clip; margin-top: -1px; padding: 5rem 0 5rem; background: linear-gradient(180deg, var(--morgen) 20%, #fff); text-align: center; }
+/* Glasrahmen um den Block: Hinter ihm liegt weiches blaues Licht, sonst wäre auf dem hellen Grund kein Glas zu erkennen */
+.nw-gast::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(34% 42% at 12% 34%, rgba(74, 138, 232, .44), transparent), radial-gradient(34% 44% at 90% 58%, rgba(96, 160, 246, .46), transparent), radial-gradient(70% 60% at 50% 50%, rgba(130, 182, 248, .5), transparent); -webkit-mask: linear-gradient(transparent, #000 26%, #000 70%, transparent 97%); mask: linear-gradient(transparent, #000 26%, #000 70%, transparent 97%); pointer-events: none; }
+.nw-block { --rahmen: .9rem; position: relative; }
+.nw-block::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--rahmen) * -1); border-radius: calc(var(--rund) + var(--rahmen)); background: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .08) 26%, rgba(150, 192, 250, .16) 60%, rgba(255, 255, 255, .42)); -webkit-backdrop-filter: blur(12px) saturate(1.8); backdrop-filter: blur(12px) saturate(1.8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), inset .3rem .3rem .6rem -.2rem rgba(255, 255, 255, .95), inset -.3rem -.3rem .8rem -.2rem rgba(70, 130, 220, .3), 0 0 0 1px rgba(47, 91, 149, .14), 0 3rem 6rem -2.4rem rgba(12, 44, 98, .4); }
+.nw-block { margin: 0 -.4rem; padding: 4rem 1.6rem 3.4rem; --rund: 2.8rem; border-radius: var(--rund); background: radial-gradient(70% 46rem at 50% 14rem, #15438a, transparent), var(--nacht); }
 .nw-gast .nw-gipfel { width: 34rem; margin: -3rem auto -4rem; transition: opacity 1.2s, transform .9s cubic-bezier(.4, 0, .1, 1), margin .9s cubic-bezier(.4, 0, .1, 1); } .nw-gast.spricht .nw-gipfel { transform: scale(.68); margin-block: -8.4rem -8.6rem; }
 .nw-gast__log { display: flex; flex-direction: column; gap: 1.4rem; max-width: 66rem; max-height: min(46svh, 44rem); margin: 3.4rem auto 0; padding: .4rem; overflow-y: auto; overscroll-behavior: contain; font-size: 1.75rem; line-height: 1.45; text-align: left; } .nw-gast__log[hidden] { display: none; }
 .nw-gast__log p { flex: none; overflow-wrap: anywhere; opacity: 0; transform: translateY(.8rem); transition: opacity .4s, transform .6s cubic-bezier(.16, 1, .3, 1); } .nw-gast__log p.an { opacity: 1; transform: none; }
@@ -121,14 +125,14 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 .nw-hinweis { margin-top: 2.4rem !important; font-size: 1.5rem; } .nw-klein { margin-top: .6rem !important; color: rgba(255, 255, 255, .74); font-size: 1.3rem; } .nw-klein a { color: inherit; text-decoration: underline; text-underline-offset: .3rem; }
 
 /* ---- Das geht auch ---- */
-.nw-mehr { position: relative; z-index: 1; padding: 6rem 0 12rem; background: #fff; color: var(--e-dunkel); }
+.nw-mehr { position: relative; z-index: 1; padding: 4rem 0 12rem; background: #fff; color: var(--e-dunkel); }
 .nw-mehr dl { margin: 4rem 0 0; } .nw-mehr dl > div { display: grid; gap: .8rem; padding: 2.4rem 0; border-top: 1px solid var(--e-linie); } .nw-mehr dt { font-size: 2.6rem; font-weight: 700; letter-spacing: -.035em; } .nw-mehr dd { margin: 0; color: var(--e-grau); font-size: 1.8rem; line-height: 1.5; }
 
 /* ---- Schluss ---- */
 .nw-ende { position: relative; z-index: 1; display: grid; align-items: start; min-height: 92svh; margin-top: -4rem; padding: 9rem 0 24rem; overflow: hidden; border-radius: 3rem 3rem 0 0; }
 .nw-ende .wrap { width: 100%; } .nw-ende .btn { margin-top: 3.6rem; } .nw-ende .nw-bild::after { background: linear-gradient(180deg, rgba(5, 18, 42, .82), rgba(5, 18, 42, .1) 70%); }
 @media (min-width: 768px) {
-  .nw-gast { padding: 9rem 0 6rem; } .nw-block { max-width: 118rem; margin: 0 auto; padding: 7rem 6rem 6rem; border-radius: var(--ds-radius-panel); } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
-  .nw-mehr { padding: 9rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
+  .nw-gast { padding: 9rem 0 9rem; } .nw-block { --rahmen: 1.8rem; --rund: 6.4rem; max-width: 138rem; margin: 0 auto; padding: 7rem 6rem 6rem; } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
+  .nw-mehr { padding: 6rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
   .nw-ende { min-height: 110svh; margin-top: -8rem; padding: 15rem 0 34rem; } .nw-ende .nw-gross { max-width: 11em; }
 }
