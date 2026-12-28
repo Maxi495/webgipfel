@@ -106,6 +106,39 @@
 .se .echo:not([data-seite="0"]) .echo__zeile { opacity: 0; }
 .se .echo[data-seite="1"] .echo__serie:not(.echo__serie--studio), .se .echo[data-seite="2"] .echo__serie--studio { transform: translateY(-154%); }
 
+/* ---- 3. Trefferliste (Grundform in seo.css): ÉCHO steigt mit jedem Schritt und wird oben zum großen Treffer über drei Plätze ---- */
+.se .se-liste__treffer { --innen: .9rem; --bild: calc(var(--hoehe) * 3 - .5rem - var(--innen) * 2); --klein: .3; }
+.se .se-treffer--ich { overflow: hidden; }
+.se [data-stand="3"] .se-treffer--ich { height: calc(var(--hoehe) * 3 - .5rem); border-radius: 1.4rem; }
+.se-treffer__bild { position: absolute; left: var(--innen); top: 50%; width: calc(var(--bild) * 85 / 56.25); height: var(--bild); overflow: hidden; border-radius: .8rem; transform-origin: 0 50%; transform: translateY(-50%) scale(var(--klein)); }
+[data-stand="3"] .se-treffer__bild { transform: translateY(-50%); }
+.se-treffer__klein { display: flex; align-items: center; gap: 1rem; min-width: 0; margin-left: calc(var(--bild) * 85 / 56.25 * var(--klein) + .2rem); }
+.se-treffer__klein .se-treffer__wer { font-weight: 700; }
+.se-treffer__gross { position: absolute; left: calc(var(--innen) + var(--bild) * 85 / 56.25 + 1.4rem); right: 1.2rem; top: 50%; display: grid; gap: .5rem; white-space: normal; opacity: 0; transform: translateY(-20%); }
+.se-treffer__gross small { font-size: 1.2rem; line-height: 1.2; opacity: .8; }
+.se-treffer__gross strong { font-size: 1.6rem; font-weight: 600; line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
+[data-stand="3"] .se-treffer__klein { opacity: 0; }
+[data-stand="3"] .se-treffer__gross { opacity: 1; transform: translateY(-50%); }
+.se [data-stand="3"] .se-treffer__stand { position: absolute; right: 1rem; top: 1rem; }
+.se .se-liste__suche { max-width: 100%; white-space: nowrap; }
+@media (max-width: 767px) { .se-treffer__gross small { font-size: 1.1rem; } .se [data-stand="3"] .se-treffer__stand { right: .8rem; top: .8rem; } .se [data-stand="3"] .se-treffer__stand em { padding: .3rem .7rem; font-size: 1.1rem; } }
+/* Der große Treffer braucht zwei Plätze mehr, die letzten beiden Zeilen machen dafür frei */
+[data-stand="3"] .se-treffer:nth-child(6), [data-stand="3"] .se-treffer:nth-child(7) { opacity: 0; }
+.se-bewegt .se .se-treffer--ich { transition: transform 1.1s var(--ds-ease-out-expo), height 1.1s var(--ds-ease-out-expo), opacity .6s, background .5s, box-shadow .5s, color .5s; }
+.se-bewegt .se-treffer__bild { transition: transform 1.1s var(--ds-ease-out-expo); }
+.se-bewegt .se-treffer__klein { transition: opacity .25s; }
+.se-bewegt .se-treffer__gross { transition: opacity .4s, transform .9s var(--ds-ease-out-expo); }
+.se-bewegt [data-stand="3"] .se-treffer__gross { transition-delay: .18s; }
+@media (min-width: 900px) {
+  .se .se-liste__treffer { --innen: 1.4rem; --bild: calc(var(--hoehe) * 3 - .8rem - var(--innen) * 2); --klein: .24; }
+  .se [data-stand="3"] .se-treffer--ich { height: calc(var(--hoehe) * 3 - .8rem); border-radius: 2rem; }
+  .se .se-treffer--ich { padding-inline: 1.4rem 2rem; }
+  .se-treffer__klein { gap: 1.4rem; margin-left: calc(var(--bild) * 85 / 56.25 * var(--klein) + 1.4rem); }
+  .se-treffer__gross { left: calc(var(--innen) + var(--bild) * 85 / 56.25 + 2.4rem); right: 2rem; gap: .8rem; }
+  .se-treffer__gross small { font-size: 1.5rem; } .se-treffer__gross strong { font-size: 2.4rem; }
+  .se [data-stand="3"] .se-treffer__stand { right: 1.8rem; top: 1.8rem; }
+}
+
 /* ---- 4a. Zwei Handys, eine Seite ---- */
 .se .se-handy__seite { background: #f6f3eb; }
 .se-mobil { height: 100%; overflow: hidden; background: #f6f3eb; color: #151412; font-size: 1.5cqw; font-weight: 500; line-height: 1.15; text-align: left; }

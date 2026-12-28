@@ -25,14 +25,14 @@
   knoepfe.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
   if (bewegt) { feld.textContent = ''; uhr = setTimeout(() => tippe(begriffe[0]), 900); }
 
-  /* ---- Trefferliste: der eigene Treffer steigt mit jedem Schritt, die anderen machen Platz ---- */
+  /* ---- Trefferliste: ÉCHO steigt mit jedem Schritt und nimmt oben drei Plätze ein, die anderen machen Platz ---- */
   const tafel = $('[data-liste]'), ich = $('.se-treffer--ich'), andere = $$('.se-treffer:not(.se-treffer--ich)'), schritte = $$('.se-schritt');
-  const plaetze = [7, 7, 4, 1];
+  const plaetze = [7, 7, 4, 0];
   const stelle = n => {
     if (tafel.dataset.stand === String(n)) return;
     tafel.dataset.stand = n;
     ich.style.setProperty('--platz', plaetze[n]);
-    andere.forEach((t, i) => t.style.setProperty('--platz', i + (i >= plaetze[n] ? 1 : 0)));
+    andere.forEach((t, i) => t.style.setProperty('--platz', i + (i >= plaetze[n] ? n === 3 ? 3 : 1 : 0)));
     schritte.forEach((s, i) => s.classList.toggle('dran', i + 1 === n));
   };
 
