@@ -140,30 +140,6 @@ html:not(.se-bewegt) .kl-figur { position: absolute; }
 }
 .kl-bringt { padding-top: 4rem; }
 
-/* ============ 5. Echte Beispiele ============ */
-.kl-fall { display: grid; gap: 3rem; margin-top: 4rem; } .kl[data-fuer="ort"] .kl-fall.nur-shop, .kl[data-fuer="shop"] .kl-fall.nur-ort { display: none; }
-.kl-fall__gross strong { display: block; margin-left: -.05em; font-size: 46vw; font-weight: 700; line-height: .76; letter-spacing: -.05em; white-space: nowrap; }
-.kl-fall.nur-shop .kl-fall__gross strong { font-size: 25vw; }
-.kl-fall__gross h3 { max-width: 15em; margin-top: 3rem; font-size: 2.4rem; font-weight: 600; line-height: 1.12; letter-spacing: -.03em; text-transform: none; }
-.kl-fall__bild { align-self: end; margin: 0; } .kl-fall__bild > p { margin-top: 1.6rem; font-size: 1.5rem; opacity: .85; }
-.kl-monate { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: .5rem; height: 26rem; margin: 0; padding: 0; list-style: none; text-align: center; }
-.kl-monate li { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; } .kl-monate li i { grid-row: 1; align-self: end; height: calc(var(--v) / 21 * 100%); background: #fff; }
-.kl-monate li b { grid-row: 2; margin-top: .8rem; font-size: 1.6rem; font-weight: 700; line-height: 1; } .kl-monate li span { margin-top: .4rem; font-size: 1.15rem; opacity: .85; }
-.kl-monate .vorher i { background: rgba(255,255,255,.38); } .kl-monate .dazwischen i { background: rgba(255,255,255,.62); }
-.se-bewegt .kl-monate i { transform-origin: 50% 100%; transition: transform 1s var(--ds-ease-out-expo); transition-delay: calc(var(--i) * 60ms); } .se-bewegt .kl-monate:not(.da) i { transform: scaleY(.02); }
-.kl-euro > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; max-width: 74rem; } .kl-euro i { aspect-ratio: 1; border-radius: 50%; background: #fff; } .kl-euro i.teil { clip-path: inset(0 40% 0 0); }
-.kl-euro > div::before { content: ""; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.38); }
-.se-bewegt .kl-euro i { transition: transform .7s cubic-bezier(.2,1.4,.4,1); transition-delay: calc(.2s + var(--i) * 80ms); } .se-bewegt .kl-euro:not(.da) i { transform: scale(0); }
-.kl-spalten a { color: inherit; } .kl-blau .kl-spalten p { opacity: 1; } .kl-blau .kl-spalten li { grid-template-rows: auto auto; align-content: start; min-height: 0; } .kl-blau .kl-hinweis { opacity: .9; }
-@media (min-width: 900px) {
-  .kl-fall { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 6rem; margin-top: 8rem; } .kl-fall .kl-spalten { grid-column: 1 / -1; margin-top: 9rem; }
-  .kl-fall.nur-shop { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .kl-fall__gross { align-self: end; } .kl-fall__gross strong { font-size: min(60rem, 38vw); } .kl-fall.nur-shop .kl-fall__gross strong { font-size: min(28rem, 17vw); }
-  .kl-fall__gross h3 { margin-top: 5rem; font-size: 3.4rem; } .kl-fall__bild > p { font-size: 1.7rem; }
-  .kl-monate { gap: 1rem; height: 48rem; } .kl-monate li b { font-size: 2.4rem; } .kl-monate li span { font-size: 1.5rem; }
-  .kl-euro > div { gap: 1.6rem; }
-}
-
 /* ============ 6. Rechner ============ */
 .kl-rechner__raster { display: grid; gap: 3.6rem; margin-top: 4rem; }
 .kl-rechner .se-regler { border-top: 1px dashed rgba(255,255,255,.3); }
@@ -214,24 +190,22 @@ html:not(.se-bewegt) .kl-figur { position: absolute; }
 .kl-werke { display: grid; gap: 3.6rem; margin: 4rem 0 0; padding: 0; list-style: none; }
 .kl-werk { position: relative; height: 44rem; overflow: hidden; background: var(--kl-feld); } .kl-werk img { width: 100%; height: 100%; object-fit: cover; }
 .kl-werk strong { position: absolute; left: 2rem; right: 2rem; top: 2rem; font-size: 5rem; font-weight: 700; line-height: .88; letter-spacing: -.055em; text-transform: uppercase; }
-.kl-werke li:last-child img { object-position: 50% 88%; } .kl-werke li:last-child strong { top: auto; bottom: 1.8rem; font-size: min(3rem, 5.9vw); color: #071b3a; white-space: nowrap; }
-.kl-werk__suche { position: absolute; left: 1.6rem; right: 1.6rem; top: 1.6rem; display: flex; align-items: center; gap: 1rem; height: 5.6rem; padding: 0 2rem; border-radius: 99px; background: #fff; color: var(--ds-ink); font-size: 1.9rem; font-weight: 500; } .kl-werk__suche svg { width: 2.2rem; height: 2.2rem; color: var(--kl-blau); }
+.kl-werke li:first-child strong { top: auto; bottom: 2rem; } .kl-werke li:last-child strong { top: auto; bottom: 2rem; max-width: 6em; } .kl-werke li:last-child .kl-werk::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(4,38,74,.55) 45%, rgba(4,28,60,.94)); } .kl-werke li:last-child strong { z-index: 1; }
+.kl-werk__suche { position: absolute; left: 1.6rem; right: 1.6rem; top: 1.6rem; display: flex; align-items: center; gap: 1rem; height: 5.6rem; padding: 0 2rem; border-radius: 99px; background: #fff; color: var(--ds-ink); font-size: 1.9rem; font-weight: 500; } .kl-werk__suche { white-space: nowrap; } @media (min-width: 768px) and (max-width: 1100px) { .kl-werk__suche { height: 4.4rem; gap: .7rem; padding: 0 1.4rem; font-size: 1.5rem; } } .kl-werk__suche svg { width: 2.2rem; height: 2.2rem; color: var(--kl-blau); }
 .kl-werke h3 { margin-top: 1.4rem; font-size: 3rem; line-height: 1; } .kl-werke li > p { margin-top: .5rem; font-size: 1.7rem; color: rgba(255,255,255,.8); }
 .se-bewegt .kl-werk img { transition: transform 1.6s var(--ds-ease-out-expo); } .se-bewegt .kl-werke:not(.da) img { transform: scale(1.25); }
 @media (hover: hover) { .se-bewegt .kl-werke li:hover img { transform: scale(1.05); } }
 @media (min-width: 768px) {
   .kl-sozial__text { font-size: 2.4rem; }
   .kl-werke { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.6rem; margin-top: 8rem; }
-  .kl-werk { height: min(66rem, 50vw); } .kl-werk strong { left: 2.4rem; right: 2.4rem; top: 2.4rem; font-size: min(6rem, 4vw); } .kl-werke li:last-child strong { top: auto; bottom: 2.4rem; font-size: min(5rem, 3vw); }
+  .kl-werk { height: min(66rem, 50vw); } .kl-werk strong { left: 2.4rem; right: 2.4rem; top: 2.4rem; font-size: min(6rem, 4vw); } .kl-werke li:is(:first-child, :last-child) strong { top: auto; bottom: 2.4rem; } .kl-werke li:last-child strong { font-size: min(9rem, 5.6vw); }
   .kl-werke h3 { margin-top: 2rem; font-size: min(4rem, 2.7vw); text-align: right; } .kl-werke li > p { font-size: 1.9rem; text-align: right; }
 }
 
 /* ============ 9. Fragen, 10. Anfrage ============ */
 .kl-fragen { display: grid; gap: 3.6rem; } .kl-fragen .se-falte { border-color: rgba(7,27,58,.3); } .kl-fragen .se-falte:last-child { border-bottom: 1px solid rgba(7,27,58,.3); } .kl-fragen .se-falte summary { padding: 2.4rem 0; font-size: 2.2rem; font-weight: 700; letter-spacing: -.03em; }
-.kl-ende { padding-bottom: 16rem; }
-.kl-ende__karte { display: grid; background: var(--kl-papier); color: var(--ds-ink); } .kl-ende__karte > div { padding: 2.4rem 2rem 3.6rem; } .kl-ende .kl-gross { font-size: min(4.4rem, 11vw); } .kl-ende__karte div > p:not(.kl-marke) { margin: 2.4rem 0 2.8rem; font-size: 1.9rem; line-height: 1.4; }
-.kl-ende__karte .kl-marke { background: var(--kl-blau); color: #fff; } .kl-ende__karte img { width: 100%; height: 26rem; object-fit: cover; }
+.kl-ende { padding: 14rem 0 24rem; } .kl-ende .kl-riesig { font-size: 11.4vw; line-height: .92; } .kl-ende .btn { margin-top: 3.6rem; } /* nur Satz und Knopf, der 3D-Zeiger zeigt auf den Knopf */
 @media (min-width: 900px) {
   .kl-fragen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6rem; } .kl-fragen .kl-gross { position: sticky; top: 14rem; align-self: start; font-size: min(9rem, 6vw); } .kl-fragen .se-falte summary { padding: 3.2rem 0; font-size: 3.4rem; } .kl-fragen .se-falte__text { font-size: 2.2rem; }
-  .kl-ende { padding-bottom: 28rem; } .kl-ende__karte { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 60rem; } .kl-ende__karte > div { display: flex; flex-direction: column; align-items: flex-start; padding: 4rem; } .kl-ende .kl-gross { font-size: min(8.4rem, 5.6vw); } .kl-ende__karte div > p:not(.kl-marke) { max-width: 26em; margin: auto 0 3rem; padding-top: 5rem; font-size: 2.2rem; } .kl-ende__karte img { height: 100%; }
+  .kl-ende { padding: 24rem 0 34rem; } .kl-ende .kl-riesig { font-size: min(17rem, 10.4vw); } .kl-ende .btn { margin-top: 6rem; }
 }

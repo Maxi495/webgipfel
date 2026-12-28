@@ -5,7 +5,7 @@
   const seite = $('.kl'), buehne = $('[data-buehne]'), feld = $('[data-tippen]');
 
   /* ---- Suche: tippen, normale Treffer erscheinen, dann springt die Anzeige darüber ---- */
-  const BEGRIFF = { ort: T('badsanierung münchen', 'new bathroom munich'), shop: T('festes shampoo', 'solid shampoo') };
+  const BEGRIFF = { ort: T('burger münchen', 'burger munich'), shop: T('scharfe soße', 'hot sauce') };
   let uhr;
   const suche = (art, vorlauf) => {
     clearTimeout(uhr);
@@ -87,7 +87,7 @@
 
   /* ---- Einmal hereinkommen ---- */
   const einmal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); einmal.unobserve(e.target); } }), { threshold: .35 });
-  $$('[data-monate], [data-euro], [data-kreise], .kl-werke').forEach(e => einmal.observe(e));
+  $$('[data-kreise], .kl-werke').forEach(e => einmal.observe(e));
   if (bewegt) { suche('ort', 1e9); new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); suche(seite.dataset.fuer, 300); } }, { threshold: .45 }).observe(buehne); }
   rechne();
 
