@@ -120,3 +120,17 @@ body:has(> .kl) > .header { pointer-events: none; } body:has(> .kl) > .header :i
 .wg-gewechselt :is(.header, .se-duett) { animation: none; }
 .wg-gewechselt .lp-video { transition: none; opacity: 1; translate: none; clip-path: inset(0 0 0 0 round var(--ds-radius-md)); }
 .wg-gewechselt .kl-figur { transition-duration: .4s; }
+
+/* ---- Kästen und Bilder: eine Rundung auf allen Seiten (29.12.2026) ----
+   2,4rem wie bei den Karten der Websites-Seite. Ausgenommen sind die Flächen über die volle Breite (Fußbereich),
+   die Stapelkarten der Startseite (außen 4,8rem = 2,4rem Ecke + 2,4rem Innenrand), die eine große Ecke bei SEO
+   und der Glasrahmen des KI-Assistenten. */
+:root { --e-kasten: 2.4rem; }
+html body .pf { --rund: var(--e-kasten); }
+html body .s-projekte .s-kachel { --r: var(--e-kasten); }
+html body :is(.lp-video, .kl-werk, .wg-studie__buehne, .nw-chat, .cf.se-form, .ld-dark) { border-radius: var(--e-kasten); }
+html body .kl-tun__bild { border-radius: 1.6rem; }
+html body .wg-studie__text { font-weight: 400; color: var(--e-grau); }
+/* Logo und Inhalte: Der blaue Kasten stößt sonst an den gleich blauen Fußbereich und wirkt wie eine Stufe */
+html body .ld-dark { margin-bottom: 11rem; }
+@media (min-width: 768px) { html body .ld-dark { margin-bottom: 21rem; } }
