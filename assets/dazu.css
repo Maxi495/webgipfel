@@ -13,6 +13,15 @@
 
 .dz-liste dl { margin-top: 3.4rem; } .dz-liste dl > div { display: grid; gap: 1rem; padding: 2.8rem 0; border-top: 1px solid var(--e-linie); } .dz-liste dt { font-size: 2.8rem; font-weight: 700; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
 
+
+
+/* Karten wie bei den Leistungen auf der ersten Startseite: Aussehen und Ablauf stehen als .svc in site.css und site.js */
+.dz-karten .svc { margin-top: 3.4rem; } .dz-karten .svc__title { font-weight: 700; letter-spacing: -.04em; } .dz .dz-karten .svc__text { margin-top: 1.8rem; color: inherit; font-size: 1.8rem; line-height: 1.5; letter-spacing: 0; } .dz-karten .svc__action { text-decoration: none; }
+@media (max-width: 767px) { .dz-karten .svc__art svg { opacity: .22; } }
+@media (min-width: 768px) { .dz-karten .svc { margin-top: 5rem; } .dz .dz-karten .svc__text { max-width: 29em; margin-top: 2.2rem; font-size: 2.2rem; } .dz-karten .svc__item { padding-right: 5.6rem; } .dz-karten .svc__num { font-variant-numeric: tabular-nums; } .dz-karten .svc__art { right: 9rem; width: 46%; } }
+@media (min-width: 768px) and (max-width: 1199.98px) { .dz .dz-karten .svc__text { max-width: 54%; } .dz-karten .svc__art { right: 7rem; width: 37%; } }
+@media (scripting: none) { .dz-karten .svc__item { color: #fff; } .dz-karten .svc__fill { background: var(--ds-bg-inverse); } .dz-karten :is(.svc__art, .svc__body) { opacity: 1; } .dz-karten .svc__art svg * { stroke-dashoffset: 0; } .dz-karten .svc__acc { grid-template-rows: 1fr; } }
+
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .dz-fuell { view-timeline: --dz-fuell block; } .dz-fuell > span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #b4c2d4 50%) no-repeat 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dz-fuell linear both; animation-timeline: --dz-fuell; animation-range: entry 60% cover 42%; }
 } }
