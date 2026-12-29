@@ -131,9 +131,6 @@ html body .s-projekte .s-kachel { --r: var(--e-kasten); }
 html body :is(.lp-video, .kl-werk, .wg-studie__buehne, .nw-chat, .cf.se-form, .ld-dark) { border-radius: var(--e-kasten); }
 html body .kl-tun__bild { border-radius: 1.6rem; }
 html body .wg-studie__text { font-weight: 400; color: var(--e-grau); }
-/* Logo und Inhalte: Der blaue Kasten stößt sonst an den gleich blauen Fußbereich und wirkt wie eine Stufe */
-html body .ld-dark { margin-bottom: 11rem; }
-@media (min-width: 768px) { html body .ld-dark { margin-bottom: 21rem; } }
 
 /* ---- Überschriften: zweite Farbe überall, drei Stufen für Zwischentitel, zwei für Text (29.12.2026) ---- */
 :root { --e-zwischen: 3.4rem; --e-zeile: 2.6rem; --e-klein: 2.4rem; --e-text-gross: 1.9rem; --e-text: 1.8rem; }

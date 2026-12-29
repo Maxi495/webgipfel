@@ -20,29 +20,37 @@
 
   /* ---- Film: Kachel und Logo-Seite. „will“ ist der Wunsch des Besuchers, „da“ sagt, ob der Film gerade sichtbar ist ---- */
   const film = $('film');
-  let da = false, will = false, kaputt = false, schritt = 0, ziel = null, bilder = [], vorrat = [];
+  let da = false, will = false, kaputt = false, schritt = 0, nochmal = 0, ziel = null, bilder = [], vorrat = [];
   const zeiten = [.1, 1.96, 4.2, 6.7, 8.85];
   const namen = en ? ['Photo', 'Outline', 'Sketch', 'Logo', 'Motif'] : ['Foto', 'Kontur', 'Skizze', 'Logo', 'Motiv'];
-  const knopf = $('knopf'), regler = $('regler'), schritte = [...wurzel.querySelectorAll('[data-schritt]')];
-  const taste = (an) => {
-    if (!knopf) return;                                                   // die Kachel hat keine Leiste
-    knopf.classList.toggle('laeuft', an);
-    knopf.setAttribute('aria-label', en ? (an ? 'Pause film' : 'Play film') : (an ? 'Film pausieren' : 'Film abspielen'));
-  };
+  const schritte = [...wurzel.querySelectorAll('[data-schritt]')];
   const stand = (t) => {
-    if (!regler) return;
     const i = t < .55 ? 0 : t < 2.8 ? 1 : t < 5 ? 2 : t < 7.4 ? 3 : 4;
-    regler.value = t;
-    regler.setAttribute('aria-valuetext', `${namen[i]}, ${t.toFixed(1)} ${en ? 'seconds' : 'Sekunden'}`);
-    regler.parentElement.style.setProperty('--stand', Math.min(100, t / 8.95 * 100) + '%');
-    $('uhr').textContent = String(Math.floor(t)).padStart(2, '0') + ' / 09';
     schritte.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   };
+  /* Logo-Seite: Der Film ist quadratisch. Der Rand jedes Bildes läuft nach außen weiter (gestreckt und weichgezeichnet),
+     darüber blendet die Maske in studie.css alles ins Weiß. So wird nichts abgeschnitten. ---- */
+  const leinwand = $('rand'), stift = leinwand?.getContext('2d');
+  let laeuftRand = false;
+  const rand = () => {
+    if (!stift) return;
+    const spielt = film.classList.contains('ist-da'), q = spielt ? film : $('bild'), n = spielt ? film.videoWidth : q.naturalWidth;
+    if (n) {
+      const b = leinwand.width, h = leinwand.height, g = film.clientHeight / leinwand.clientHeight * h, x = (b - g) / 2, y = (h - g) / 2, k = n * .025;
+      const quer = [[0, k, 0, x], [0, n, x, g], [n - k, k, x + g, x]], hoch = [[0, k, 0, y], [0, n, y, g], [n - k, k, y + g, y]];
+      for (const [sx, sb, zx, zb] of quer) for (const [sy, sh, zy, zh] of hoch) stift.drawImage(q, sx, sy, sb, sh, zx, zy, zb, zh);
+    }
+    if (!spielt || film.paused || laeuftRand) return;
+    laeuftRand = true;
+    const weiter = () => { laeuftRand = false; rand(); };
+    if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(weiter); else requestAnimationFrame(weiter);
+  };
+  if (stift) { $('bild').addEventListener('load', rand); film.addEventListener('seeked', rand); new ResizeObserver(rand).observe(leinwand); }
   const einzelbild = (i) => {                                             // geht auch, wenn der Film nicht laden oder spielen darf
     schritt = i;
     $('bild').src = bilder[i];
     if (art === 'logo') $('bild').alt = namen[i] + ': ' + marken[marke].motiv;
-    film.classList.remove('ist-da');
+    film.classList.remove('ist-da'); rand();
     stand(zeiten[i]);
   };
   const laden = () => { if (!film.getAttribute('src') && !kaputt) { film.preload = 'auto'; film.src = ort + 'filme/' + marke + '.mp4'; } };
@@ -50,45 +58,44 @@
   const pruefen = () => {
     if (!da || document.hidden || !will || kaputt) return film.pause();
     laden();
-    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { if (art === 'kachel') einzelbild(4); else { will = false; taste(false); } } });
+    if (film.paused) film.play().catch((f) => { if (f.name === 'NotAllowedError' && da) { if (art === 'kachel') einzelbild(4); else will = false; } });
   };
-  const halt = (t, i) => {
-    will = false; film.pause(); taste(false);
-    if (i !== undefined) einzelbild(i); else stand(t);
-    if (kaputt) return;
-    if (i === undefined) { laden(); springe(t); film.classList.add('ist-da'); } else if (film.hasAttribute('src')) springe(t);
+  const halt = (i) => {                                                   // auf einem Schritt stehen bleiben
+    will = false; clearTimeout(nochmal); film.pause(); einzelbild(i);
+    if (!kaputt && film.hasAttribute('src')) springe(zeiten[i]);
   };
   const start = () => {                                                   // Marke neu einsetzen, Film auf Anfang
     const v = ort + 'standbilder/' + marke;
     bilder = [`${ort}fotos/${marke}.webp`, `${v}-1.webp`, `${v}-2.webp`, `${v}-3.webp`, `${ort}posts/${marke}.webp`];
     if (art === 'logo') vorrat = bilder.map((b) => { const i = new Image(); i.src = b; return i; });   // Schritte wechseln ohne Ladelücke
     film.pause(); film.removeAttribute('src'); film.load();
-    kaputt = false; ziel = null; if (knopf) knopf.disabled = regler.disabled = false;
-    taste(false);
+    kaputt = false; ziel = null; clearTimeout(nochmal);
     einzelbild(ruhig.matches ? (art === 'logo' ? 2 : 4) : 0);
     will = !ruhig.matches;
     pruefen();
   };
   if (film) {
     film.addEventListener('loadedmetadata', () => { if (ziel !== null) { film.currentTime = ziel; ziel = null; } });
-    film.addEventListener('playing', () => { film.classList.add('ist-da'); taste(true); });
-    film.addEventListener('pause', () => taste(false));
+    film.addEventListener('playing', () => { film.classList.add('ist-da'); rand(); });
     film.addEventListener('timeupdate', () => { if (film.classList.contains('ist-da') && ziel === null) stand(film.currentTime); });
-    film.addEventListener('ended', () => { will = false; taste(false); });
+    film.addEventListener('ended', () => {
+      will = false;
+      if (art === 'logo') nochmal = setTimeout(() => { springe(0); will = true; pruefen(); }, 2600);   // Motiv kurz stehen lassen, dann von vorn
+    });
     film.addEventListener('error', () => {
       if (!film.hasAttribute('src')) return;
-      kaputt = true; will = false; taste(false); einzelbild(art === 'kachel' ? 4 : 3);
-      if (knopf) knopf.disabled = regler.disabled = true;
+      kaputt = true; will = false; einzelbild(art === 'kachel' ? 4 : 3);
     });
-    knopf?.addEventListener('click', () => {                              // die Kachel läuft ohne Bedienung
-      if (!film.paused) { will = false; return film.pause(); }
+    // Logo-Seite: ein Klick auf das Bild hält den Film an und lässt ihn weiterlaufen, ohne sichtbare Leiste
+    if (art === 'logo') film.parentElement.addEventListener('click', () => {
       if (kaputt) return;
+      clearTimeout(nochmal);
+      if (!film.paused) { will = false; return film.pause(); }
       if (!film.hasAttribute('src')) { laden(); springe(zeiten[schritt]); }
       if ((ziel ?? film.currentTime) >= 8.8) springe(0);
       will = true; pruefen();
     });
-    regler?.addEventListener('input', () => halt(+regler.value));
-    schritte.forEach((b, i) => b.addEventListener('click', () => halt(zeiten[i], i)));
+    schritte.forEach((b, i) => b.addEventListener('click', () => halt(i)));
     document.addEventListener('visibilitychange', pruefen);
     ruhig.addEventListener('change', () => { if (ruhig.matches) { will = false; film.pause(); einzelbild(art === 'logo' ? 2 : 4); } else if (art === 'kachel') { will = true; pruefen(); } });
   }
@@ -187,7 +194,7 @@
   };
   motive.forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.marke;
-    if (id === marke) { if (art === 'logo' && !kaputt) { halt(0, 0); will = true; pruefen(); } return; }
+    if (id === marke) { if (art === 'logo' && !kaputt) { halt(0); will = true; pruefen(); } return; }
     const u = new URL(location); u.searchParams.set('studie', id); history.replaceState(history.state, '', u);
     setze(id);
   }));

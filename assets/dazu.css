@@ -94,6 +94,6 @@
 @media (min-width: 1000px) {
   .dz-zeigt .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 6rem; } .dz-zeigt figure { position: sticky; top: 10rem; align-self: start; } .dz-buehne { min-height: min(86rem, calc(100svh - 13rem)); } .dz-zeigt li { grid-template-columns: 4.4rem 1fr; gap: 1rem 2.2rem; padding: 3.2rem 0; } .dz-nr { width: 4.4rem; height: 4.4rem; } .dz-zeigt h3 { font-size: 3rem; } .dz-zeigt ol { margin-top: 4.4rem; }
   .dz-reihe { grid-template-columns: 1.12fr .88fr; gap: 6rem; align-items: center; padding: 4rem 0; } .dz-reihe:nth-of-type(even) > :first-child { order: 2; } .dz-reihe:nth-of-type(even) { grid-template-columns: .88fr 1.12fr; }
-  .dz-ablauf ol { grid-template-columns: repeat(4, 1fr); }
+  .dz-ablauf ol { grid-template-columns: repeat(4, 1fr); } .dz-ablauf--drei ol { grid-template-columns: repeat(3, 1fr); }
 }
 @media print { .dz-fuell > span { background: none; color: inherit; } }
