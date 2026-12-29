@@ -76,25 +76,6 @@
 .dz-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .dz-drei img { border-radius: 1.6rem; }
 
 
-/* Vergleich in zwei Spalten: auf dem Handy steht jede Zeile für sich, die Spaltennamen kommen aus data-k */
-.dz-vergleich table { border-collapse: collapse; text-align: left; }
-@media (max-width: 767.98px) {
-  .dz-vergleich table { display: block; margin-top: 2.6rem; } .dz-vergleich thead { display: none; } .dz-vergleich :is(tbody, tr, tbody th, tbody td) { display: block; padding: 0; } .dz-vergleich tbody tr { padding: 2.2rem 0; border-top: 1px solid rgba(47, 91, 149, .22); }
-  .dz-vergleich tbody th { font-size: 2.2rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; } .dz-vergleich tbody td { margin-top: 1.2rem; font-size: 1.8rem; line-height: 1.45; } .dz-vergleich tbody td::before { content: attr(data-k); display: block; color: var(--e-blau); font-size: 1.4rem; font-weight: 600; }
-}
-.dz .dz-satz { margin-top: 1rem; color: var(--e-dunkel); font-weight: 600; }
-
-/* Aus einem lahmen Satz wird ein guter, rechts steht warum */
-.dz .dz-kasten--dunkel { background: var(--ds-bg-inverse); color: #fff; } .dz .dz-kasten--dunkel p { color: rgba(255, 255, 255, .84); } .dz-kasten--dunkel > p { margin-top: 1.8rem; } .dz-worte ul { margin: 2.6rem 0 0; padding: 0; list-style: none; } .dz-worte li { display: grid; gap: 1.4rem; padding: 2.6rem 0; border-top: 1px solid rgba(255, 255, 255, .22); } .dz-worte li:last-child { padding-bottom: 0; }
-.dz-worte :is(s, strong) { display: block; width: fit-content; } .dz-worte s { color: rgba(255, 255, 255, .6); font-size: 1.7rem; text-decoration: none; background: linear-gradient(#ff8a5c, #ff8a5c) no-repeat 0 56% / 100% 2px; } .dz-worte strong { margin-top: .8rem; font-size: 3.2rem; font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (scripting: enabled) { .dz-worte li { view-timeline: --dz-wort block; } .dz-worte s { animation: dz-strich linear both; animation-timeline: --dz-wort; animation-range: entry 90% cover 40%; } } }
-@keyframes dz-strich { from { background-size: 0 2px; } }
-@media (min-width: 768px) {
-  .dz-vergleich table { width: 100%; margin-top: 4.4rem; table-layout: fixed; } .dz-vergleich :is(thead, tbody) :is(th, td) { padding: 2.4rem 3.4rem 2.4rem 0; vertical-align: baseline; } .dz-vergleich :is(thead td, tbody th) { width: 24%; }
-  .dz-vergleich thead th { padding-top: 0; font-size: 3.2rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; } .dz-vergleich tbody tr { border-top: 1px solid rgba(47, 91, 149, .22); } .dz-vergleich tbody th { font-size: 2.2rem; letter-spacing: -.02em; } .dz-vergleich tbody td { margin: 0; color: var(--e-grau); font-size: 2.2rem; } .dz-vergleich tbody td:last-child { color: var(--e-dunkel); } .dz .dz-satz { max-width: 32em; margin-top: 2.4rem; font-size: 2.4rem; }
-  .dz-kasten--dunkel > p { max-width: 31em; margin-top: 2.4rem; } .dz-worte ul { margin-top: 5rem; } .dz-worte li { grid-template-columns: 1.15fr .85fr; gap: 0 4rem; align-items: end; padding: 3.4rem 0; } .dz-worte s { font-size: 2.2rem; } .dz-worte strong { font-size: clamp(3.8rem, 4vw, 5.6rem); }
-}
-
 /* Vier Schritte */
 .dz .dz-ablauf { margin-top: 4rem; padding: 7rem 0 8rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; } .dz .dz-ablauf p { color: rgba(255, 255, 255, .88); }
 .dz-ablauf ol { margin-top: 4rem; } .dz-ablauf li { position: relative; padding: 0 0 3.4rem 3.4rem; border-left: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li:last-child { padding-bottom: 0; border-color: transparent; } .dz-ablauf li::before { content: ""; position: absolute; left: -.7rem; top: .7rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; } .dz-ablauf h3 { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; } .dz-ablauf p { margin-top: 1rem; }
