@@ -15,12 +15,38 @@
 
 
 
-/* Karten wie bei den Leistungen auf der ersten Startseite: Aussehen und Ablauf stehen als .svc in site.css und site.js */
+
+
+
+/* Karten wie bei den Leistungen auf der ersten Startseite: Aufklappen kommt als .svc aus site.css und site.js.
+   Rechts zeigt jede Karte ein echtes Beispiel (.dz-b). Grundzustand ist das fertige Beispiel; bewegt wird nur, wo Skript und Bewegung erlaubt sind. */
 .dz-karten .svc { margin-top: 3.4rem; } .dz-karten .svc__title { font-weight: 700; letter-spacing: -.04em; } .dz .dz-karten .svc__text { margin-top: 1.8rem; color: inherit; font-size: 1.8rem; line-height: 1.5; letter-spacing: 0; } .dz-karten .svc__action { text-decoration: none; }
-@media (max-width: 767px) { .dz-karten .svc__art svg { opacity: .22; } }
-@media (min-width: 768px) { .dz-karten .svc { margin-top: 5rem; } .dz .dz-karten .svc__text { max-width: 29em; margin-top: 2.2rem; font-size: 2.2rem; } .dz-karten .svc__item { padding-right: 5.6rem; } .dz-karten .svc__num { font-variant-numeric: tabular-nums; } .dz-karten .svc__art { right: 9rem; width: 46%; } }
-@media (min-width: 768px) and (max-width: 1199.98px) { .dz .dz-karten .svc__text { max-width: 54%; } .dz-karten .svc__art { right: 7rem; width: 37%; } }
-@media (scripting: none) { .dz-karten .svc__item { color: #fff; } .dz-karten .svc__fill { background: var(--ds-bg-inverse); } .dz-karten :is(.svc__art, .svc__body) { opacity: 1; } .dz-karten .svc__art svg * { stroke-dashoffset: 0; } .dz-karten .svc__acc { grid-template-rows: 1fr; } }
+.dz-karten .svc__item { transform: translateZ(0); } .dz-karten .svc__art { top: auto; height: var(--h); overflow: hidden; -webkit-mask-image: none; mask-image: none; container-type: size; } .dz-leib { padding-bottom: calc(var(--h) - 1.6rem); } .dz-karten .svc__item.is-open .svc__num { opacity: .55; }
+.dz-b { position: absolute; inset: 0; color: #fff; } .dz-b :is(b, i, em, s, u, small) { font-style: normal; } .dz-b img { position: absolute; height: auto; box-shadow: 0 3rem 7rem rgba(3, 12, 34, .5); }
+.dz-b > small { position: absolute; left: 2.4rem; bottom: 1.6rem; padding: .5rem 1.1rem; border-radius: 99px; background: rgba(11, 18, 32, .78); font-size: 1.2rem; line-height: 1.3; }
+.dz-b--satz, .dz-b--code, .dz-b--suche, .dz-b--zeiten { display: grid; align-content: center; padding: 0 var(--ds-space-6); }
+.dz-b--satz { gap: .4em; font-size: 9.4cqw; font-weight: 700; line-height: 1.04; letter-spacing: -.045em; } .dz-b--satz span { font-size: .46em; letter-spacing: -.03em; line-height: 1.25; } .dz-b s { color: rgba(255, 255, 255, .55); text-decoration: none; background: linear-gradient(#ff8a5c, #ff8a5c) no-repeat 0 56% / 100% .09em; }
+.dz-b__breit { border-radius: 1.4rem; } .dz-b--design img { left: var(--ds-space-6); top: max(1.4rem, 100cqh - 54cqw); width: 112cqw; } .dz-b--geraet .dz-b__breit { left: var(--ds-space-6); top: max(1.4rem, 100cqh - 44cqw); width: 82cqw; } .dz-b__handy { right: 2.4rem; top: max(3.4rem, 100cqh - 44cqw + 2rem); width: 26cqw; border: .5rem solid #0b1220; border-radius: 2rem; }
+.dz-b--code code { font: 500 min(1.7rem, 3.75cqw)/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #dbe8f9; } .dz-b--code span { display: block; width: fit-content; white-space: pre; } .dz-b--code span, .dz-b--suche b { clip-path: inset(0); } .dz-b--code i { color: #8dbcff; } .dz-b--code em { color: #ffc79a; }
+.dz-b--suche > div { padding: 2rem 2.2rem; border-radius: 1.8rem; background: #fff; color: #1A2333; font-size: 1.45rem; line-height: 1.45; } .dz-b--suche small { display: block; color: #5B6472; font-size: 1.3rem; } .dz-b--suche b { display: block; width: fit-content; margin: .5rem 0 .6rem; color: #1a4fb8; font-size: min(2.7rem, 5.2cqw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; } .dz-b--suche span { display: block; }
+.dz-b--zeiten { font-size: min(2.6rem, 5.2cqw); font-weight: 600; letter-spacing: -.03em; } .dz-b--zeiten div { display: flex; justify-content: space-between; align-items: center; min-height: 2.5em; border-top: 1px solid rgba(255, 255, 255, .24); } .dz-b--zeiten div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .24); } .dz-b--zeiten u { display: inline-block; margin-left: .4em; padding: .15em .45em; border-radius: .35em; background: #fff; color: #1A2333; text-decoration: none; }
+@media (min-width: 768px) {
+  .dz-karten .svc { margin-top: 5rem; } .dz .dz-karten .svc__text { margin-top: 2.2rem; font-size: 2.2rem; } .dz-karten :is(.svc__text, .svc__title) { max-width: calc(50% - 3rem); } .dz-karten .svc__item { padding-right: 5.6rem; } .dz-karten .svc__item.is-open .svc__num { opacity: 0; } .dz-karten .svc__head { min-height: 4.7rem; }
+  .dz-karten .svc__art { top: 0; bottom: 0; width: 50%; height: auto; } .dz-leib { min-height: 18.6rem; padding-bottom: 0; }
+  .dz-b--satz, .dz-b--code, .dz-b--suche, .dz-b--zeiten { padding: 0 5.6rem 0 2rem; } .dz-b--satz { font-size: min(6.6rem, 8.6cqw); } .dz-b--design img { left: 3rem; top: max(4.4rem, 100cqh - 52cqw); width: 108cqw; } .dz-b--geraet .dz-b__breit { left: 3rem; top: max(4.4rem, 100cqh - 42cqw); width: 78cqw; } .dz-b__handy { right: 5.6rem; top: max(7rem, 100cqh - 42cqw + 2.6rem); width: 22cqw; border-width: .7rem; border-radius: 2.6rem; }
+  .dz-b--code code { font-size: min(2.2rem, 3.3cqw); } .dz-b--suche > div { padding: 3rem 3.2rem; font-size: 1.8rem; } .dz-b--suche small { font-size: 1.5rem; } .dz-b--suche b { font-size: min(2.8rem, 4.6cqw); } .dz-b--zeiten { font-size: min(2.8rem, 4.6cqw); } .dz-b > small { left: 5rem; bottom: 2.4rem; font-size: 1.4rem; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .is-open .dz-b * { transition-property: transform, opacity, filter, clip-path, background-size; transition-duration: .9s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  .svc__item:not(.is-open) .dz-b s { background-size: 0 .09em; } .is-open .dz-b s { transition-delay: .9s; transition-duration: .6s; }
+  .svc__item:not(.is-open) .dz-b--satz b { opacity: 0; transform: translateY(.35em); } .is-open .dz-b--satz b { transition-delay: 1.4s; }
+  .svc__item:not(.is-open) .dz-b--design img { transform: translateY(45%); filter: grayscale(1); } .is-open .dz-b--design img { transition-duration: 1.2s; transition-delay: .15s, .15s, .9s, 0s, 0s; }
+  .svc__item:not(.is-open) .dz-b--code span { clip-path: inset(0 100% 0 0); } .is-open .dz-b--code span { transition-duration: .42s; transition-timing-function: steps(18); transition-delay: calc(.35s + var(--z) * .42s); }
+  .svc__item:not(.is-open) .dz-b--geraet .dz-b__breit { transform: translateY(40%); } .svc__item:not(.is-open) .dz-b__handy { transform: translate(60%, 25%); opacity: 0; } .is-open .dz-b__handy { transition-delay: .7s; } .is-open .dz-b--geraet .dz-b__breit { transition-delay: .15s; }
+  .svc__item:not(.is-open) .dz-b--suche > div { transform: translateY(20%); opacity: 0; } .is-open .dz-b--suche > div { transition-delay: .2s; } .svc__item:not(.is-open) .dz-b--suche b { clip-path: inset(0 100% 0 0); } .is-open .dz-b--suche b { transition-delay: .8s; transition-timing-function: steps(30); } .svc__item:not(.is-open) .dz-b--suche span { opacity: 0; } .is-open .dz-b--suche span { transition-delay: 1.6s; }
+  .svc__item:not(.is-open) .dz-b--zeiten u { opacity: 0; transform: scale(.6); } .is-open .dz-b--zeiten u { transition-delay: 1.4s; transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+}
+@media (scripting: none) { .dz-karten .svc__item { color: #fff; } .dz-karten .svc__fill { background: var(--ds-bg-inverse); } .dz-karten :is(.svc__art, .svc__body) { opacity: 1; } .dz-karten .svc__acc { grid-template-rows: 1fr; } }
 
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .dz-fuell { view-timeline: --dz-fuell block; } .dz-fuell > span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #b4c2d4 50%) no-repeat 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dz-fuell linear both; animation-timeline: --dz-fuell; animation-range: entry 60% cover 42%; }
