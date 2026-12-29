@@ -79,7 +79,6 @@
 .menu-gruppe.ist-zu .menu-unter { display: none; }
 .menu-unter ul { display: grid; margin: .8rem 0 1.2rem; padding: 0 0 0 .2rem; list-style: none; }
 .mobile-menu nav .menu-unter a.menu-unter__link { display: inline-flex; align-items: center; min-height: 4rem; font-size: var(--ds-fs-body-lg); font-weight: 500; line-height: 1.2; letter-spacing: 0; color: var(--ds-grey-600); transition: color var(--ds-dur-quick); }
-.mobile-menu nav .menu-unter a.menu-unter__alle { color: var(--ds-contrast); }
 .mobile-menu nav .menu-unter a.menu-unter__link[aria-current="page"] { color: var(--ds-ink); text-decoration: underline; text-underline-offset: .25em; }
 @media (pointer: fine) { .mobile-menu nav .menu-unter a.menu-unter__link:hover { color: var(--ds-ink); } }
 @media (min-width: 1024px) {
