@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/site.css?v=202612091">
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
-<link rel="stylesheet" href="../assets/kauf.css?v=1">
+<link rel="stylesheet" href="../assets/kauf.css?v=2">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/onlineshops">
   <meta property="og:type" content="website">
@@ -35,6 +35,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/onlineshops">
   <!-- /Teilen-Vorschau -->
 <!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
+<link rel="stylesheet" href="../assets/dazu.css?v=1">
 <link rel="stylesheet" href="../assets/einheit.css?v=4">
 </head>
 <body class="nav-menu">
@@ -103,16 +104,40 @@
     </div>
   </section>
 
-  <section class="kf-dazu">
-    <div class="wrap">
-      <h2>What comes with your shop</h2>
+  <!-- Erklärender Teil, Bausteine in assets/dazu.css -->
+  <div class="dz dz--rund">
+    <section class="dz-kurz"><div class="wrap">
+      <h2 class="dz-titel">What we do</h2>
+      <p class="dz-fuell"><span>We build online shops people enjoy using: look at a product, add it to the cart, pay. All on your own site, and designed to look like you.</span></p>
+    </div></section>
+    <section class="dz-zeigt"><div class="wrap">
+      <figure class="dz-buehne"><div class="dz-handy" aria-hidden="true"><div class="dz-schirm"><div class="dz-ware__kopf">Nochmal <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.6a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2M9.6 20.2h.01M16.8 20.2h.01"/></svg></div><div class="dz-ware__bild"><img src="../assets/kauf/tuete-640.webp" alt="" loading="lazy" decoding="async"></div><div class="dz-ware__text"><b>Nochmal Coffee</b><i>Whole beans, freshly roasted</i><i class="dz-knopf">Add to cart</i><i class="dz-knopf">Pay now</i></div><div class="dz-ware__zeile">nochmal / coffee / whole-beans</div></div><i class="dz-nr" style="left:3%;top:5%">1</i><i class="dz-nr" style="left:97%;top:28%">2</i><i class="dz-nr" style="left:3%;top:72%">3</i><i class="dz-nr" style="left:97%;top:83%">4</i><i class="dz-nr" style="left:3%;top:95%">5</i></div><figcaption>Example: Nochmal is an invented coffee</figcaption></figure>
+      <div>
+        <h2 class="dz-titel">What comes with your shop</h2>
+        <ol>
+          <li><i class="dz-nr" aria-hidden="true">1</i><h3>Looks like you</h3><p>Type, colours and pictures match your website. Nobody feels they’ve ended up somewhere else while shopping.</p></li>
+          <li><i class="dz-nr" aria-hidden="true">2</i><h3>Products people want</h3><p>We write the copy. If you like, we also shoot photos and videos of your products. Or we build them <a href="3d.html">in 3D, ready to turn</a>.</p></li>
+          <li><i class="dz-nr" aria-hidden="true">3</i><h3>A short way to checkout</h3><p>From product to cart to payment, everything happens on your site. We decide together which payment methods you offer.</p></li>
+          <li><i class="dz-nr" aria-hidden="true">4</i><h3>Works on phones too</h3><p>Every step has to work with a thumb, even typing in the address. We test that on phone, tablet and computer.</p></li>
+          <li><i class="dz-nr" aria-hidden="true">5</i><h3>Can be found</h3><p>Every product gets its own page with a clear title, so search engines understand it. There’s more on that under <a href="seo.html">SEO</a>.</p></li>
+        </ol>
+      </div>
+    </div></section>
+    <section class="dz-paar"><div class="wrap">
+      <h2 class="dz-titel">Shop system or our own code</h2>
+      <div><h3>A shop system</h3><p>It comes with a lot built in, such as managing orders and stock. It’s often the right fit if you have many products or change something every day.</p><h3>Our own code</h3><p>This is often the right fit if you sell just a few products, or if your shop should do something a ready-made system doesn’t offer.</p></div>
+      <p class="dz-paar__satz">We’ll work out which is better for you in our first conversation.</p>
+    </div></section>
+    <section class="dz-ablauf"><div class="wrap">
+      <h2 class="dz-titel">How it works</h2>
       <ol>
-        <li><h3><span>Order and pay.</span></h3><p>Right on your site.</p></li>
-        <li><h3><span>Looks like you.</span></h3><p>Designed to match your website.</p></li>
-        <li><h3><span>Works on phones too.</span></h3><p>And on every other device.</p></li>
+        <li><h3>First conversation</h3><p>We talk about what you sell, to whom, and how you work today. The conversation is free. Within a week you get a clear offer.</p></li>
+        <li><h3>Concept and design</h3><p>You see what the home page, product page and checkout will look like. Within the agreed scope, we keep refining until you’re happy.</p></li>
+        <li><h3>Building it</h3><p>We build the shop, add your products and run test orders all the way from choosing to paying.</p></li>
+        <li><h3>Launch</h3><p>Your shop goes live. After that, we’re still the ones you talk to.</p></li>
       </ol>
-    </div>
-  </section>
+    </div></section>
+  </div><!-- dz -->
 
   <section class="kf-ende">
     <div class="wrap">
@@ -145,6 +170,6 @@
 
 <script src="../assets/consent.js?v=2"></script>
 <script src="../assets/site.js?v=202612091"></script>
-<script src="../assets/kauf.js?v=1" defer></script>
+<script src="../assets/kauf.js?v=2" defer></script>
 </body>
 </html>

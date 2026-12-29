@@ -77,16 +77,9 @@ html:not(.lw-bewegt) .nav-menu:not(.menu-open):has(.lw) .header:not(.is-glass) .
 .lw-menue-weg .nav-menu:not(.menu-open) .header .menu-btn { transform: translate(-6rem, 140vh) rotate(-46deg); transition: transform 1s .18s cubic-bezier(.6, 0, .9, .5); }
 .lw-sprung .header :is(.logo, .menu-btn) { transition: none !important; }
 
-/* ---- Anlässe: drei große Zeilen, die sich beim Scrollen füllen ---- */
-.lw-wann { position: relative; padding: 11rem 0 6rem; border-radius: 3rem 3rem 0 0; margin-top: -3rem; background: #fff; }
-.lw-wann h2 { font-size: 2.4rem; font-weight: 700; letter-spacing: -.03em; } .lw-wann ol { padding: 0; list-style: none; } .lw-wann li { padding: 4.4rem 0; border-bottom: 1px solid var(--e-linie); } .lw-wann li:last-child { border: 0; }
-.lw-wann h3 { font-size: clamp(3.8rem, 7vw, 11rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; text-wrap: balance; } .lw-wann h3 span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #c3cedd 50%) no-repeat calc((1 - var(--p, 1)) * 100%) 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lw-wann p { margin-top: 1.4rem; color: var(--e-grau); font-size: 1.8rem; line-height: 1.45; }
-
 /* ---- Schluss ---- */
 .lw-ende { display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; background: #fff; } .lw-ende .wrap { width: 100%; } .lw-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .lw-ende .btn { margin-top: 4rem; }
 @media (min-width: 768px) {
-  .lw-kunde > div { bottom: max(7cqh, 11.5rem); } .lw-schritte li { padding: 0 max(2.6vw, 50vw - 76rem) 4.6rem; font-size: 3.6rem; } .lw-wann { padding: 18rem 0 8rem; margin-top: -8rem; border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; } .lw-wann h2 { font-size: 3rem; } .lw-wann li { padding: 6rem 0; } .lw-wann p { font-size: 2.4rem; } .lw-ende { padding: 10rem 0 26rem; }
+  .lw-kunde > div { bottom: max(7cqh, 11.5rem); } .lw-schritte li { padding: 0 max(2.6vw, 50vw - 76rem) 4.6rem; font-size: 3.6rem; } .lw-ende { padding: 10rem 0 26rem; }
 }
 @media (min-width: 768px) and (max-aspect-ratio: 4/5) { .lw-schritte li { padding-inline: 5.3vw; } }
-@media print { .lw-wann h3 span { color: var(--e-dunkel); } }

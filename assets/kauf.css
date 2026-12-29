@@ -71,15 +71,8 @@ html:not(.kf-bewegt) :is(.kf-korb, .kf-zahlt)::before { content: ""; position: a
   .kf-bewegt [data-s="1"] .kf-tuete { --x: 48cqw; --y: calc(var(--unten) - var(--h) * .44); --g: .86; } .kf-bewegt [data-s="2"] .kf-tuete { --x: 56cqw; --y: calc(var(--unten) - var(--h) * .55); --g: .86; } .kf-bewegt [data-s="3"] .kf-tuete { --x: 50cqw; --y: calc(var(--unten) - var(--h) * .56); --g: .96; } .kf-bewegt :is([data-s="4"], [data-s="5"]) .kf-tuete { --x: 170cqw; --y: 20cqh; }
 }
 
-/* ---- Was dazugehört: drei große Zeilen, die sich beim Scrollen füllen ---- */
-.kf-dazu { position: relative; z-index: 1; padding: 11rem 0 6rem; border-radius: 3rem 3rem 0 0; margin-top: -3rem; background: #fff; }
-.kf-dazu h2 { font-size: 2.4rem; font-weight: 700; letter-spacing: -.03em; } .kf-dazu ol { padding: 0; list-style: none; } .kf-dazu li { padding: 4.4rem 0; border-bottom: 1px solid var(--e-linie); } .kf-dazu li:last-child { border: 0; }
-.kf-dazu h3 { font-size: clamp(3.8rem, 7vw, 11rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; text-wrap: balance; } .kf-dazu h3 span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #c3cedd 50%) no-repeat calc((1 - var(--p, 1)) * 100%) 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.kf-dazu p { margin-top: 1.4rem; color: var(--e-grau); font-size: 1.8rem; line-height: 1.45; }
-
 /* ---- Schluss ---- */
 .kf-ende { display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; background: #fff; } .kf-ende .wrap { width: 100%; } .kf-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .kf-ende .btn { margin-top: 4rem; }
 @media (min-width: 768px) {
-  .kf-tasse .kf-text { padding-bottom: max(7cqh, 11.5rem); } .kf-dazu { padding: 18rem 0 8rem; margin-top: -8rem; border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; } .kf-dazu h2 { font-size: 3rem; } .kf-dazu li { padding: 6rem 0; } .kf-dazu p { font-size: 2.4rem; } .kf-ende { padding: 10rem 0 26rem; }
+  .kf-tasse .kf-text { padding-bottom: max(7cqh, 11.5rem); } .kf-ende { padding: 10rem 0 26rem; }
 }
-@media print { .kf-dazu h3 span { color: var(--e-dunkel); } }

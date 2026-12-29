@@ -6,7 +6,7 @@
 (() => {
   const wurzel = document.documentElement;
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)], grenze = x => Math.min(1, Math.max(0, x)), weich = t => { t = grenze(t); return t * t * (3 - 2 * t); }, misch = (a, b, t) => a + (b - a) * t;
-  const bau = $('[data-kauf]'), buehne = $('.kf-buehne', bau), szenen = $$('.kf-szene', bau), tasse = $('.kf-tasse', bau), foto = $('picture', tasse), bild = $('img', foto), o = $('.kf-tuer b', bau), knoepfe = $$('a.kf-knopf', bau), zeilen = $$('.kf-dazu h3 span');
+  const bau = $('[data-kauf]'), buehne = $('.kf-buehne', bau), szenen = $$('.kf-szene', bau), tasse = $('.kf-tasse', bau), foto = $('picture', tasse), bild = $('img', foto), o = $('.kf-tuer b', bau), knoepfe = $$('a.kf-knopf', bau);
   const lade = () => $$('[data-srcset]', bau).forEach(e => { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); });
   if (!wurzel.classList.contains('kf-bewegt')) return lade();
 
@@ -29,7 +29,6 @@
   const stelle = () => {
     const weg = grenze(-bau.getBoundingClientRect().top / weite()) * LANG, neu = AB.filter(a => weg >= a).length - 1;
     if (neu !== s) setzeS(neu); auf = grenze((weg - 5) / 1.15);
-    zeilen.forEach(e => { const k = e.getBoundingClientRect(); e.style.setProperty('--p', grenze((innerHeight * .86 - k.top) / (innerHeight * .4)).toFixed(3)); });
   };
   knoepfe.forEach((k, i) => k.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: bau.getBoundingClientRect().top + scrollY + HALT[i + 1] / LANG * weite(), behavior: 'smooth' }); }));
 

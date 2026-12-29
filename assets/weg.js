@@ -5,7 +5,7 @@
 (() => {
   const wurzel = document.documentElement;
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)], grenze = x => Math.min(1, Math.max(0, x)), weich = t => { t = grenze(t); return t * t * (3 - 2 * t); };
-  const bau = $('[data-weg]'), buehne = $('.lw-buehne', bau), kunde = $('.lw-kunde', bau), bild = $('img', kunde), zeilen = $$('.lw-schritte li', bau), kopf = $('.header'), anlaesse = $$('.lw-wann h3 span');
+  const bau = $('[data-weg]'), buehne = $('.lw-buehne', bau), kunde = $('.lw-kunde', bau), bild = $('img', kunde), zeilen = $$('.lw-schritte li', bau), kopf = $('.header');
   const lade = () => $$('[data-srcset]', kunde).forEach(e => { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); });
   if (!wurzel.classList.contains('lw-bewegt')) return lade();
 
@@ -26,7 +26,6 @@
     const r = bau.getBoundingClientRect(), weg = grenze(-r.top / Math.max(1, r.height - innerHeight)) * 7, neu = weg < .55 ? 0 : weg < 1.75 ? 1 : weg < 3.1 ? 2 : weg < 3.95 ? 3 : weg < 5.15 ? 4 : 5;
     if (neu !== s) { s = neu; buehne.dataset.s = s; zeilen.forEach((z, i) => z.classList.toggle('an', i === s)); lade(); }
     teile.forEach(t => falle(t, weg > t.ab)); auf = weich((weg - 5.1) / 1.05); menue();
-    anlaesse.forEach(e => { const k = e.getBoundingClientRect(); e.style.setProperty('--p', grenze((innerHeight * .86 - k.top) / (innerHeight * .4)).toFixed(3)); });
   };
   zeilen[0].classList.add('an');
   const setze = () => {

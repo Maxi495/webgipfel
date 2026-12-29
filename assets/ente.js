@@ -3,7 +3,7 @@
    Solange er fehlt oder wenn das Gerät kein 3D kann, blenden fertige Bilder ineinander. */
 import { baueSpiel } from './ente-spiel.js?v=2';
 const wurzel = document.documentElement, $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)], grenze = x => Math.min(1, Math.max(0, x));
-const bau = $('[data-ente]'), buehne = $('.et-buehne', bau), szenen = $$('.et-szene', bau), leinwand = $('.et-raum', bau), griff = $('.et-griff', bau), tippen = $('.et-tippen', bau), zeilen = $$('.et-zeile span');
+const bau = $('[data-ente]'), buehne = $('.et-buehne', bau), szenen = $$('.et-szene', bau), leinwand = $('.et-raum', bau), griff = $('.et-griff', bau), tippen = $('.et-tippen', bau);
 const ladeBilder = () => $$('[data-srcset]', bau).forEach(e => { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); });
 if (!wurzel.classList.contains('et-bewegt')) ladeBilder(); else los();
 
@@ -11,7 +11,7 @@ function los() {
   const LANG = 7, AB = [0, .34, 2, 3.1, 4.45, 5.65], START = .3, figur = new Image(); figur.src = new URL('./ente/ente-pixel.png', import.meta.url).href;
   let spiel = null, raum = null, ziel = 0, ist = 0, s = -1, da = false, rahmen = 0, letzte = 0, zeit = 0, drin = false;
   const setzeS = neu => { s = neu; buehne.dataset.s = s; szenen.forEach(z => { const n = +z.dataset.ab; z.classList.toggle('da', n <= s); z.classList.toggle('war', n < s && !(n === 0 && s === 0)); }); tippen.tabIndex = s ? -1 : 0; griff.tabIndex = s === 3 ? 0 : -1; if (s && !raum) ladeBilder(); };
-  const stelle = () => { ziel = grenze(-bau.getBoundingClientRect().top / Math.max(1, bau.offsetHeight - innerHeight)) * LANG; const neu = AB.filter(a => ziel >= a).length - 1; if (neu !== s) setzeS(neu); zeilen.forEach(e => { const k = e.getBoundingClientRect(); e.style.setProperty('--p', grenze((innerHeight * .86 - k.top) / (innerHeight * .4)).toFixed(3)); }); };
+  const stelle = () => { ziel = grenze(-bau.getBoundingClientRect().top / Math.max(1, bau.offsetHeight - innerHeight)) * LANG; const neu = AB.filter(a => ziel >= a).length - 1; if (neu !== s) setzeS(neu); };
 
   const lauf = t => {
     rahmen = da && !document.hidden ? requestAnimationFrame(lauf) : 0; const ms = t - letzte, dt = Math.min(.05, ms / 1000 || .016); letzte = t; zeit += dt;
