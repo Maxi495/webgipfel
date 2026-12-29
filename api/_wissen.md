@@ -87,7 +87,7 @@ Werbeanzeigen bei Google, Facebook, Instagram und TikTok: Wir richten Konto, Kam
 
 So funktionieren Werbeanzeigen: Es sind bezahlte Plätze im Internet. Bei Google heißen sie Google Ads und stehen meist über den normalen Treffern. In der Regel zahlt man erst, wenn jemand klickt. Bei jeder Suche entscheidet eine Auktion, welche Anzeigen erscheinen: Es zählen das Gebot pro Klick und die Qualität, also wie gut Anzeige und Website zur Suche passen. Wer besser passt, kann mit weniger Geld oben stehen. Google passt, wenn Menschen gerade suchen; Instagram, Facebook und TikTok sprechen Menschen an, bevor sie suchen. Anzeigen sind schnell sichtbar und enden mit dem Budget, SEO dauert länger und wirkt weiter. Ergebnisse können wir nicht garantieren, sie hängen auch von Angebot, Region und Mitbewerbern ab. Auf der Seite „Werbeanzeigen“ gibt es zwei veröffentlichte Beispiele anderer Betriebe (keine Kunden von uns) und einen Rechner für das eigene Werbebudget. Nächster Schritt ist eine Projektanfrage über das Kontaktformular.
 
-Onlineshops: Seiten mit Warenkorb und Bezahlung, gestaltet und gebaut wie unsere Websites.
+Onlineshops: Seiten mit Warenkorb und Bezahlung, gestaltet wie Ihre Website. Ob mit eigenem Code oder mit einem Shopsystem, hängt vom Vorhaben ab und klärt sich im Erstgespräch.
 
 Logo und Erscheinungsbild: für Unternehmen, die noch kein eigenes Design haben.
 

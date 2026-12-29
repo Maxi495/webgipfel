@@ -3,31 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onlineshops – webgipfel</title>
-<meta name="description" content="Onlineshops aus München: Seiten mit Warenkorb und Bezahlung, gestaltet und gebaut von webgipfel.">
+<title>Onlineshops aus München | webgipfel</title>
+<meta name="description" content="Onlineshops aus München: Ihre Kunden bestellen und bezahlen direkt auf Ihrer Seite. Gestaltet wie Ihre Website und einfach auf jedem Gerät.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("kf-bewegt");</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <script src="assets/wahl.js?v=1"></script>
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
+<link rel="stylesheet" href="assets/kauf.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/onlineshops">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="webgipfel">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://www.webgipfel.com/onlineshops">
-  <meta property="og:title" content="Onlineshops – webgipfel">
-  <meta property="og:description" content="Onlineshops aus München: Seiten mit Warenkorb und Bezahlung, gestaltet und gebaut von webgipfel.">
+  <meta property="og:title" content="Onlineshops aus München | webgipfel">
+  <meta property="og:description" content="Onlineshops aus München: Ihre Kunden bestellen und bezahlen direkt auf Ihrer Seite. Gestaltet wie Ihre Website und einfach auf jedem Gerät.">
   <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="webgipfel – Webdesign, Landing Pages und SEO aus München">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/onlineshops">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/onlineshops">
+  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/onlineshops">
   <!-- /Teilen-Vorschau -->
 <!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
 <link rel="stylesheet" href="assets/einheit.css?v=4">
@@ -54,7 +59,7 @@
       <div class="menu-unter" id="menu-leistungen">
         <ul aria-label="Leistungen">
           <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html">Alle Leistungen</a></li>
-          <li><a class="menu-unter__link" href="webdesign.html">Websites</a></li>
+          <li><a class="menu-unter__link" href="webdesign.html" aria-current="true">Websites</a></li>
           <li><a class="menu-unter__link" href="seo.html">SEO &amp; Werbung</a></li>
           <li><a class="menu-unter__link" href="ki-loesungen.html">KI-Assistenten</a></li>
           <li><a class="menu-unter__link" href="3d.html">3D</a></li>
@@ -68,7 +73,7 @@
     <a href="assistent.html">KI-Assistent</a>
     <a href="kontakt.html">Kontakt</a>
     <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Ihr Projekt</a>
-    <a class="mobile-menu__lang" href="en/webdesign.html" hreflang="en" lang="en"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>English</a>
+    <a class="mobile-menu__lang" href="en/onlineshops.html" hreflang="en" lang="en"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>English</a>
   </nav>
 </div>
 
@@ -91,50 +96,48 @@
   </div>
 </dialog>
 
-<main id="top" tabindex="-1">
+<main id="top" tabindex="-1" class="kf">
   <!-- Umschalter zwischen den Seiten einer Leistungsgruppe, Aussehen in assets/einheit.css -->
   <nav class="wg-wahl" aria-label="Websites"><a href="webdesign.html">Webdesign</a><a href="landing-pages.html">Landing Pages</a><a href="onlineshops.html" aria-current="page">Onlineshops</a></nav>
-  <!-- Neue Leistung (Dezember 2026). Die Texte sind ein erster Stand aus Neuaufbau/04-Angebot.md;
-       Maxi und Aleks schreiben den eigentlichen Inhalt dieser Seite selbst. -->
-  <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <h1 data-split data-split-delay="120">
-      <span class="line">Ein Shop, in dem</span>
-      <span class="line">Kunden gern kaufen.</span>
-    </h1>
-  </section>
-  <!-- ===================== ÜBERBLICK ===================== -->
-  <section class="ld-overview wrap">
-    <h2 class="lp-title" data-split>Überblick</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <div class="ld-cols">
-      <div class="ld-cols__label">Unser Angebot</div>
-      <div class="ld-cols__text"><p class="fade-up">Wir bauen Seiten mit Warenkorb und Bezahlung, gestaltet wie Ihre Website und so aufgebaut, dass Ihre Kunden schnell finden und bestellen.</p></div>
-    </div>
-  </section>
-  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
-  <section class="wrap">
-    <div class="ld-dark">
-      <div class="wrap">
-        <h2 class="lp-title" data-split>Das bekommen Sie</h2>
-        <div class="ld-grid">
-          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">Warenkorb und Bezahlung</h3><p class="ld-card__text">Ihre Kunden bestellen und bezahlen direkt auf Ihrer Seite.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">Gestaltet wie Ihre Website</h3><p class="ld-card__text">Der Shop passt zu Ihrem Auftritt, nicht zu einer Vorlage.</p></div></div><div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">Für jedes Gerät</h3><p class="ld-card__text">Bestellen auf dem Handy genauso wie am Rechner.</p></div></div>
-        </div>
+  <!-- Eine Tüte Kaffee wandert durch den ganzen Kauf: Konzept und Entscheidungen in 06_Dokumentation/onlineshops-informationsarchitektur.md.
+       Ohne Bewegung stehen die Szenen untereinander, sonst blendet assets/kauf.js sie beim Scrollen auf einer festen Bühne ineinander.
+       Die Marke ist erfunden, die beiden Knöpfe springen nur zur nächsten Szene. -->
+  <section class="kf-bau" data-kauf aria-label="Ein Kauf von Anfang bis Ende, am Beispiel einer Tüte Kaffee">
+    <div class="kf-buehne" data-s="0">
+      <div class="kf-szene kf-auslage"><div class="kf-text"><h1><span>Verkaufen</span> <span>wir Kaffee.</span></h1><a class="kf-knopf" href="#korb">In den Warenkorb</a></div></div>
+      <div class="kf-szene kf-korb" id="korb"><div class="kf-text"><h2><span>Liegt</span> <span>drin.</span></h2><a class="kf-knopf" href="#bezahlt">Bezahlen</a></div></div>
+      <div class="kf-szene kf-zahlt" id="bezahlt"><div class="kf-text"><svg class="kf-haken" viewBox="0 0 100 78" aria-hidden="true"><path pathLength="100" d="M6 42l28 28L94 8"/></svg><h2><span>Bezahlt.</span></h2></div></div>
+      <div class="kf-szene kf-weg"><picture><source media="(orientation: portrait)" data-srcset="assets/kauf/bohnen-hoch.webp"><img data-srcset="assets/kauf/bohnen-1600.webp 1600w, assets/kauf/bohnen-2560.webp 2560w, assets/kauf/bohnen-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><div class="kf-text"><h2><span>Schon</span> <span>unterwegs.</span></h2></div></div>
+      <div class="kf-szene kf-tuer"><div class="kf-text"><h2><span>Ding</span> <span>D<b>o</b>ng.</span></h2></div></div>
+      <div class="kf-szene kf-tasse"><picture><source media="(orientation: portrait)" data-srcset="assets/kauf/tasse-hoch.webp"><img data-srcset="assets/kauf/tasse-1600.webp 1600w, assets/kauf/tasse-2560.webp 2560w, assets/kauf/tasse-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><div class="kf-text"><h2>Nochmal?</h2><p>Beispiel mit einer erfundenen Kaffeemarke</p></div></div>
+      <div class="kf-vorne" aria-hidden="true">
+        <div class="kf-wagen"><svg viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.5 11.2h10.6l2.3-8.2H6"/><circle cx="9" cy="19.4" r="1.3"/><circle cx="16.8" cy="19.4" r="1.3"/></svg><span><i>0</i><i>1</i></span></div>
+        <div class="kf-tuete"><img src="assets/kauf/tuete-1000.webp" srcset="assets/kauf/tuete-640.webp 640w, assets/kauf/tuete-1000.webp 1000w, assets/kauf/tuete-1489.webp 1489w" sizes="(max-aspect-ratio: 4/5) min(29vh, 66vw), min(50vh, 37vw)" width="1489" height="2358" alt="" fetchpriority="high"></div>
       </div>
     </div>
   </section>
-  <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
+
+  <section class="kf-dazu">
+    <div class="wrap">
+      <h2>Was zum Shop gehört</h2>
+      <ol>
+        <li><h3><span>Bestellen und bezahlen.</span></h3><p>Direkt auf Ihrer Seite.</p></li>
+        <li><h3><span>Sieht aus wie Sie.</span></h3><p>Gestaltet wie Ihre Website.</p></li>
+        <li><h3><span>Geht auch am Handy.</span></h3><p>Und auf jedem anderen Gerät.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="kf-ende">
+    <div class="wrap">
+      <h2>Und was verkaufen Sie?</h2>
+      <a class="btn" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
   <section class="lp-stage">
     <div class="wrap">
-      <div class="lp-outro">
-        <h2 data-split>
-          <span class="line">Bereit für</span>
-          <span class="line">Ihren Onlineshop?</span>
-        </h2>
-        <p class="body-lg muted-inv fade-up">Erzählen Sie uns von Ihrem Vorhaben – wir melden uns persönlich bei Ihnen.</p>
-        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
-        <div class="ld-more fade-up"><a href="logo.html"><div><span>Weitere Leistung</span>Logo und Erscheinungsbild</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="inhalte.html"><div><span>Weitere Leistung</span>Texte, Fotos, Videos</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-      </div>
       <footer class="footer">
         <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
         <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
@@ -156,15 +159,7 @@
 
 <script src="assets/consent.js?v=2"></script>
 <script src="assets/site.js?v=202612091"></script>
-<script>
-/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
-const opener = document.querySelector('[data-opener]');
-if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
-const ldIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
-}), { threshold: .2 });
-document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
-</script>
+<script src="assets/kauf.js?v=1" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>
