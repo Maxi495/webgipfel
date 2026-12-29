@@ -1,0 +1,104 @@
+/* Leistungsseite „Websites“ (webdesign.html, en/webdesign.html): Die leere Seite. Ablauf in bau.js, Farben und Größen (--e-…) aus einheit.css.
+   Ohne Zusatz gilt hier überall der fertige Zustand. Mit Bewegung (.ws-bewegt) startet die Bühne bei data-s="0", fast leer,
+   und bau.js zählt beim Scrollen hoch: 1 Ordnung, 2 Code, 3 Schrift und Farbe, 4 Bild und Bewegung, 5 jedes Gerät. */
+.ws { --hell: #eef4fb; --rand: max(2.6cqw, 50cqw - 76rem); --takt: 1.15s cubic-bezier(.65, 0, .15, 1); --serif: "Times New Roman", Times, serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #fff; color: var(--e-dunkel); }
+.ws :is(h1, h2, p) { margin: 0; }
+.ws-buehne { position: relative; overflow: hidden; height: 100vh; height: 100svh; background: var(--hell); }
+
+/* ---- Das Blatt: die Seite, die entsteht. Alles darin rechnet in Anteilen des Blatts (cqw, cqh) und passt sich deshalb wirklich an ---- */
+.ws-blatt { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; container: blatt / size; background: #fff; }
+.ws-raster { position: absolute; inset: 0 var(--rand); display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.4cqw; opacity: 0; } .ws-raster i { border: solid rgba(47, 91, 149, .3); border-width: 0 1px; background: rgba(47, 91, 149, .045); }
+.ws-farbe { position: absolute; inset: 0; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); }
+.ws-rahmen { position: absolute; inset: 0; overflow: hidden; }
+.ws-foto { position: absolute; inset: 0; } .ws-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+.ws-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 32, 72, .72), rgba(7, 32, 72, .1) 78%), linear-gradient(0deg, rgba(7, 32, 72, .6), rgba(7, 32, 72, 0) 46%); }
+.ws-code { position: absolute; inset: 0; margin: 0; padding: 2.4cqw 2.4cqw; overflow: hidden; color: #a9c3e6; font: 400 clamp(1rem, 1.02cqw, 1.7rem)/1.62 var(--mono); white-space: pre; opacity: 0; } .ws-code span { display: block; } .ws-code b { color: #fff; font-weight: 400; } .ws-code i { color: #6fb0ff; font-style: normal; }
+.ws-linie { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #7db6ff; stroke-width: 15; stroke-linecap: round; }
+.ws-leiste { position: absolute; left: var(--rand); right: var(--rand); top: 4.6cqh; display: flex; align-items: center; gap: 2.4cqw; color: #fff; font-size: clamp(.8rem, 1.3cqw, 1.5rem); font-weight: 500; opacity: 0; } .ws-leiste b { margin-right: auto; font-size: 1.5em; letter-spacing: -.04em; }
+
+.ws-inhalt { position: absolute; left: var(--rand); top: 23cqh; color: #fff; }
+.ws-titel { position: relative; font-size: min(10.4cqw, 19cqh); font-weight: 700; line-height: .94; letter-spacing: -.055em; }
+.ws-titel > span { display: block; white-space: nowrap; }
+.ws-satz { position: relative; margin-top: 2.6cqh !important; font-size: clamp(.9rem, 1.65cqw, 2.6rem); line-height: 1.4; }
+.ws-knopf { display: inline-block; margin-top: 3.4cqh; padding: 1.15em 1.7em; border-radius: .8em; background: #fff; color: var(--e-dunkel); font-size: clamp(.8rem, 1.12cqw, 1.7rem); font-weight: 500; line-height: 1.1; text-decoration: none; } .ws-knopf:focus-visible { outline: 2px solid var(--e-blau); outline-offset: 4px; } @media (hover: hover) { .ws-knopf:hover { background: var(--hell); } }
+.ws-strich { display: inline-block; width: .055em; min-width: 2px; height: .82em; margin-left: .1em; vertical-align: -.08em; background: currentColor; animation: ws-blinkt 1.1s steps(1) infinite; } @keyframes ws-blinkt { 50% { opacity: 0; } } .ws-titel .ws-strich { display: none; }
+/* Schrift je Buchstabe, bau.js wechselt sie der Reihe nach */
+.ws-b { font-family: inherit; } .ws-b.serif { font-family: var(--serif); letter-spacing: -.01em; } .ws-b.mono { font-family: var(--mono); font-weight: 500; letter-spacing: -.05em; }
+
+/* Hochkant: Handy, oder das Blatt selbst ist gerade zum Handy geworden */
+@container blatt (max-aspect-ratio: 4/5) {
+  .ws-raster, .ws-rahmen, .ws-inhalt, .ws-leiste { --rand: 5.3cqw; }
+  .ws-raster { grid-template-columns: repeat(4, 1fr); gap: 3cqw; } .ws-raster i:nth-child(n + 5) { display: none; }
+  .ws-inhalt { top: 17cqh; } .ws-titel { font-size: min(14.2cqw, 11cqh); } .ws-satz { max-width: 76cqw; font-size: 4.3cqw; } .ws-knopf { font-size: 4cqw; }
+  .ws-code { padding: 4cqw; font-size: 2.7cqw; } .ws-linie { stroke-width: 11; }
+  .ws-leiste { font-size: 3.4cqw; } .ws-leiste span { display: none; } .ws-leiste::after { content: ""; width: 1.5em; height: .55em; border: solid #fff; border-width: 2px 0; }
+  .ws-foto::after { background: linear-gradient(180deg, rgba(7, 32, 72, .62), rgba(7, 32, 72, .08) 62%), linear-gradient(0deg, rgba(7, 32, 72, .66), rgba(7, 32, 72, 0) 40%); }
+}
+
+/* ---- Was gerade passiert, unten links ---- */
+.ws-schritte { margin: 0; padding: 5rem 0 2rem; list-style: none; } .ws-schritte li { max-width: var(--ds-container); margin: 0 auto; padding: 1.8rem var(--ds-gutter); }
+.ws-schritte h2 { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; } .ws-schritte p { margin-top: .8rem; font-size: 1.7rem; line-height: 1.4; }
+@media (min-width: 768px) { .ws-schritte li { padding-inline: var(--ds-space-7); } .ws-schritte h2 { font-size: 3.6rem; } .ws-schritte p { font-size: 2rem; } }
+
+/* ---- Ohne Bewegung: fertige Seite, darunter die Schritte ---- */
+html:not(.ws-bewegt) .ws-buehne { height: auto; overflow: visible; } html:not(.ws-bewegt) .ws-blatt { position: relative; height: 100svh; } html:not(.ws-bewegt) .ws-inhalt { top: max(23cqh, 20rem); }
+html:not(.ws-bewegt) .nav-menu:not(.menu-open):has(.ws) .header:not(.is-glass) .logo__bild { content: url("marke/logo-dunkel.svg"); } html:not(.ws-bewegt) .nav-menu:not(.menu-open):has(.ws) .header:not(.is-glass) .menu-btn__label { color: #fff; }
+
+/* ---- Mit Bewegung ---- */
+.ws-bewegt .ws-bau { height: 700svh; } .ws-bewegt .ws-buehne { position: sticky; top: 0; }
+.ws-bewegt .ws-blatt { will-change: width, height, transform; }
+.ws-bewegt .ws-schritte { position: absolute; inset: auto 0 0; padding: 0; pointer-events: none; }
+.ws-bewegt .ws-schritte li { position: absolute; left: 0; bottom: 0; max-width: none; padding: 0 2rem 3.4rem; opacity: 0; transform: translateY(1.6rem); transition: opacity .35s, transform .5s; }
+.ws-bewegt .ws-schritte li.an { opacity: 1; transform: none; transition: opacity .8s .3s, transform 1s .3s cubic-bezier(.16, 1, .3, 1); } .ws-bewegt .ws-buehne:is([data-s="3"], [data-s="4"]) .ws-schritte { color: #fff; }
+.ws-bewegt .ws-schritte .ws-roh { font: 400 1.7rem/1.4 var(--serif); } .ws-schritte .ws-roh { margin: 0; } html:not(.ws-bewegt) .ws-schritte li:has(.ws-roh) { display: none; }
+@media (min-width: 768px) { .ws-bewegt .ws-schritte li { padding: 0 max(2.6vw, 50vw - 76rem) 4.6rem; } .ws-bewegt .ws-buehne[data-s="5"] .ws-schritte { bottom: 36%; } .ws-bewegt .ws-buehne[data-s="5"] .ws-schritte h2 { font-size: var(--e-titel); letter-spacing: -.045em; } .ws-bewegt .ws-buehne[data-s="5"] .ws-schritte p { margin-top: 1.6rem; font-size: 2.2rem; } }
+.ws-bewegt .ws-inhalt { transition: top var(--takt), color .7s; } .ws-bewegt .ws-titel { transition: font-size var(--takt); } .ws-bewegt .ws-satz { transition: font-size var(--takt); } .ws-bewegt .ws-knopf { transition: background .7s, color .7s, padding var(--takt), font-size var(--takt), border-radius .7s; }
+.ws-bewegt .ws-raster { transition: opacity .8s; } .ws-bewegt .ws-raster i { transform: scaleY(0); transform-origin: 50% 0; transition: transform 1s calc(var(--n) * 45ms) cubic-bezier(.65, 0, .15, 1); }
+.ws-bewegt .ws-farbe { clip-path: circle(150% at 78% 50%); transition: clip-path 1.3s cubic-bezier(.65, 0, .15, 1); }
+.ws-bewegt .ws-rahmen { border-radius: 0; transition: inset var(--takt), border-radius var(--takt), opacity .6s, background .6s; } .ws-bewegt .ws-foto { transition: opacity .7s; } .ws-bewegt .ws-foto img { transform: scale(1.02); transition: transform 2.2s cubic-bezier(.16, 1, .3, 1); }
+/* Skizze: gestrichelter Kasten mit Kreuz, wie auf einem Entwurf */
+.ws-bewegt .ws-rahmen::before { content: ""; position: absolute; inset: 0; border: 1.5px dashed var(--e-blau); border-radius: inherit; background: linear-gradient(to top right, transparent calc(50% - .8px), rgba(47, 91, 149, .45) 50%, transparent calc(50% + .8px)), linear-gradient(to bottom right, transparent calc(50% - .8px), rgba(47, 91, 149, .45) 50%, transparent calc(50% + .8px)), #fff; opacity: 0; transition: opacity .6s; }
+.ws-bewegt .ws-leiste { transition: opacity .5s; } .ws-bewegt .ws-leiste.an { opacity: 1; }
+.ws-bewegt .ws-titel::before, .ws-bewegt .ws-satz::before { position: absolute; left: .1em; bottom: 100%; color: var(--e-blau); font: 500 clamp(1rem, 1.02cqw, 1.7rem)/1.8 var(--mono); letter-spacing: 0; opacity: 0; transition: opacity .5s; } .ws-bewegt .ws-titel::before { content: "<h1>"; } .ws-bewegt .ws-satz::before { content: "<p>"; line-height: 1.3; }
+
+@media (min-width: 768px) and (max-aspect-ratio: 4/5) { .ws-bewegt .ws-schritte li { padding-inline: 5.3vw; } .ws-bewegt .ws-buehne[data-s="5"] .ws-schritte { bottom: 3%; } }
+
+/* 0 Leer */
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"]) :is(.ws-inhalt, .ws-schritte) { color: #000; }
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"]) .ws-farbe { clip-path: circle(0% at 78% 50%); }
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"], [data-s="3"]) .ws-foto { opacity: 0; } .ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"], [data-s="3"]) .ws-foto img { transform: scale(1.22); }
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"]) .ws-titel .ws-strich { display: inline-block; }
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"]) :is(.ws-satz, .ws-knopf) { font-family: var(--serif); } .ws-bewegt .ws-buehne[data-s="2"] :is(.ws-satz, .ws-knopf) { font-family: var(--mono); font-size: 1.5rem; }
+.ws-bewegt .ws-buehne:is([data-s="0"], [data-s="1"], [data-s="2"]) .ws-knopf { padding: .3em 0; border-radius: 0; background: transparent; color: #0000ee; text-decoration: underline; font-weight: 400; }
+.ws-bewegt .ws-buehne[data-s="0"] .ws-inhalt { top: 21rem; } .ws-bewegt .ws-buehne[data-s="0"] .ws-titel { font-size: 3.4rem; line-height: 1.12; } .ws-bewegt .ws-buehne[data-s="0"] :is(.ws-satz, .ws-knopf) { font-size: 1.7rem; } .ws-bewegt .ws-buehne[data-s="0"] .ws-satz { margin-top: 1.7rem !important; }
+.ws-bewegt .ws-buehne[data-s="0"] .ws-rahmen { inset: 50cqh var(--rand) 50cqh 54cqw; opacity: 0; }
+/* 1 Ordnung */
+.ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-raster { opacity: 1; } .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-raster i { transform: none; }
+.ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-titel { font-size: min((50cqw - var(--rand)) * .112, 12cqh); line-height: 1; } .ws-bewegt .ws-buehne[data-s="1"] :is(.ws-satz, .ws-knopf) { font-size: 1.9rem; }
+.ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-rahmen { inset: 15cqh var(--rand) 9cqh calc(50% + .7cqw); border-radius: 2rem; } .ws-bewegt .ws-buehne[data-s="1"] .ws-rahmen::before { opacity: 1; }
+/* 2 Code */
+.ws-bewegt .ws-buehne[data-s="2"] .ws-rahmen { background: #0d1b31; } .ws-bewegt .ws-buehne[data-s="2"] .ws-code { opacity: 1; } .ws-bewegt .ws-buehne[data-s="2"] :is(.ws-titel, .ws-satz)::before { opacity: 1; } .ws-bewegt .ws-buehne[data-s="2"] .ws-satz { margin-top: 3.4rem !important; }
+.ws-bewegt .ws-code { transition: opacity .4s; } .ws-bewegt .ws-code span { opacity: 0; transform: translateX(-1.2rem); } .ws-bewegt .ws-buehne[data-s="2"] .ws-code span { opacity: 1; transform: none; transition: opacity .3s calc(.35s + var(--n) * 38ms), transform .5s calc(.35s + var(--n) * 38ms) cubic-bezier(.16, 1, .3, 1); }
+/* 3 Schrift und Farbe */
+.ws-bewegt .ws-buehne[data-s="3"] .ws-rahmen { inset: 30cqh var(--rand) 30cqh 88cqw; border-radius: 2rem; opacity: 0; }
+@container blatt (max-aspect-ratio: 4/5) {
+  .ws-bewegt .ws-buehne[data-s="0"] .ws-inhalt { top: 18rem; } .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-inhalt { top: 13cqh; }
+  .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-titel { font-size: min(10.6cqw, 7cqh); } .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) :is(.ws-satz, .ws-knopf) { font-size: max(1.6rem, 2.5cqw); } .ws-bewegt .ws-buehne[data-s="2"] :is(.ws-satz, .ws-knopf) { font-size: max(1.3rem, 2.2cqw); } .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-satz { max-width: none; }
+  .ws-bewegt .ws-buehne:is([data-s="1"], [data-s="2"]) .ws-rahmen { inset: 47cqh var(--rand) 15rem var(--rand); }
+}
+
+/* ---- Tempo: eine Stoppuhr, die genau so lange läuft, wie die Seite zum Laden gebraucht hat ---- */
+.ws-tempo { padding: 14rem 0 12rem; background: linear-gradient(180deg, var(--hell), #fff 34rem); text-align: center; }
+.ws-gross { font-size: var(--e-titel); font-weight: 700; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+.ws-tempo h2 span { display: block; } .ws-tempo strong { display: block; margin: .06em 0 .1em; color: var(--e-blau); font-size: min(33vw, 48rem); font-weight: 700; line-height: .86; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.ws-tempo p { margin-top: 2.4rem; color: var(--e-grau); font-size: 1.7rem; line-height: 1.5; }
+
+/* ---- Direkter Draht ---- */
+.ws-draht { padding: 9rem 0 11rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; }
+.ws-draht__leitung { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 6rem 0 4rem; font-size: clamp(5rem, 11vw, 18rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; } .ws-draht__leitung svg { flex: 1; min-width: 0; height: 2.2em; margin: 0 .12em; overflow: visible; fill: none; stroke: #a9d0ff; stroke-width: 5; stroke-linecap: round; }
+.ws-draht p { max-width: 26em; font-size: 1.9rem; line-height: 1.5; }
+
+/* ---- Schluss: wieder eine leere Seite ---- */
+.ws-ende .wrap { width: 100%; } .ws-ende { display: grid; align-content: center; min-height: 88svh; padding: 10rem 0 16rem; background: #fff; }
+.ws-ende h2 { font: 700 clamp(3.4rem, 5vw, 6.4rem)/1.12 var(--serif); color: #000; } .ws-ende .btn { margin-top: 3rem; }
+@media (min-width: 768px) { .ws-tempo { padding: 20rem 0 18rem; } .ws-tempo p { font-size: 2.1rem; } .ws-draht { padding: 16rem 0; border-radius: var(--ds-radius-panel); } .ws-draht p { font-size: 2.4rem; } .ws-draht__leitung { margin: 9rem 0 6rem; } .ws-ende { padding: 14rem 0 26rem; } }

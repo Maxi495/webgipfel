@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webdesign – webgipfel</title>
-<meta name="description" content="Webdesign und Entwicklung aus München: individuell gestaltete Webseiten mit eigenem Code, für alle Geräte und schnelle Ladezeiten.">
+<title>Webdesign aus München | webgipfel</title>
+<meta name="description" content="Individuelles Webdesign aus München: von uns gestaltet und selbst programmiert, schnell geladen und passend für jedes Gerät.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("ws-bewegt");</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <script src="assets/wahl.js?v=1"></script>
 <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=202612091">
 <link rel="stylesheet" href="assets/menu.css?v=202612241">
 <link rel="stylesheet" href="assets/leistungen.css?v=6">
+<link rel="stylesheet" href="assets/bau.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/webdesign">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="webgipfel">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://www.webgipfel.com/webdesign">
-  <meta property="og:title" content="Webdesign – webgipfel">
-  <meta property="og:description" content="Webdesign und Entwicklung aus München: individuell gestaltete Webseiten mit eigenem Code, für alle Geräte und schnelle Ladezeiten.">
+  <meta property="og:title" content="Webdesign aus München | webgipfel">
+  <meta property="og:description" content="Individuelles Webdesign aus München: von uns gestaltet und selbst programmiert, schnell geladen und passend für jedes Gerät.">
   <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -57,7 +59,7 @@
       <div class="menu-unter" id="menu-leistungen">
         <ul aria-label="Leistungen">
           <li><a class="menu-unter__link menu-unter__alle" href="leistungen.html">Alle Leistungen</a></li>
-          <li><a class="menu-unter__link" href="webdesign.html">Websites</a></li>
+          <li><a class="menu-unter__link" href="webdesign.html" aria-current="page">Websites</a></li>
           <li><a class="menu-unter__link" href="seo.html">SEO &amp; Werbung</a></li>
           <li><a class="menu-unter__link" href="ki-loesungen.html">KI-Assistenten</a></li>
           <li><a class="menu-unter__link" href="3d.html">3D</a></li>
@@ -94,94 +96,65 @@
   </div>
 </dialog>
 
-<main id="top" tabindex="-1">
+<main id="top" tabindex="-1" class="ws">
   <!-- Umschalter zwischen den Seiten einer Leistungsgruppe, Aussehen in assets/einheit.css -->
   <nav class="wg-wahl" aria-label="Websites"><a href="webdesign.html" aria-current="page">Webdesign</a><a href="landing-pages.html">Landing Pages</a><a href="onlineshops.html">Onlineshops</a></nav>
-  <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <h1 data-split data-split-delay="120">
-      <span class="line">Webseiten, die</span>
-      <span class="line">Ihre Marke tragen.</span>
-    </h1>
-  </section>
-
-  <!-- ===================== OPENER: 3D-ANIMATION (GPT Image 2.5 + Seedance 2.5) =====================
-       Gläserne Pastell-Objekte im Stil der Cuberto-Blogmotive; das Video läuft als Schleife. -->
-  <div class="wrap">
-    <div class="lp-video" data-opener style="background:#c1c5f4">
-      <div class="lp-video__media" data-parallax=".1">
-        <video muted loop playsinline preload="none" data-hover-video poster="Bilder%20Webgipfel/detail-webdesign.jpg" aria-label="Animiertes gläsernes Browserfenster mit Farbpalette, Zeichenwerkzeug und Mauszeiger">
-          <source src="Bilder%20Webgipfel/detail-webdesign.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== ÜBERBLICK ===================== -->
-  <section class="ld-overview wrap">
-    <h2 class="lp-title" data-split>Individuell für Ihr Unternehmen</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <div class="ld-cols">
-      <div class="ld-cols__label">Unser Ansatz</div>
-      <div class="ld-cols__text"><p class="fade-up">Jedes Unternehmen ist anders – und genau so sollte auch seine Webseite sein. Wir gestalten und programmieren Ihre Seite von Grund auf, ohne Baukasten-Vorlagen und abgestimmt auf Ihre Marke, Ihre Kunden und Ihre Ziele.</p><p class="fade-up">Design und Entwicklung arbeiten bei uns Hand in Hand: Wer Ihre Seite gestaltet, setzt sie auch um. So geht zwischen Entwurf und fertiger Seite nichts verloren.</p></div>
-    </div>
-  </section>
-
-  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
-  <section class="wrap">
-    <div class="ld-dark">
-      <div class="wrap">
-        <h2 class="lp-title" data-split>Das bekommen Sie</h2>
-        <div class="ld-grid">
-          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">Konzept &amp; Struktur</h3><p class="ld-card__text">Wir planen, welche Seiten und Inhalte Sie brauchen und wie Besucher am schnellsten finden, was sie suchen.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">Individuelles Design</h3><p class="ld-card__text">Ein eigenständiger Auftritt in Ihren Farben und Ihrer Sprache – kein Template von der Stange.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">Für jedes Gerät</h3><p class="ld-card__text">Ihre Seite funktioniert auf Smartphone, Tablet und Desktop gleichermaßen gut.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">04</span><div><h3 class="ld-card__title">Eigener Code</h3><p class="ld-card__text">Sauber programmiert, schlank aufgebaut und schnell geladen.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">05</span><div><h3 class="ld-card__title">SEO-Grundlage</h3><p class="ld-card__text">Die technische Basis, damit Google Ihre Seite von Anfang an gut versteht.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">06</span><div><h3 class="ld-card__title">Launch</h3><p class="ld-card__text">Wir bringen Ihre Seite online und begleiten den Start.</p></div></div>
+  <!-- Die leere Seite: Konzept und Entscheidungen in 06_Dokumentation/websites-informationsarchitektur.md.
+       Im Dokument steht die fertige Seite, assets/bau.js beginnt bei data-s="0" und baut sie beim Scrollen auf. -->
+  <section class="ws-bau" data-bau aria-label="Eine Website entsteht">
+    <div class="ws-buehne" data-s="0">
+      <div class="ws-blatt">
+        <div class="ws-raster" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
+        <div class="ws-farbe" aria-hidden="true"></div>
+        <div class="ws-rahmen" aria-hidden="true">
+          <pre class="ws-code"></pre>
+          <picture class="ws-foto"><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="assets/bau/dach-hoch.webp"><img data-srcset="assets/bau/dach-1600.webp 1600w, assets/bau/dach-2560.webp 2560w, assets/bau/dach-3504.webp 3504w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        </div>
+        <svg class="ws-linie" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" stroke-dasharray="1 1.1" d="M1040 60C900 10 760 80 780 200S960 340 880 430 640 520 515 485 490 372 595 370 730 440 765 640"/></svg>
+        <div class="ws-leiste" aria-hidden="true"><b>webgipfel.</b><span>Leistungen</span><span>Projekte</span><span>Kontakt</span></div>
+        <div class="ws-inhalt">
+          <h1 class="ws-titel"><span>Hier entsteht</span> <span>eine Website.<i class="ws-strich" aria-hidden="true"></i></span></h1>
+          <p class="ws-satz">Individuell gestaltet. Selbst programmiert. Aus München.</p>
+          <a class="ws-knopf" href="kontakt.html">Projekt anfragen</a>
         </div>
       </div>
+      <ol class="ws-schritte">
+        <li><p class="ws-roh">Scrollen Sie.</p></li>
+        <li><h2>Erst die Ordnung.</h2><p>Was muss ein Besucher zuerst sehen?</p></li>
+        <li><h2>Dann der Code.</h2><p>Von uns geschrieben, kein Baukasten. Diese Zeilen stecken wirklich in dieser Seite.</p></li>
+        <li><h2>Jetzt bekommt sie Charakter.</h2><p>Mit Ihrer Schrift und Ihren Farben, nicht von der Stange.</p></li>
+        <li><h2>Und jetzt lebt sie.</h2><p>Mit Bildern und Bewegung, die etwas sagen.</p></li>
+        <li><h2>Passt. Überall.</h2><p>Vom großen Bildschirm bis zum Handy.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ===================== KRITERIEN + KLEINE ANIMATION =====================
-       Desktop: Animation links als Karte, die beim Scrollen stehen bleibt; rechts die vier Punkte. -->
-  <section class="ld-criteria wrap">
-    <h2 class="lp-title" data-split>Woran wir eine gute Webseite messen</h2>
-    <div class="ld-crit-wrap">
-      <div class="ld-media" style="background:#c1c5f4">
-        <video muted loop playsinline preload="none" data-hover-video poster="Bilder%20Webgipfel/detail-webdesign-geraete.jpg" aria-label="Animierte gläserne Geräte – Laptop, Tablet und Smartphone zeigen dieselbe Webseite">
-          <source src="Bilder%20Webgipfel/detail-webdesign-geraete.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="ld-crit">
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">01</span><h3 class="ld-crit__title">Klarheit</h3><p class="ld-crit__text">Besucher verstehen in wenigen Sekunden, was Sie anbieten und warum sie bei Ihnen richtig sind.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">02</span><h3 class="ld-crit__title">Tempo</h3><p class="ld-crit__text">Kurze Ladezeiten – denn niemand wartet gern, und Google auch nicht.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">03</span><h3 class="ld-crit__title">Wirkung</h3><p class="ld-crit__text">Jede Seite führt zu einem nächsten Schritt: einer Anfrage, einem Anruf oder einem Kauf.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">04</span><h3 class="ld-crit__title">Eigenständigkeit</h3><p class="ld-crit__text">Ihr Auftritt sieht nach Ihnen aus – nicht nach einer Vorlage, die tausend andere auch nutzen.</p></div>
-      </div>
+  <!-- Echte Messung beim Besucher, bau.js setzt die Zahl ein. Ohne Messung bleibt der Satz ohne Zahl stehen. -->
+  <section class="ws-tempo" data-tempo>
+    <div class="wrap">
+      <h2 class="ws-gross" data-vor="Diese Seite war bei Ihnen in" data-nach="Sekunden da.">Gebaut, um schnell da zu sein.</h2>
+      <p hidden>Echt gemessen, gerade eben in Ihrem Browser.</p>
     </div>
   </section>
 
-  <!-- ===================== SCHRITTE ===================== -->
-  <section class="ld-stages wrap">
-    <h2 class="lp-title" data-split>So läuft es ab</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <ol class="ld-phases fade-up"><li><span class="ld-phases__num">01</span><h3 class="ld-phases__title">Erstgespräch &amp; Analyse</h3><ul><li>Erstgespräch</li><li>Analyse</li></ul></li><li><span class="ld-phases__num">02</span><h3 class="ld-phases__title">Konzept &amp; Design</h3><ul><li>Seitenstruktur</li><li>Design-Konzept</li><li>Inhalte</li></ul></li><li><span class="ld-phases__num">03</span><h3 class="ld-phases__title">Entwicklung</h3><ul><li>Responsives Design</li><li>Entwicklung</li><li>SEO-Grundlage</li><li>Test auf allen Geräten</li></ul></li><li><span class="ld-phases__num">04</span><h3 class="ld-phases__title">Launch</h3><ul><li>Live-Gang</li><li>Begleitung danach</li></ul></li></ol>
+  <section class="ws-draht">
+    <div class="wrap">
+      <h2 class="ws-gross">Wer sie gestaltet,<br>programmiert sie auch.</h2>
+      <div class="ws-draht__leitung" aria-hidden="true"><span>Sie</span><svg data-draht><path/></svg><span>Wir</span></div>
+      <p>Zwei Gründer, ein direkter Draht. Ihre Wünsche gehen nicht erst durch drei Abteilungen.</p>
+    </div>
   </section>
 
-  <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
+  <section class="ws-ende">
+    <div class="wrap">
+      <h2>Hier entsteht Ihre.<i class="ws-strich" aria-hidden="true"></i></h2>
+      <a class="btn" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
   <section class="lp-stage">
     <div class="wrap">
-      <div class="lp-outro">
-        <h2 data-split>
-          <span class="line">Bereit für Ihre</span>
-          <span class="line">neue Webseite?</span>
-        </h2>
-        <p class="body-lg muted-inv fade-up">Erzählen Sie uns von Ihrem Vorhaben – wir melden uns persönlich bei Ihnen.</p>
-        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Projekt anfragen">Projekt anfragen</span></span></a>
-        <div class="ld-more fade-up"><a href="landing-pages.html"><div><span>Weitere Leistung</span>Landing Pages</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="seo.html"><div><span>Weitere Leistung</span>SEO-Optimierung</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-      </div>
       <footer class="footer">
         <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
         <div class="footer__pano" data-sky="assets/footer-lichter.json"><img src="Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustriertes Panorama von München in einer Winternacht mit Siegestor, Friedensengel, Neuem Rathaus, Altem Peter, Frauenkirche, Olympiastadion und Olympiaturm, der Isar und den verschneiten Alpen" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
@@ -203,15 +176,7 @@
 
 <script src="assets/consent.js?v=2"></script>
 <script src="assets/site.js?v=202612091"></script>
-<script>
-/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
-const opener = document.querySelector('[data-opener]');
-if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
-const ldIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
-}), { threshold: .2 });
-document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
-</script>
+<script src="assets/bau.js?v=1" defer></script>
 <script src="assets/menu-unter.js?v=2" defer></script>
 </body>
 </html>
