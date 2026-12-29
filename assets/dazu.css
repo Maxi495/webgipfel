@@ -1,6 +1,6 @@
 /* Der untere, erklärende Teil der Leistungsseiten Websites, Landing Pages, Onlineshops und 3D (seit 29.12.2026).
    Bausteine: .dz-kurz (worum es geht) · .dz-liste (Punkt links, Erklärung rechts, wie auf der KI-Seite) ·
-   .dz-zeigt (Handy mit Nummern und Liste) · .dz-reihe (Bild und Text) · .dz-paar · .dz-werk · .dz-ablauf (vier Schritte).
+   .dz-zeigt (Handy mit Nummern und Liste) · .dz-reihe (Bild und Text) · .dz-paar · .dz-ablauf (vier Schritte).
    Überschriften füllen sich beim Scrollen nur über CSS; Browser ohne diese Technik zeigen sie sofort dunkel. */
 .dz { position: relative; z-index: 1; background: #fff; color: var(--e-dunkel); }
 .dz--rund { margin-top: -3rem; border-radius: 3rem 3rem 0 0; }
@@ -35,13 +35,10 @@
 .dz-ware__text { display: grid; gap: .5rem; padding: 1.8rem 2rem 2rem; } .dz-ware__text b { font-size: 2.4rem; font-weight: 700; letter-spacing: -.045em; } .dz-ware__text > i { color: #5B6472; font-size: 1.35rem; } .dz-ware__text .dz-knopf { margin-top: 1.2rem; background: #2F5B95; color: #fff; } .dz-ware__text .dz-knopf + .dz-knopf { margin-top: .4rem; background: #e6eefa; color: #1A2333; } .dz-ware__zeile { margin: 0 1.2rem 1.4rem; padding: 1.1rem 1.4rem; border-radius: 99px; background: #eef2f7; color: #5B6472; font-size: min(1.2rem, 3.2vw); text-align: center; white-space: nowrap; }
 
 /* Bild und Text im Wechsel */
-.dz-reihe { display: grid; gap: 2.4rem; padding: 2.6rem 0; } .dz-reihe h3 { font-size: 3.4rem; font-weight: 700; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; } .dz-reihe p { margin-top: 1.4rem; } .dz-reihe img, .dz-werk img { display: block; width: 100%; height: auto; border-radius: 2rem; }
+.dz-reihe { display: grid; gap: 2.4rem; padding: 2.6rem 0; } .dz-reihe h3 { font-size: 3.4rem; font-weight: 700; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; } .dz-reihe p { margin-top: 1.4rem; } .dz-reihe img { display: block; width: 100%; height: auto; border-radius: 2rem; }
 .dz-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .dz-drei img { border-radius: 1.6rem; }
 
 .dz-paar > .wrap > div { display: grid; gap: 1rem; margin-top: 3.4rem; } .dz-paar h3 { padding-top: 2.4rem; border-top: 1px solid var(--e-linie); font-size: 2.8rem; font-weight: 700; letter-spacing: -.04em; } .dz-paar h3 + p { margin-bottom: 1.6rem; } .dz .dz-paar__satz { margin-top: 2rem; color: var(--e-dunkel); font-weight: 600; }
-
-.dz-werk > .wrap > div { display: grid; gap: 3.6rem; margin-top: 3.4rem; } .dz .dz-werk a { display: block; color: inherit; text-decoration: none; } .dz-werk span { display: block; overflow: hidden; border-radius: 2rem; } .dz-werk img { aspect-ratio: 1600 / 964; object-fit: cover; object-position: 50% 0; transition: transform .8s cubic-bezier(.2, .7, .2, 1); } .dz-werk h3 { margin-top: 1.6rem; font-size: 2.6rem; font-weight: 700; letter-spacing: -.04em; } .dz .dz-werk a p { margin-top: .4rem; font-size: 1.7rem; }
-@media (hover: hover) { .dz-werk a:hover img { transform: scale(1.03); } }
 
 /* Vier Schritte */
 .dz .dz-ablauf { margin-top: 4rem; padding: 7rem 0 8rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; } .dz .dz-ablauf p { color: rgba(255, 255, 255, .88); }
@@ -52,9 +49,9 @@
   .dz--rund { margin-top: -8rem; border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; } .dz section { padding: 8rem 0; } .dz section:first-child { padding-top: 15rem; } .dz p, .dz dd { font-size: 2.2rem; }
   .dz-kurz .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: start; } .dz .dz-kurz p { margin-top: -.3rem; font-size: clamp(3rem, 2.75vw, 4rem); line-height: 1.2; letter-spacing: -.035em; }
   .dz-liste dl { margin-top: 5rem; } .dz-liste dl > div { grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: baseline; padding: 3.6rem 0; } .dz-liste dt { font-size: clamp(3.4rem, 3.4vw, 4.8rem); } .dz .dz-liste dd { max-width: 29em; font-size: 2.4rem; }
-  .dz-reihe h3 { font-size: clamp(3.8rem, 4vw, 5.6rem); } .dz-reihe img, .dz-werk img, .dz-werk span { border-radius: 2.4rem; } .dz-reihe p { max-width: 27em; margin-top: 2rem; }
+  .dz-reihe h3 { font-size: clamp(3.8rem, 4vw, 5.6rem); } .dz-reihe img { border-radius: 2.4rem; } .dz-reihe p { max-width: 27em; margin-top: 2rem; }
   .dz-paar > .wrap > div { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: auto auto; gap: 1.4rem 4rem; margin-top: 5rem; } .dz-paar h3 { font-size: 3.4rem; padding-top: 3rem; } .dz-paar p { max-width: 27em; } .dz .dz-paar__satz { margin-top: 2.4rem; font-size: 2.4rem; }
-  .dz-werk > .wrap > div { grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 5rem; } .dz-werk h3 { font-size: 3rem; }
+
   .dz .dz-ablauf { margin-top: 6rem; padding: 12rem 0 13rem; border-radius: var(--ds-radius-panel); } .dz-ablauf ol { display: grid; grid-template-columns: 1fr 1fr; margin-top: 7rem; } .dz-ablauf li, .dz-ablauf li:last-child { padding: 3.2rem 3.4rem 4rem 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li::before { left: 0; top: -.7rem; } .dz-ablauf--hell li, .dz-ablauf--hell li:last-child { border-color: rgba(47, 91, 149, .3); } .dz-ablauf p { font-size: 1.9rem; }
   .dz .dz-buehne { padding: 6rem 3rem 3rem; border-radius: 2.4rem; } .dz-handy { width: 34rem; font-size: 1.17rem; } .dz-schnitt__kopf { height: 31rem; } .dz-ware__bild { height: 29rem; } .dz-ware__bild img { height: 25rem; }
 }
