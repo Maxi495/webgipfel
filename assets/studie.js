@@ -28,17 +28,33 @@
     const i = t < .55 ? 0 : t < 2.8 ? 1 : t < 5 ? 2 : t < 7.4 ? 3 : 4;
     schritte.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   };
-  /* Logo-Seite: Der Film ist quadratisch. Der Rand jedes Bildes läuft nach außen weiter (gestreckt und weichgezeichnet),
-     darüber blendet die Maske in studie.css alles ins Weiß. So wird nichts abgeschnitten. ---- */
+  /* Logo-Seite: Der Film ist quadratisch. Außen geht das Originalfoto gespiegelt weiter, ohne Schrift und Linien. Wie weit
+     der Film gerade vom Foto zur Papierfarbe überblendet oder abdunkelt, wird an seinen Seitenrändern abgelesen. ---- */
   const leinwand = $('rand'), stift = leinwand?.getContext('2d');
-  let laeuftRand = false;
+  const probe = stift && Object.assign(document.createElement('canvas'), { width: 32, height: 32 }).getContext('2d', { willReadFrequently: true });
+  let laeuftRand = false, probeFoto = null, probeVon = '';
+  const lies = (q) => { probe.drawImage(q, 0, 0, 32, 32); return probe.getImageData(0, 0, 32, 32).data; };
   const rand = () => {
     if (!stift) return;
-    const spielt = film.classList.contains('ist-da'), q = spielt ? film : $('bild'), n = spielt ? film.videoWidth : q.naturalWidth;
-    if (n) {
-      const b = leinwand.width, h = leinwand.height, g = film.clientHeight / leinwand.clientHeight * h, x = (b - g) / 2, y = (h - g) / 2, k = n * .025;
-      const quer = [[0, k, 0, x], [0, n, x, g], [n - k, k, x + g, x]], hoch = [[0, k, 0, y], [0, n, y, g], [n - k, k, y + g, y]];
-      for (const [sx, sb, zx, zb] of quer) for (const [sy, sh, zy, zh] of hoch) stift.drawImage(q, sx, sy, sb, sh, zx, zy, zb, zh);
+    const spielt = film.classList.contains('ist-da'), q = spielt ? film : $('bild'), foto = vorrat[0], papier = marken[marke].papier;
+    if ((spielt ? film.videoWidth : q.complete && q.naturalWidth) && foto?.complete && foto.naturalWidth) {
+      if (probeVon !== marke) { probeFoto = lies(foto); probeVon = marke; }
+      const jetzt = lies(q), blatt = [1, 3, 5].map((i) => parseInt(papier.slice(i, i + 2), 16));
+      let oben = 0, unten = 0, hell = 0, ganz = 0;
+      for (let y = 0; y < 32; y++) for (const x of [0, 31]) for (let f = 0; f < 3; f++) {
+        const i = (y * 32 + x) * 4 + f, d = probeFoto[i] - blatt[f];
+        oben += (jetzt[i] - blatt[f]) * d; unten += d * d; hell += jetzt[i]; ganz += probeFoto[i];
+      }
+      const anteil = Math.min(1, Math.max(0, oben / unten)), dunkel = anteil > .97 ? Math.min(.7, Math.max(0, 1 - hell / ganz)) : 0;
+      const b = leinwand.width, h = leinwand.height, g = film.clientHeight / leinwand.clientHeight * h, x = (b - g) / 2, y = (h - g) / 2;
+      stift.globalAlpha = 1; stift.fillStyle = papier; stift.fillRect(0, 0, b, h);
+      stift.globalAlpha = anteil;
+      for (const sx of [-1, 0, 1]) for (const sy of [-1, 0, 1]) {
+        stift.setTransform(sx ? -1.6 : 1, 0, 0, sy ? -1 : 1, x + (sx > 0 ? 2.6 * g : 0), y + (sy > 0 ? 2 * g : 0));   // seitlich gestreckt, damit vom Motiv nichts doppelt auftaucht
+        stift.drawImage(foto, 0, 0, g, g);
+      }
+      stift.setTransform(1, 0, 0, 1, 0, 0);
+      if (dunkel) { stift.globalAlpha = dunkel; stift.fillStyle = '#000'; stift.fillRect(0, 0, b, h); }
     }
     if (!spielt || film.paused || laeuftRand) return;
     laeuftRand = true;
@@ -67,7 +83,7 @@
   const start = () => {                                                   // Marke neu einsetzen, Film auf Anfang
     const v = ort + 'standbilder/' + marke;
     bilder = [`${ort}fotos/${marke}.webp`, `${v}-1.webp`, `${v}-2.webp`, `${v}-3.webp`, `${ort}posts/${marke}.webp`];
-    if (art === 'logo') vorrat = bilder.map((b) => { const i = new Image(); i.src = b; return i; });   // Schritte wechseln ohne Ladelücke
+    if (art === 'logo') vorrat = bilder.map((b) => { const i = new Image(); i.onload = rand; i.src = b; return i; });   // Schritte wechseln ohne Ladelücke
     film.pause(); film.removeAttribute('src'); film.load();
     kaputt = false; ziel = null; clearTimeout(nochmal);
     einzelbild(ruhig.matches ? (art === 'logo' ? 2 : 4) : 0);
