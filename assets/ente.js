@@ -1,7 +1,7 @@
 /* Leistungsseite „3D“ (3d.html, en/3d.html): Ein Pixelspiel springt beim Scrollen auf und wird zu 3D. Gestaltung in ente.css.
    ente-spiel.js zeichnet das Spiel, ente-raum.js den 3D-Teil. Der wird erst nach der Seite geladen.
    Solange er fehlt oder wenn das Gerät kein 3D kann, blenden fertige Bilder ineinander. */
-import { baueSpiel } from './ente-spiel.js?v=1';
+import { baueSpiel } from './ente-spiel.js?v=2';
 const wurzel = document.documentElement, $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)], grenze = x => Math.min(1, Math.max(0, x));
 const bau = $('[data-ente]'), buehne = $('.et-buehne', bau), szenen = $$('.et-szene', bau), leinwand = $('.et-raum', bau), griff = $('.et-griff', bau), tippen = $('.et-tippen', bau), zeilen = $$('.et-zeile span');
 const ladeBilder = () => $$('[data-srcset]', bau).forEach(e => { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); });
@@ -25,11 +25,14 @@ function los() {
 
   figur.decode().then(() => { spiel = baueSpiel($('.et-pixel', bau), figur); neu(); buehne.classList.add('spielt'); an(); });
   const hole = async () => {
-    try { const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) throw 0; g.getExtension('WEBGL_lose_context')?.loseContext(); await figur.decode(); const { baueRaum } = await import('./ente-raum.js?v=1'), schwach = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3; while (!spiel) await new Promise(r => setTimeout(r, 50)); raum = await baueRaum(leinwand, spiel, figur, { schwach }); buehne.classList.add('bereit'); }
+    try { const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) throw 0; g.getExtension('WEBGL_lose_context')?.loseContext(); await figur.decode(); const { baueRaum } = await import('./ente-raum.js?v=2'), schwach = (navigator.deviceMemory || 8) <= 3; /* iPhones melden immer nur wenige Kerne, deshalb zählt hier nur der Speicher */ while (!spiel) await new Promise(r => setTimeout(r, 50)); raum = await baueRaum(leinwand, spiel, figur, { schwach }); buehne.classList.add('bereit'); }
     catch (f) { if (f) console.warn('3D nicht geladen', f); raum = null; buehne.classList.add('ohne-raum'); ladeBilder(); }
   };
   document.readyState === 'complete' ? setTimeout(hole, 200) : addEventListener('load', () => setTimeout(hole, 200));
   leinwand.addEventListener('webglcontextlost', () => { raum = null; drin = false; buehne.classList.remove('bereit', 'im-raum'); buehne.classList.add('ohne-raum'); ladeBilder(); });
+
+  /* Die Ente schaut dem Mauszeiger nach */
+  addEventListener('pointermove', e => { if (raum && e.pointerType === 'mouse') Object.assign(raum.blick, { x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2, an: 1 }); }, { passive: true }); wurzel.addEventListener('pointerleave', () => raum && (raum.blick.an = 0));
 
   tippen.addEventListener('pointerdown', () => { tippen.dataset.zeiger = 1; spiel?.tipp(); }); tippen.addEventListener('click', e => { if (!e.detail) spiel?.tipp(); });
 
