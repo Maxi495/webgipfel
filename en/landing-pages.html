@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landing pages – webgipfel</title>
-<meta name="description" content="Landing pages from Munich: one page, one goal – for campaigns, offers and products, leading visitors to enquiries and purchases.">
+<title>Landing pages from Munich | webgipfel</title>
+<meta name="description" content="Landing pages from Munich: one page, one goal. Designed and coded by us, for ads, new offers and campaigns.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#1f5aa6">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("lw-bewegt");</script>
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <script src="../assets/wahl.js?v=1"></script>
 <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=202612091">
 <link rel="stylesheet" href="../assets/menu.css?v=202612241">
 <link rel="stylesheet" href="../assets/leistungen.css?v=6">
+<link rel="stylesheet" href="../assets/weg.css?v=1">
   <!-- Teilen-Vorschau und Canonical -->
   <link rel="canonical" href="https://www.webgipfel.com/en/landing-pages">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="webgipfel">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.webgipfel.com/en/landing-pages">
-  <meta property="og:title" content="Landing pages – webgipfel">
-  <meta property="og:description" content="Landing pages from Munich: one page, one goal – for campaigns, offers and products, leading visitors to enquiries and purchases.">
+  <meta property="og:title" content="Landing pages from Munich | webgipfel">
+  <meta property="og:description" content="Landing pages from Munich: one page, one goal. Designed and coded by us, for ads, new offers and campaigns.">
   <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -80,94 +82,69 @@
   </div>
 </dialog>
 
-<main id="top" tabindex="-1">
+<main id="top" tabindex="-1" class="lw">
   <!-- Umschalter zwischen den Seiten einer Leistungsgruppe, Aussehen in assets/einheit.css -->
   <nav class="wg-wahl" aria-label="Websites"><a href="webdesign.html">Web design</a><a href="landing-pages.html" aria-current="page">Landing pages</a><a href="../onlineshops.html" hreflang="de" title="Page in German">Shops (DE)</a></nav>
-  <!-- ===================== KOPF ===================== -->
-  <section class="lp-head wrap">
-    <h1 data-split data-split-delay="120">
-      <span class="line">One page.</span>
-      <span class="line">One goal.</span>
-    </h1>
-  </section>
-
-  <!-- ===================== OPENER: 3D-ANIMATION (GPT Image 2.5 + Seedance 2.5) =====================
-       Gläserne Pastell-Objekte im Stil der Cuberto-Blogmotive; das Video läuft als Schleife. -->
-  <div class="wrap">
-    <div class="lp-video" data-opener style="background:#f7cbad">
-      <div class="lp-video__media" data-parallax=".1">
-        <video muted loop playsinline preload="none" data-hover-video poster="../Bilder%20Webgipfel/detail-landingpage.jpg" aria-label="Animated glass smartphone with a button, a target and a growing bar chart">
-          <source src="../Bilder%20Webgipfel/detail-landingpage.mp4" type="video/mp4">
-        </video>
+  <!-- Alles weg: Konzept und Entscheidungen in 06_Dokumentation/landing-pages-informationsarchitektur.md.
+       Ohne Bewegung steht hier gleich die aufgeräumte Seite. Sonst beginnt assets/weg.js überladen bei data-s="0" und räumt beim Scrollen auf. -->
+  <section class="lw-bau" data-weg aria-label="A cluttered page gets cleared">
+    <div class="lw-buehne" data-s="0">
+      <div class="lw-blatt">
+      <div class="lw-farbe" aria-hidden="true"></div>
+      <div class="lw-inhalt">
+        <h1 class="lw-titel"><span>One page.</span> <span>One goal.</span></h1>
+        <p class="lw-satz">No detours. Everything on the page leads to one thing.</p>
+        <a class="lw-knopf" href="kontakt.html">Start a project</a>
       </div>
-    </div>
-  </div>
-
-  <!-- ===================== ÜBERBLICK ===================== -->
-  <section class="ld-overview wrap">
-    <h2 class="lp-title" data-split>Focus, not distraction</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <div class="ld-cols">
-      <div class="ld-cols__label">What landing pages are for</div>
-      <div class="ld-cols__text"><p class="fade-up">A landing page has only one job: to lead visitors to a specific action – an enquiry, a booking or a purchase. Everything on the page works toward that one goal.</p><p class="fade-up">Ideal for campaigns, new offers, product launches or ads where every visitor counts.</p></div>
-    </div>
-  </section>
-
-  <!-- ===================== DAS BEKOMMEN SIE ===================== -->
-  <section class="wrap">
-    <div class="ld-dark">
-      <div class="wrap">
-        <h2 class="lp-title" data-split>What you get</h2>
-        <div class="ld-grid">
-          <div class="ld-card fade-up"><span class="ld-card__num">01</span><div><h3 class="ld-card__title">Clear message</h3><p class="ld-card__text">We get straight to the point of what makes your offer special – clear within seconds.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">02</span><div><h3 class="ld-card__title">Compelling structure</h3><p class="ld-card__text">From the problem to the solution to trust: the page tells the story in the right order.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">03</span><div><h3 class="ld-card__title">Strong calls to action</h3><p class="ld-card__text">Buttons and prompts that lead visitors precisely to the next step.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">04</span><div><h3 class="ld-card__title">Easy ways to get in touch</h3><p class="ld-card__text">Form, phone or booking – whatever suits your goal.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">05</span><div><h3 class="ld-card__title">Optimized for mobile</h3><p class="ld-card__text">Many visitors arrive on mobile – so we design the page smartphone-first.</p></div></div>
-          <div class="ld-card fade-up"><span class="ld-card__num">06</span><div><h3 class="ld-card__title">Fast loading time</h3><p class="ld-card__text">Every second of waiting costs visitors. Your landing page loads quickly.</p></div></div>
+      <!-- Ablenkung, reine Dekoration: data-f ist die Stelle, an der ein Teil fällt, data-k seine Drehung -->
+      <div class="lw-kram" aria-hidden="true">
+          <div class="lw-teil lw-slider" data-f="1.8" data-k="7"><img src="../assets/weg/kopf.webp" alt=""><b>Welcome to our homepage!</b><i></i></div>
+          <div class="lw-teil lw-karte lw-blog" data-f="1.95" data-k="-13"><img src="../assets/weg/herbst.webp" alt=""><span>New on the blog</span><b>7 tips for autumn</b></div>
+          <div class="lw-teil lw-taste lw-t1" data-f="2.5" data-k="24">Learn more</div>
+          <div class="lw-teil lw-taste lw-t2" data-f="2.3" data-k="17">Discover now</div>
+          <div class="lw-teil lw-taste lw-t3" data-f="2.2" data-k="30">Click here</div>
+          <div class="lw-teil lw-taste lw-t4" data-f="2.4" data-k="21">No, here</div>
+          <div class="lw-teil lw-karte lw-folgen" data-f="2.1" data-k="15"><b>Follow us. Everywhere.</b><i></i></div>
+          <div class="lw-teil lw-aktion" data-f="1.1" data-k="16"><b>Today only!</b>And tomorrow. And the day after.</div>
+          <div class="lw-teil lw-band" data-f="1.35" data-k="5"><span>+++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website +++ Breaking news: we have a website </span></div>
+          <div class="lw-teil lw-chat" data-f="2.65" data-k="14"><b>Hello? Still there?</b><i></i></div>
+          <div class="lw-teil lw-karte lw-post" data-f="0.65" data-k="19"><u class="lw-kreuz"></u><b>Newsletter!</b><span>Don’t miss a thing. Not one.</span><em>Your email<u>Go</u></em></div>
+      </div>
+      <ol class="lw-schritte"><li>Can you find the button?</li><li>Bye, newsletter.</li><li>Bye, everything that distracts.</li><li>Even our menu.</li></ol>
+      </div>
+      <!-- Erfundener Friseur, der Knopf gehört zum Bild und führt nirgendwohin -->
+      <div class="lw-kunde">
+        <picture><source media="(max-width: 767.98px) and (orientation: portrait)" data-srcset="../assets/weg/schnitt-hoch.webp"><img data-srcset="../assets/weg/schnitt-1600.webp 1600w, ../assets/weg/schnitt-2560.webp 2560w, ../assets/weg/schnitt-3840.webp 3840w" sizes="max(100vw, 150vh)" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture>
+        <span class="lw-kunde__marke" aria-hidden="true">Stutzig</span>
+        <div>
+          <h2>Off with it.</h2>
+          <div class="lw-kunde__zeile"><span>A fresh cut, without the small talk.</span><span class="lw-knopf" aria-hidden="true">Book a slot</span><small>Example with an invented barber</small></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== KRITERIEN + KLEINE ANIMATION =====================
-       Desktop: Animation links als Karte, die beim Scrollen stehen bleibt; rechts die vier Punkte. -->
-  <section class="ld-criteria wrap">
-    <h2 class="lp-title" data-split>What makes a strong landing page</h2>
-    <div class="ld-crit-wrap">
-      <div class="ld-media" style="background:#f7cbad">
-        <video muted loop playsinline preload="none" data-hover-video poster="../Bilder%20Webgipfel/detail-landingpage-trichter.jpg" aria-label="Animated balls drop into a glass funnel, and a blue letter appears at the bottom">
-          <source src="../Bilder%20Webgipfel/detail-landingpage-trichter.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="ld-crit">
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">01</span><h3 class="ld-crit__title">One message</h3><p class="ld-crit__text">No side issues: the page concentrates on one offer and one goal.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">02</span><h3 class="ld-crit__title">Trust</h3><p class="ld-crit__text">Facts, benefits and clear statements remove visitors’ uncertainty.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">03</span><h3 class="ld-crit__title">Simplicity</h3><p class="ld-crit__text">As few clicks and fields as possible – all the way to the enquiry or purchase.</p></div>
-        <div class="ld-crit__item fade-up"><span class="ld-crit__num">04</span><h3 class="ld-crit__title">Speed</h3><p class="ld-crit__text">Quick to load and quick to grasp, on every device.</p></div>
-      </div>
+  <section class="lw-wann">
+    <div class="wrap">
+      <h2>When it pays off</h2>
+      <ol>
+        <li><h3><span>You’re running an ad.</span></h3><p>Then the click lands exactly where it should.</p></li>
+        <li><h3><span>You have something new.</span></h3><p>Then it gets a stage of its own.</p></li>
+        <li><h3><span>You’re planning a campaign.</span></h3><p>Then everything important is on one page.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ===================== SCHRITTE ===================== -->
-  <section class="ld-stages wrap">
-    <h2 class="lp-title" data-split>How it works</h2>
-    <div class="lp-rule" aria-hidden="true"></div>
-    <ol class="ld-phases fade-up"><li><span class="ld-phases__num">01</span><h3 class="ld-phases__title">Initial consultation &amp; analysis</h3><ul><li>Define the goal</li><li>Understand the audience</li></ul></li><li><span class="ld-phases__num">02</span><h3 class="ld-phases__title">Concept &amp; design</h3><ul><li>Message &amp; copy</li><li>Page structure</li><li>Design</li></ul></li><li><span class="ld-phases__num">03</span><h3 class="ld-phases__title">Development</h3><ul><li>Development</li><li>Testing on all devices</li></ul></li><li><span class="ld-phases__num">04</span><h3 class="ld-phases__title">Launch</h3><ul><li>Go-live</li><li>Ongoing support</li></ul></li></ol>
+  <section class="lw-ende">
+    <div class="wrap">
+      <h2>What’s your goal?</h2>
+      <a class="btn" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
+    </div>
   </section>
 
-  <!-- ===================== ABSCHLUSS + FOOTER ===================== -->
+  <!-- ===================== FOOTER ===================== -->
   <section class="lp-stage">
     <div class="wrap">
-      <div class="lp-outro">
-        <h2 data-split>
-          <span class="line">Do you have a</span>
-          <span class="line">clear goal?</span>
-        </h2>
-        <p class="body-lg muted-inv fade-up">Then we will build the page that leads visitors right there. Write to us.</p>
-        <a class="btn btn--inverse fade-up" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
-        <div class="ld-more fade-up"><a href="webdesign.html"><div><span>Another service</span>Web design</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a href="seo.html"><div><span>Another service</span>Search engine optimization (SEO)</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-      </div>
       <footer class="footer">
         <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
         <div class="footer__pano" data-sky="../assets/footer-lichter.json"><img src="../Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="../Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, ../Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, ../Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustrated panorama of Munich on a winter night with the Siegestor, Friedensengel, New Town Hall, Alter Peter, Frauenkirche, Olympiastadion and Olympiaturm, the Isar and the snow-covered Alps" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
@@ -189,14 +166,6 @@
 
 <script src="../assets/consent.js?v=2"></script>
 <script src="../assets/site.js?v=202612091"></script>
-<script>
-/* Leistungs-Detailseite: Opener, Linien, Kacheln und zweites Bild auslösen */
-const opener = document.querySelector('[data-opener]');
-if (opener) setTimeout(() => opener.classList.add('is-open'), 60);
-const ldIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); ldIO.unobserve(e.target); }
-}), { threshold: .2 });
-document.querySelectorAll('.lp-rule, .ld-media').forEach(el => ldIO.observe(el));
-</script>
+<script src="../assets/weg.js?v=1" defer></script>
 </body>
 </html>
