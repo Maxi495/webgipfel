@@ -131,6 +131,10 @@ html:not(.nw-bewegt) .nw-buehne { position: relative; overflow: clip; } html:not
 /* ---- Schluss ---- */
 .nw-ende { position: relative; z-index: 1; display: grid; align-items: start; min-height: 92svh; margin-top: -4rem; padding: 9rem 0 24rem; overflow: hidden; border-radius: 3rem 3rem 0 0; }
 .nw-ende .wrap { width: 100%; } .nw-ende .btn { margin-top: 3.6rem; } .nw-ende .nw-bild::after { background: linear-gradient(180deg, rgba(5, 18, 42, .82), rgba(5, 18, 42, .1) 70%); }
+/* Die Hotelnacht geht ohne Kante in den Fußbereich über: Das Foto läuft unten in dessen Blau aus (#0f3466 = --ds-bg-inverse),
+   dafür verliert der Fußbereich auf dieser Seite seine runde Oberkante */
+.nw-ende::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 25%; pointer-events: none; background: linear-gradient(180deg, rgba(15, 52, 102, 0), rgba(15, 52, 102, .03) 14%, rgba(15, 52, 102, .12) 28%, rgba(15, 52, 102, .3) 42%, rgba(15, 52, 102, .56) 57%, rgba(15, 52, 102, .8) 72%, rgba(15, 52, 102, .95) 87%, #0f3466); }
+.nw-ende + .lp-stage { margin-top: -1px; padding-top: 5rem; border-radius: 0; }
 @media (min-width: 768px) {
   .nw-gast { padding: 9rem 0 9rem; } .nw-block { --rahmen: 1.8rem; --rund: 6.4rem; max-width: 138rem; margin: 0 auto; padding: 7rem 6rem 6rem; } .nw-gast .nw-gipfel { width: 42rem; margin: -5rem auto; } .nw-gast.spricht .nw-gipfel { margin-block: -11rem -10rem; } .nw-ende { border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; }
   .nw-mehr { padding: 6rem 0 22rem; } .nw-mehr dl { margin-top: 6rem; } .nw-mehr dl > div { grid-template-columns: 1fr 1fr; align-items: baseline; padding: 3.4rem 0; } .nw-mehr dt { font-size: 4rem; } .nw-mehr dd { font-size: 2.4rem; } .nw-gast__log, .nw-gast form { max-width: 80rem; } .nw-gast__log { font-size: 2.15rem; } .nw-gast input[name="frage"] { height: 6.4rem; font-size: 2.1rem; } .nw-gast form button { width: 6.4rem; height: 6.4rem; } .nw-ideen button { font-size: 1.9rem; } .nw-hinweis { font-size: 1.9rem; } .nw-klein { font-size: 1.55rem; }
