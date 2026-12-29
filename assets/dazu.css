@@ -1,6 +1,6 @@
 /* Der untere, erklärende Teil der Leistungsseiten Websites, Landing Pages, Onlineshops und 3D (seit 29.12.2026).
    Bausteine: .dz-kurz (worum es geht) · .dz-liste (Punkt links, Erklärung rechts, wie auf der KI-Seite) ·
-   .dz-zeigt (Handy mit Nummern und Liste) · .dz-reihe (Bild und Text) · .dz-paar · .dz-ablauf (vier Schritte).
+   .dz-zeigt (Handy mit Nummern und Liste) · .dz-reihe (Bild und Text) · .dz-ablauf (vier Schritte).
    Überschriften füllen sich beim Scrollen nur über CSS; Browser ohne diese Technik zeigen sie sofort dunkel. */
 .dz { --dz-ecke: 2.4rem; --dz-hell: #EEF4FB; position: relative; z-index: 1; background: #fff; color: var(--e-dunkel); }
 .dz--rund { margin-top: -3rem; border-radius: 3rem 3rem 0 0; }
@@ -56,7 +56,7 @@
 /* Handy mit Nummern: das nachgebaute Beispiel gehört zum erfundenen Betrieb weiter oben auf der Seite */
 .dz-zeigt .wrap { display: grid; gap: 4rem; } .dz-zeigt li { display: grid; grid-template-columns: 4rem 1fr; gap: .8rem 1.6rem; padding: 2.4rem 0; border-top: 1px solid var(--e-linie); } .dz-zeigt h3 { align-self: center; font-size: 2.4rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; } .dz-zeigt li p { grid-column: 2; } .dz-zeigt ol { margin-top: 3rem; }
 .dz-nr { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--e-blau); color: #fff; font-size: 1.8rem; font-weight: 700; font-style: normal; line-height: 1; letter-spacing: 0; }
-.dz .dz-buehne { overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 2rem; padding: 4rem 1rem 2.4rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); }
+.dz .dz-buehne { overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 2rem; padding: 4rem 1rem 2.4rem; border-radius: var(--dz-ecke); background: var(--ds-bg-inverse); }
 .dz-handy { position: relative; width: min(29rem, 86%); padding: .9rem; border-radius: 4.6rem; background: #0b1220; box-shadow: 0 3rem 7rem rgba(4, 16, 42, .45); font-size: 1rem; } .dz-schirm { overflow: hidden; border-radius: 3.8rem; background: #fff; color: #14100d; }
 .dz-handy .dz-nr { position: absolute; z-index: 2; border: 3px solid #fff; box-shadow: 0 .6rem 1.8rem rgba(4, 16, 42, .35); transform: translate(-50%, -50%); }
 .dz .dz-buehne figcaption { color: rgba(255, 255, 255, .82); font-size: 1.4rem; }
@@ -73,12 +73,30 @@
 .dz-reihe { display: grid; gap: 2.4rem; padding: 2.6rem 0; } .dz-reihe h3 { font-size: 3.4rem; font-weight: 700; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; } .dz-reihe p { margin-top: 1.4rem; } .dz-reihe img { display: block; width: 100%; height: auto; border-radius: 2rem; }
 .dz-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .dz-drei img { border-radius: 1.6rem; }
 
-.dz-paar > .wrap > div { display: grid; gap: 1rem; margin-top: 3.4rem; } .dz-paar h3 { padding-top: 2.4rem; border-top: 1px solid var(--e-linie); font-size: 2.8rem; font-weight: 700; letter-spacing: -.04em; } .dz-paar h3 + p { margin-bottom: 1.6rem; } .dz .dz-paar__satz { margin-top: 2rem; color: var(--e-dunkel); font-weight: 600; }
+
+/* Vergleich in zwei Spalten: auf dem Handy steht jede Zeile für sich, die Spaltennamen kommen aus data-k */
+.dz-vergleich table { border-collapse: collapse; text-align: left; }
+@media (max-width: 767.98px) {
+  .dz-vergleich table { display: block; margin-top: 2.6rem; } .dz-vergleich thead { display: none; } .dz-vergleich :is(tbody, tr, tbody th, tbody td) { display: block; padding: 0; } .dz-vergleich tbody tr { padding: 2.2rem 0; border-top: 1px solid rgba(47, 91, 149, .22); }
+  .dz-vergleich tbody th { font-size: 2.2rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; } .dz-vergleich tbody td { margin-top: 1.2rem; font-size: 1.8rem; line-height: 1.45; } .dz-vergleich tbody td::before { content: attr(data-k); display: block; color: var(--e-blau); font-size: 1.4rem; font-weight: 600; }
+}
+.dz .dz-satz { margin-top: 1rem; color: var(--e-dunkel); font-weight: 600; }
+
+/* Aus einem lahmen Satz wird ein guter, rechts steht warum */
+.dz .dz-kasten--dunkel { background: var(--ds-bg-inverse); color: #fff; } .dz .dz-kasten--dunkel p { color: rgba(255, 255, 255, .84); } .dz-kasten--dunkel > p { margin-top: 1.8rem; } .dz-worte ul { margin: 2.6rem 0 0; padding: 0; list-style: none; } .dz-worte li { display: grid; gap: 1.4rem; padding: 2.6rem 0; border-top: 1px solid rgba(255, 255, 255, .22); } .dz-worte li:last-child { padding-bottom: 0; }
+.dz-worte :is(s, strong) { display: block; width: fit-content; } .dz-worte s { color: rgba(255, 255, 255, .6); font-size: 1.7rem; text-decoration: none; background: linear-gradient(#ff8a5c, #ff8a5c) no-repeat 0 56% / 100% 2px; } .dz-worte strong { margin-top: .8rem; font-size: 3.2rem; font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (scripting: enabled) { .dz-worte li { view-timeline: --dz-wort block; } .dz-worte s { animation: dz-strich linear both; animation-timeline: --dz-wort; animation-range: entry 90% cover 40%; } } }
+@keyframes dz-strich { from { background-size: 0 2px; } }
+@media (min-width: 768px) {
+  .dz-vergleich table { width: 100%; margin-top: 4.4rem; table-layout: fixed; } .dz-vergleich :is(thead, tbody) :is(th, td) { padding: 2.4rem 3.4rem 2.4rem 0; vertical-align: baseline; } .dz-vergleich :is(thead td, tbody th) { width: 24%; }
+  .dz-vergleich thead th { padding-top: 0; font-size: 3.2rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; } .dz-vergleich tbody tr { border-top: 1px solid rgba(47, 91, 149, .22); } .dz-vergleich tbody th { font-size: 2.2rem; letter-spacing: -.02em; } .dz-vergleich tbody td { margin: 0; color: var(--e-grau); font-size: 2.2rem; } .dz-vergleich tbody td:last-child { color: var(--e-dunkel); } .dz .dz-satz { max-width: 32em; margin-top: 2.4rem; font-size: 2.4rem; }
+  .dz-kasten--dunkel > p { max-width: 31em; margin-top: 2.4rem; } .dz-worte ul { margin-top: 5rem; } .dz-worte li { grid-template-columns: 1.15fr .85fr; gap: 0 4rem; align-items: end; padding: 3.4rem 0; } .dz-worte s { font-size: 2.2rem; } .dz-worte strong { font-size: clamp(3.8rem, 4vw, 5.6rem); }
+}
 
 /* Vier Schritte */
 .dz .dz-ablauf { margin-top: 4rem; padding: 7rem 0 8rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; } .dz .dz-ablauf p { color: rgba(255, 255, 255, .88); }
 .dz-ablauf ol { margin-top: 4rem; } .dz-ablauf li { position: relative; padding: 0 0 3.4rem 3.4rem; border-left: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li:last-child { padding-bottom: 0; border-color: transparent; } .dz-ablauf li::before { content: ""; position: absolute; left: -.7rem; top: .7rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; } .dz-ablauf h3 { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; } .dz-ablauf p { margin-top: 1rem; }
-/* Heller Ablauf (nur Websites): liegt als Kasten im selben Raster und mit denselben Ecken wie die Karten darüber */
+/* Heller Ablauf: liegt als Kasten im selben Raster und mit denselben Ecken wie die Karten darüber */
 .dz .dz-ablauf--hell { margin-top: 0; padding: 2rem 0; border-radius: 0; background: none; color: var(--e-dunkel); } .dz .dz-ablauf--hell p { color: var(--e-grau); } .dz-ablauf--hell li { border-color: rgba(47, 91, 149, .3); } .dz-ablauf--hell li::before { background: var(--e-blau); } .dz-kasten { padding: 4rem var(--ds-space-6) 4.6rem; border-radius: var(--dz-ecke); background: var(--dz-hell); }
 
 @media (min-width: 768px) {
@@ -86,10 +104,9 @@
   .dz-kurz .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: start; } .dz .dz-kurz p { margin-top: -.3rem; font-size: clamp(3rem, 2.75vw, 4rem); line-height: 1.2; letter-spacing: -.035em; }
   .dz-liste dl { margin-top: 5rem; } .dz-liste dl > div { grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: baseline; padding: 3.6rem 0; } .dz-liste dt { font-size: clamp(3.4rem, 3.4vw, 4.8rem); } .dz .dz-liste dd { max-width: 29em; font-size: 2.4rem; }
   .dz-reihe h3 { font-size: clamp(3.8rem, 4vw, 5.6rem); } .dz-reihe img { border-radius: 2.4rem; } .dz-reihe p { max-width: 27em; margin-top: 2rem; }
-  .dz-paar > .wrap > div { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: auto auto; gap: 1.4rem 4rem; margin-top: 5rem; } .dz-paar h3 { font-size: 3.4rem; padding-top: 3rem; } .dz-paar p { max-width: 27em; } .dz .dz-paar__satz { margin-top: 2.4rem; font-size: 2.4rem; }
 
   .dz .dz-ablauf { margin-top: 6rem; padding: 12rem 0 13rem; border-radius: var(--ds-radius-panel); } .dz .dz-ablauf--hell { margin-top: 0; padding: 4rem 0; border-radius: 0; } .dz-kasten { padding: 7rem 5.6rem 5rem; } .dz-ablauf ol { display: grid; grid-template-columns: 1fr 1fr; margin-top: 7rem; } .dz-ablauf li, .dz-ablauf li:last-child { padding: 3.2rem 3.4rem 4rem 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li::before { left: 0; top: -.7rem; } .dz-ablauf--hell li, .dz-ablauf--hell li:last-child { border-color: rgba(47, 91, 149, .3); } .dz-ablauf p { font-size: 1.9rem; }
-  .dz .dz-buehne { padding: 6rem 3rem 3rem; border-radius: 2.4rem; } .dz-handy { width: 34rem; font-size: 1.17rem; } .dz-schnitt__kopf { height: 31rem; } .dz-ware__bild { height: 29rem; } .dz-ware__bild img { height: 25rem; }
+  .dz .dz-buehne { padding: 6rem 3rem 3rem; } .dz-handy { width: 34rem; font-size: 1.17rem; } .dz-schnitt__kopf { height: 31rem; } .dz-ware__bild { height: 29rem; } .dz-ware__bild img { height: 25rem; }
 }
 @media (min-width: 1000px) {
   .dz-zeigt .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 6rem; } .dz-zeigt figure { position: sticky; top: 10rem; align-self: start; } .dz-buehne { min-height: min(86rem, calc(100svh - 13rem)); } .dz-zeigt li { grid-template-columns: 4.4rem 1fr; gap: 1rem 2.2rem; padding: 3.2rem 0; } .dz-nr { width: 4.4rem; height: 4.4rem; } .dz-zeigt h3 { font-size: 3rem; } .dz-zeigt ol { margin-top: 4.4rem; }
