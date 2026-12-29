@@ -94,11 +94,11 @@ html:not(.ws-bewegt) .nav-menu:not(.menu-open):has(.ws) .header:not(.is-glass) .
 .ws-tempo p { margin-top: 2.4rem; color: var(--e-grau); font-size: 1.7rem; line-height: 1.5; }
 
 /* ---- Direkter Draht ---- */
-.ws-draht { padding: 9rem 0 11rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; }
-.ws-draht__leitung { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 6rem 0 4rem; font-size: clamp(5rem, 11vw, 18rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; } .ws-draht__leitung svg { flex: 1; min-width: 0; height: 2.2em; margin: 0 .12em; overflow: visible; fill: none; stroke: #a9d0ff; stroke-width: 5; stroke-linecap: round; }
-.ws-draht p { max-width: 26em; font-size: 1.9rem; line-height: 1.5; }
+.ws-draht { padding: 7rem 0 6rem; background: #fff; color: var(--e-dunkel); }
+.ws-draht__leitung { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 6rem 0 4rem; font-size: clamp(5rem, 11vw, 18rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; } .ws-draht__leitung svg { flex: 1; min-width: 0; height: 2.2em; margin: 0 .12em; overflow: visible; fill: none; stroke: var(--e-blau); stroke-width: 5; stroke-linecap: round; }
+.ws-draht__leitung span:last-child { margin-right: .06em; } .ws-draht p { max-width: 26em; color: var(--e-grau); font-size: 1.9rem; line-height: 1.5; }
 
 /* ---- Schluss: wieder eine leere Seite ---- */
 .ws-ende .wrap { width: 100%; } .ws-ende { display: grid; align-content: center; min-height: 88svh; padding: 10rem 0 16rem; background: #fff; }
 .ws-ende h2 { font: 700 clamp(3.4rem, 5vw, 6.4rem)/1.12 var(--serif); color: #000; } .ws-ende .btn { margin-top: 3rem; }
-@media (min-width: 768px) { .ws-tempo { padding: 20rem 0 18rem; } .ws-tempo p { font-size: 2.1rem; } .ws-draht { padding: 16rem 0; border-radius: var(--ds-radius-panel); } .ws-draht p { font-size: 2.4rem; } .ws-draht__leitung { margin: 9rem 0 6rem; } .ws-ende { padding: 14rem 0 26rem; } }
+@media (min-width: 768px) { .ws-tempo { padding: 20rem 0 18rem; } .ws-tempo p { font-size: 2.1rem; } .ws-draht { padding: 12rem 0 10rem; } .ws-draht p { font-size: 2.4rem; } .ws-draht__leitung { margin: 9rem 0 6rem; } .ws-ende { padding: 14rem 0 26rem; } }

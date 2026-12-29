@@ -2,7 +2,7 @@
    Bausteine: .dz-kurz (worum es geht) · .dz-liste (Punkt links, Erklärung rechts, wie auf der KI-Seite) ·
    .dz-zeigt (Handy mit Nummern und Liste) · .dz-reihe (Bild und Text) · .dz-paar · .dz-ablauf (vier Schritte).
    Überschriften füllen sich beim Scrollen nur über CSS; Browser ohne diese Technik zeigen sie sofort dunkel. */
-.dz { position: relative; z-index: 1; background: #fff; color: var(--e-dunkel); }
+.dz { --dz-ecke: 2.4rem; --dz-hell: #EEF4FB; position: relative; z-index: 1; background: #fff; color: var(--e-dunkel); }
 .dz--rund { margin-top: -3rem; border-radius: 3rem 3rem 0 0; }
 .dz section { padding: 5rem 0; } .dz section:first-child { padding-top: 9rem; }
 .dz-titel { font-size: var(--e-titel); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
@@ -21,14 +21,14 @@
 /* Karten wie bei den Leistungen auf der ersten Startseite: Aufklappen kommt als .svc aus site.css und site.js.
    Rechts zeigt jede Karte ein echtes Beispiel (.dz-b). Grundzustand ist das fertige Beispiel; bewegt wird nur, wo Skript und Bewegung erlaubt sind. */
 .dz-karten .svc { margin-top: 3.4rem; } .dz-karten .svc__title { font-weight: 700; letter-spacing: -.04em; } .dz .dz-karten .svc__text { margin-top: 1.8rem; color: inherit; font-size: 1.8rem; line-height: 1.5; letter-spacing: 0; } .dz-karten .svc__action { text-decoration: none; }
-.dz-karten .svc__item { transform: translateZ(0); } .dz-karten .svc__art { top: auto; height: var(--h); overflow: hidden; -webkit-mask-image: none; mask-image: none; container-type: size; } .dz-leib { padding-bottom: calc(var(--h) - 1.6rem); } .dz-karten .svc__item.is-open .svc__num { opacity: .55; }
+.dz-karten .svc__item { border-radius: var(--dz-ecke); transform: translateZ(0); } .dz-karten .svc__item:not(.is-open) .svc__fill { background: var(--dz-hell); } .dz-karten .svc__art { top: auto; height: var(--h); overflow: hidden; -webkit-mask-image: none; mask-image: none; container-type: size; } .dz-leib { padding-bottom: calc(var(--h) - 1.6rem); } .dz-karten .svc__item.is-open .svc__num { opacity: .55; }
 .dz-b { position: absolute; inset: 0; color: #fff; } .dz-b :is(b, i, em, s, u, small) { font-style: normal; } .dz-b img { position: absolute; height: auto; box-shadow: 0 3rem 7rem rgba(3, 12, 34, .5); }
 .dz-b > small { position: absolute; left: 2.4rem; bottom: 1.6rem; padding: .5rem 1.1rem; border-radius: 99px; background: rgba(11, 18, 32, .78); font-size: 1.2rem; line-height: 1.3; }
 .dz-b--satz, .dz-b--code, .dz-b--suche, .dz-b--zeiten { display: grid; align-content: center; padding: 0 var(--ds-space-6); }
 .dz-b--satz { gap: .4em; font-size: 9.4cqw; font-weight: 700; line-height: 1.04; letter-spacing: -.045em; } .dz-b--satz span { font-size: .46em; letter-spacing: -.03em; line-height: 1.25; } .dz-b s { color: rgba(255, 255, 255, .55); text-decoration: none; background: linear-gradient(#ff8a5c, #ff8a5c) no-repeat 0 56% / 100% .09em; }
 .dz-b__breit { border-radius: 1.4rem; } .dz-b--design img { left: var(--ds-space-6); top: max(1.4rem, 100cqh - 54cqw); width: 112cqw; } .dz-b--geraet .dz-b__breit { left: var(--ds-space-6); top: max(1.4rem, 100cqh - 44cqw); width: 82cqw; } .dz-b__handy { right: 2.4rem; top: max(3.4rem, 100cqh - 44cqw + 2rem); width: 26cqw; border: .5rem solid #0b1220; border-radius: 2rem; }
 .dz-b--code code { font: 500 min(1.7rem, 3.75cqw)/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #dbe8f9; } .dz-b--code span { display: block; width: fit-content; white-space: pre; } .dz-b--code span, .dz-b--suche b { clip-path: inset(0); } .dz-b--code i { color: #8dbcff; } .dz-b--code em { color: #ffc79a; }
-.dz-b--suche > div { padding: 2rem 2.2rem; border-radius: 1.8rem; background: #fff; color: #1A2333; font-size: 1.45rem; line-height: 1.45; } .dz-b--suche small { display: block; color: #5B6472; font-size: 1.3rem; } .dz-b--suche b { display: block; width: fit-content; margin: .5rem 0 .6rem; color: #1a4fb8; font-size: min(2.7rem, 5.2cqw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; } .dz-b--suche span { display: block; }
+.dz-b--suche > div { padding: 2rem 2.2rem; border-radius: 1.4rem; background: #fff; color: #1A2333; font-size: 1.45rem; line-height: 1.45; } .dz-b--suche small { display: block; color: #5B6472; font-size: 1.3rem; } .dz-b--suche b { display: block; width: fit-content; margin: .5rem 0 .6rem; color: #1a4fb8; font-size: min(2.7rem, 5.2cqw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; } .dz-b--suche span { display: block; }
 .dz-b--zeiten { font-size: min(2.6rem, 5.2cqw); font-weight: 600; letter-spacing: -.03em; } .dz-b--zeiten div { display: flex; justify-content: space-between; align-items: center; min-height: 2.5em; border-top: 1px solid rgba(255, 255, 255, .24); } .dz-b--zeiten div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .24); } .dz-b--zeiten u { display: inline-block; margin-left: .4em; padding: .15em .45em; border-radius: .35em; background: #fff; color: #1A2333; text-decoration: none; }
 @media (min-width: 768px) {
   .dz-karten .svc { margin-top: 5rem; } .dz .dz-karten .svc__text { margin-top: 2.2rem; font-size: 2.2rem; } .dz-karten :is(.svc__text, .svc__title) { max-width: calc(50% - 3rem); } .dz-karten .svc__item { padding-right: 5.6rem; } .dz-karten .svc__item.is-open .svc__num { opacity: 0; } .dz-karten .svc__head { min-height: 4.7rem; }
@@ -46,7 +46,7 @@
   .svc__item:not(.is-open) .dz-b--suche > div { transform: translateY(20%); opacity: 0; } .is-open .dz-b--suche > div { transition-delay: .2s; } .svc__item:not(.is-open) .dz-b--suche b { clip-path: inset(0 100% 0 0); } .is-open .dz-b--suche b { transition-delay: .8s; transition-timing-function: steps(30); } .svc__item:not(.is-open) .dz-b--suche span { opacity: 0; } .is-open .dz-b--suche span { transition-delay: 1.6s; }
   .svc__item:not(.is-open) .dz-b--zeiten u { opacity: 0; transform: scale(.6); } .is-open .dz-b--zeiten u { transition-delay: 1.4s; transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
 }
-@media (scripting: none) { .dz-karten .svc__item { color: #fff; } .dz-karten .svc__fill { background: var(--ds-bg-inverse); } .dz-karten :is(.svc__art, .svc__body) { opacity: 1; } .dz-karten .svc__acc { grid-template-rows: 1fr; } }
+@media (scripting: none) { .dz-karten .svc__item { color: #fff; } .dz-karten .svc__item:not(.is-open) .svc__fill { background: var(--ds-bg-inverse); } .dz-karten :is(.svc__art, .svc__body) { opacity: 1; } .dz-karten .svc__acc { grid-template-rows: 1fr; } }
 
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .dz-fuell { view-timeline: --dz-fuell block; } .dz-fuell > span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #b4c2d4 50%) no-repeat 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dz-fuell linear both; animation-timeline: --dz-fuell; animation-range: entry 60% cover 42%; }
@@ -78,7 +78,8 @@
 /* Vier Schritte */
 .dz .dz-ablauf { margin-top: 4rem; padding: 7rem 0 8rem; border-radius: 3rem; background: radial-gradient(110% 130% at 82% 12%, #4b8be0, #2F5B95 46%, #143a70); color: #fff; } .dz .dz-ablauf p { color: rgba(255, 255, 255, .88); }
 .dz-ablauf ol { margin-top: 4rem; } .dz-ablauf li { position: relative; padding: 0 0 3.4rem 3.4rem; border-left: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li:last-child { padding-bottom: 0; border-color: transparent; } .dz-ablauf li::before { content: ""; position: absolute; left: -.7rem; top: .7rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; } .dz-ablauf h3 { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; } .dz-ablauf p { margin-top: 1rem; }
-.dz .dz-ablauf--hell { background: #EDF3FA; color: var(--e-dunkel); } .dz .dz-ablauf--hell p { color: var(--e-grau); } .dz-ablauf--hell li { border-color: rgba(47, 91, 149, .3); } .dz-ablauf--hell li::before { background: var(--e-blau); }
+/* Heller Ablauf (nur Websites): liegt als Kasten im selben Raster und mit denselben Ecken wie die Karten darüber */
+.dz .dz-ablauf--hell { margin-top: 0; padding: 2rem 0; border-radius: 0; background: none; color: var(--e-dunkel); } .dz .dz-ablauf--hell p { color: var(--e-grau); } .dz-ablauf--hell li { border-color: rgba(47, 91, 149, .3); } .dz-ablauf--hell li::before { background: var(--e-blau); } .dz-kasten { padding: 4rem var(--ds-space-6) 4.6rem; border-radius: var(--dz-ecke); background: var(--dz-hell); }
 
 @media (min-width: 768px) {
   .dz--rund { margin-top: -8rem; border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; } .dz section { padding: 8rem 0; } .dz section:first-child { padding-top: 15rem; } .dz p, .dz dd { font-size: 2.2rem; }
@@ -87,7 +88,7 @@
   .dz-reihe h3 { font-size: clamp(3.8rem, 4vw, 5.6rem); } .dz-reihe img { border-radius: 2.4rem; } .dz-reihe p { max-width: 27em; margin-top: 2rem; }
   .dz-paar > .wrap > div { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: auto auto; gap: 1.4rem 4rem; margin-top: 5rem; } .dz-paar h3 { font-size: 3.4rem; padding-top: 3rem; } .dz-paar p { max-width: 27em; } .dz .dz-paar__satz { margin-top: 2.4rem; font-size: 2.4rem; }
 
-  .dz .dz-ablauf { margin-top: 6rem; padding: 12rem 0 13rem; border-radius: var(--ds-radius-panel); } .dz-ablauf ol { display: grid; grid-template-columns: 1fr 1fr; margin-top: 7rem; } .dz-ablauf li, .dz-ablauf li:last-child { padding: 3.2rem 3.4rem 4rem 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li::before { left: 0; top: -.7rem; } .dz-ablauf--hell li, .dz-ablauf--hell li:last-child { border-color: rgba(47, 91, 149, .3); } .dz-ablauf p { font-size: 1.9rem; }
+  .dz .dz-ablauf { margin-top: 6rem; padding: 12rem 0 13rem; border-radius: var(--ds-radius-panel); } .dz .dz-ablauf--hell { margin-top: 0; padding: 4rem 0; border-radius: 0; } .dz-kasten { padding: 7rem 5.6rem 5rem; } .dz-ablauf ol { display: grid; grid-template-columns: 1fr 1fr; margin-top: 7rem; } .dz-ablauf li, .dz-ablauf li:last-child { padding: 3.2rem 3.4rem 4rem 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .34); } .dz-ablauf li::before { left: 0; top: -.7rem; } .dz-ablauf--hell li, .dz-ablauf--hell li:last-child { border-color: rgba(47, 91, 149, .3); } .dz-ablauf p { font-size: 1.9rem; }
   .dz .dz-buehne { padding: 6rem 3rem 3rem; border-radius: 2.4rem; } .dz-handy { width: 34rem; font-size: 1.17rem; } .dz-schnitt__kopf { height: 31rem; } .dz-ware__bild { height: 29rem; } .dz-ware__bild img { height: 25rem; }
 }
 @media (min-width: 1000px) {
