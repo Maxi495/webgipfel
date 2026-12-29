@@ -99,6 +99,6 @@ html:not(.ws-bewegt) .nav-menu:not(.menu-open):has(.ws) .header:not(.is-glass) .
 .ws-draht__leitung span:last-child { margin-right: .06em; } .ws-draht p { max-width: 26em; color: var(--e-grau); font-size: 1.9rem; line-height: 1.5; }
 
 /* ---- Schluss: wieder eine leere Seite ---- */
-.ws-ende .wrap { width: 100%; } .ws-ende { display: grid; align-content: center; min-height: 88svh; padding: 10rem 0 16rem; background: #fff; }
-.ws-ende h2 { font: 700 clamp(3.4rem, 5vw, 6.4rem)/1.12 var(--serif); color: #000; } .ws-ende .btn { margin-top: 3rem; }
-@media (min-width: 768px) { .ws-tempo { padding: 20rem 0 18rem; } .ws-tempo p { font-size: 2.1rem; } .ws-draht { padding: 12rem 0 10rem; } .ws-draht p { font-size: 2.4rem; } .ws-draht__leitung { margin: 9rem 0 6rem; } .ws-ende { padding: 14rem 0 26rem; } }
+
+
+@media (min-width: 768px) { .ws-tempo { padding: 20rem 0 18rem; } .ws-tempo p { font-size: 2.1rem; } .ws-draht { padding: 12rem 0 10rem; } .ws-draht p { font-size: 2.4rem; } .ws-draht__leitung { margin: 9rem 0 6rem; } }

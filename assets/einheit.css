@@ -134,3 +134,25 @@ html body .wg-studie__text { font-weight: 400; color: var(--e-grau); }
 /* Logo und Inhalte: Der blaue Kasten stößt sonst an den gleich blauen Fußbereich und wirkt wie eine Stufe */
 html body .ld-dark { margin-bottom: 11rem; }
 @media (min-width: 768px) { html body .ld-dark { margin-bottom: 21rem; } }
+
+/* ---- Überschriften: zweite Farbe überall, drei Stufen für Zwischentitel, zwei für Text (29.12.2026) ---- */
+:root { --e-zwischen: 3.4rem; --e-zeile: 2.6rem; --e-klein: 2.4rem; --e-text-gross: 1.9rem; --e-text: 1.8rem; }
+@media (min-width: 768px) { :root { --e-zwischen: clamp(3.8rem, 4vw, 5.6rem); --e-zeile: 4rem; --e-klein: 2.8rem; --e-text-gross: 2.2rem; --e-text: 1.9rem; } }
+html body main h2 > em, html body main h2 .line em { font-style: normal; color: var(--e-blau); }
+html body main .lp-solutions .lp-title { font-size: var(--e-titel); }
+html body main :is(.dz-reihe h3, .se-schritt h3, .se-reihe h3, .lp-punkt .lp-row__name, .kl-tun h3, .pf-karte h3) { font-size: var(--e-zwischen); letter-spacing: -.045em; line-height: 1.02; }
+html body main :is(.dz-liste dt, .nw-mehr dt, .dz-karten .svc__title) { font-size: var(--e-zeile); letter-spacing: -.04em; line-height: 1.08; }
+html body main :is(.dz-ablauf h3, .dz-zeigt h3, .ld-card__title, .pf-ablauf h3) { font-size: var(--e-klein); letter-spacing: -.035em; line-height: 1.1; }
+html body main :is(.dz-liste dd, .nw-mehr dd, .dz-reihe p, .pf-preis, .benefit__text) { font-size: var(--e-text-gross); line-height: 1.5; letter-spacing: 0; }
+html body main :is(.dz-ablauf p, .dz-zeigt li p, .ld-card__text, .lp-punkt__inhalt p, .pf-ablauf p) { font-size: var(--e-text); line-height: 1.5; }
+html body main :is(.pf-ablauf p, .pf-preis) { color: var(--e-grau); }
+
+/* ---- Seitenende: Schlusssatz mittig, Knopf, weitere Leistungen, Panorama ---- */
+html body .lp-outro { padding-bottom: 0; }
+html body .lp-stage .ld-more { margin: 9rem 0 6rem; }
+html body .se-ende .ld-more, html body .nw-ende + .lp-stage .ld-more { margin-top: 0; }
+html body :is(.kl-ende, .nw-ende) .wrap { text-align: center; }
+html body :is(.kl-ende .kl-riesig, .nw-ende .nw-gross) { max-width: none; font-size: var(--e-schluss); line-height: 1; letter-spacing: -.045em; }
+html body :is(.kl-ende, .nw-ende) .btn { margin-top: 4rem; }
+html body .dz + .lp-stage { margin-top: 4rem; }
+@media (min-width: 768px) { html body .dz + .lp-stage { margin-top: 6rem; } }

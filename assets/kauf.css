@@ -72,7 +72,7 @@ html:not(.kf-bewegt) :is(.kf-korb, .kf-zahlt)::before { content: ""; position: a
 }
 
 /* ---- Schluss ---- */
-.kf-ende { display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; background: #fff; } .kf-ende .wrap { width: 100%; } .kf-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .kf-ende .btn { margin-top: 4rem; }
+
 @media (min-width: 768px) {
-  .kf-tasse .kf-text { padding-bottom: max(7cqh, 11.5rem); } .kf-ende { padding: 10rem 0 26rem; }
+  .kf-tasse .kf-text { padding-bottom: max(7cqh, 11.5rem); }
 }

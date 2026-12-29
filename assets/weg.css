@@ -78,8 +78,8 @@ html:not(.lw-bewegt) .nav-menu:not(.menu-open):has(.lw) .header:not(.is-glass) .
 .lw-sprung .header :is(.logo, .menu-btn) { transition: none !important; }
 
 /* ---- Schluss ---- */
-.lw-ende { display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; background: #fff; } .lw-ende .wrap { width: 100%; } .lw-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .lw-ende .btn { margin-top: 4rem; }
+
 @media (min-width: 768px) {
-  .lw-kunde > div { bottom: max(7cqh, 11.5rem); } .lw-schritte li { padding: 0 max(2.6vw, 50vw - 76rem) 4.6rem; font-size: 3.6rem; } .lw-ende { padding: 10rem 0 26rem; }
+  .lw-kunde > div { bottom: max(7cqh, 11.5rem); } .lw-schritte li { padding: 0 max(2.6vw, 50vw - 76rem) 4.6rem; font-size: 3.6rem; }
 }
 @media (min-width: 768px) and (max-aspect-ratio: 4/5) { .lw-schritte li { padding-inline: 5.3vw; } }

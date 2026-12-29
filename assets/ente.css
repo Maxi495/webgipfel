@@ -35,7 +35,7 @@
 /* ---- Angebot: drei große Zeilen, die sich beim Scrollen füllen ---- */
 
 /* ---- Schluss: die Pixelente fliegt noch einmal vorbei ---- */
-.et-ende { position: relative; display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; overflow: hidden; background: #fff; } .et-ende .wrap { position: relative; z-index: 1; width: 100%; } .et-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .et-ende .btn { margin-top: 4rem; }
-.et-fliegt { position: absolute; left: 0; top: 14%; width: 8.1rem; aspect-ratio: 27 / 25; background: url("ente/ente-pixel.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; transform: translateX(74vw); }
+
+.et-fliegt { position: absolute; left: 0; top: 5rem; width: 8.1rem; aspect-ratio: 27 / 25; background: url("ente/ente-pixel.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; transform: translateX(74vw); }
 .et-bewegt .et-fliegt { animation: et-quer 13s linear infinite; } .et-bewegt .et-fliegt::before { content: ""; position: absolute; inset: 0; background: inherit; } .et-bewegt .et-fliegt { background-image: none; } .et-bewegt .et-fliegt::before { background-image: url("ente/ente-pixel.png"); background-size: 100% 100%; animation: et-hopst .72s infinite; } @keyframes et-quer { from { transform: translateX(-12rem); } to { transform: translateX(calc(100vw + 4rem)); } } @keyframes et-hopst { 0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 45% { transform: translateY(-2.8rem); animation-timing-function: cubic-bezier(.5, 0, .8, .4); } }
-@media (min-width: 768px) { .et-ende { padding: 10rem 0 26rem; } .et-fliegt { width: 10.8rem; } }
+@media (min-width: 768px) { .et-fliegt { width: 10.8rem; } }
