@@ -1,0 +1,44 @@
+/* Leistungsseite „3D“ (3d.html, en/3d.html): Ein Pixelspiel springt beim Scrollen auf und wird zu 3D. Ablauf in ente.js, Farben (--e-…) aus einheit.css.
+   Ohne Zusatz stehen die Szenen mit fertigen Bildern untereinander. Mit Bewegung (.et-bewegt) liegen sie auf einer festen Bühne übereinander,
+   ente.js zählt data-s hoch: 0 Spiel, 1 springt auf, 2 München, 3 drehen, 4 Gold, 5 Glas. */
+.et { --w: min(100cqw, 176rem); --rand: max(2.6cqw, 50cqw - 76rem); --schleier: linear-gradient(72deg, rgba(9, 30, 66, .9) 4%, rgba(9, 30, 66, .5) 30%, rgba(9, 30, 66, 0) 56%); background: #fff; color: var(--e-dunkel); }
+.et :is(h1, h2, h3, p, ol) { margin: 0; }
+.nav-menu:not(.menu-open):has(.et) .header:not(.is-glass) .logo__bild { content: url("marke/logo-dunkel.svg"); } .nav-menu:not(.menu-open):has(.et) .header:not(.is-glass) .menu-btn__label { color: #fff; }
+
+/* ---- Szenen ---- */
+.et-buehne { position: relative; isolation: isolate; background: #4b8be0; } .et-szene { position: relative; height: 100vh; height: 100svh; overflow: hidden; container: buehne / size; color: #fff; }
+.et-text { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 0 var(--rand) 8.5cqh; pointer-events: none; } .et-text :is(h1, h2) { font-size: min(var(--w) * .092, 19cqh); font-weight: 700; line-height: .93; letter-spacing: -.055em; } .et-text :is(h1, h2) > span { display: block; white-space: nowrap; }
+.et-spiel .et-text { top: 15cqh; bottom: auto; padding-bottom: 0; } .et-spiel h1 { font-size: min(var(--w) * .086, 17cqh); } .et-spiel p { margin-top: 2.2cqh; font-size: clamp(1.6rem, 1.3cqw, 2.2rem); font-weight: 500; line-height: 1.4; }
+.et-bild, .et-bild img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; } .et-szene:not(.et-spiel)::after { content: ""; position: absolute; z-index: 2; inset: 0; background: var(--schleier); pointer-events: none; }
+.et-pixel, .et-raum, .et-tippen, .et-griff { display: none; } .et-spiel .et-bild img { image-rendering: pixelated; object-position: 100% 100%; }
+
+/* Ohne 3D kann man nichts drehen und nichts antippen */ html:not(.et-bewegt) :is(.et-dreh, .et-spiel p) { display: none; } .ohne-raum .et-dreh .et-text { visibility: hidden; }
+
+@container buehne (max-aspect-ratio: 4/5) {
+  .et-text { --rand: 5.3cqw; } .et-text :is(h1, h2) { font-size: min(17cqw, 12cqh); } .et-text :is(h1, h2):lang(en) { font-size: min(15.6cqw, 12cqh); } .et-spiel .et-text { top: 14cqh; } .et-spiel h1 { font-size: min(17cqw, 11cqh); } .et-szene:not(.et-spiel)::after, .et-schleier { background: linear-gradient(0deg, rgba(9, 30, 66, .92) 6%, rgba(9, 30, 66, .55) 28%, rgba(9, 30, 66, 0) 52%) !important; }
+}
+@container buehne (max-height: 52rem) and (min-aspect-ratio: 1/1) { .et-spiel .et-text { top: 7.6rem; } .et-spiel h1 { font-size: min(var(--w) * .086, 15.5cqh); } .et-spiel p { margin-top: 1.4cqh; } }
+
+/* ---- Mit Bewegung ---- */
+.et-bewegt .et-bau { height: 800vh; height: 800svh; } .et-bewegt .et-buehne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; container: buehne / size; }
+.et-bewegt .et-szene { position: absolute; inset: 0; height: auto; overflow: visible; container-type: normal; pointer-events: none; } .et-bewegt .et-szene:not(.et-spiel)::after { display: none; }
+.et-bewegt .et-pixel { display: block; position: absolute; left: 0; bottom: 0; image-rendering: pixelated; opacity: 0; } .et-bewegt .spielt .et-pixel { opacity: 1; } .et-bewegt .et-spiel .et-bild { display: none; }
+.et-bewegt .et-raum { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; visibility: hidden; } .et-bewegt .im-raum .et-raum { visibility: visible; }
+.et-schleier { display: none; } .et-bewegt .et-schleier { display: block; position: absolute; z-index: 2; inset: 0; background: var(--schleier); opacity: 0; transition: opacity .8s; pointer-events: none; } .et-bewegt .et-buehne:not([data-s="0"], [data-s="1"]) .et-schleier { opacity: 1; }
+/* Fertige Bilder, solange 3D fehlt */ .et-bewegt .et-szene:not(.et-spiel) .et-bild { opacity: 0; transition: opacity .7s; } .et-bewegt .et-buehne:not(.im-raum) .et-szene.da .et-bild { opacity: 1; }
+.et-bewegt .et-text > * { transition: opacity .45s, transform .9s cubic-bezier(.16, 1, .3, 1); } .et-bewegt .et-szene.da .et-text > * { transition-delay: .12s; } .et-bewegt .et-szene:not(.da) .et-text > * { opacity: 0; transform: translateY(4rem); } .et-bewegt .et-szene.war .et-text > * { opacity: 0; transform: translateY(-3rem); transition-delay: 0s; }
+.et-bewegt .et-tippen { display: block; position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .et-bewegt .et-buehne:not([data-s="0"]) .et-tippen { pointer-events: none; }
+.et-bewegt .et-griff { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; touch-action: pan-y; cursor: grab; } .et-bewegt .im-raum[data-s="3"] .et-griff { pointer-events: auto; } .et-griff:active { cursor: grabbing; } :is(.et-griff, .et-tippen):focus-visible { outline: 3px solid #fff; outline-offset: -1rem; border-radius: 2.4rem; }
+.et-griff svg { position: absolute; left: calc(50cqw + var(--w) * .075); bottom: 6cqh; width: 19rem; margin-left: -9.5rem; padding: 1.6rem 2.6rem; border-radius: 4rem; background: rgba(9, 30, 66, .62); fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s; } .im-raum[data-s="3"]:not(.gedreht) .et-griff svg { opacity: 1; animation: et-wink 2.4s ease-in-out infinite; } @keyframes et-wink { 0%, 100% { transform: translateX(-1.2rem); } 50% { transform: translateX(1.2rem); } }
+@container buehne (max-aspect-ratio: 4/5) { .et-griff svg { left: 50cqw; bottom: auto; top: 57cqh; width: 14rem; margin-left: -7rem; padding: 1.2rem 2rem; } }
+
+/* ---- Angebot: drei große Zeilen, die sich beim Scrollen füllen ---- */
+.et-dazu { position: relative; z-index: 1; padding: 8rem 0 6rem; border-radius: 3rem 3rem 0 0; margin-top: -3rem; background: #fff; } .et-dazu ol { padding: 0; list-style: none; } .et-dazu li { padding: 4.4rem 0; border-bottom: 1px solid var(--e-linie); } .et-dazu li:last-child { border: 0; }
+.et-zeile { font-size: clamp(3.8rem, 7vw, 11rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; text-wrap: balance; } .et-zeile span { padding-bottom: .1em; background: linear-gradient(90deg, var(--e-dunkel) 50%, #c3cedd 50%) no-repeat calc((1 - var(--p, 1)) * 100%) 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; } .et-dazu p { margin-top: 1.4rem; color: var(--e-grau); font-size: 1.8rem; line-height: 1.45; }
+
+/* ---- Schluss: die Pixelente fliegt noch einmal vorbei ---- */
+.et-ende { position: relative; display: grid; align-content: center; min-height: 90svh; padding: 8rem 0 17rem; overflow: hidden; background: #fff; } .et-ende .wrap { position: relative; z-index: 1; width: 100%; } .et-ende h2 { font-size: clamp(5.4rem, 11.4vw, 18rem); font-weight: 700; line-height: .94; letter-spacing: -.055em; text-wrap: balance; } .et-ende .btn { margin-top: 4rem; }
+.et-fliegt { position: absolute; left: 0; top: 14%; width: 8.1rem; aspect-ratio: 27 / 25; background: url("ente/ente-pixel.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; transform: translateX(74vw); }
+.et-bewegt .et-fliegt { animation: et-quer 13s linear infinite; } .et-bewegt .et-fliegt::before { content: ""; position: absolute; inset: 0; background: inherit; } .et-bewegt .et-fliegt { background-image: none; } .et-bewegt .et-fliegt::before { background-image: url("ente/ente-pixel.png"); background-size: 100% 100%; animation: et-hopst .72s infinite; } @keyframes et-quer { from { transform: translateX(-12rem); } to { transform: translateX(calc(100vw + 4rem)); } } @keyframes et-hopst { 0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 45% { transform: translateY(-2.8rem); animation-timing-function: cubic-bezier(.5, 0, .8, .4); } }
+@media (min-width: 768px) { .et-dazu { padding: 13rem 0 8rem; margin-top: -8rem; border-radius: var(--ds-radius-panel) var(--ds-radius-panel) 0 0; } .et-dazu li { padding: 6rem 0; } .et-dazu p { font-size: 2.4rem; } .et-ende { padding: 10rem 0 26rem; } .et-fliegt { width: 10.8rem; } }
+@media print { .et-zeile span { color: var(--e-dunkel); } }

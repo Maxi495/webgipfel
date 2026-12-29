@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D from Munich | webgipfel</title>
+<meta name="description" content="3D from Munich: scenes for your website, products you can turn right in the browser, and 3D images and clips for ads and social media.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#1f5aa6">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("et-bewegt");</script>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=202612091">
+<link rel="stylesheet" href="../assets/menu.css?v=202612241">
+<link rel="stylesheet" href="../assets/leistungen.css?v=6">
+<link rel="stylesheet" href="../assets/ente.css?v=1">
+  <!-- Teilen-Vorschau und Canonical -->
+  <link rel="canonical" href="https://www.webgipfel.com/en/3d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="webgipfel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.webgipfel.com/en/3d">
+  <meta property="og:title" content="3D from Munich | webgipfel">
+  <meta property="og:description" content="3D from Munich: scenes for your website, products you can turn right in the browser, and 3D images and clips for ads and social media.">
+  <meta property="og:image" content="https://www.webgipfel.com/assets/og-webgipfel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webgipfel – web design, landing pages and SEO from Munich">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="de" href="https://www.webgipfel.com/3d">
+  <link rel="alternate" hreflang="en" href="https://www.webgipfel.com/en/3d">
+  <link rel="alternate" hreflang="x-default" href="https://www.webgipfel.com/3d">
+  <!-- /Teilen-Vorschau -->
+<!-- Einheitliche Schrift und Kästen, immer als letztes Stylesheet -->
+<link rel="stylesheet" href="../assets/einheit.css?v=4">
+</head>
+<body class="nav-menu">
+<a class="skip-link" href="#top">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="webgipfel – Home"><img class="logo__bild" src="/assets/marke/logo-hell.svg" alt="" width="152" height="26"></a>
+    <button class="menu-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-btn__label" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main navigation">
+    <a href="leistungen.html">Services</a>
+    <a href="index.html#projekte">Projects</a>
+    <a href="about.html">About us</a>
+    <a href="kontakt.html">Contact</a>
+    <a class="mobile-menu__projekt" href="ihr-projekt.html"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Your project</a>
+    <a class="mobile-menu__lang" href="../3d.html" hreflang="de" lang="de"><svg class="mobile-menu__globus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.3 4.6 3.3 7.5s-1.1 5.4-3.3 7.5c-2.2-2.1-3.3-4.6-3.3-7.5S7.8 4.6 10 2.5z"/></svg>Deutsch</a>
+  </nav>
+</div>
+
+<!-- ===================== KUNDEN-LOGIN (Aufruf über den Footer) ===================== -->
+<dialog class="login" id="login" aria-labelledby="login-title">
+  <div class="login__inner">
+    <button class="login__close" type="button" data-close-login aria-label="Close window"></button>
+    <div>
+      <div class="login__badge"><svg class="lock-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.75" y="7" width="10.5" height="7.25" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+      <h2 class="login__title" id="login-title">Client login</h2>
+      <p class="login__text">Sign in with your credentials to see the current status of your project.</p>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-user">Username</label><input id="login-user" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="login-pass">Password</label><input id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span class="btn__fill"></span><span class="btn__label"><span data-text="Sign in">Sign in</span></span></button>
+    </form>
+    <p class="login__help">No credentials yet? <a class="link" href="kontakt.html">Write to us</a></p>
+  </div>
+</dialog>
+
+<main id="top" tabindex="-1" class="et">
+  <!-- Ein Pixelspiel springt beim Scrollen auf und wird zu 3D: Konzept und Entscheidungen in 06_Dokumentation/3d-informationsarchitektur.md.
+       Ohne Bewegung stehen die Szenen mit fertigen Bildern untereinander, sonst laufen sie auf einer festen Bühne (assets/ente.js). -->
+  <section class="et-bau" data-ente aria-label="A rubber duck goes from pixel game to 3D model">
+    <div class="et-buehne" data-s="0">
+      <div class="et-szene et-spiel" data-ab="0"><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" data-srcset="../assets/ente/spiel-hoch.png"><img data-srcset="../assets/ente/spiel-quer.png" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><noscript><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/ente/spiel-hoch.png"><img src="../assets/ente/spiel-quer.png" alt="" loading="lazy"></picture></noscript><canvas class="et-pixel" aria-hidden="true"></canvas><button class="et-tippen" type="button" aria-label="Make the duck flap"></button><div class="et-text"><h1><span>Cute.</span> <span>But flat.</span></h1><p>You can tap. Scrolling is better.</p></div></div>
+      <div class="et-szene et-stadt" data-ab="2"><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" data-srcset="../assets/ente/stadt-hoch.webp"><img data-srcset="../assets/ente/stadt-quer.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><noscript><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/ente/stadt-hoch.webp"><img src="../assets/ente/stadt-quer.webp" alt="" loading="lazy"></picture></noscript><div class="et-text"><h2><span>Much better.</span></h2></div></div>
+      <div class="et-szene et-dreh" data-ab="3"><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" data-srcset="../assets/ente/dreh-hoch.webp"><img data-srcset="../assets/ente/dreh-quer.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><noscript><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/ente/dreh-hoch.webp"><img src="../assets/ente/dreh-quer.webp" alt="" loading="lazy"></picture></noscript><div class="et-text"><h2><span>Go on,</span> <span>spin it.</span></h2></div></div>
+      <div class="et-szene et-gold" data-ab="4"><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" data-srcset="../assets/ente/gold-hoch.webp"><img data-srcset="../assets/ente/gold-quer.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><noscript><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/ente/gold-hoch.webp"><img src="../assets/ente/gold-quer.webp" alt="" loading="lazy"></picture></noscript><div class="et-text"><h2><span>Also</span> <span>in gold.</span></h2></div></div>
+      <div class="et-szene et-glas" data-ab="5"><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" data-srcset="../assets/ente/glas-hoch.webp"><img data-srcset="../assets/ente/glas-quer.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async"></picture><noscript><picture class="et-bild"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/ente/glas-hoch.webp"><img src="../assets/ente/glas-quer.webp" alt="" loading="lazy"></picture></noscript><div class="et-text"><h2><span>Or</span> <span>in glass.</span></h2></div></div>
+      <canvas class="et-raum" aria-hidden="true"></canvas><div class="et-schleier"></div>
+      <div class="et-griff" role="slider" tabindex="-1" aria-label="Turn the duck" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M8 12c14 18 90 18 104 0M8 12l2 11M8 12l11 2M112 12l-2 11M112 12l-11 2"/></svg></div>
+    </div>
+  </section>
+
+  <section class="et-dazu">
+    <div class="wrap">
+      <ol>
+        <li><h2 class="et-zeile"><span>3D on your website.</span></h2><p>Scenes that move as you scroll.</p></li>
+        <li><h2 class="et-zeile"><span>Products you can turn.</span></h2><p>Right in the browser.</p></li>
+        <li><h2 class="et-zeile"><span>Images and clips.</span></h2><p>For ads and social media.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="et-ende">
+    <span class="et-fliegt" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2>Now your product.</h2>
+      <a class="btn" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <section class="lp-stage">
+    <div class="wrap">
+      <footer class="footer">
+        <!-- Panorama: München bei Nacht – Siegestor, Friedensengel, Rathaus, Frauenkirche, Olympiapark, Isar und Alpen -->
+        <div class="footer__pano" data-sky="../assets/footer-lichter.json"><img src="../Bilder%20Webgipfel/footer-muenchen-2400.webp" srcset="../Bilder%20Webgipfel/footer-muenchen-1200.webp 1200w, ../Bilder%20Webgipfel/footer-muenchen-2400.webp 2400w, ../Bilder%20Webgipfel/footer-muenchen-3600.webp 3600w" sizes="100vw" width="2400" height="595" alt="Illustrated panorama of Munich on a winter night with the Siegestor, Friedensengel, New Town Hall, Alter Peter, Frauenkirche, Olympiastadion and Olympiaturm, the Isar and the snow-covered Alps" loading="lazy" decoding="async"><canvas class="footer__fx" aria-hidden="true"></canvas></div>
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="logo logo--footer" href="index.html" aria-label="webgipfel – Home"><img class="logo__bild" src="/assets/marke/logo-dunkel.svg" alt="" width="186" height="32"></a>
+            <p class="footer__claim">Web design, landing pages and SEO from Munich. Two founders, our own code and a direct line – from the first conversation to beyond the launch.</p>
+            <address class="footer__addr">Seitzstraße 23<br>80538 Munich</address>
+          </div>
+          <nav class="footer__col" aria-label="Services"><h2 class="footer__head">Services</h2><a class="roll" href="webdesign.html"><span data-text="Websites">Websites</span></a><a class="roll" href="seo.html"><span data-text="SEO &amp; ads">SEO &amp; ads</span></a><a class="roll" href="ki-loesungen.html"><span data-text="AI assistants">AI assistants</span></a><a class="roll" href="3d.html"><span data-text="3D">3D</span></a><a class="roll" href="leistungen.html#logo-inhalte"><span data-text="Logo &amp; content">Logo &amp; content</span></a><a class="roll" href="betreuung.html"><span data-text="Support">Support</span></a><a class="roll" href="leistungen.html"><span data-text="All services">All services</span></a></nav>
+          <nav class="footer__col" aria-label="Agency"><h2 class="footer__head">Agency</h2><a class="roll" href="index.html#projekte"><span data-text="Projects">Projects</span></a><a class="roll" href="about.html"><span data-text="About us">About us</span></a><a class="roll" href="kontakt.html"><span data-text="Contact">Contact</span></a></nav>
+          <div class="footer__col footer__col--contact"><h2 class="footer__head">Contact</h2><a class="footer__mail" href="mailto:webgipfel51@gmail.com">webgipfel51@gmail.com</a><p class="footer__note">Reply within 24&nbsp;hours</p><a class="btn btn--inverse btn--xs footer__cta" href="kontakt.html"><span class="btn__fill"></span><span class="btn__label"><span data-text="Start a project">Start a project</span></span></a></div>
+        </div>
+        <div class="footer__bottom"><span class="footer__legal"><a href="impressum.html">Legal notice</a><a href="datenschutz.html">Privacy policy</a><button class="footer__login" type="button" data-open-login>Client login</button><button class="footer__login" type="button" data-cookie-settings>Cookie settings</button></span><span class="footer__copy">© 2026 webgipfel, Munich</span></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/consent.js?v=2"></script>
+<script src="../assets/site.js?v=202612091"></script>
+<script src="../assets/ente.js?v=1" type="module"></script>
+</body>
+</html>

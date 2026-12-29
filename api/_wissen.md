@@ -81,7 +81,7 @@ Der Unterschied zwischen Webseite und Landing Page: Eine Webseite stellt ein Unt
 
 KI-Lösungen: ein KI-Assistent auf der Website, der Fragen von Besuchern beantwortet, so wie du; Automatisierungen im Hintergrund, zum Beispiel Anfragen vorsortieren, Antworten vorbereiten oder Termine koordinieren; und eine KI-Beratung, in der wir zeigen, wo KI im Betrieb Zeit spart. KI-Bilder und -Videos gehören nicht zu den KI-Lösungen.
 
-3D-Modellierung, auf Websites und auch außerhalb: animierte 3D-Elemente und Szenen auf Websites, 3D-Modelle von Produkten zum Drehen und Ansehen, 3D-Bilder und -Clips für Anzeigen und Social Media sowie 3D-Logos und Markenelemente.
+3D-Modellierung, auf Websites und auch außerhalb: animierte 3D-Elemente und Szenen auf Websites, 3D-Modelle von Produkten zum Drehen und Ansehen sowie 3D-Bilder und -Clips für Anzeigen und Social Media. 3D-Logos gehören nicht zum Angebot.
 
 Werbeanzeigen bei Google, Facebook, Instagram und TikTok: Wir richten Konto, Kampagnen und Messung ein, und auf Wunsch betreuen wir die Kampagnen laufend, optimieren sie monatlich und werten sie aus. Das geht auch, wenn die Website nicht von uns ist. Die Inhalte der Anzeigen gehören nicht automatisch dazu; Fotos und Videos dafür gibt es als eigenen Zusatz.
 
